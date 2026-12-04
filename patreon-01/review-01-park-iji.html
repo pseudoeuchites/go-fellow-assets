@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박정환, 주장전에서 이지현을 꺾고 개막전을 뒤집다 · Go Fellow 돌벗</title>
+<meta name="description" content="박정환, 주장전에서 이지현을 꺾고 개막전을 뒤집다 — 262수 백 불계승 · 2026년 12월 3일 · 바둑TV 스튜디오">
+<style>
+:root{
+  --paper:#F7F8F3; --paper-2:#FBFAF4; --ink:#1A1A1A; --ink-soft:#3A352E;
+  --brown:#6B6459; --line:#E4DED2; --red:#DC2626; --teal:#0F766E;
+  --board:#E8DFC9; --board-line:#8A7F6B;
+  --serif:"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);-webkit-font-smoothing:antialiased;line-height:1.6}
+body.en{font-family:Georgia,"Iowan Old Style","Palatino Linotype",var(--serif)}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.35)}
+a:hover{border-bottom-color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.mast{border-bottom:1px solid var(--line);background:var(--paper)}
+.mastin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:14px;letter-spacing:.02em;color:var(--ink)}
+.brand .seal{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--red);color:var(--red);font-family:var(--serif);font-size:15px;line-height:1;border-radius:3px}
+.brand .pat{margin-left:6px;padding-left:12px;border-left:1px solid var(--line);color:var(--brown);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--sans)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--brown);font:inherit;font-size:12px;letter-spacing:.06em;padding:6px 14px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.headline{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:var(--brown);font-size:15px}
+.players{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 0;font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
+.players b{font-weight:600}
+.players .stone{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid var(--ink)}
+.players .bs{background:var(--ink)} .players .ws{background:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;padding:28px 0 40px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr);gap:24px}}
+.boardcard{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:10px}
+#board{display:block;width:100%;height:auto;touch-action:manipulation}
+#board text{font-family:var(--sans)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{appearance:none;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:8px 11px;cursor:pointer;min-width:40px}
+.btn:hover{border-color:var(--brown);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.icon{font-size:14px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:default}
+.slider{flex:1 1 180px;min-width:140px;display:flex;align-items:center;gap:10px}
+input[type=range]{width:100%;accent-color:var(--red);background:transparent}
+.counter{font-family:var(--sans);font-size:13px;color:var(--brown);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row2{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;font-family:var(--sans);font-size:12px}
+.seg button{appearance:none;border:0;background:var(--paper-2);color:var(--brown);font:inherit;padding:6px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.captures{font-family:var(--sans);font-size:13px;color:var(--brown)}
+.captures b{color:var(--ink);font-weight:600}
+.keymoves{margin-top:20px}
+.keymoves h2,.wr h2{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font-family:var(--sans);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 9px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.chip .n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--brown)}
+.chip:hover{border-color:var(--brown)}
+.chip.on{border-color:var(--red);color:var(--ink)}
+.chip.on .n{background:var(--red);color:#fff;border-color:var(--red)}
+.wr{margin-top:24px}
+.wrbox{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:12px 12px 6px;position:relative}
+.wrbox svg{display:block;width:100%;height:auto;cursor:crosshair}
+.wrlegend{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11.5px;color:var(--brown);margin-top:2px;font-variant-numeric:tabular-nums}
+aside.panel{position:sticky;top:18px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:980px){aside.panel{position:static}}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.card.tag{border-left:3px solid var(--red)}
+.card .tagline{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.card h3{font-size:19px;margin:0 0 10px;line-height:1.4}
+.card p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.75}
+.card .hint{color:var(--brown);font-size:14.5px}
+.hintwrap{display:flex;flex-direction:column;gap:10px}
+.intro{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;font-size:14.5px;color:var(--brown);line-height:1.75}
+.info dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:8px 12px;font-family:var(--sans);font-size:13.5px}
+.info dt{color:var(--brown)}
+.info dd{margin:0;color:var(--ink)}
+.info .src{font-size:12px;color:var(--brown);line-height:1.6;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.navlinks{display:flex;flex-direction:column;gap:8px;font-family:var(--sans);font-size:13.5px}
+.navlinks a{border-bottom:0;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+.navlinks a:hover{border-color:var(--brown)}
+.navlinks a span{color:var(--brown);font-size:12px}
+#selftest{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--sans);font-size:12.5px;color:var(--brown)}
+footer .fin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{header.mast,.controls,.keymoves,.wr,aside.panel,footer{display:none}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap mastin">
+  <div class="brand"><span class="seal">碁</span><span>Go Fellow · 돌벗</span><span class="pat">패트리온 · 제1호</span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="ko">KO</button><button data-lang="en" class="on">EN</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="headline">
+    <p class="kicker" id="kick"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="players" id="players"></div>
+  </section>
+
+  <div class="layout">
+    <div class="boardwrap">
+      <div class="boardcard"><svg id="board" viewBox="0 0 760 760"></svg></div>
+
+      <div class="controls">
+        <button class="btn icon" id="first" data-t="first" aria-label="first">|◀</button>
+        <button class="btn icon" id="back10" data-t="back10" aria-label="back10">◀◀</button>
+        <button class="btn icon" id="back1" data-t="back1" aria-label="back1">◀</button>
+        <button class="btn icon" id="fwd1" data-t="fwd1" aria-label="forward1">▶</button>
+        <button class="btn icon" id="fwd10" data-t="fwd10" aria-label="forward10">▶▶</button>
+        <button class="btn icon" id="last" data-t="last" aria-label="last">▶|</button>
+        <div class="slider">
+          <input id="slider" type="range" min="0" max="262" value="0" aria-label="move">
+        </div>
+        <span class="counter" id="counter"></span>
+      </div>
+
+      <div class="row2">
+        <div class="seg" role="group">
+          <button data-nums="off" data-t="numOff"></button>
+          <button data-nums="recent" class="on" data-t="numRecent"></button>
+          <button data-nums="all" data-t="numAll"></button>
+        </div>
+        <span class="captures" id="caps"></span>
+        <button class="btn" id="play" data-t="play"></button>
+      </div>
+
+      <section class="keymoves">
+        <h2 data-t="keymoves">Key moves</h2>
+        <div class="chips" id="chips"></div>
+        <div class="controls" style="margin-top:10px">
+          <button class="btn" id="keyprev" data-t="prev">↑</button>
+          <button class="btn" id="keynext" data-t="next">↓</button>
+        </div>
+      </section>
+
+      <section class="wr" id="wr">
+        <h2 data-t="winrate">AI win rate</h2>
+        <div class="wrbox">
+          <svg id="wrsvg" viewBox="0 0 600 120" role="img"></svg>
+          <div class="wrlegend"><span id="wrnote"></span><span id="wrtop"></span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel">
+      <div class="card" id="comment"></div>
+      <div class="card info"><dl id="dl"></dl><div class="src" id="src"></div></div>
+      <div class="card"><h2 data-t="other" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 10px">Other boards</h2>
+        <div class="navlinks" id="navlinks"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap fin">
+  <div>© Euchites · Go Fellow(돌벗) · pseudo.euchites@gmail.com</div>
+  <div id="selftest" hidden></div>
+</div></footer>
+
+<script>
+const GAME = {"id":"review-01-park-iji","label":{"ko":"제1국","en":"Game 1"},"event":{"ko":"2026-2027 하나은행 한국바둑리그 1R 1G 1국(주장전)","en":"2026-27 Hana Bank Korea Baduk League, Round 1 Match 1, Board 1 (Captain's Game)"},"title":{"ko":"박정환, 주장전에서 이지현을 꺾고 개막전을 뒤집다","en":"Park Junghwan Turns the Opening Match Around in the Captain's Game"},"subtitle":{"ko":"262수 백 불계승 · 2026년 12월 3일 · 바둑TV 스튜디오","en":"White wins by resignation in 262 moves · 3 December 2026 · Baduk TV Studio"},"black":{"ko":"이지현 9단","en":"Lee Jihyun 9p","team":{"ko":"장성 드래곤즈","en":"Jangseong Dragons"}},"white":{"ko":"박정환 9단","en":"Park Junghwan 9p","team":{"ko":"사이버오로","en":"Cyberoro"}},"result":{"ko":"262수 백 불계승","en":"White by resignation, 262 moves"},"rules":{"ko":"덤 6집반 · 주장전 각자 30분 + 매수 20초","en":"Komi 6.5 · 30 minutes each + 20 seconds per move"},"source":{"ko":"SGF: 한국기원 기보 페이지가 연결하는 공식 파일(open.cyberoro.com) · AI 승률: 같은 SGF에 수마다 실린 분석값","en":"SGF: official file linked by the Korea Baduk Association (open.cyberoro.com) · Win rates: the per-move analysis included in that SGF"},"intro":{"ko":"올 시즌 신설된 주장전이 팀 승점을 갈랐던 판. 속기전 세 판이 먼저 끝나 1-2로 끌려가던 사이버오로는 가장 늦게 끝난 이 판에서 승점 2점을 챙겼습니다. 아래 승률 그래프는 한국기원 기보에 함께 실린 AI 분석(흑 기준)을 그대로 옮긴 것으로, 139수 한 수에서 그래프가 27%포인트 꺾입니다.","en":"The new captain's game decided a team's points for the first time. Cyberoro, trailing 1-2 after the fast games finished, took two points from this last game. The win-rate graph below is the AI analysis shipped with the official SGF (from Black's side); it drops 27 percentage points on a single move, 139."},"hasWinrate":true,"keyMoves":[{"n":23,"tag":{"ko":"포석 · 실리","en":"Opening · profit"},"title":{"ko":"23수 흑 T4 — 우하귀의 실리","en":"Move 23, Black T4 — profit in the lower right"},"body":{"ko":"흑이 우하귀에서 백 S4 한 점을 따냈습니다. 백이 4수 C4, 14수 R5로 양쪽 귀를 잡은 뒤 흑이 15수 Q3부터 우하귀를 정리한 흐름입니다. 이 시점까지는 흑의 승률이 42~45%로, 덤을 안고도 팽팽한 출발이었습니다.","en":"Black captured a white stone at S4 in the lower right. White had taken both corners (4 at C4, 14 at R5); Black settled the lower right from move 15 at Q3. Black's win rate here was 42–45%, an even start despite the komi."},"marks":[{"x":19,"y":4,"type":"point"}]},{"n":70,"tag":{"ko":"중반 · 백의 두터움","en":"Middle game · White's thickness"},"title":{"ko":"70수 백 J4 — 백이 중앙을 두텁게","en":"Move 70, White J4 — White thickens the centre"},"body":{"ko":"백이 62수 M5, 66수 R10, 68수 L12, 70수 J4로 중앙 쪽을 두텁게 만들면서 흑의 승률을 34.2%까지 끌어내렸습니다. 이 국면에서 AI가 흑의 1순위로 꼽은 수는 좌상귀 C17이었습니다.","en":"White thickened the centre with 62 M5, 66 R10, 68 L12 and 70 J4, pushing Black's win rate down to 34.2%. In this position the AI's first choice for Black was C17 in the upper left."},"marks":[{"x":3,"y":17,"type":"ai","label":{"ko":"AI 1순위","en":"AI pick"}}]},{"n":93,"tag":{"ko":"중반 · 흑의 완착","en":"Middle game · Black slips"},"title":{"ko":"93수 흑 K4 — 55.1%에서 33.6%로","en":"Move 93, Black K4 — 55.1% down to 33.6%"},"body":{"ko":"흑이 86수 백 F3에 이어 87수 H4, 93수 K4로 좌변을 밀어붙이는 사이 승률이 55.1%에서 33.6%로 떨어졌습니다. AI는 이 장면에서 흑의 1순위로 D2를 꼽았습니다.","en":"Black pushed along the left side with 87 H4 and 93 K4 after White's 86 F3, and the win rate fell from 55.1% to 33.6%. The AI's first choice for Black here was D2."},"marks":[{"x":4,"y":2,"type":"ai","label":{"ko":"AI 1순위","en":"AI pick"}}]},{"n":136,"tag":{"ko":"중반 · 백 최대 리드","en":"Middle game · White's peak"},"title":{"ko":"136수 백 C10 — 70.2%, 백의 최대 리드","en":"Move 136, White C10 — 70.2%, White's high point"},"body":{"ko":"백이 114수 P7, 134수 O7로 우변을 정리하고 136수 C10으로 좌변을 마무리했을 때 흑의 승률은 70.2%까지 밀렸습니다. AI가 흑에게 권한 수는 좌변 B9였습니다.","en":"After White settled the right side with 114 P7 and 134 O7, and finished the left with 136 C10, Black's win rate was pushed to 70.2%. The AI recommended B9 on the left side for Black."},"marks":[{"x":2,"y":9,"type":"ai","label":{"ko":"AI 1순위","en":"AI pick"}}]},{"n":139,"tag":{"ko":"승부처","en":"Turning point"},"title":{"ko":"139수 흑 F5 — 한 수로 27%포인트","en":"Move 139, Black F5 — 27 points in one move"},"body":{"ko":"흑이 좌하변 F5에 돌을 놓자 흑의 승률이 67.8%에서 40.5%로 27%포인트 떨어졌습니다. 같은 기보의 AI 분석이 1순위로 꼽은 곳은 좌변 2선 E9였고, 이지현이 실제로 둔 곳은 F5였습니다. 백은 곧바로 140수 E9로 흑의 좌변 돌을 압박했고, 142수 Q15로 우상귀에 먼저 손을 돌렸습니다.","en":"Black's stone at F5 on the lower left dropped Black's win rate from 67.8% to 40.5% — 27 percentage points. The AI's first choice was E9 on the second line of the left side; Lee Jihyun played F5. White answered at once with 140 E9, pressing Black's left-side stones, then turned to the upper right with 142 Q15."},"marks":[{"x":6,"y":5,"type":"point"},{"x":5,"y":9,"type":"ai","label":{"ko":"AI 1순위 E9","en":"AI pick E9"}}]},{"n":148,"tag":{"ko":"끝내기 · 수상전","en":"Endgame · capturing race"},"title":{"ko":"148수 백 E1 — 흑 두 점을 따내다","en":"Move 148, White E1 — two black stones captured"},"body":{"ko":"147수 흑 F4에 148수 백 E1이 들어와 흑 E2·E3 두 점을 따냈습니다. 이어 150수 백 E7로 흑 F7 한 점도 잡혔습니다. 좌하변이 흑이 감당하기 어려운 수상전이 된 장면입니다.","en":"Against 147 Black F4, White played 148 E1 and captured the two black stones at E2 and E3. White then took Black F7 with 150 E7. The lower left had become a capturing race Black could not hold."},"marks":[{"x":5,"y":2,"type":"point"}]},{"n":151,"tag":{"ko":"끝내기 · 승부 갈림","en":"Endgame · decided"},"title":{"ko":"151수 흑 H6 — 흑 승률 1.7%","en":"Move 151, Black H6 — Black at 1.7%"},"body":{"ko":"151수 흑 H6을 둘 무렵 흑의 승률은 1.7%였습니다. 152수부터 262수까지 110여 수는 되돌리기 어려운 끝내기였고, 백은 99% 이상을 지켰습니다.","en":"By 151 Black H6, Black's win rate was 1.7%. The 110 or so moves from 152 to 262 were an endgame with nothing left to turn; White held above 99%."}},{"n":262,"tag":{"ko":"종국","en":"Final move"},"title":{"ko":"262수 백 Q11 — 이지현 불계","en":"Move 262, White Q11 — Lee Jihyun resigns"},"body":{"ko":"마지막 수는 백 Q11. 이 판으로 사이버오로는 2-2 동점을 만들고 승점 2점을 가져갔습니다. 박정환은 이 승리로 리그 통산 190승을 채웠고, 지난 10월 취저우 란커배 8강에서 이지현에게 진 것을 되갚았습니다. 양쪽이 따낸 돌은 7점씩, 모두 14점입니다.","en":"The last move was White Q11. With it Cyberoro made the match 2-2 and took two points. The win was Park's 190th in league play, and it repaid his loss to Lee in the quarter-final of the Quzhou Lanke Cup in October. Each side captured seven stones, 14 in all."},"marks":[{"x":17,"y":11,"type":"point"}]}],"moves":[{"n":1,"c":"B","x":16,"y":16,"cap":0,"cb":0,"cw":0,"wr":47.2,"cands":[[4,4],[16,4],[4,16],[6,3],[17,17]]},{"n":2,"c":"W","x":4,"y":16,"cap":0,"cb":0,"cw":0,"wr":47.2,"cands":[[16,4],[4,4],[6,3],[17,17],[16,17]]},{"n":3,"c":"B","x":17,"y":4,"cap":0,"cb":0,"cw":0,"wr":45.8,"cands":[[4,4],[3,17],[4,17],[3,16],[4,15]]},{"n":4,"c":"W","x":3,"y":4,"cap":0,"cb":0,"cw":0,"wr":48.5,"cands":[[5,3],[17,17],[4,5],[3,5],[4,6]]},{"n":5,"c":"B","x":5,"y":3,"cap":0,"cb":0,"cw":0,"wr":48.5,"cands":[[17,17],[4,5],[3,5],[4,6],[3,7]]},{"n":6,"c":"W","x":15,"y":4,"cap":0,"cb":0,"cw":0,"wr":48.1,"cands":[[12,3],[4,5],[17,6],[6,4],[7,3]]},{"n":7,"c":"B","x":4,"y":5,"cap":0,"cb":0,"cw":0,"wr":47.1,"cands":[[3,5],[4,6],[3,6],[4,7],[3,7]]},{"n":8,"c":"W","x":3,"y":5,"cap":0,"cb":0,"cw":0,"wr":46.7,"cands":[[4,6],[3,6],[4,7],[3,7],[15,3]]},{"n":9,"c":"B","x":4,"y":6,"cap":0,"cb":0,"cw":0,"wr":46.6,"cands":[[3,6],[4,7],[3,7],[15,3],[14,3]]},{"n":10,"c":"W","x":3,"y":6,"cap":0,"cb":0,"cw":0,"wr":46.1,"cands":[[4,7],[3,7],[15,3],[14,3],[16,3]]},{"n":11,"c":"B","x":4,"y":7,"cap":0,"cb":0,"cw":0,"wr":46.2,"cands":[[3,7],[15,3],[14,3],[16,3],[14,4]]},{"n":12,"c":"W","x":3,"y":7,"cap":0,"cb":0,"cw":0,"wr":46.2,"cands":[[15,3],[14,3],[16,3],[14,4],[16,6]]},{"n":13,"c":"B","x":4,"y":8,"cap":0,"cb":0,"cw":0,"wr":45.9,"cands":[[17,5],[16,3],[18,4],[16,5],[16,4]]},{"n":14,"c":"W","x":17,"y":5,"cap":0,"cb":0,"cw":0,"wr":46.0,"cands":[[16,3],[18,4],[16,5],[16,4],[17,3]]},{"n":15,"c":"B","x":16,"y":3,"cap":0,"cb":0,"cw":0,"wr":46.1,"cands":[[18,4],[16,5],[16,4],[17,3],[18,6]]},{"n":16,"c":"W","x":18,"y":4,"cap":0,"cb":0,"cw":0,"wr":46.0,"cands":[[16,5],[16,4],[17,3],[18,6],[17,6]]},{"n":17,"c":"B","x":18,"y":3,"cap":0,"cb":0,"cw":0,"wr":42.9,"cands":[[16,4],[17,3],[15,3],[18,5],[18,6]]},{"n":18,"c":"W","x":16,"y":4,"cap":0,"cb":0,"cw":0,"wr":42.9,"cands":[[17,3],[15,3],[18,5],[18,6],[19,4]]},{"n":19,"c":"B","x":17,"y":3,"cap":0,"cb":0,"cw":0,"wr":42.7,"cands":[[15,3],[18,5],[18,6],[19,4],[16,6]]},{"n":20,"c":"W","x":15,"y":3,"cap":0,"cb":0,"cw":0,"wr":42.6,"cands":[[18,5],[18,6],[19,4],[16,6],[17,14]]},{"n":21,"c":"B","x":18,"y":5,"cap":0,"cb":0,"cw":0,"wr":42.6,"cands":[[18,6],[19,4],[16,6],[11,4],[17,17]]},{"n":22,"c":"W","x":18,"y":6,"cap":0,"cb":0,"cw":0,"wr":42.7,"cands":[[19,4],[16,6],[17,14],[16,13],[17,13]]},{"n":23,"c":"B","x":19,"y":4,"cap":1,"cb":1,"cw":0,"wr":42.7,"cands":[[16,6],[17,14],[16,13],[17,13],[10,4]]},{"n":24,"c":"W","x":16,"y":6,"cap":0,"cb":1,"cw":0,"wr":42.5,"cands":[[17,14],[16,13],[17,13],[10,4],[3,8]]},{"n":25,"c":"B","x":11,"y":4,"cap":0,"cb":1,"cw":0,"wr":42.5,"cands":[[17,17],[17,7],[17,6],[17,16],[16,17]]},{"n":26,"c":"W","x":17,"y":14,"cap":0,"cb":1,"cw":0,"wr":43.5,"cands":[[17,7],[17,6],[17,9],[17,11],[14,8]]},{"n":27,"c":"B","x":17,"y":12,"cap":0,"cb":1,"cw":0,"wr":43.4,"cands":[[17,10],[17,7],[17,6],[16,14],[17,17]]},{"n":28,"c":"W","x":14,"y":17,"cap":0,"cb":1,"cw":0,"wr":45.0,"cands":[[16,14],[16,13],[17,13],[16,17],[17,7]]},{"n":29,"c":"B","x":14,"y":16,"cap":0,"cb":1,"cw":0,"wr":41.4,"cands":[[13,16],[14,15],[17,17],[15,17],[13,17]]},{"n":30,"c":"W","x":13,"y":16,"cap":0,"cb":1,"cw":0,"wr":41.3,"cands":[[14,15],[17,17],[15,17],[13,17],[16,18]]},{"n":31,"c":"B","x":14,"y":15,"cap":0,"cb":1,"cw":0,"wr":41.0,"cands":[[17,17],[15,17],[13,17],[16,18],[17,16]]},{"n":32,"c":"W","x":15,"y":17,"cap":0,"cb":1,"cw":0,"wr":48.7,"cands":[[17,7],[17,6],[16,17],[16,12],[17,13]]},{"n":33,"c":"B","x":16,"y":17,"cap":0,"cb":1,"cw":0,"wr":48.1,"cands":[[16,12],[17,7],[17,6],[17,13],[16,13]]},{"n":34,"c":"W","x":16,"y":13,"cap":0,"cb":1,"cw":0,"wr":49.7,"cands":[[17,7],[17,6],[16,12],[15,13],[13,15]]},{"n":35,"c":"B","x":17,"y":7,"cap":0,"cb":1,"cw":0,"wr":51.3,"cands":[[17,6],[13,15],[12,16],[12,15],[11,16]]},{"n":36,"c":"W","x":17,"y":6,"cap":0,"cb":1,"cw":0,"wr":51.3,"cands":[[13,15],[12,16],[12,15],[11,16],[16,12]]},{"n":37,"c":"B","x":16,"y":12,"cap":0,"cb":1,"cw":0,"wr":51.6,"cands":[[15,13],[13,15],[12,16],[12,15],[11,16]]},{"n":38,"c":"W","x":15,"y":13,"cap":0,"cb":1,"cw":0,"wr":51.2,"cands":[[13,15],[12,16],[14,11],[14,12],[12,15]]},{"n":39,"c":"B","x":13,"y":15,"cap":0,"cb":1,"cw":0,"wr":51.3,"cands":[[12,16],[12,15],[11,16],[11,15],[10,16]]},{"n":40,"c":"W","x":12,"y":16,"cap":0,"cb":1,"cw":0,"wr":52.0,"cands":[[14,11],[13,12],[12,15],[11,16],[11,15]]},{"n":41,"c":"B","x":12,"y":15,"cap":0,"cb":1,"cw":0,"wr":52.4,"cands":[[11,16],[14,11],[18,17],[16,15],[17,18]]},{"n":42,"c":"W","x":11,"y":16,"cap":0,"cb":1,"cw":0,"wr":52.6,"cands":[[14,11],[18,17],[11,15],[15,16],[15,15]]},{"n":43,"c":"B","x":11,"y":15,"cap":0,"cb":1,"cw":0,"wr":53.4,"cands":[[10,16],[14,11],[18,16],[16,15],[17,10]]},{"n":44,"c":"W","x":15,"y":12,"cap":0,"cb":1,"cw":0,"wr":55.2,"cands":[[10,16],[10,17],[9,17],[9,16],[10,15]]},{"n":45,"c":"B","x":10,"y":16,"cap":0,"cb":1,"cw":0,"wr":56.6,"cands":[[10,17],[9,17],[9,16],[10,15],[9,18]]},{"n":46,"c":"W","x":10,"y":17,"cap":0,"cb":1,"cw":0,"wr":56.4,"cands":[[9,17],[9,16],[10,15],[9,18],[8,17]]},{"n":47,"c":"B","x":9,"y":17,"cap":0,"cb":1,"cw":0,"wr":56.9,"cands":[[9,16],[10,15],[9,18],[8,17],[11,18]]},{"n":48,"c":"W","x":10,"y":18,"cap":0,"cb":1,"cw":0,"wr":60.2,"cands":[[16,10],[15,10],[16,9],[12,5],[12,18]]},{"n":49,"c":"B","x":15,"y":11,"cap":0,"cb":1,"cw":0,"wr":54.9,"cands":[[14,11],[15,10],[13,12],[15,8],[9,16]]},{"n":50,"c":"W","x":14,"y":11,"cap":0,"cb":1,"cw":0,"wr":53.5,"cands":[[15,10],[13,12],[15,8],[9,16],[10,15]]},{"n":51,"c":"B","x":15,"y":10,"cap":0,"cb":1,"cw":0,"wr":53.7,"cands":[[13,12],[15,8],[9,16],[10,15],[8,16]]},{"n":52,"c":"W","x":13,"y":12,"cap":0,"cb":1,"cw":0,"wr":53.9,"cands":[[15,8],[15,16],[15,15],[16,15],[17,15]]},{"n":53,"c":"B","x":14,"y":10,"cap":0,"cb":1,"cw":0,"wr":47.7,"cands":[[13,10],[17,9],[13,9],[12,18],[13,18]]},{"n":54,"c":"W","x":13,"y":10,"cap":0,"cb":1,"cw":0,"wr":47.9,"cands":[[17,9],[13,9],[14,8],[9,16],[10,15]]},{"n":55,"c":"B","x":12,"y":18,"cap":0,"cb":1,"cw":0,"wr":47.8,"cands":[[13,18],[13,9],[12,10],[12,9],[11,10]]},{"n":56,"c":"W","x":13,"y":18,"cap":0,"cb":1,"cw":0,"wr":48.0,"cands":[[13,9],[12,10],[12,9],[11,10],[9,18]]},{"n":57,"c":"B","x":9,"y":18,"cap":0,"cb":1,"cw":0,"wr":48.2,"cands":[[11,18],[13,9],[12,10],[12,9],[11,9]]},{"n":58,"c":"W","x":11,"y":18,"cap":0,"cb":1,"cw":0,"wr":48.7,"cands":[[13,9],[12,10],[12,9],[11,9],[17,9]]},{"n":59,"c":"B","x":12,"y":11,"cap":0,"cb":1,"cw":0,"wr":44.4,"cands":[[13,11],[17,9],[9,16],[10,15],[8,16]]},{"n":60,"c":"W","x":13,"y":11,"cap":0,"cb":1,"cw":0,"wr":45.2,"cands":[[17,9],[9,16],[10,15],[8,16],[15,18]]},{"n":61,"c":"B","x":14,"y":8,"cap":0,"cb":1,"cw":0,"wr":40.1,"cands":[[17,10],[17,9],[18,11],[18,9],[18,12]]},{"n":62,"c":"W","x":12,"y":5,"cap":0,"cb":1,"cw":0,"wr":47.1,"cands":[[12,4],[17,10],[17,9],[13,5],[11,5]]},{"n":63,"c":"B","x":12,"y":8,"cap":0,"cb":1,"cw":0,"wr":35.9,"cands":[[11,5],[12,4],[13,5],[10,4],[17,10]]},{"n":64,"c":"W","x":11,"y":5,"cap":0,"cb":1,"cw":0,"wr":34.2,"cands":[[12,4],[13,4],[13,3],[13,5],[10,4]]},{"n":65,"c":"B","x":11,"y":9,"cap":0,"cb":1,"cw":0,"wr":26.3,"cands":[[11,13],[9,15],[10,4],[10,12],[17,10]]},{"n":66,"c":"W","x":17,"y":10,"cap":0,"cb":1,"cw":0,"wr":27.7,"cands":[[16,8],[10,4],[16,15],[11,12],[12,12]]},{"n":67,"c":"B","x":16,"y":8,"cap":0,"cb":1,"cw":0,"wr":28.7,"cands":[[10,4],[18,16],[11,13],[11,11],[18,15]]},{"n":68,"c":"W","x":11,"y":12,"cap":0,"cb":1,"cw":0,"wr":30.4,"cands":[[18,16],[10,4],[9,12],[10,10],[11,10]]},{"n":69,"c":"B","x":10,"y":15,"cap":0,"cb":1,"cw":0,"wr":31.3,"cands":[[13,9],[13,8],[10,4],[3,17],[3,16]]},{"n":70,"c":"W","x":9,"y":4,"cap":0,"cb":1,"cw":0,"wr":34.2,"cands":[[3,17],[4,17],[3,16],[4,15],[3,15]]},{"n":71,"c":"B","x":3,"y":17,"cap":0,"cb":1,"cw":0,"wr":36.0,"cands":[[3,16],[4,17],[5,16],[5,17],[10,13]]},{"n":72,"c":"W","x":3,"y":16,"cap":0,"cb":1,"cw":0,"wr":34.7,"cands":[[4,17],[5,16],[5,17],[10,13],[18,16]]},{"n":73,"c":"B","x":4,"y":17,"cap":0,"cb":1,"cw":0,"wr":34.2,"cands":[[5,16],[5,17],[18,16],[18,17],[18,10]]},{"n":74,"c":"W","x":5,"y":16,"cap":0,"cb":1,"cw":0,"wr":34.1,"cands":[[5,17],[18,16],[15,18],[18,10],[17,11]]},{"n":75,"c":"B","x":5,"y":17,"cap":0,"cb":1,"cw":0,"wr":34.1,"cands":[[10,13],[18,16],[10,10],[4,12],[13,9]]},{"n":76,"c":"W","x":6,"y":16,"cap":0,"cb":1,"cw":0,"wr":35.8,"cands":[[18,16],[10,13],[6,17],[8,13],[10,4]]},{"n":77,"c":"B","x":6,"y":17,"cap":0,"cb":1,"cw":0,"wr":36.3,"cands":[[10,13],[9,2],[10,3],[4,12],[2,17]]},{"n":78,"c":"W","x":3,"y":9,"cap":0,"cb":1,"cw":0,"wr":39.4,"cands":[[7,13],[10,13],[4,13],[2,17],[2,18]]},{"n":79,"c":"B","x":18,"y":15,"cap":0,"cb":1,"cw":0,"wr":36.4,"cands":[[18,14],[9,12],[10,10],[11,10],[11,11]]},{"n":80,"c":"W","x":18,"y":14,"cap":0,"cb":1,"cw":0,"wr":40.0,"cands":[[7,13],[10,13],[18,12],[10,10],[4,13]]},{"n":81,"c":"B","x":18,"y":12,"cap":0,"cb":1,"cw":0,"wr":33.4,"cands":[[17,15],[12,19],[12,17],[18,16],[10,13]]},{"n":82,"c":"W","x":11,"y":10,"cap":0,"cb":1,"cw":0,"wr":41.2,"cands":[[7,13],[17,15],[18,16],[18,18],[18,17]]},{"n":83,"c":"B","x":9,"y":2,"cap":0,"cb":1,"cw":0,"wr":37.0,"cands":[[17,15],[18,16],[18,18],[18,17],[16,18]]},{"n":84,"c":"W","x":13,"y":9,"cap":0,"cb":1,"cw":0,"wr":37.9,"cands":[[13,8],[17,15],[18,16],[18,18],[18,17]]},{"n":85,"c":"B","x":13,"y":8,"cap":0,"cb":1,"cw":0,"wr":37.4,"cands":[[17,15],[18,16],[18,18],[18,17],[16,18]]},{"n":86,"c":"W","x":6,"y":3,"cap":0,"cb":1,"cw":0,"wr":50.2,"cands":[[10,5],[10,4],[11,3],[10,6],[9,5]]},{"n":87,"c":"B","x":8,"y":4,"cap":0,"cb":1,"cw":0,"wr":33.2,"cands":[[8,5],[8,3],[8,16],[7,15],[7,16]]},{"n":88,"c":"W","x":5,"y":4,"cap":0,"cb":1,"cw":0,"wr":45.9,"cands":[[4,4],[4,3],[5,2],[4,2],[6,4]]},{"n":89,"c":"B","x":4,"y":4,"cap":0,"cb":1,"cw":0,"wr":47.9,"cands":[[4,3],[5,2],[4,2],[6,2],[8,5]]},{"n":90,"c":"W","x":4,"y":3,"cap":0,"cb":1,"cw":0,"wr":45.0,"cands":[[5,2],[4,2],[6,2],[8,5],[7,3]]},{"n":91,"c":"B","x":5,"y":2,"cap":0,"cb":1,"cw":0,"wr":46.1,"cands":[[4,2],[6,2],[8,5],[10,4],[10,5]]},{"n":92,"c":"W","x":6,"y":2,"cap":0,"cb":1,"cw":0,"wr":55.1,"cands":[[6,4],[7,4],[5,5],[8,3],[8,5]]},{"n":93,"c":"B","x":10,"y":4,"cap":0,"cb":1,"cw":0,"wr":33.6,"cands":[[4,2],[12,4],[13,4],[13,3],[13,5]]},{"n":94,"c":"W","x":4,"y":2,"cap":0,"cb":1,"cw":0,"wr":33.9,"cands":[[12,4],[13,4],[13,3],[13,5],[9,5]]},{"n":95,"c":"B","x":13,"y":3,"cap":0,"cb":1,"cw":0,"wr":34.8,"cands":[[16,2],[7,13],[10,10],[4,13],[2,17]]},{"n":96,"c":"W","x":13,"y":4,"cap":0,"cb":1,"cw":0,"wr":35.4,"cands":[[12,4],[13,5],[9,5],[13,2],[12,3]]},{"n":97,"c":"B","x":12,"y":4,"cap":0,"cb":1,"cw":0,"wr":37.0,"cands":[[13,5],[9,5],[13,2],[12,3],[16,7]]},{"n":98,"c":"W","x":13,"y":5,"cap":0,"cb":1,"cw":0,"wr":36.1,"cands":[[9,5],[13,2],[12,3],[16,7],[17,9]]},{"n":99,"c":"B","x":9,"y":12,"cap":0,"cb":1,"cw":0,"wr":27.7,"cands":[[17,15],[18,16],[18,18],[18,17],[15,16]]},{"n":100,"c":"W","x":10,"y":10,"cap":0,"cb":1,"cw":0,"wr":31.4,"cands":[[10,5],[13,2],[14,13],[13,13],[14,14]]},{"n":101,"c":"B","x":14,"y":13,"cap":0,"cb":1,"cw":0,"wr":31.7,"cands":[[13,13],[14,14],[14,12],[10,5],[13,2]]},{"n":102,"c":"W","x":13,"y":13,"cap":0,"cb":1,"cw":0,"wr":30.6,"cands":[[14,14],[14,12],[10,5],[13,2],[8,10]]},{"n":103,"c":"B","x":14,"y":14,"cap":0,"cb":1,"cw":0,"wr":30.5,"cands":[[14,12],[10,5],[13,2],[3,14],[5,13]]},{"n":104,"c":"W","x":14,"y":12,"cap":0,"cb":1,"cw":0,"wr":30.1,"cands":[[10,5],[13,2],[3,14],[5,13],[5,14]]},{"n":105,"c":"B","x":8,"y":10,"cap":0,"cb":1,"cw":0,"wr":19.7,"cands":[[8,11],[9,11],[16,15],[18,16],[9,10]]},{"n":106,"c":"W","x":10,"y":9,"cap":0,"cb":1,"cw":0,"wr":32.5,"cands":[[10,8],[16,15],[18,16],[8,9],[10,5]]},{"n":107,"c":"B","x":10,"y":7,"cap":0,"cb":1,"cw":0,"wr":25.5,"cands":[[9,6],[8,8],[9,7],[9,8],[16,15]]},{"n":108,"c":"W","x":8,"y":9,"cap":0,"cb":1,"cw":0,"wr":30.6,"cands":[[9,6],[13,2],[7,10],[10,8],[11,7]]},{"n":109,"c":"B","x":7,"y":9,"cap":0,"cb":1,"cw":0,"wr":26.7,"cands":[[16,15],[10,5],[13,2],[17,15],[10,8]]},{"n":110,"c":"W","x":10,"y":8,"cap":0,"cb":1,"cw":0,"wr":36.8,"cands":[[11,7],[16,15],[17,15],[18,17],[17,16]]},{"n":111,"c":"B","x":11,"y":7,"cap":0,"cb":1,"cw":0,"wr":36.0,"cands":[[16,15],[17,15],[18,17],[17,16],[7,10]]},{"n":112,"c":"W","x":8,"y":8,"cap":0,"cb":1,"cw":0,"wr":38.7,"cands":[[9,7],[18,8],[18,9],[17,8],[16,7]]},{"n":113,"c":"B","x":9,"y":7,"cap":0,"cb":1,"cw":0,"wr":37.0,"cands":[[7,10],[15,7],[15,6],[14,6],[17,8]]},{"n":114,"c":"W","x":15,"y":7,"cap":0,"cb":1,"cw":0,"wr":48.8,"cands":[[15,8],[18,8],[18,9],[13,2],[6,4]]},{"n":115,"c":"B","x":15,"y":8,"cap":0,"cb":1,"cw":0,"wr":48.3,"cands":[[13,2],[6,13],[4,13],[9,8],[9,9]]},{"n":116,"c":"W","x":8,"y":7,"cap":0,"cb":1,"cw":0,"wr":58.4,"cands":[[8,6],[13,2],[14,3],[14,2],[12,2]]},{"n":117,"c":"B","x":10,"y":5,"cap":0,"cb":1,"cw":0,"wr":53.2,"cands":[[13,2],[7,12],[16,15],[17,15],[18,17]]},{"n":118,"c":"W","x":14,"y":3,"cap":0,"cb":1,"cw":0,"wr":54.5,"cands":[[7,12],[16,15],[17,15],[18,17],[17,16]]},{"n":119,"c":"B","x":7,"y":10,"cap":0,"cb":1,"cw":0,"wr":49.6,"cands":[[18,17],[18,16],[16,15],[3,14],[2,15]]},{"n":120,"c":"W","x":6,"y":6,"cap":0,"cb":1,"cw":0,"wr":54.9,"cands":[[3,11],[9,14],[3,8],[2,8],[4,9]]},{"n":121,"c":"B","x":4,"y":12,"cap":0,"cb":1,"cw":0,"wr":52.1,"cands":[[2,17],[2,18],[2,15],[3,14],[1,18]]},{"n":122,"c":"W","x":2,"y":17,"cap":0,"cb":1,"cw":0,"wr":51.0,"cands":[[2,18],[2,15],[3,14],[1,18],[3,18]]},{"n":123,"c":"B","x":2,"y":18,"cap":0,"cb":1,"cw":0,"wr":53.2,"cands":[[2,15],[3,14],[1,18],[3,18],[2,14]]},{"n":124,"c":"W","x":2,"y":15,"cap":0,"cb":1,"cw":0,"wr":53.2,"cands":[[3,14],[9,14],[7,15],[1,18],[2,19]]},{"n":125,"c":"B","x":1,"y":17,"cap":0,"cb":1,"cw":0,"wr":50.5,"cands":[[6,13],[7,15],[4,11],[5,12],[3,12]]},{"n":126,"c":"W","x":2,"y":12,"cap":0,"cb":1,"cw":0,"wr":52.5,"cands":[[3,8],[2,8],[3,13],[2,13],[3,14]]},{"n":127,"c":"B","x":3,"y":11,"cap":0,"cb":1,"cw":0,"wr":51.0,"cands":[[9,14],[7,14],[2,11],[3,13],[2,13]]},{"n":128,"c":"W","x":2,"y":11,"cap":0,"cb":1,"cw":0,"wr":54.9,"cands":[[3,13],[5,13],[7,13],[6,13],[3,8]]},{"n":129,"c":"B","x":3,"y":13,"cap":0,"cb":1,"cw":0,"wr":56.6,"cands":[[9,14],[10,13],[8,16],[7,13],[5,13]]},{"n":130,"c":"W","x":2,"y":13,"cap":0,"cb":1,"cw":0,"wr":57.0,"cands":[[3,14],[2,14],[6,5],[16,15],[17,15]]},{"n":131,"c":"B","x":3,"y":14,"cap":0,"cb":1,"cw":0,"wr":56.9,"cands":[[2,14],[6,5],[16,15],[18,16],[7,5]]},{"n":132,"c":"W","x":2,"y":14,"cap":0,"cb":1,"cw":0,"wr":56.7,"cands":[[6,5],[16,15],[17,15],[7,5],[7,6]]},{"n":133,"c":"B","x":13,"y":2,"cap":0,"cb":1,"cw":0,"wr":50.6,"cands":[[14,6],[4,9],[3,10],[9,8],[9,9]]},{"n":134,"c":"W","x":14,"y":7,"cap":0,"cb":1,"cw":0,"wr":60.7,"cands":[[3,8],[2,8],[3,10],[2,9],[4,9]]},{"n":135,"c":"B","x":3,"y":8,"cap":0,"cb":1,"cw":0,"wr":63.7,"cands":[[2,8],[3,10],[2,9],[4,9],[17,15]]},{"n":136,"c":"W","x":3,"y":10,"cap":0,"cb":1,"cw":0,"wr":70.2,"cands":[[2,9],[2,10],[6,5],[5,5],[2,7]]},{"n":137,"c":"B","x":6,"y":7,"cap":0,"cb":1,"cw":0,"wr":63.9,"cands":[[16,15],[2,9],[2,10],[2,16],[3,15]]},{"n":138,"c":"W","x":6,"y":8,"cap":0,"cb":1,"cw":0,"wr":67.8,"cands":[[2,9],[2,10],[5,9],[2,8],[6,4]]},{"n":139,"c":"B","x":6,"y":5,"cap":0,"cb":1,"cw":0,"wr":40.5,"cands":[[5,9],[5,10],[4,9],[7,6],[7,13]]},{"n":140,"c":"W","x":5,"y":9,"cap":0,"cb":1,"cw":0,"wr":39.2,"cands":[[5,10],[4,9],[7,6],[8,6],[8,5]]},{"n":141,"c":"B","x":7,"y":6,"cap":0,"cb":1,"cw":0,"wr":35.3,"cands":[[16,15],[18,16],[15,16],[15,15],[9,14]]},{"n":142,"c":"W","x":16,"y":15,"cap":0,"cb":1,"cw":0,"wr":31.6,"cands":[[18,16],[15,16],[15,18],[9,14],[5,10]]},{"n":143,"c":"B","x":17,"y":15,"cap":0,"cb":1,"cw":0,"wr":29.0,"cands":[[9,14],[10,13],[7,14],[4,9],[4,10]]},{"n":144,"c":"W","x":18,"y":17,"cap":0,"cb":1,"cw":0,"wr":25.6,"cands":[[17,16],[9,14],[5,10],[15,18],[15,16]]},{"n":145,"c":"B","x":17,"y":16,"cap":0,"cb":1,"cw":0,"wr":24.5,"cands":[[9,14],[5,10],[7,14],[4,9],[4,10]]},{"n":146,"c":"W","x":7,"y":7,"cap":0,"cb":1,"cw":0,"wr":21.5,"cands":[[5,6],[9,11],[8,12],[8,11],[7,11]]},{"n":147,"c":"B","x":6,"y":4,"cap":0,"cb":1,"cw":0,"wr":18.5,"cands":[[5,1],[9,8],[9,9],[5,6],[5,10]]},{"n":148,"c":"W","x":5,"y":1,"cap":2,"cb":1,"cw":2,"wr":12.7,"cands":[[5,10],[5,7],[4,9],[4,10],[5,6]]},{"n":149,"c":"B","x":5,"y":10,"cap":0,"cb":1,"cw":2,"wr":11.0,"cands":[[5,7],[4,9],[7,5],[7,4],[2,8]]},{"n":150,"c":"W","x":5,"y":7,"cap":1,"cb":1,"cw":3,"wr":10.8,"cands":[[4,9],[4,10],[5,6],[18,10],[16,10]]},{"n":151,"c":"B","x":8,"y":6,"cap":0,"cb":1,"cw":3,"wr":1.7,"cands":[[4,9],[6,14],[2,8],[5,5],[15,18]]},{"n":152,"c":"W","x":9,"y":14,"cap":0,"cb":1,"cw":3,"wr":3.9,"cands":[[7,14],[2,8],[15,18],[14,18],[15,19]]},{"n":153,"c":"B","x":10,"y":13,"cap":0,"cb":1,"cw":3,"wr":2.4,"cands":[[4,9],[7,14],[2,8],[5,5],[16,18]]},{"n":154,"c":"W","x":7,"y":13,"cap":0,"cb":1,"cw":3,"wr":17.1,"cands":[[6,14],[5,11],[7,14],[6,10],[6,12]]},{"n":155,"c":"B","x":7,"y":12,"cap":0,"cb":1,"cw":3,"wr":3.0,"cands":[[4,9],[6,14],[2,8],[5,5],[8,16]]},{"n":156,"c":"W","x":6,"y":12,"cap":0,"cb":1,"cw":3,"wr":14.7,"cands":[[7,14],[4,9],[6,13],[2,8],[5,5]]},{"n":157,"c":"B","x":6,"y":11,"cap":0,"cb":1,"cw":3,"wr":4.5,"cands":[[4,9],[6,14],[2,8],[5,5],[15,18]]},{"n":158,"c":"W","x":8,"y":12,"cap":0,"cb":1,"cw":3,"wr":6.4,"cands":[[8,11],[7,11],[14,5],[16,2],[7,12]]},{"n":159,"c":"B","x":5,"y":12,"cap":0,"cb":1,"cw":3,"wr":4.3,"cands":[[2,8],[15,18],[14,18],[6,13],[4,9]]},{"n":160,"c":"W","x":16,"y":18,"cap":0,"cb":1,"cw":3,"wr":4.3,"cands":[[17,18],[15,18],[18,18],[15,16],[15,15]]},{"n":161,"c":"B","x":17,"y":18,"cap":0,"cb":1,"cw":3,"wr":4.5,"cands":[[15,18],[18,18],[9,13],[6,13],[9,11]]},{"n":162,"c":"W","x":15,"y":18,"cap":0,"cb":1,"cw":3,"wr":3.7,"cands":[[18,18],[9,13],[8,11],[7,11],[13,6]]},{"n":163,"c":"B","x":15,"y":16,"cap":0,"cb":1,"cw":3,"wr":1.8,"cands":[[4,9],[6,13],[2,8],[5,6],[5,8]]},{"n":164,"c":"W","x":9,"y":11,"cap":0,"cb":1,"cw":3,"wr":3.8,"cands":[[8,11],[8,13],[6,13],[2,8],[11,13]]},{"n":165,"c":"B","x":8,"y":11,"cap":0,"cb":1,"cw":3,"wr":3.8,"cands":[[8,13],[6,13],[10,14],[11,14],[11,13]]},{"n":166,"c":"W","x":8,"y":13,"cap":0,"cb":1,"cw":3,"wr":3.4,"cands":[[6,13],[10,14],[11,14],[11,13],[7,14]]},{"n":167,"c":"B","x":6,"y":13,"cap":1,"cb":2,"cw":3,"wr":3.6,"cands":[[10,14],[11,14],[11,13],[7,14],[10,12]]},{"n":168,"c":"W","x":2,"y":8,"cap":0,"cb":2,"cw":3,"wr":3.7,"cands":[[11,13],[4,9],[5,6],[6,14],[5,14]]},{"n":169,"c":"B","x":11,"y":13,"cap":0,"cb":2,"cw":3,"wr":4.4,"cands":[[4,9],[5,6],[8,16],[6,7],[7,8]]},{"n":170,"c":"W","x":4,"y":9,"cap":0,"cb":2,"cw":3,"wr":3.7,"cands":[[5,6],[8,16],[6,7],[7,8],[18,18]]},{"n":171,"c":"B","x":5,"y":6,"cap":0,"cb":2,"cw":3,"wr":4.2,"cands":[[8,16],[6,7],[7,8],[18,18],[16,2]]},{"n":172,"c":"W","x":5,"y":8,"cap":0,"cb":2,"cw":3,"wr":11.3,"cands":[[6,7],[18,9],[18,8],[6,6],[14,5]]},{"n":173,"c":"B","x":6,"y":7,"cap":1,"cb":3,"cw":3,"wr":10.4,"cands":[[18,9],[18,8],[6,6],[10,19],[12,19]]},{"n":174,"c":"W","x":8,"y":16,"cap":0,"cb":3,"cw":3,"wr":17.3,"cands":[[9,8],[9,9],[7,8],[18,18],[6,6]]},{"n":175,"c":"B","x":6,"y":6,"cap":0,"cb":3,"cw":3,"wr":1.6,"cands":[[7,8],[18,18],[9,16],[7,17],[6,14]]},{"n":176,"c":"W","x":7,"y":8,"cap":0,"cb":3,"cw":3,"wr":1.2,"cands":[[18,18],[16,2],[2,16],[3,15],[17,2]]},{"n":177,"c":"B","x":18,"y":18,"cap":0,"cb":3,"cw":3,"wr":1.3,"cands":[[16,2],[2,16],[3,15],[17,2],[9,19]]},{"n":178,"c":"W","x":8,"y":3,"cap":0,"cb":3,"cw":3,"wr":1.4,"cands":[[2,16],[3,15],[8,2],[16,2],[17,2]]},{"n":179,"c":"B","x":9,"y":3,"cap":0,"cb":3,"cw":3,"wr":1.2,"cands":[[2,16],[15,2],[8,2],[7,17],[6,14]]},{"n":180,"c":"W","x":16,"y":2,"cap":0,"cb":3,"cw":3,"wr":1.0,"cands":[[2,16],[3,15],[17,2],[8,2],[10,19]]},{"n":181,"c":"B","x":17,"y":2,"cap":0,"cb":3,"cw":3,"wr":0.7,"cands":[[2,16],[7,3],[7,17],[10,19],[11,19]]},{"n":182,"c":"W","x":19,"y":7,"cap":0,"cb":3,"cw":3,"wr":1.2,"cands":[[2,16],[3,15],[10,19],[11,19],[18,8]]},{"n":183,"c":"B","x":2,"y":16,"cap":1,"cb":4,"cw":3,"wr":1.1,"cands":[[3,15],[18,8],[8,2],[10,19],[11,19]]},{"n":184,"c":"W","x":3,"y":15,"cap":0,"cb":4,"cw":3,"wr":0.9,"cands":[[2,9],[2,10],[18,8],[8,2],[10,19]]},{"n":185,"c":"B","x":18,"y":8,"cap":0,"cb":4,"cw":3,"wr":0.9,"cands":[[8,2],[10,19],[11,19],[9,19],[12,19]]},{"n":186,"c":"W","x":19,"y":8,"cap":0,"cb":4,"cw":3,"wr":1.0,"cands":[[2,9],[2,10],[18,9],[8,2],[10,19]]},{"n":187,"c":"B","x":18,"y":9,"cap":0,"cb":4,"cw":3,"wr":0.8,"cands":[[8,2],[13,6],[14,6],[10,19],[11,19]]},{"n":188,"c":"W","x":7,"y":4,"cap":0,"cb":4,"cw":3,"wr":1.8,"cands":[[13,6],[14,6],[8,2],[8,5],[10,19]]},{"n":189,"c":"B","x":10,"y":19,"cap":0,"cb":4,"cw":3,"wr":1.7,"cands":[[11,19],[8,2],[8,5],[13,6],[14,6]]},{"n":190,"c":"W","x":11,"y":19,"cap":0,"cb":4,"cw":3,"wr":1.6,"cands":[[8,2],[8,5],[13,6],[14,6],[9,19]]},{"n":191,"c":"B","x":8,"y":2,"cap":0,"cb":4,"cw":3,"wr":1.7,"cands":[[8,5],[13,6],[13,7],[12,6],[14,5]]},{"n":192,"c":"W","x":8,"y":5,"cap":1,"cb":4,"cw":4,"wr":1.4,"cands":[[13,6],[14,6],[9,19],[12,19],[9,16]]},{"n":193,"c":"B","x":2,"y":9,"cap":0,"cb":4,"cw":4,"wr":1.6,"cands":[[2,10],[13,6],[14,6],[9,19],[12,19]]},{"n":194,"c":"W","x":2,"y":10,"cap":0,"cb":4,"cw":4,"wr":1.6,"cands":[[13,6],[14,6],[9,19],[12,19],[9,16]]},{"n":195,"c":"B","x":14,"y":2,"cap":0,"cb":4,"cw":4,"wr":1.3,"cands":[[9,19],[15,2],[9,16],[7,18],[8,18]]},{"n":196,"c":"W","x":15,"y":2,"cap":0,"cb":4,"cw":4,"wr":1.1,"cands":[[9,19],[12,17],[9,16],[19,5],[19,6]]},{"n":197,"c":"B","x":19,"y":5,"cap":0,"cb":4,"cw":4,"wr":0.8,"cands":[[19,9],[18,10],[9,19],[7,17],[7,16]]},{"n":198,"c":"W","x":9,"y":19,"cap":1,"cb":4,"cw":5,"wr":0.8,"cands":[[13,6],[14,6],[7,17],[7,16],[19,14]]},{"n":199,"c":"B","x":7,"y":17,"cap":0,"cb":4,"cw":5,"wr":0.7,"cands":[[7,19],[8,18],[8,19],[6,19],[6,18]]},{"n":200,"c":"W","x":10,"y":12,"cap":0,"cb":4,"cw":5,"wr":0.7,"cands":[[13,6],[13,7],[12,6],[11,6],[12,7]]},{"n":201,"c":"B","x":9,"y":13,"cap":0,"cb":4,"cw":5,"wr":0.8,"cands":[[19,9],[19,10],[8,14],[5,14],[7,16]]},{"n":202,"c":"W","x":7,"y":15,"cap":0,"cb":4,"cw":5,"wr":0.7,"cands":[[8,19],[5,14],[6,14],[3,12],[4,14]]},{"n":203,"c":"B","x":13,"y":6,"cap":0,"cb":4,"cw":5,"wr":0.9,"cands":[[14,6],[19,15],[8,19],[7,18],[19,9]]},{"n":204,"c":"W","x":14,"y":6,"cap":0,"cb":4,"cw":5,"wr":0.7,"cands":[[9,15],[19,9],[18,10],[8,15],[19,14]]},{"n":205,"c":"B","x":19,"y":15,"cap":0,"cb":4,"cw":5,"wr":0.9,"cands":[[8,19],[7,18],[5,14],[6,14],[3,12]]},{"n":206,"c":"W","x":19,"y":9,"cap":0,"cb":4,"cw":5,"wr":0.8,"cands":[[19,10],[8,19],[7,18],[19,13],[9,5]]},{"n":207,"c":"B","x":19,"y":10,"cap":0,"cb":4,"cw":5,"wr":1.1,"cands":[[8,19],[7,18],[19,13],[12,13],[12,12]]},{"n":208,"c":"W","x":19,"y":13,"cap":0,"cb":4,"cw":5,"wr":1.1,"cands":[[12,13],[8,19],[7,18],[12,12],[9,5]]},{"n":209,"c":"B","x":12,"y":9,"cap":0,"cb":4,"cw":5,"wr":0.8,"cands":[[9,16],[12,10],[12,12],[8,17],[17,19]]},{"n":210,"c":"W","x":12,"y":10,"cap":0,"cb":4,"cw":5,"wr":0.9,"cands":[[8,18],[12,13],[9,5],[17,19],[18,19]]},{"n":211,"c":"B","x":9,"y":10,"cap":0,"cb":4,"cw":5,"wr":1.1,"cands":[[8,19],[7,18],[9,5],[9,6],[7,5]]},{"n":212,"c":"W","x":8,"y":19,"cap":0,"cb":4,"cw":5,"wr":0.6,"cands":[[7,18],[5,14],[6,14],[3,12],[4,14]]},{"n":213,"c":"B","x":8,"y":18,"cap":0,"cb":4,"cw":5,"wr":0.7,"cands":[[6,19],[7,19],[7,18],[6,18],[9,16]]},{"n":214,"c":"W","x":6,"y":19,"cap":0,"cb":4,"cw":5,"wr":0.5,"cands":[[7,19],[7,18],[6,18],[9,16],[8,17]]},{"n":215,"c":"B","x":7,"y":19,"cap":0,"cb":4,"cw":5,"wr":0.5,"cands":[[7,18],[6,18],[10,11],[12,13],[9,16]]},{"n":216,"c":"W","x":7,"y":18,"cap":1,"cb":4,"cw":6,"wr":0.4,"cands":[[6,18],[9,16],[8,17],[10,11],[12,13]]},{"n":217,"c":"B","x":6,"y":18,"cap":0,"cb":4,"cw":6,"wr":0.4,"cands":[[10,11],[12,13],[9,16],[8,17],[17,19]]},{"n":218,"c":"W","x":9,"y":16,"cap":0,"cb":4,"cw":6,"wr":0.5,"cands":[[8,17],[10,11],[12,13],[17,19],[18,19]]},{"n":219,"c":"B","x":7,"y":19,"cap":1,"cb":5,"cw":6,"wr":0.6,"cands":[[18,10],[19,11],[7,18],[8,17],[10,11]]},{"n":220,"c":"W","x":18,"y":10,"cap":0,"cb":5,"cw":6,"wr":0.7,"cands":[[19,11],[7,18],[8,17],[10,11],[12,13]]},{"n":221,"c":"B","x":19,"y":11,"cap":0,"cb":5,"cw":6,"wr":0.7,"cands":[[7,18],[8,17],[10,11],[12,13],[17,19]]},{"n":222,"c":"W","x":7,"y":18,"cap":1,"cb":5,"cw":7,"wr":0.6,"cands":[[8,17],[10,11],[12,13],[17,19],[18,19]]},{"n":223,"c":"B","x":8,"y":17,"cap":0,"cb":5,"cw":7,"wr":0.6,"cands":[[10,11],[12,13],[5,14],[6,14],[6,15]]},{"n":224,"c":"W","x":10,"y":11,"cap":0,"cb":5,"cw":7,"wr":0.5,"cands":[[12,13],[5,14],[6,14],[6,15],[9,5]]},{"n":225,"c":"B","x":12,"y":13,"cap":0,"cb":5,"cw":7,"wr":0.6,"cands":[[5,14],[6,14],[6,15],[9,5],[17,19]]},{"n":226,"c":"W","x":5,"y":14,"cap":0,"cb":5,"cw":7,"wr":0.6,"cands":[[6,14],[12,19],[5,19],[6,15],[9,5]]},{"n":227,"c":"B","x":6,"y":14,"cap":0,"cb":5,"cw":7,"wr":0.6,"cands":[[6,15],[9,15],[8,15],[9,5],[3,12]]},{"n":228,"c":"W","x":3,"y":12,"cap":0,"cb":5,"cw":7,"wr":0.8,"cands":[[4,14],[12,19],[5,19],[6,15],[4,11]]},{"n":229,"c":"B","x":4,"y":14,"cap":0,"cb":5,"cw":7,"wr":0.8,"cands":[[12,17],[5,19],[6,15],[4,11],[17,19]]},{"n":230,"c":"W","x":19,"y":12,"cap":0,"cb":5,"cw":7,"wr":0.7,"cands":[[18,11],[6,15],[4,11],[12,19],[5,19]]},{"n":231,"c":"B","x":18,"y":11,"cap":0,"cb":5,"cw":7,"wr":0.7,"cands":[[13,14],[17,19],[6,15],[4,11],[12,19]]},{"n":232,"c":"W","x":5,"y":15,"cap":0,"cb":5,"cw":7,"wr":0.9,"cands":[[4,11],[12,17],[5,19],[9,5],[9,6]]},{"n":233,"c":"B","x":4,"y":11,"cap":0,"cb":5,"cw":7,"wr":0.7,"cands":[[11,17],[5,19],[13,7],[9,5],[8,4]]},{"n":234,"c":"W","x":5,"y":13,"cap":0,"cb":5,"cw":7,"wr":1.2,"cands":[[4,13],[11,6],[9,5],[13,7],[12,7]]},{"n":235,"c":"B","x":4,"y":13,"cap":0,"cb":5,"cw":7,"wr":1.1,"cands":[[11,6],[9,5],[12,19],[7,19],[10,19]]},{"n":236,"c":"W","x":12,"y":17,"cap":0,"cb":5,"cw":7,"wr":0.7,"cands":[[7,19],[14,1],[13,1],[7,18],[5,19]]},{"n":237,"c":"B","x":7,"y":19,"cap":1,"cb":6,"cw":7,"wr":0.8,"cands":[[11,2],[14,1],[7,18],[10,14],[7,14]]},{"n":238,"c":"W","x":10,"y":19,"cap":0,"cb":6,"cw":7,"wr":1.0,"cands":[[10,14],[7,14],[7,18],[13,7],[9,5]]},{"n":239,"c":"B","x":5,"y":19,"cap":1,"cb":7,"cw":7,"wr":1.0,"cands":[[9,15],[7,14],[8,14],[10,14],[6,15]]},{"n":240,"c":"W","x":12,"y":12,"cap":0,"cb":7,"cw":7,"wr":0.7,"cands":[[9,15],[8,15],[9,5],[17,19],[18,19]]},{"n":241,"c":"B","x":9,"y":5,"cap":0,"cb":7,"cw":7,"wr":0.7,"cands":[[7,3],[8,4],[7,5],[10,14],[7,14]]},{"n":242,"c":"W","x":6,"y":9,"cap":0,"cb":7,"cw":7,"wr":1.0,"cands":[[9,15],[8,15],[6,10],[13,14],[17,19]]},{"n":243,"c":"B","x":6,"y":10,"cap":0,"cb":7,"cw":7,"wr":0.9,"cands":[[14,1],[13,1],[7,3],[10,14],[6,15]]},{"n":244,"c":"W","x":8,"y":4,"cap":0,"cb":7,"cw":7,"wr":1.0,"cands":[[15,14],[19,18],[16,14],[17,13],[16,11]]},{"n":245,"c":"B","x":7,"y":2,"cap":0,"cb":7,"cw":7,"wr":0.6,"cands":[[7,3],[11,6],[12,6],[13,7],[13,14]]},{"n":246,"c":"W","x":7,"y":3,"cap":0,"cb":7,"cw":7,"wr":0.8,"cands":[[13,14],[13,7],[12,6],[11,6],[12,7]]},{"n":247,"c":"B","x":16,"y":19,"cap":0,"cb":7,"cw":7,"wr":0.7,"cands":[[8,14],[10,14],[14,9],[15,9],[13,7]]},{"n":248,"c":"W","x":15,"y":19,"cap":0,"cb":7,"cw":7,"wr":0.9,"cands":[[18,7],[19,6],[17,19],[13,14],[10,14]]},{"n":249,"c":"B","x":17,"y":19,"cap":0,"cb":7,"cw":7,"wr":0.6,"cands":[[8,14],[10,14],[14,9],[15,9],[13,7]]},{"n":250,"c":"W","x":13,"y":7,"cap":0,"cb":7,"cw":7,"wr":0.7,"cands":[[9,15],[8,15],[12,6],[11,6],[12,7]]},{"n":251,"c":"B","x":12,"y":6,"cap":0,"cb":7,"cw":7,"wr":0.6,"cands":[[11,6],[9,8],[9,9],[12,7],[9,15]]},{"n":252,"c":"W","x":11,"y":6,"cap":0,"cb":7,"cw":7,"wr":0.5,"cands":[[9,15],[8,15],[12,7],[13,14],[10,14]]},{"n":253,"c":"B","x":12,"y":7,"cap":0,"cb":7,"cw":7,"wr":0.5,"cands":[[8,15],[10,14],[13,14],[12,14],[1,15]]},{"n":254,"c":"W","x":13,"y":14,"cap":0,"cb":7,"cw":7,"wr":0.4,"cands":[[9,15],[8,15],[10,14],[12,14],[14,9]]},{"n":255,"c":"B","x":10,"y":14,"cap":0,"cb":7,"cw":7,"wr":0.4,"cands":[[8,15],[12,14],[14,9],[15,9],[16,11]]},{"n":256,"c":"W","x":8,"y":14,"cap":0,"cb":7,"cw":7,"wr":0.3,"cands":[[9,15],[8,15],[12,14],[14,9],[15,9]]},{"n":257,"c":"B","x":9,"y":15,"cap":0,"cb":7,"cw":7,"wr":0.3,"cands":[[7,16],[12,14],[14,9],[15,9],[16,11]]},{"n":258,"c":"W","x":7,"y":16,"cap":0,"cb":7,"cw":7,"wr":0.3,"cands":[[12,14],[14,9],[15,9],[16,11],[16,10]]},{"n":259,"c":"B","x":12,"y":14,"cap":0,"cb":7,"cw":7,"wr":0.3,"cands":[[1,15],[1,16],[14,9],[15,9],[7,1]]},{"n":260,"c":"W","x":14,"y":9,"cap":0,"cb":7,"cw":7,"wr":0.5,"cands":[[9,8],[9,9],[15,9],[16,11],[17,9]]},{"n":261,"c":"B","x":15,"y":9,"cap":0,"cb":7,"cw":7,"wr":0.3,"cands":[[1,15],[1,16],[7,1],[8,1],[16,11]]},{"n":262,"c":"W","x":16,"y":11,"cap":0,"cb":7,"cw":7,"wr":0.3,"cands":[[17,9],[1,15],[1,16],[7,1],[8,1]]}],"winrate0":47.4};
+const UI = {"ko":{"brand":"Go Fellow · 돌벗","issue":"패트리온 · 제1호","first":"처음","back10":"10수 전","back1":"이전 수","fwd1":"다음 수","fwd10":"10수 후","last":"끝","play":"자동 재생","pause":"멈춤","move":"수","of":"/","black":"흑","white":"백","captures":"따낸 돌","numbers":"수순 번호","numOff":"없음","numRecent":"최근 30수","numAll":"전체","keymoves":"중요 수","commentary":"해설","hint":"중요 수로 넘기면 그 수의 해설이 여기에 나타납니다.","hintBtn":"중요 수로 이동","winrate":"AI 승률 (흑 기준)","winrateNote":"한국기원 기보에 함께 실린 분석값","info":"대국 정보","event":"대회","players":"대국자","result":"결과","rules":"규칙","source":"출처","other":"다른 복기판","backIssue":"제1호로 돌아가기","next":"다음 중요 수","prev":"이전 중요 수","boardLabel":"바둑판","selfTest":"규칙 엔진 자체 점검"},"en":{"brand":"Go Fellow · 돌벗","issue":"Patreon · Issue 01","first":"First","back10":"Back 10","back1":"Previous","fwd1":"Next","fwd10":"Forward 10","last":"Last","play":"Play","pause":"Pause","move":"Move","of":"/","black":"Black","white":"White","captures":"Captured","numbers":"Move numbers","numOff":"Off","numRecent":"Last 30","numAll":"All","keymoves":"Key moves","commentary":"Commentary","hint":"Step onto a key move and its commentary appears here.","hintBtn":"Jump to a key move","winrate":"AI win rate (Black)","winrateNote":"Analysis included in the official SGF","info":"Game","event":"Event","players":"Players","result":"Result","rules":"Rules","source":"Source","other":"Other boards","backIssue":"Back to Issue 01","next":"Next key move","prev":"Previous key move","boardLabel":"Go board","selfTest":"Rules engine self-check"}};
+const ORDER = [{"id":"review-01-park-iji","file":"review-01-park-iji.html","title":{"ko":"박정환, 주장전에서 이지현을 꺾고 개막전을 뒤집다","en":"Park Junghwan Turns the Opening Match Around in the Captain's Game"},"label":{"ko":"제1국","en":"Game 1"}},{"id":"review-02-fukuoka-ichiriki","file":"review-02-fukuoka-ichiriki.html","title":{"ko":"20세 후쿠오카, 이치리키를 꺾고 왕좌까지 — 두 관왕","en":"Twenty-year-old Fukuoka Takes the Oza from Ichiriki — and a Second Title"},"label":{"ko":"제2국","en":"Game 2"}},{"id":"review-03-ocheongwon","file":"review-03-ocheongwon.html","title":{"ko":"스미레, 루민취안을 242수 만에 꺾고 첫 8강","en":"Sumire Beats Lu Minquan in 242 Moves for a First Quarter-final"},"label":{"ko":"제3국","en":"Game 3"}}];
+const SITE = "https://pseudoeuchites.github.io/go-fellow-assets/patreon-01/";
+
+const N = 19, EMPTY = 0, BLACK = 1, WHITE = 2;
+const COLS = "ABCDEFGHJKLMNOPQRST";
+const SVGNS = "http://www.w3.org/2000/svg";
+const STAR = [[4,4],[10,4],[16,4],[4,10],[10,10],[16,10],[4,16],[10,16],[16,16]];
+
+/* ---------- rules engine (ported from gorules.py) ---------- */
+function pidx(x, y){ return (y-1)*N + (x-1); }
+function neigh(p, out){
+  const x = p % N, y = (p - x) / N;
+  out.length = 0;
+  if (x > 0) out.push(p-1);
+  if (x < N-1) out.push(p+1);
+  if (y > 0) out.push(p-N);
+  if (y < N-1) out.push(p+N);
+  return out;
+}
+function groupOf(st, start){
+  const color = st[start], stones = [start], libs = new Set();
+  const seen = new Uint8Array(N*N); seen[start] = 1;
+  const nb = [];
+  for (let i = 0; i < stones.length; i++){
+    const q = stones[i];
+    neigh(q, nb);
+    for (const r of nb){
+      if (st[r] === EMPTY) libs.add(r);
+      else if (st[r] === color && !seen[r]){ seen[r] = 1; stones.push(r); }
+    }
+  }
+  return {stones, libs};
+}
+function playStone(st, x, y, color){
+  const p = pidx(x, y);
+  if (st[p] !== EMPTY) return -1;
+  st[p] = color;
+  const opp = color === BLACK ? WHITE : BLACK;
+  let captured = 0;
+  const nb = [];
+  neigh(p, nb);
+  for (const q of nb){
+    if (st[q] === opp){
+      const g = groupOf(st, q);
+      if (g.libs.size === 0){ for (const s of g.stones) st[s] = EMPTY; captured += g.stones.length; }
+    }
+  }
+  const own = groupOf(st, p);
+  if (own.libs.size === 0){            // 자충: 되돌린다
+    for (const q of nb){ /* captured stones were removed; restore not needed in legal SGF */ }
+    st[p] = EMPTY;
+    return -2;
+  }
+  return captured;
+}
+function buildStates(moves){
+  const states = [];
+  let st = new Uint8Array(N*N);
+  let nums = new Int16Array(N*N);
+  let cb = 0, cw = 0;
+  states.push({st: st.slice(), nums: nums.slice(), last: -1, cb, cw});
+  for (let i = 0; i < moves.length; i++){
+    const m = moves[i];
+    const color = m.c === "B" ? BLACK : WHITE;
+    const cap = playStone(st, m.x, m.y, color);
+    nums[pidx(m.x, m.y)] = m.n;
+    if (color === BLACK) cb += Math.max(cap, 0); else cw += Math.max(cap, 0);
+    states.push({st: st.slice(), nums: nums.slice(), last: pidx(m.x, m.y), cb, cw});
+  }
+  return states;
+}
+function selfTest(states){
+  const last = states[states.length-1];
+  return {moves: states.length-1, capB: last.cb, capW: last.cw};
+}
+
+/* ---------- state ---------- */
+const STATES = buildStates(GAME.moves);
+const MAXN = GAME.moves.length;
+let S = {n: 0, lang: "en", nums: "recent", timer: null};
+try { const saved = localStorage.getItem("gf-lang"); if (saved === "ko" || saved === "en") S.lang = saved; } catch (e) {}
+
+function t(key){ return (UI[S.lang] && UI[S.lang][key]) || UI.en[key] || key; }
+function pick(obj){ return obj ? (obj[S.lang] || obj.en || obj.ko || "") : ""; }
+
+/* ---------- board drawing ---------- */
+const W = 760, M = 46, STEP = (W - 2*M) / (N - 1);
+function cx(x){ return M + (x-1)*STEP; }
+function cy(y){ return M + (N-y)*STEP; }
+function gtp(x, y){ return COLS[x-1] + y; }
+
+function drawBoard(){
+  const svg = document.getElementById("board");
+  svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", t("boardLabel"));
+  let s = "";
+  s += `<rect x="0" y="0" width="${W}" height="${W}" fill="#E9E0CA" rx="4"/>`;
+  for (let i = 1; i <= N; i++){
+    s += `<line x1="${cx(i)}" y1="${cy(1)}" x2="${cx(i)}" y2="${cy(N)}" stroke="#8A7F6B" stroke-width="1" stroke-linecap="square"/>`;
+    s += `<line x1="${cx(1)}" y1="${cy(i)}" x2="${cx(N)}" y2="${cy(i)}" stroke="#8A7F6B" stroke-width="1" stroke-linecap="square"/>`;
+  }
+  for (const [x, y] of STAR) s += `<circle cx="${cx(x)}" cy="${cy(y)}" r="3.4" fill="#8A7F6B"/>`;
+  const fs = 12.5;
+  for (let i = 1; i <= N; i++){
+    s += `<text x="${cx(i)}" y="${M-16}" text-anchor="middle" font-size="${fs}" fill="#8A7F6B">${COLS[i-1]}</text>`;
+    s += `<text x="${cx(i)}" y="${W-M+24}" text-anchor="middle" font-size="${fs}" fill="#8A7F6B">${COLS[i-1]}</text>`;
+    s += `<text x="${M-20}" y="${cy(i)+4}" text-anchor="end" font-size="${fs}" fill="#8A7F6B">${i}</text>`;
+    s += `<text x="${W-M+20}" y="${cy(i)+4}" text-anchor="start" font-size="${fs}" fill="#8A7F6B">${i}</text>`;
+  }
+  s += `<g id="stones"></g><g id="marks"></g>`;
+  svg.innerHTML = s;
+  drawStones();
+}
+
+function drawStones(){
+  const st = STATES[S.n];
+  const g = document.getElementById("stones");
+  const R = STEP*0.47;
+  let s = "";
+  for (let y = 1; y <= N; y++){
+    for (let x = 1; x <= N; x++){
+      const p = pidx(x, y), v = st.st[p];
+      if (!v) continue;
+      const px = cx(x), py = cy(y);
+      if (v === BLACK){
+        s += `<circle cx="${px}" cy="${py}" r="${R}" fill="#1A1A1A"/>`;
+        s += `<circle cx="${px-R*0.28}" cy="${py-R*0.3}" r="${R*0.22}" fill="rgba(255,255,255,.10)"/>`;
+      } else {
+        s += `<circle cx="${px}" cy="${py}" r="${R}" fill="#FFFFFF" stroke="#6B6459" stroke-width="1"/>`;
+      }
+      const num = st.nums[p];
+      const showNum = S.nums === "all" || (S.nums === "recent" && S.n - num < 30);
+      if (showNum && num > 0 && p !== st.last){
+        const col = v === BLACK ? "#F7F8F3" : "#1A1A1A";
+        const size = R*(num > 99 ? 0.78 : 0.92);
+        s += `<text x="${px}" y="${py+size*0.36}" text-anchor="middle" font-size="${size}" fill="${col}" opacity=".92">${num}</text>`;
+      }
+      if (p === st.last){
+        s += `<circle cx="${px}" cy="${py}" r="${R+2.2}" fill="none" stroke="#DC2626" stroke-width="3.2"/>`;
+        const num2 = st.nums[p];
+        if (S.nums !== "off"){
+          const col = v === BLACK ? "#F7F8F3" : "#1A1A1A";
+          const size = R*(num2 > 99 ? 0.78 : 0.92);
+          s += `<text x="${px}" y="${py+size*0.36}" text-anchor="middle" font-size="${size}" fill="${col}">${num2}</text>`;
+        }
+      }
+    }
+  }
+  g.innerHTML = s;
+  drawMarks();
+}
+
+function drawMarks(){
+  const g = document.getElementById("marks");
+  const km = GAME.keyMoves.find(k => k.n === S.n);
+  let s = "";
+  if (km && km.marks){
+    for (const m of km.marks){
+      const px = cx(m.x), py = cy(m.y);
+      if (m.type === "ai"){
+        s += `<circle cx="${px}" cy="${py}" r="${STEP*0.52}" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 4"/>`;
+        s += `<circle cx="${px}" cy="${py}" r="4" fill="#0F766E"/>`;
+      } else {
+        s += `<circle cx="${px}" cy="${py}" r="${STEP*0.5}" fill="none" stroke="#DC2626" stroke-width="1.6" opacity=".75"/>`;
+      }
+      if (m.label){
+        const label = pick(m.label);
+        const tw = label.length * 7.2 + 14;
+        let lx = px - tw/2, ly = py + STEP*0.62;
+        if (ly > W - M + 6) ly = py - STEP*0.62 - 22;
+        if (lx < 6) lx = 6;
+        if (lx + tw > W - 6) lx = W - 6 - tw;
+        s += `<rect x="${lx}" y="${ly}" width="${tw}" height="21" rx="3" fill="#0F766E"/>`;
+        s += `<text x="${lx+tw/2}" y="${ly+15}" text-anchor="middle" font-size="11.5" fill="#FFFFFF">${label}</text>`;
+      }
+    }
+  }
+  g.innerHTML = s;
+}
+
+/* ---------- panels ---------- */
+function renderHead(){
+  document.documentElement.lang = S.lang;
+  document.body.classList.toggle("en", S.lang === "en");
+  document.getElementById("kick").textContent = pick(GAME.label) + " · " + pick(GAME.event);
+  document.getElementById("title").textContent = pick(GAME.title);
+  document.getElementById("sub").textContent = pick(GAME.subtitle);
+  document.getElementById("players").innerHTML =
+    `<div><i class="stone bs"></i>${t("black")} <b>${pick(GAME.black)}</b> <span>${pick(GAME.black.team)}</span></div>` +
+    `<div><i class="stone ws"></i>${t("white")} <b>${pick(GAME.white)}</b> <span>${pick(GAME.white.team)}</span></div>`;
+  document.title = pick(GAME.title) + " · Go Fellow";
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === S.lang));
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.nums === S.nums));
+  document.querySelectorAll(".btn[data-t]").forEach(b => { b.title = t(b.dataset.t); });
+}
+
+function renderComment(){
+  const box = document.getElementById("comment");
+  const km = GAME.keyMoves.find(k => k.n === S.n);
+  if (km){
+    box.className = "card tag";
+    box.innerHTML =
+      `<p class="tagline"><span>${t("commentary")}</span><span>${km.n}${S.lang === "ko" ? "수" : ""}</span><span>${pick(km.tag)}</span></p>` +
+      `<h3>${pick(km.title)}</h3><p>${pick(km.body)}</p>`;
+  } else {
+    box.className = "card";
+    box.innerHTML =
+      `<div class="hintwrap"><p class="hint">${t("hint")}</p>` +
+      `<div><button class="btn primary" id="jumpNext">${t("hintBtn")}</button></div></div>` +
+      `<div class="intro">${pick(GAME.intro)}</div>`;
+    const b = document.getElementById("jumpNext");
+    if (b) b.onclick = () => goto(keyAfter(S.n));
+  }
+}
+
+function renderChips(){
+  const wrap = document.getElementById("chips");
+  wrap.innerHTML = GAME.keyMoves.map(k =>
+    `<button class="chip${k.n === S.n ? " on" : ""}" data-n="${k.n}"><span class="n">${k.n}</span><span>${pick(k.tag)}</span></button>`
+  ).join("");
+  wrap.querySelectorAll(".chip").forEach(b => b.onclick = () => goto(+b.dataset.n));
+}
+
+function renderCounter(){
+  const st = STATES[S.n];
+  const mv = S.n > 0 ? GAME.moves[S.n-1] : null;
+  const who = mv ? (mv.c === "B" ? t("black") : t("white")) : "";
+  const coord = mv ? gtp(mv.x, mv.y) : "";
+  document.getElementById("counter").innerHTML =
+    `<b>${S.n}</b> ${t("of")} ${MAXN}${S.lang === "ko" ? "수" : ""}` + (mv ? ` · ${who} ${coord}` : "");
+  document.getElementById("caps").innerHTML =
+    `${t("captures")} <b>${t("black")} ${st.cb}</b> · <b>${t("white")} ${st.cw}</b>`;
+  document.getElementById("slider").value = S.n;
+  for (const id of ["first","back10","back1"]) document.getElementById(id).disabled = S.n === 0;
+  for (const id of ["fwd1","fwd10","last"]) document.getElementById(id).disabled = S.n === MAXN;
+  document.getElementById("play").textContent = S.timer ? t("pause") : t("play");
+}
+
+function renderWinrate(){
+  const wrap = document.getElementById("wr");
+  if (!GAME.hasWinrate){ wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+  const pts = GAME.moves.filter(m => typeof m.wr === "number");
+  if (!pts.length){ wrap.style.display = "none"; return; }
+  const w = 600, h = 120, pad = 6;
+  const xs = n => pad + (n / MAXN) * (w - 2*pad);
+  const ys = v => pad + (1 - v/100) * (h - 2*pad);
+  let d = "";
+  const start = (typeof GAME.winrate0 === "number") ? GAME.winrate0 : pts[0].wr;
+  d = `M ${xs(0)} ${ys(start)}`;
+  for (const m of pts) d += ` L ${xs(m.n)} ${ys(m.wr)}`;
+  const cur = STATES[S.n];
+  const curWr = (S.n === 0) ? start : (GAME.moves[S.n-1].wr != null ? GAME.moves[S.n-1].wr : start);
+  const svg = document.getElementById("wrsvg");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML =
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="transparent"/>` +
+    `<line x1="${pad}" y1="${ys(50)}" x2="${w-pad}" y2="${ys(50)}" stroke="var(--line)" stroke-dasharray="3 4"/>` +
+    `<path d="${d}" fill="none" stroke="#1A1A1A" stroke-width="1.6" opacity=".75"/>` +
+    `<line x1="${xs(S.n)}" y1="${pad}" x2="${xs(S.n)}" y2="${h-pad}" stroke="#DC2626" stroke-width="1"/>` +
+    `<circle cx="${xs(S.n)}" cy="${ys(curWr)}" r="3.6" fill="#DC2626"/>`;
+  document.getElementById("wrtop").textContent = `${Math.round(curWr)}% / ${Math.round(100-curWr)}%`;
+  document.getElementById("wrnote").textContent = t("winrateNote");
+}
+
+function renderInfo(){
+  document.getElementById("dl").innerHTML =
+    `<dt>${t("event")}</dt><dd>${pick(GAME.event)}</dd>` +
+    `<dt>${t("players")}</dt><dd>${t("black")} ${pick(GAME.black)} · ${t("white")} ${pick(GAME.white)}</dd>` +
+    `<dt>${t("result")}</dt><dd>${pick(GAME.result)}</dd>` +
+    `<dt>${t("rules")}</dt><dd>${pick(GAME.rules)}</dd>`;
+  document.getElementById("src").textContent = pick(GAME.source);
+}
+
+function renderNav(){
+  const others = ORDER.filter(o => o.id !== GAME.id);
+  document.getElementById("navlinks").innerHTML =
+    others.map(o => `<a href="${SITE}${o.file}">${pick(o.title)}<span>${pick(o.label)}</span></a>`).join("") +
+    `<a href="${SITE}">${t("backIssue")}<span>↗</span></a>`;
+}
+
+function renderAll(){
+  renderHead(); renderComment(); renderChips(); renderCounter(); renderWinrate(); renderInfo(); renderNav();
+  drawBoard();
+}
+
+/* ---------- navigation ---------- */
+function keyList(){ return GAME.keyMoves.map(k => k.n).sort((a,b)=>a-b); }
+function keyAfter(n){ const l = keyList().find(k => k > n); return l == null ? keyList()[0] : l; }
+function keyBefore(n){ const l = keyList().filter(k => k < n); return l.length ? l[l.length-1] : keyList()[keyList().length-1]; }
+function goto(n){
+  S.n = Math.max(0, Math.min(MAXN, n|0));
+  stop();
+  drawStones();
+  renderComment(); renderChips(); renderCounter(); renderWinrate();
+}
+function stop(){ if (S.timer){ clearInterval(S.timer); S.timer = null; } }
+function step(){
+  if (S.n >= MAXN){ stop(); renderCounter(); return; }
+  S.n++;
+  drawStones(); renderComment(); renderChips(); renderCounter(); renderWinrate();
+}
+function togglePlay(){
+  if (S.timer){ stop(); renderCounter(); return; }
+  S.timer = setInterval(step, 650);
+  renderCounter();
+}
+
+function bind(){
+  document.getElementById("first").onclick = () => goto(0);
+  document.getElementById("back10").onclick = () => goto(S.n - 10);
+  document.getElementById("back1").onclick = () => goto(S.n - 1);
+  document.getElementById("fwd1").onclick = () => goto(S.n + 1);
+  document.getElementById("fwd10").onclick = () => goto(S.n + 10);
+  document.getElementById("last").onclick = () => goto(MAXN);
+  document.getElementById("play").onclick = togglePlay;
+  document.getElementById("slider").oninput = (e) => goto(+e.target.value);
+  document.getElementById("keyprev").onclick = () => goto(keyBefore(S.n));
+  document.getElementById("keynext").onclick = () => goto(keyAfter(S.n));
+  document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+    S.lang = b.dataset.lang;
+    try { localStorage.setItem("gf-lang", S.lang); } catch (e) {}
+    renderAll();
+  });
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+    S.nums = b.dataset.nums; renderHead(); drawStones();
+  });
+  document.getElementById("wrsvg").onclick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const frac = (e.clientX - rect.left) / rect.width;
+    goto(Math.round(frac * MAXN));
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight"){ goto(S.n + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft"){ goto(S.n - 1); e.preventDefault(); }
+    else if (e.key === "ArrowDown"){ goto(keyAfter(S.n)); e.preventDefault(); }
+    else if (e.key === "ArrowUp"){ goto(keyBefore(S.n)); e.preventDefault(); }
+    else if (e.key === "Home"){ goto(0); e.preventDefault(); }
+    else if (e.key === "End"){ goto(MAXN); e.preventDefault(); }
+  });
+}
+
+/* 스스로 점검: 수마다 두어진 돌 + 따낸 돌 합이 수와 맞는지 */
+(function(){
+  const st = STATES[MAXN];
+  let stones = 0;
+  for (let i = 0; i < N*N; i++) if (st.st[i]) stones++;
+  const ok = (stones + st.cb + st.cw) === MAXN;
+  const el = document.getElementById("selftest");
+  if (el) el.textContent = `${t("selfTest")}: ${MAXN} moves · stones ${stones} · captured ${st.cb}+${st.cw} · ${ok ? "OK" : "CHECK"}`;
+})();
+
+function init(){ bind(); renderAll(); goto(0); }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+</script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20세 후쿠오카, 이치리키를 꺾고 왕좌까지 — 두 관왕 · Go Fellow 돌벗</title>
+<meta name="description" content="20세 후쿠오카, 이치리키를 꺾고 왕좌까지 — 두 관왕 — 182수 백 불계승 · 2026년 12월 4일 · 고베 호텔오쿠라">
+<style>
+:root{
+  --paper:#F7F8F3; --paper-2:#FBFAF4; --ink:#1A1A1A; --ink-soft:#3A352E;
+  --brown:#6B6459; --line:#E4DED2; --red:#DC2626; --teal:#0F766E;
+  --board:#E8DFC9; --board-line:#8A7F6B;
+  --serif:"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);-webkit-font-smoothing:antialiased;line-height:1.6}
+body.en{font-family:Georgia,"Iowan Old Style","Palatino Linotype",var(--serif)}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,118,110,.35)}
+a:hover{border-bottom-color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.mast{border-bottom:1px solid var(--line);background:var(--paper)}
+.mastin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:14px;letter-spacing:.02em;color:var(--ink)}
+.brand .seal{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--red);color:var(--red);font-family:var(--serif);font-size:15px;line-height:1;border-radius:3px}
+.brand .pat{margin-left:6px;padding-left:12px;border-left:1px solid var(--line);color:var(--brown);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--sans)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--brown);font:inherit;font-size:12px;letter-spacing:.06em;padding:6px 14px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.headline{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:var(--brown);font-size:15px}
+.players{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 0;font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
+.players b{font-weight:600}
+.players .stone{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid var(--ink)}
+.players .bs{background:var(--ink)} .players .ws{background:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;padding:28px 0 40px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr);gap:24px}}
+.boardcard{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:10px}
+#board{display:block;width:100%;height:auto;touch-action:manipulation}
+#board text{font-family:var(--sans)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{appearance:none;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:8px 11px;cursor:pointer;min-width:40px}
+.btn:hover{border-color:var(--brown);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.icon{font-size:14px}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:default}
+.slider{flex:1 1 180px;min-width:140px;display:flex;align-items:center;gap:10px}
+input[type=range]{width:100%;accent-color:var(--red);background:transparent}
+.counter{font-family:var(--sans);font-size:13px;color:var(--brown);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row2{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;font-family:var(--sans);font-size:12px}
+.seg button{appearance:none;border:0;background:var(--paper-2);color:var(--brown);font:inherit;padding:6px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.captures{font-family:var(--sans);font-size:13px;color:var(--brown)}
+.captures b{color:var(--ink);font-weight:600}
+.keymoves{margin-top:20px}
+.keymoves h2,.wr h2{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font-family:var(--sans);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 9px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.chip .n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--brown)}
+.chip:hover{border-color:var(--brown)}
+.chip.on{border-color:var(--red);color:var(--ink)}
+.chip.on .n{background:var(--red);color:#fff;border-color:var(--red)}
+.wr{margin-top:24px}
+.wrbox{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:12px 12px 6px;position:relative}
+.wrbox svg{display:block;width:100%;height:auto;cursor:crosshair}
+.wrlegend{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11.5px;color:var(--brown);margin-top:2px;font-variant-numeric:tabular-nums}
+aside.panel{position:sticky;top:18px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:980px){aside.panel{position:static}}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.card.tag{border-left:3px solid var(--red)}
+.card .tagline{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.card h3{font-size:19px;margin:0 0 10px;line-height:1.4}
+.card p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.75}
+.card .hint{color:var(--brown);font-size:14.5px}
+.hintwrap{display:flex;flex-direction:column;gap:10px}
+.intro{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;font-size:14.5px;color:var(--brown);line-height:1.75}
+.info dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:8px 12px;font-family:var(--sans);font-size:13.5px}
+.info dt{color:var(--brown)}
+.info dd{margin:0;color:var(--ink)}
+.info .src{font-size:12px;color:var(--brown);line-height:1.6;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.navlinks{display:flex;flex-direction:column;gap:8px;font-family:var(--sans);font-size:13.5px}
+.navlinks a{border-bottom:0;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+.navlinks a:hover{border-color:var(--brown)}
+.navlinks a span{color:var(--brown);font-size:12px}
+#selftest{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--sans);font-size:12.5px;color:var(--brown)}
+footer .fin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{header.mast,.controls,.keymoves,.wr,aside.panel,footer{display:none}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap mastin">
+  <div class="brand"><span class="seal">碁</span><span>Go Fellow · 돌벗</span><span class="pat">패트리온 · 제1호</span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="ko">KO</button><button data-lang="en" class="on">EN</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="headline">
+    <p class="kicker" id="kick"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="players" id="players"></div>
+  </section>
+
+  <div class="layout">
+    <div class="boardwrap">
+      <div class="boardcard"><svg id="board" viewBox="0 0 760 760"></svg></div>
+
+      <div class="controls">
+        <button class="btn icon" id="first" data-t="first" aria-label="first">|◀</button>
+        <button class="btn icon" id="back10" data-t="back10" aria-label="back10">◀◀</button>
+        <button class="btn icon" id="back1" data-t="back1" aria-label="back1">◀</button>
+        <button class="btn icon" id="fwd1" data-t="fwd1" aria-label="forward1">▶</button>
+        <button class="btn icon" id="fwd10" data-t="fwd10" aria-label="forward10">▶▶</button>
+        <button class="btn icon" id="last" data-t="last" aria-label="last">▶|</button>
+        <div class="slider">
+          <input id="slider" type="range" min="0" max="182" value="0" aria-label="move">
+        </div>
+        <span class="counter" id="counter"></span>
+      </div>
+
+      <div class="row2">
+        <div class="seg" role="group">
+          <button data-nums="off" data-t="numOff"></button>
+          <button data-nums="recent" class="on" data-t="numRecent"></button>
+          <button data-nums="all" data-t="numAll"></button>
+        </div>
+        <span class="captures" id="caps"></span>
+        <button class="btn" id="play" data-t="play"></button>
+      </div>
+
+      <section class="keymoves">
+        <h2 data-t="keymoves">Key moves</h2>
+        <div class="chips" id="chips"></div>
+        <div class="controls" style="margin-top:10px">
+          <button class="btn" id="keyprev" data-t="prev">↑</button>
+          <button class="btn" id="keynext" data-t="next">↓</button>
+        </div>
+      </section>
+
+      <section class="wr" id="wr">
+        <h2 data-t="winrate">AI win rate</h2>
+        <div class="wrbox">
+          <svg id="wrsvg" viewBox="0 0 600 120" role="img"></svg>
+          <div class="wrlegend"><span id="wrnote"></span><span id="wrtop"></span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel">
+      <div class="card" id="comment"></div>
+      <div class="card info"><dl id="dl"></dl><div class="src" id="src"></div></div>
+      <div class="card"><h2 data-t="other" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 10px">Other boards</h2>
+        <div class="navlinks" id="navlinks"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap fin">
+  <div>© Euchites · Go Fellow(돌벗) · pseudo.euchites@gmail.com</div>
+  <div id="selftest" hidden></div>
+</div></footer>
+
+<script>
+const GAME = {"id":"review-02-fukuoka-ichiriki","label":{"ko":"제2국","en":"Game 2"},"event":{"ko":"제74기 왕좌전 5번기 제4국","en":"74th Oza, Best-of-Five, Game 4"},"title":{"ko":"20세 후쿠오카, 이치리키를 꺾고 왕좌까지 — 두 관왕","en":"Twenty-year-old Fukuoka Takes the Oza from Ichiriki — and a Second Title"},"subtitle":{"ko":"182수 백 불계승 · 2026년 12월 4일 · 고베 호텔오쿠라","en":"White wins by resignation in 182 moves · 4 December 2026 · Hotel Okura Kobe"},"black":{"ko":"이치리키 료 9단","en":"Ichiriki Ryo 9p","team":{"ko":"왕좌 · 천원","en":"Oza, Tengen"}},"white":{"ko":"후쿠오카 고타로 8단","en":"Fukuoka Kotaro 8p","team":{"ko":"본인방","en":"Honinbo"}},"result":{"ko":"182수 백 불계승 · 시리즈 3승 1패","en":"White by resignation, 182 moves · series 3-1"},"rules":{"ko":"덤 6집반 · 각자 3시간","en":"Komi 6.5 · three hours each"},"source":{"ko":"SGF: 囲碁棋譜.COM 공개 기보 · 해설: 니혼케이자이 관전기(요 세이키 9단·엔다 히데키 9단)","en":"SGF: igo-kifu.com public record · Commentary: Nikkei game report (Yo Seiki 9p, Enda Hideki 9p)"},"intro":{"ko":"이 판으로 후쿠오카 고타로는 본인방에 이어 왕좌까지 손에 넣고 20세 11개월에 두 관왕이 됐습니다. 반대로 이치리키 료는 올해 기성·본인방·명인·왕좌를 차례로 내주고 천원 하나만 남겼습니다. 아래 해설은 니혼케이자이 관전기가 짚은 장면들을 수순 좌표와 함께 옮긴 것이며, AI 승률은 공개되지 않아 표시하지 않았습니다.","en":"With this game Fukuoka Kotaro added the Oza to his Honinbo title, becoming a double-title holder at 20 years 11 months. Ichiriki Ryo, by contrast, has now lost the Kisei, Honinbo, Meijin and Oza this year, holding only the Tengen. The notes below follow the scenes the Nikkei report singled out, with the actual coordinates; no AI win rates were published for this game, so none are shown."},"hasWinrate":false,"keyMoves":[{"n":55,"tag":{"ko":"포석 · 흑의 실리","en":"Opening · Black's profit"},"title":{"ko":"53·55수 흑 E15·F14 — 상변 실리","en":"Moves 53 and 55, Black E15, F14 — profit on the upper side"},"body":{"ko":"흑(이치리키)이 53수 E15, 55수 F14로 상변에서 실리를 챙겼습니다. 그 대신 백(후쿠오카)은 66수 K11까지 좌하변에서 중앙으로 큰 모양을 만들었습니다. 니혼케이자이는 이 구도를 '흑이 실리, 백이 큰 모양'으로 정리했습니다.","en":"Black took profit on the upper side with 53 E15 and 55 F14, while White built a large framework from the lower left toward the centre by 66 K11. The Nikkei described the shape of the game as Black taking profit and White taking the larger framework."},"marks":[{"x":5,"y":15,"type":"point"},{"x":6,"y":14,"type":"point"}]},{"n":68,"tag":{"ko":"포석 · 백의 두터움","en":"Opening · White's thickness"},"title":{"ko":"68수 백 C10 — '도전자다운 두터운 구상'","en":"Move 68, White C10 — 'a challenger's thick conception'"},"body":{"ko":"입회인 엔다 히데키 9단은 이 수를 두고 '도전자다운 두터운 구상'이라고 평했습니다. 백이 자신의 약점을 보강하면서 흑의 불안정한 돌을 겨냥해 주도권을 잡는 수라는 설명입니다.","en":"Enda Hideki 9p, the referee, called this move 'a thick conception worthy of the challenger' — White repairs his own weakness while aiming at Black's unsettled stones, taking the initiative."},"marks":[{"x":3,"y":10,"type":"point"}]},{"n":111,"tag":{"ko":"중반 · 흑의 안정","en":"Middle game · Black settles"},"title":{"ko":"111수 흑 F11 — 큰 돌을 안정시킨 듯 보였다","en":"Move 111, Black F11 — the big group looked safe"},"body":{"ko":"흑이 111수 F11까지 두며 좌변의 큰 돌을 안정시킨 것처럼 보였습니다. 그러나 바로 다음 수가 문제였습니다.","en":"By 111 F11, Black seemed to have settled the large group on the left. The very next move was the problem."},"marks":[{"x":6,"y":11,"type":"point"}]},{"n":113,"tag":{"ko":"승부처","en":"Turning point"},"title":{"ko":"113수 흑 H7 — '지나친 수'","en":"Move 113, Black H7 — 'too much'"},"body":{"ko":"해설을 맡은 요 세이키 9단은 113수 흑 H7을 두고 '지나친 수였던 것 같다'고 말했습니다. 이 수 뒤 백이 114수 F8, 116수 G9, 118수 E9로 흑을 엄하게 추궁하며 큰 전과를 올렸습니다.","en":"Yo Seiki 9p, commentating, said of 113 Black H7: 'It seems he overplayed.' After it, White pressed hard with 114 F8, 116 G9 and 118 E9, gaining a great deal."},"marks":[{"x":8,"y":7,"type":"point"}]},{"n":118,"tag":{"ko":"승부처 · 백의 추궁","en":"Turning point · White's chase"},"title":{"ko":"114~118수 백 — 엄한 추궁, 큰 전과","en":"Moves 114–118, White — a severe chase, a large gain"},"body":{"ko":"백이 114수 F8, 116수 G9, 118수 E9로 이어 붙이며 흑의 돌을 추궁했습니다. 이 장면에서 판의 주도권이 백으로 넘어왔습니다.","en":"White strung together 114 F8, 116 G9 and 118 E9, chasing Black's stones. From here the initiative passed to White."},"marks":[{"x":5,"y":9,"type":"point"},{"x":6,"y":8,"type":"point"},{"x":7,"y":9,"type":"point"}]},{"n":135,"tag":{"ko":"중반 · 흑의 승부수","en":"Middle game · Black's gamble"},"title":{"ko":"135수 흑 Q8 — 우변 승부수","en":"Move 135, Black Q8 — a gamble on the right side"},"body":{"ko":"흑이 우변 Q8로 승부수를 던지며 만회를 노렸지만, 백이 차분히 받아내고 집에서 큰 차이를 벌렸습니다.","en":"Black threw in a fighting move at Q8 on the right side, looking to recover, but White answered calmly and opened a large lead in territory."},"marks":[{"x":16,"y":8,"type":"point"}]},{"n":182,"tag":{"ko":"종국","en":"Final move"},"title":{"ko":"182수 백 T4 — 이치리키 불계","en":"Move 182, White T4 — Ichiriki resigns"},"body":{"ko":"마지막 수는 백 T4. 후쿠오카가 182수 만에 백 불계승을 거두고 시리즈 3승 1패로 왕좌를 가져갔습니다. 요 9단은 이 판을 '도전자의 특색이 발휘된 회심의 보'라고 평했습니다. 후쿠오카는 12월 5일 자로 9단으로 승단합니다.","en":"The last move was White T4. Fukuoka won by resignation in 182 moves and took the title 3-1. Yo called it 'a masterpiece in which the challenger's strengths came out'. Fukuoka is promoted to 9 dan on 5 December."},"marks":[{"x":19,"y":4,"type":"point"}]}],"moves":[{"n":1,"c":"B","x":17,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":2,"c":"W","x":4,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":3,"c":"B","x":3,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":4,"c":"W","x":17,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":5,"c":"B","x":3,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":6,"c":"W","x":4,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":7,"c":"B","x":3,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":8,"c":"W","x":4,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":9,"c":"B","x":2,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":10,"c":"W","x":15,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":11,"c":"B","x":16,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":12,"c":"W","x":10,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":13,"c":"B","x":11,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":14,"c":"W","x":16,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":15,"c":"B","x":15,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":16,"c":"W","x":16,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":17,"c":"B","x":15,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":18,"c":"W","x":16,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":19,"c":"B","x":12,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":20,"c":"W","x":12,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":21,"c":"B","x":11,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":22,"c":"W","x":11,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":23,"c":"B","x":10,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":24,"c":"W","x":10,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":25,"c":"B","x":8,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":26,"c":"W","x":13,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":27,"c":"B","x":13,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":28,"c":"W","x":9,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":29,"c":"B","x":11,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":30,"c":"W","x":8,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":31,"c":"B","x":9,"y":1,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":32,"c":"W","x":9,"y":3,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":33,"c":"B","x":14,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":34,"c":"W","x":4,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":35,"c":"B","x":3,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":36,"c":"W","x":4,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":37,"c":"B","x":5,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":38,"c":"W","x":3,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":39,"c":"B","x":4,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":40,"c":"W","x":2,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":41,"c":"B","x":3,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":42,"c":"W","x":4,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":43,"c":"B","x":4,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":44,"c":"W","x":5,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":45,"c":"B","x":3,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":46,"c":"W","x":6,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":47,"c":"B","x":4,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":48,"c":"W","x":3,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":49,"c":"B","x":5,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":50,"c":"W","x":2,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":51,"c":"B","x":3,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":52,"c":"W","x":2,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":53,"c":"B","x":5,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":54,"c":"W","x":5,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":55,"c":"B","x":6,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":56,"c":"W","x":6,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":57,"c":"B","x":7,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":58,"c":"W","x":7,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":59,"c":"B","x":8,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":60,"c":"W","x":8,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":61,"c":"B","x":9,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":62,"c":"W","x":9,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":63,"c":"B","x":10,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":64,"c":"W","x":10,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":65,"c":"B","x":11,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":66,"c":"W","x":10,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":67,"c":"B","x":8,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":68,"c":"W","x":3,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":69,"c":"B","x":10,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":70,"c":"W","x":10,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":71,"c":"B","x":11,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":72,"c":"W","x":10,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":73,"c":"B","x":8,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":74,"c":"W","x":11,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":75,"c":"B","x":12,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":76,"c":"W","x":9,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":77,"c":"B","x":8,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":78,"c":"W","x":13,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":79,"c":"B","x":12,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":80,"c":"W","x":14,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":81,"c":"B","x":13,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":82,"c":"W","x":13,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":83,"c":"B","x":8,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":84,"c":"W","x":9,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":85,"c":"B","x":9,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":86,"c":"W","x":13,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":87,"c":"B","x":4,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":88,"c":"W","x":12,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":89,"c":"B","x":13,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":90,"c":"W","x":12,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":91,"c":"B","x":13,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":92,"c":"W","x":9,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":93,"c":"B","x":8,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":94,"c":"W","x":14,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":95,"c":"B","x":13,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":96,"c":"W","x":16,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":97,"c":"B","x":9,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":98,"c":"W","x":15,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":99,"c":"B","x":15,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":100,"c":"W","x":17,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":101,"c":"B","x":15,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":102,"c":"W","x":15,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":103,"c":"B","x":14,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":104,"c":"W","x":13,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":105,"c":"B","x":14,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":106,"c":"W","x":13,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":107,"c":"B","x":14,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":108,"c":"W","x":13,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":109,"c":"B","x":3,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":110,"c":"W","x":2,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":111,"c":"B","x":6,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":112,"c":"W","x":7,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":113,"c":"B","x":8,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":114,"c":"W","x":6,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":115,"c":"B","x":6,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":116,"c":"W","x":7,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":117,"c":"B","x":7,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":118,"c":"W","x":5,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":119,"c":"B","x":6,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":120,"c":"W","x":4,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":121,"c":"B","x":5,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":122,"c":"W","x":6,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":123,"c":"B","x":9,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":124,"c":"W","x":10,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":125,"c":"B","x":9,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":126,"c":"W","x":3,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":127,"c":"B","x":6,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":128,"c":"W","x":3,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":129,"c":"B","x":8,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":130,"c":"W","x":12,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":131,"c":"B","x":5,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":132,"c":"W","x":5,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":133,"c":"B","x":5,"y":10,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":134,"c":"W","x":16,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":135,"c":"B","x":16,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":136,"c":"W","x":15,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":137,"c":"B","x":15,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":138,"c":"W","x":16,"y":9,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":139,"c":"B","x":17,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":140,"c":"W","x":16,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":141,"c":"B","x":14,"y":8,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":142,"c":"W","x":15,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":143,"c":"B","x":14,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":144,"c":"W","x":14,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":145,"c":"B","x":15,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":146,"c":"W","x":16,"y":7,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":147,"c":"B","x":16,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":148,"c":"W","x":17,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":149,"c":"B","x":17,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":150,"c":"W","x":18,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":151,"c":"B","x":18,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":152,"c":"W","x":15,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":153,"c":"B","x":14,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":154,"c":"W","x":12,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":155,"c":"B","x":17,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":156,"c":"W","x":18,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":157,"c":"B","x":17,"y":13,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":158,"c":"W","x":18,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":159,"c":"B","x":17,"y":12,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":160,"c":"W","x":17,"y":11,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":161,"c":"B","x":18,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":162,"c":"W","x":18,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":163,"c":"B","x":14,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":164,"c":"W","x":14,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":165,"c":"B","x":16,"y":16,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":166,"c":"W","x":16,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":167,"c":"B","x":18,"y":15,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":168,"c":"W","x":19,"y":17,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":169,"c":"B","x":12,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":170,"c":"W","x":13,"y":18,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":171,"c":"B","x":16,"y":14,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":172,"c":"W","x":18,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":173,"c":"B","x":19,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":174,"c":"W","x":15,"y":5,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":175,"c":"B","x":16,"y":4,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":176,"c":"W","x":17,"y":2,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":177,"c":"B","x":6,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":178,"c":"W","x":5,"y":6,"cap":0,"cb":0,"cw":0,"wr":null,"cands":[]},{"n":179,"c":"B","x":4,"y":9,"cap":1,"cb":1,"cw":0,"wr":null,"cands":[]},{"n":180,"c":"W","x":15,"y":2,"cap":0,"cb":1,"cw":0,"wr":null,"cands":[]},{"n":181,"c":"B","x":14,"y":2,"cap":0,"cb":1,"cw":0,"wr":null,"cands":[]},{"n":182,"c":"W","x":19,"y":4,"cap":0,"cb":1,"cw":0,"wr":null,"cands":[]}],"winrate0":null};
+const UI = {"ko":{"brand":"Go Fellow · 돌벗","issue":"패트리온 · 제1호","first":"처음","back10":"10수 전","back1":"이전 수","fwd1":"다음 수","fwd10":"10수 후","last":"끝","play":"자동 재생","pause":"멈춤","move":"수","of":"/","black":"흑","white":"백","captures":"따낸 돌","numbers":"수순 번호","numOff":"없음","numRecent":"최근 30수","numAll":"전체","keymoves":"중요 수","commentary":"해설","hint":"중요 수로 넘기면 그 수의 해설이 여기에 나타납니다.","hintBtn":"중요 수로 이동","winrate":"AI 승률 (흑 기준)","winrateNote":"한국기원 기보에 함께 실린 분석값","info":"대국 정보","event":"대회","players":"대국자","result":"결과","rules":"규칙","source":"출처","other":"다른 복기판","backIssue":"제1호로 돌아가기","next":"다음 중요 수","prev":"이전 중요 수","boardLabel":"바둑판","selfTest":"규칙 엔진 자체 점검"},"en":{"brand":"Go Fellow · 돌벗","issue":"Patreon · Issue 01","first":"First","back10":"Back 10","back1":"Previous","fwd1":"Next","fwd10":"Forward 10","last":"Last","play":"Play","pause":"Pause","move":"Move","of":"/","black":"Black","white":"White","captures":"Captured","numbers":"Move numbers","numOff":"Off","numRecent":"Last 30","numAll":"All","keymoves":"Key moves","commentary":"Commentary","hint":"Step onto a key move and its commentary appears here.","hintBtn":"Jump to a key move","winrate":"AI win rate (Black)","winrateNote":"Analysis included in the official SGF","info":"Game","event":"Event","players":"Players","result":"Result","rules":"Rules","source":"Source","other":"Other boards","backIssue":"Back to Issue 01","next":"Next key move","prev":"Previous key move","boardLabel":"Go board","selfTest":"Rules engine self-check"}};
+const ORDER = [{"id":"review-01-park-iji","file":"review-01-park-iji.html","title":{"ko":"박정환, 주장전에서 이지현을 꺾고 개막전을 뒤집다","en":"Park Junghwan Turns the Opening Match Around in the Captain's Game"},"label":{"ko":"제1국","en":"Game 1"}},{"id":"review-02-fukuoka-ichiriki","file":"review-02-fukuoka-ichiriki.html","title":{"ko":"20세 후쿠오카, 이치리키를 꺾고 왕좌까지 — 두 관왕","en":"Twenty-year-old Fukuoka Takes the Oza from Ichiriki — and a Second Title"},"label":{"ko":"제2국","en":"Game 2"}},{"id":"review-03-ocheongwon","file":"review-03-ocheongwon.html","title":{"ko":"스미레, 루민취안을 242수 만에 꺾고 첫 8강","en":"Sumire Beats Lu Minquan in 242 Moves for a First Quarter-final"},"label":{"ko":"제3국","en":"Game 3"}}];
+const SITE = "https://pseudoeuchites.github.io/go-fellow-assets/patreon-01/";
+
+const N = 19, EMPTY = 0, BLACK = 1, WHITE = 2;
+const COLS = "ABCDEFGHJKLMNOPQRST";
+const SVGNS = "http://www.w3.org/2000/svg";
+const STAR = [[4,4],[10,4],[16,4],[4,10],[10,10],[16,10],[4,16],[10,16],[16,16]];
+
+/* ---------- rules engine (ported from gorules.py) ---------- */
+function pidx(x, y){ return (y-1)*N + (x-1); }
+function neigh(p, out){
+  const x = p % N, y = (p - x) / N;
+  out.length = 0;
+  if (x > 0) out.push(p-1);
+  if (x < N-1) out.push(p+1);
+  if (y > 0) out.push(p-N);
+  if (y < N-1) out.push(p+N);
+  return out;
+}
+function groupOf(st, start){
+  const color = st[start], stones = [start], libs = new Set();
+  const seen = new Uint8Array(N*N); seen[start] = 1;
+  const nb = [];
+  for (let i = 0; i < stones.length; i++){
+    const q = stones[i];
+    neigh(q, nb);
+    for (const r of nb){
+      if (st[r] === EMPTY) libs.add(r);
+      else if (st[r] === color && !seen[r]){ seen[r] = 1; stones.push(r); }
+    }
+  }
+  return {stones, libs};
+}
+function playStone(st, x, y, color){
+  const p = pidx(x, y);
+  if (st[p] !== EMPTY) return -1;
+  st[p] = color;
+  const opp = color === BLACK ? WHITE : BLACK;
+  let captured = 0;
+  const nb = [];
+  neigh(p, nb);
+  for (const q of nb){
+    if (st[q] === opp){
+      const g = groupOf(st, q);
+      if (g.libs.size === 0){ for (const s of g.stones) st[s] = EMPTY; captured += g.stones.length; }
+    }
+  }
+  const own = groupOf(st, p);
+  if (own.libs.size === 0){            // 자충: 되돌린다
+    for (const q of nb){ /* captured stones were removed; restore not needed in legal SGF */ }
+    st[p] = EMPTY;
+    return -2;
+  }
+  return captured;
+}
+function buildStates(moves){
+  const states = [];
+  let st = new Uint8Array(N*N);
+  let nums = new Int16Array(N*N);
+  let cb = 0, cw = 0;
+  states.push({st: st.slice(), nums: nums.slice(), last: -1, cb, cw});
+  for (let i = 0; i < moves.length; i++){
+    const m = moves[i];
+    const color = m.c === "B" ? BLACK : WHITE;
+    const cap = playStone(st, m.x, m.y, color);
+    nums[pidx(m.x, m.y)] = m.n;
+    if (color === BLACK) cb += Math.max(cap, 0); else cw += Math.max(cap, 0);
+    states.push({st: st.slice(), nums: nums.slice(), last: pidx(m.x, m.y), cb, cw});
+  }
+  return states;
+}
+function selfTest(states){
+  const last = states[states.length-1];
+  return {moves: states.length-1, capB: last.cb, capW: last.cw};
+}
+
+/* ---------- state ---------- */
+const STATES = buildStates(GAME.moves);
+const MAXN = GAME.moves.length;
+let S = {n: 0, lang: "en", nums: "recent", timer: null};
+try { const saved = localStorage.getItem("gf-lang"); if (saved === "ko" || saved === "en") S.lang = saved; } catch (e) {}
+
+function t(key){ return (UI[S.lang] && UI[S.lang][key]) || UI.en[key] || key; }
+function pick(obj){ return obj ? (obj[S.lang] || obj.en || obj.ko || "") : ""; }
+
+/* ---------- board drawing ---------- */
+const W = 760, M = 46, STEP = (W - 2*M) / (N - 1);
+function cx(x){ return M + (x-1)*STEP; }
+function cy(y){ return M + (N-y)*STEP; }
+function gtp(x, y){ return COLS[x-1] + y; }
+
+function drawBoard(){
+  const svg = document.getElementById("board");
+  svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", t("boardLabel"));
+  let s = "";
+  s += `<rect x="0" y="0" width="${W}" height="${W}" fill="#E9E0CA" rx="4"/>`;
+  for (let i = 1; i <= N; i++){
+    s += `<line x1="${cx(i)}" y1="${cy(1)}" x2="${cx(i)}" y2="${cy(N)}" stroke="#8A7F6B" stroke-width="1" stroke-linecap="square"/>`;
+    s += `<line x1="${cx(1)}" y1="${cy(i)}" x2="${cx(N)}" y2="${cy(i)}" stroke="#8A7F6B" stroke-width="1" stroke-linecap="square"/>`;
+  }
+  for (const [x, y] of STAR) s += `<circle cx="${cx(x)}" cy="${cy(y)}" r="3.4" fill="#8A7F6B"/>`;
+  const fs = 12.5;
+  for (let i = 1; i <= N; i++){
+    s += `<text x="${cx(i)}" y="${M-16}" text-anchor="middle" font-size="${fs}" fill="#8A7F6B">${COLS[i-1]}</text>`;
+    s += `<text x="${cx(i)}" y="${W-M+24}" text-anchor="middle" font-size="${fs}" fill="#8A7F6B">${COLS[i-1]}</text>`;
+    s += `<text x="${M-20}" y="${cy(i)+4}" text-anchor="end" font-size="${fs}" fill="#8A7F6B">${i}</text>`;
+    s += `<text x="${W-M+20}" y="${cy(i)+4}" text-anchor="start" font-size="${fs}" fill="#8A7F6B">${i}</text>`;
+  }
+  s += `<g id="stones"></g><g id="marks"></g>`;
+  svg.innerHTML = s;
+  drawStones();
+}
+
+function drawStones(){
+  const st = STATES[S.n];
+  const g = document.getElementById("stones");
+  const R = STEP*0.47;
+  let s = "";
+  for (let y = 1; y <= N; y++){
+    for (let x = 1; x <= N; x++){
+      const p = pidx(x, y), v = st.st[p];
+      if (!v) continue;
+      const px = cx(x), py = cy(y);
+      if (v === BLACK){
+        s += `<circle cx="${px}" cy="${py}" r="${R}" fill="#1A1A1A"/>`;
+        s += `<circle cx="${px-R*0.28}" cy="${py-R*0.3}" r="${R*0.22}" fill="rgba(255,255,255,.10)"/>`;
+      } else {
+        s += `<circle cx="${px}" cy="${py}" r="${R}" fill="#FFFFFF" stroke="#6B6459" stroke-width="1"/>`;
+      }
+      const num = st.nums[p];
+      const showNum = S.nums === "all" || (S.nums === "recent" && S.n - num < 30);
+      if (showNum && num > 0 && p !== st.last){
+        const col = v === BLACK ? "#F7F8F3" : "#1A1A1A";
+        const size = R*(num > 99 ? 0.78 : 0.92);
+        s += `<text x="${px}" y="${py+size*0.36}" text-anchor="middle" font-size="${size}" fill="${col}" opacity=".92">${num}</text>`;
+      }
+      if (p === st.last){
+        s += `<circle cx="${px}" cy="${py}" r="${R+2.2}" fill="none" stroke="#DC2626" stroke-width="3.2"/>`;
+        const num2 = st.nums[p];
+        if (S.nums !== "off"){
+          const col = v === BLACK ? "#F7F8F3" : "#1A1A1A";
+          const size = R*(num2 > 99 ? 0.78 : 0.92);
+          s += `<text x="${px}" y="${py+size*0.36}" text-anchor="middle" font-size="${size}" fill="${col}">${num2}</text>`;
+        }
+      }
+    }
+  }
+  g.innerHTML = s;
+  drawMarks();
+}
+
+function drawMarks(){
+  const g = document.getElementById("marks");
+  const km = GAME.keyMoves.find(k => k.n === S.n);
+  let s = "";
+  if (km && km.marks){
+    for (const m of km.marks){
+      const px = cx(m.x), py = cy(m.y);
+      if (m.type === "ai"){
+        s += `<circle cx="${px}" cy="${py}" r="${STEP*0.52}" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 4"/>`;
+        s += `<circle cx="${px}" cy="${py}" r="4" fill="#0F766E"/>`;
+      } else {
+        s += `<circle cx="${px}" cy="${py}" r="${STEP*0.5}" fill="none" stroke="#DC2626" stroke-width="1.6" opacity=".75"/>`;
+      }
+      if (m.label){
+        const label = pick(m.label);
+        const tw = label.length * 7.2 + 14;
+        let lx = px - tw/2, ly = py + STEP*0.62;
+        if (ly > W - M + 6) ly = py - STEP*0.62 - 22;
+        if (lx < 6) lx = 6;
+        if (lx + tw > W - 6) lx = W - 6 - tw;
+        s += `<rect x="${lx}" y="${ly}" width="${tw}" height="21" rx="3" fill="#0F766E"/>`;
+        s += `<text x="${lx+tw/2}" y="${ly+15}" text-anchor="middle" font-size="11.5" fill="#FFFFFF">${label}</text>`;
+      }
+    }
+  }
+  g.innerHTML = s;
+}
+
+/* ---------- panels ---------- */
+function renderHead(){
+  document.documentElement.lang = S.lang;
+  document.body.classList.toggle("en", S.lang === "en");
+  document.getElementById("kick").textContent = pick(GAME.label) + " · " + pick(GAME.event);
+  document.getElementById("title").textContent = pick(GAME.title);
+  document.getElementById("sub").textContent = pick(GAME.subtitle);
+  document.getElementById("players").innerHTML =
+    `<div><i class="stone bs"></i>${t("black")} <b>${pick(GAME.black)}</b> <span>${pick(GAME.black.team)}</span></div>` +
+    `<div><i class="stone ws"></i>${t("white")} <b>${pick(GAME.white)}</b> <span>${pick(GAME.white.team)}</span></div>`;
+  document.title = pick(GAME.title) + " · Go Fellow";
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === S.lang));
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.nums === S.nums));
+  document.querySelectorAll(".btn[data-t]").forEach(b => { b.title = t(b.dataset.t); });
+}
+
+function renderComment(){
+  const box = document.getElementById("comment");
+  const km = GAME.keyMoves.find(k => k.n === S.n);
+  if (km){
+    box.className = "card tag";
+    box.innerHTML =
+      `<p class="tagline"><span>${t("commentary")}</span><span>${km.n}${S.lang === "ko" ? "수" : ""}</span><span>${pick(km.tag)}</span></p>` +
+      `<h3>${pick(km.title)}</h3><p>${pick(km.body)}</p>`;
+  } else {
+    box.className = "card";
+    box.innerHTML =
+      `<div class="hintwrap"><p class="hint">${t("hint")}</p>` +
+      `<div><button class="btn primary" id="jumpNext">${t("hintBtn")}</button></div></div>` +
+      `<div class="intro">${pick(GAME.intro)}</div>`;
+    const b = document.getElementById("jumpNext");
+    if (b) b.onclick = () => goto(keyAfter(S.n));
+  }
+}
+
+function renderChips(){
+  const wrap = document.getElementById("chips");
+  wrap.innerHTML = GAME.keyMoves.map(k =>
+    `<button class="chip${k.n === S.n ? " on" : ""}" data-n="${k.n}"><span class="n">${k.n}</span><span>${pick(k.tag)}</span></button>`
+  ).join("");
+  wrap.querySelectorAll(".chip").forEach(b => b.onclick = () => goto(+b.dataset.n));
+}
+
+function renderCounter(){
+  const st = STATES[S.n];
+  const mv = S.n > 0 ? GAME.moves[S.n-1] : null;
+  const who = mv ? (mv.c === "B" ? t("black") : t("white")) : "";
+  const coord = mv ? gtp(mv.x, mv.y) : "";
+  document.getElementById("counter").innerHTML =
+    `<b>${S.n}</b> ${t("of")} ${MAXN}${S.lang === "ko" ? "수" : ""}` + (mv ? ` · ${who} ${coord}` : "");
+  document.getElementById("caps").innerHTML =
+    `${t("captures")} <b>${t("black")} ${st.cb}</b> · <b>${t("white")} ${st.cw}</b>`;
+  document.getElementById("slider").value = S.n;
+  for (const id of ["first","back10","back1"]) document.getElementById(id).disabled = S.n === 0;
+  for (const id of ["fwd1","fwd10","last"]) document.getElementById(id).disabled = S.n === MAXN;
+  document.getElementById("play").textContent = S.timer ? t("pause") : t("play");
+}
+
+function renderWinrate(){
+  const wrap = document.getElementById("wr");
+  if (!GAME.hasWinrate){ wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+  const pts = GAME.moves.filter(m => typeof m.wr === "number");
+  if (!pts.length){ wrap.style.display = "none"; return; }
+  const w = 600, h = 120, pad = 6;
+  const xs = n => pad + (n / MAXN) * (w - 2*pad);
+  const ys = v => pad + (1 - v/100) * (h - 2*pad);
+  let d = "";
+  const start = (typeof GAME.winrate0 === "number") ? GAME.winrate0 : pts[0].wr;
+  d = `M ${xs(0)} ${ys(start)}`;
+  for (const m of pts) d += ` L ${xs(m.n)} ${ys(m.wr)}`;
+  const cur = STATES[S.n];
+  const curWr = (S.n === 0) ? start : (GAME.moves[S.n-1].wr != null ? GAME.moves[S.n-1].wr : start);
+  const svg = document.getElementById("wrsvg");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML =
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="transparent"/>` +
+    `<line x1="${pad}" y1="${ys(50)}" x2="${w-pad}" y2="${ys(50)}" stroke="var(--line)" stroke-dasharray="3 4"/>` +
+    `<path d="${d}" fill="none" stroke="#1A1A1A" stroke-width="1.6" opacity=".75"/>` +
+    `<line x1="${xs(S.n)}" y1="${pad}" x2="${xs(S.n)}" y2="${h-pad}" stroke="#DC2626" stroke-width="1"/>` +
+    `<circle cx="${xs(S.n)}" cy="${ys(curWr)}" r="3.6" fill="#DC2626"/>`;
+  document.getElementById("wrtop").textContent = `${Math.round(curWr)}% / ${Math.round(100-curWr)}%`;
+  document.getElementById("wrnote").textContent = t("winrateNote");
+}
+
+function renderInfo(){
+  document.getElementById("dl").innerHTML =
+    `<dt>${t("event")}</dt><dd>${pick(GAME.event)}</dd>` +
+    `<dt>${t("players")}</dt><dd>${t("black")} ${pick(GAME.black)} · ${t("white")} ${pick(GAME.white)}</dd>` +
+    `<dt>${t("result")}</dt><dd>${pick(GAME.result)}</dd>` +
+    `<dt>${t("rules")}</dt><dd>${pick(GAME.rules)}</dd>`;
+  document.getElementById("src").textContent = pick(GAME.source);
+}
+
+function renderNav(){
+  const others = ORDER.filter(o => o.id !== GAME.id);
+  document.getElementById("navlinks").innerHTML =
+    others.map(o => `<a href="${SITE}${o.file}">${pick(o.title)}<span>${pick(o.label)}</span></a>`).join("") +
+    `<a href="${SITE}">${t("backIssue")}<span>↗</span></a>`;
+}
+
+function renderAll(){
+  renderHead(); renderComment(); renderChips(); renderCounter(); renderWinrate(); renderInfo(); renderNav();
+  drawBoard();
+}
+
+/* ---------- navigation ---------- */
+function keyList(){ return GAME.keyMoves.map(k => k.n).sort((a,b)=>a-b); }
+function keyAfter(n){ const l = keyList().find(k => k > n); return l == null ? keyList()[0] : l; }
+function keyBefore(n){ const l = keyList().filter(k => k < n); return l.length ? l[l.length-1] : keyList()[keyList().length-1]; }
+function goto(n){
+  S.n = Math.max(0, Math.min(MAXN, n|0));
+  stop();
+  drawStones();
+  renderComment(); renderChips(); renderCounter(); renderWinrate();
+}
+function stop(){ if (S.timer){ clearInterval(S.timer); S.timer = null; } }
+function step(){
+  if (S.n >= MAXN){ stop(); renderCounter(); return; }
+  S.n++;
+  drawStones(); renderComment(); renderChips(); renderCounter(); renderWinrate();
+}
+function togglePlay(){
+  if (S.timer){ stop(); renderCounter(); return; }
+  S.timer = setInterval(step, 650);
+  renderCounter();
+}
+
+function bind(){
+  document.getElementById("first").onclick = () => goto(0);
+  document.getElementById("back10").onclick = () => goto(S.n - 10);
+  document.getElementById("back1").onclick = () => goto(S.n - 1);
+  document.getElementById("fwd1").onclick = () => goto(S.n + 1);
+  document.getElementById("fwd10").onclick = () => goto(S.n + 10);
+  document.getElementById("last").onclick = () => goto(MAXN);
+  document.getElementById("play").onclick = togglePlay;
+  document.getElementById("slider").oninput = (e) => goto(+e.target.value);
+  document.getElementById("keyprev").onclick = () => goto(keyBefore(S.n));
+  document.getElementById("keynext").onclick = () => goto(keyAfter(S.n));
+  document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+    S.lang = b.dataset.lang;
+    try { localStorage.setItem("gf-lang", S.lang); } catch (e) {}
+    renderAll();
+  });
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+    S.nums = b.dataset.nums; renderHead(); drawStones();
+  });
+  document.getElementById("wrsvg").onclick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const frac = (e.clientX - rect.left) / rect.width;
+    goto(Math.round(frac * MAXN));
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight"){ goto(S.n + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft"){ goto(S.n - 1); e.preventDefault(); }
+    else if (e.key === "ArrowDown"){ goto(keyAfter(S.n)); e.preventDefault(); }
+    else if (e.key === "ArrowUp"){ goto(keyBefore(S.n)); e.preventDefault(); }
+    else if (e.key === "Home"){ goto(0); e.preventDefault(); }
+    else if (e.key === "End"){ goto(MAXN); e.preventDefault(); }
+  });
+}
+
+/* 스스로 점검: 수마다 두어진 돌 + 따낸 돌 합이 수와 맞는지 */
+(function(){
+  const st = STATES[MAXN];
+  let stones = 0;
+  for (let i = 0; i < N*N; i++) if (st.st[i]) stones++;
+  const ok = (stones + st.cb + st.cw) === MAXN;
+  const el = document.getElementById("selftest");
+  if (el) el.textContent = `${t("selfTest")}: ${MAXN} moves · stones ${stones} · captured ${st.cb}+${st.cw} · ${ok ? "OK" : "CHECK"}`;
+})();
+
+function init(){ bind(); renderAll(); goto(0); }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+</script>
+</body>
+</html>

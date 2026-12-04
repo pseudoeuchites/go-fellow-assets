@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Fellow · 돌벗 — 패트리온 제1호 복기판</title>
+<style>
+:root{--paper:#F7F8F3;--paper2:#FBFAF4;--ink:#1A1A1A;--soft:#3A352E;--brown:#6B6459;--line:#E4DED2;--red:#DC2626;--teal:#0F766E;
+--serif:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;--sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-family:var(--sans);font-size:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--red);color:var(--red);font-family:var(--serif);border-radius:3px}
+.pat{color:var(--brown);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-left:12px;border-left:1px solid var(--line)}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:40px 0 10px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lede{color:var(--brown);font-size:16px;max-width:720px;margin:0 0 8px}
+.lede.en{font-family:Georgia,serif;font-size:15px;margin-bottom:34px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:0 0 44px}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .no{font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.card h2{font-size:20px;margin:0;line-height:1.35}
+.card .meta{font-family:var(--sans);font-size:13px;color:var(--brown)}
+.card p{margin:0;font-size:14.5px;color:var(--soft)}
+.card a.go{margin-top:auto;font-family:var(--sans);font-size:13.5px;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:9px 12px;text-align:center;text-decoration:none;background:var(--paper)}
+.card a.go:hover{border-color:var(--brown)}
+.figure{margin:0 0 40px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper2)}
+.figure img{display:block;width:100%;height:auto}
+.figure figcaption{font-family:var(--sans);font-size:12.5px;color:var(--brown);padding:10px 14px;border-top:1px solid var(--line)}
+h3{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:36px 0 12px}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--brown);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 48px;font-family:var(--sans);font-size:12.5px;color:var(--brown)}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><span class="seal">碁</span><span>Go Fellow · 돌벗</span><span class="pat">Patreon · Issue 01</span></div>
+  <div style="color:var(--brown)">2026. 12. 05</div>
+</div></header>
+
+<main class="wrap">
+  <p class="kicker">이주의 기보 · 복기판</p>
+  <h1>세 판을, 직접 넘겨 보세요</h1>
+  <p class="lede">패트리온 제1호에 실린 대국 세 판을 인터랙티브 복기판으로 만들었습니다. 수를 넘기면 그 수에 붙은 해설이 나타나고, 중요한 장면은 버튼 한 번으로 건너뛸 수 있습니다.</p>
+  <p class="lede en">Three games from Issue 01, as interactive boards. Step through the moves; commentary appears where it belongs.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="no">제1국 · Game 1</span>
+      <h2>박정환 vs 이지현</h2>
+      <div class="meta">한국바둑리그 개막전 주장전 · 262수 백 불계승</div>
+      <p>신설된 주장전이 팀 승점을 뒤집은 첫 판. 139수 흑 F5에서 승률이 27%포인트 꺾입니다.</p>
+      <a class="go" href="review-01-park-iji.html">복기판 열기 →</a>
+    </div>
+    <div class="card">
+      <span class="no">제2국 · Game 2</span>
+      <h2>이치리키 료 vs 후쿠오카 고타로</h2>
+      <div class="meta">제74기 왕좌전 5번기 제4국 · 182수 백 불계승</div>
+      <p>20세 후쿠오카가 왕좌를 가져가 두 관왕이 된 날. 해설이 짚은 113수 흑 H7의 반 발짝.</p>
+      <a class="go" href="review-02-fukuoka-ichiriki.html">복기판 열기 →</a>
+    </div>
+    <div class="card">
+      <span class="no">제3국 · Game 3</span>
+      <h2>루민취안 vs 스미레</h2>
+      <div class="meta">제9회 오청원배 16강 · 242수 백 불계승</div>
+      <p>3년 만에 본선으로 돌아온 스미레의 첫 8강. 종반 232수 백 Q7에서 흑 세 점을 따냈습니다.</p>
+      <a class="go" href="review-03-ocheongwon.html">복기판 열기 →</a>
+    </div>
+  </div>
+
+  <h3>이번 호의 그림</h3>
+  <figure class="figure">
+    <img src="images/manga-oza-scene.jpg" alt="제74기 왕좌전 4국 대국 장면을 먹그림으로 옮긴 그림">
+    <figcaption>제74기 왕좌전 5번기 제4국, 호텔오쿠라 고베. 실제 대국 사진을 먹그림으로 옮겼습니다.</figcaption>
+  </figure>
+
+  <h3>복기판 사용법</h3>
+  <table>
+    <tr><th>기능</th><th>설명</th></tr>
+    <tr><td>수 이동</td><td>처음 · 10수 전 · 이전 수 · 다음 수 · 10수 후 · 끝. 키보드 ← → 로도 넘길 수 있습니다.</td></tr>
+    <tr><td>중요 수</td><td>수 아래 번호 칩을 누르면 그 장면으로 바로 이동합니다. 해설은 그 수에 도착했을 때만 나타납니다.</td></tr>
+    <tr><td>수순 번호</td><td>돌 위 번호를 없음 / 최근 30수 / 전체로 바꿀 수 있습니다.</td></tr>
+    <tr><td>언어</td><td>오른쪽 위 KO / EN. 기본은 영문입니다.</td></tr>
+  </table>
+</main>
+
+<footer><div class="wrap">
+  © 2026 Euchites · Go Fellow(돌벗) · pseudo.euchites@gmail.com<br>
+  기보: 한국기원 공식 SGF(제1국) · 囲碁棋譜.COM(제2·3국)
+</div></footer>
+</body>
+</html>
