@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Fellow · Issue 02 · Saturday, December 19, 2026</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5a5a5a;
+      --line: #e2dfd8;
+      --accent: #111111;
+      --subtle-bg: #f3f1ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 40px 44px 48px;
+    }
+    .masthead {
+      border-top: 4px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      padding: 18px 0 14px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .dateline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    section { margin: 0 0 32px; }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--accent);
+    }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+    .lead-result {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    p { margin: 0 0 12px; }
+    .callout {
+      background: var(--subtle-bg);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      color: #333;
+      margin: 14px 0 0;
+    }
+    .region {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .region:last-child { border-bottom: none; }
+    .region-label {
+      display: inline-block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+    .table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      min-width: 520px;
+    }
+    thead th {
+      background: var(--accent);
+      color: #fff;
+      text-align: left;
+      font-weight: 600;
+      padding: 9px 10px;
+    }
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #fcfbf8; }
+    .table-note {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .source {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .source a {
+      color: #333;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .tsumego-box {
+      border: 1px solid var(--line);
+      background: var(--subtle-bg);
+      padding: 18px 20px;
+    }
+    .tsumego-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px 8px 36px; }
+      .page { padding: 24px 18px 32px; }
+      h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="kicker">Go Fellow · Daily Briefing</p>
+      <h1>Go Fellow · Issue 02</h1>
+      <p class="dateline">Saturday, December 19, 2026</p>
+    </header>
+
+    <section id="game-of-the-day">
+      <h2>1. Game of the Day</h2>
+      <p class="lead-result">Li Qincheng 9p (CN) def. Park Junghwan 9p (KR) — W+18.5 in 333 moves</p>
+      <p>Defending champion Park Junghwan is out on day one. On Friday at Shinhan Bank Blue Campus in Yongin, China's Li Qincheng dismantled the inaugural Shinhan Bank World Kiseon winner by 18.5 points in 333 moves, ending Park's title defense in the Round of 32.</p>
+      <p>The Kiseon runs on 30 minutes per player plus a 20-second Fischer increment per move—a clock tailor-made for Li, one of pro Go's fastest readers. After Park lost thickness in the lower right and walked into a damaging upper-right ko, the trade cost him the lower-right stones as well and put the game out of reach. By the time the board was counted, Li had actually built his clock back above the starting 30 minutes.</p>
+      <p class="source">Source: <a href="https://www.baduk.or.kr/news/report_view.asp?news_no=6082" target="_blank" rel="noopener">Korea Baduk Association</a>, <a href="https://www.cyberoro.com/news/N_news_view.oro?num=533042&amp;div_no=12" target="_blank" rel="noopener">Cyberoro</a>, <a href="https://m.163.com/dy/article/LEEIF2L005259A6L.html" target="_blank" rel="noopener">NetEase Sports</a></p>
+
+      <h3>Follow the Game (Record &amp; SGF)</h3>
+      <div class="callout">The full 333-move game record, board PNG, and SGF download for Li Qincheng vs. Park Junghwan will be attached once released publicly.</div>
+    </section>
+
+    <section id="briefing">
+      <h2>2. Four-Region Briefing</h2>
+      <div class="region">
+        <span class="region-label">Korea</span>
+        <p>Korea opened the Round of 32 at 3–4 across seven boards. Shin Minjun edged China's Shi Yue by half a point in 261 moves—leveling their lifetime series at 3–3 and avenging a Round of 32 loss to Shi at last month's Samsung Cup. Kang Dongyun stayed unbeaten against Japan's Ichiriki Ryo (3–0) by capturing Ichiriki's central dragon in a late reversal, and Kim Myeonghoon took his first win in three tries against Taiwan's Xu Haohong. Park Junghwan, Samsung Cup champion Byun Sangil, Won Seongjin, and Song Jihoon were eliminated.</p>
+      </div>
+      <div class="region">
+        <span class="region-label">Japan</span>
+        <p>Shibano Toramaru was the lone Japanese player to survive Friday's slate, seizing control in the upper-side fight to stop Song Jihoon in 282 moves. Ichiriki Ryo fell to Kang Dongyun after misjudging the safety of his center group, while Iyama Yuta bowed out to Yang Dingxin in 208 moves. Sada Atsushi, Fukuoka Kotaro, and Yu Zhengqi take the board Saturday.</p>
+      </div>
+      <div class="region">
+        <span class="region-label">China</span>
+        <p>China went 3–1 on day one. Along with Li Qincheng's rout of Park Junghwan, Dang Yifei handled Byun Sangil's left-side attack to win in 154 moves and break a 6–6 head-to-head deadlock, while Yang Dingxin handled Iyama Yuta cleanly. Only Shi Yue missed the cut, dropping the half-point thriller to Shin Minjun.</p>
+      </div>
+      <div class="region">
+        <span class="region-label">World</span>
+        <p>Every single game on day one of the 2nd Shinhan Bank World Kiseon went to White—an 8–0 sweep. Taiwan's Xu Jing'en 7p beat Won Seongjin in 224 moves to book a Round of 16 seat alongside three players from Korea, three from China, and one from Japan. The tournament pays 400 million KRW to the winner and 100 million KRW to the runner-up. Rounds through the semifinals wrap up December 23 in Yongin, with the best-of-three final set for January 2027 at Shinhan Bank headquarters in Seoul.</p>
+      </div>
+      <p class="source">Source: <a href="https://www.baduk.or.kr/news/report_view.asp?news_no=6082" target="_blank" rel="noopener">Korea Baduk Association</a>, <a href="https://www.yna.co.kr/view/AKR20261218156200007" target="_blank" rel="noopener">Yonhap News</a>, <a href="https://www.nihonkiin.or.jp/match_news/match_result/22_30.html" target="_blank" rel="noopener">Nihon Ki-in</a>, <a href="https://k.sina.cn/article_1443981667_56116963001019uus.html?vt=4&amp;cid=69557&amp;node_id=69557&amp;from=sports&amp;subch=chess" target="_blank" rel="noopener">Sina Sports</a></p>
+    </section>
+
+    <section id="results">
+      <h2>3. Yesterday's Results — Friday, December 18, 2026</h2>
+      <p class="table-note">2nd Shinhan Bank World Kiseon, Round of 32 Day 1 (White swept 8–0)</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Winner (White)</th>
+              <th>Opponent (Black)</th>
+              <th>Moves</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Li Qincheng 9p (CN)</td><td>Park Junghwan 9p (KR)</td><td>333</td><td>W+18.5</td></tr>
+            <tr><td>Dang Yifei 9p (CN)</td><td>Byun Sangil 9p (KR)</td><td>154</td><td>W+R</td></tr>
+            <tr><td>Yang Dingxin 9p (CN)</td><td>Iyama Yuta 9p (JP)</td><td>208</td><td>W+R</td></tr>
+            <tr><td>Shin Minjun 9p (KR)</td><td>Shi Yue 9p (CN)</td><td>261</td><td>W+0.5</td></tr>
+            <tr><td>Kang Dongyun 9p (KR)</td><td>Ichiriki Ryo 9p (JP)</td><td>188</td><td>W+R</td></tr>
+            <tr><td>Kim Myeonghoon 9p (KR)</td><td>Xu Haohong 9p (TW)</td><td>188</td><td>W+R</td></tr>
+            <tr><td>Shibano Toramaru 9p (JP)</td><td>Song Jihoon 9p (KR)</td><td>282</td><td>W+R</td></tr>
+            <tr><td>Xu Jing'en 7p (TW)</td><td>Won Seongjin 9p (KR)</td><td>224</td><td>W+R</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">Source: <a href="https://www.baduk.or.kr/news/report_view.asp?news_no=6082" target="_blank" rel="noopener">Korea Baduk Association</a>, <a href="https://www.cyberoro.com/news/N_news_view.oro?num=533042&amp;div_no=12" target="_blank" rel="noopener">Cyberoro</a></p>
+    </section>
+
+    <section id="schedule">
+      <h2>4. Today's Schedule — Saturday, December 19, 2026</h2>
+      <p class="table-note">2nd Shinhan Bank World Kiseon, Round of 32 Day 2 (KST / US ET)</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Start Time</th>
+              <th>Matchup</th>
+              <th>Head-to-Head / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>10:00 KST (Fri 8:00 PM ET)</td><td>Shin Jinseo 9p (KR) vs. Kang Yootaek 9p (KR)</td><td>Shin 4–2, 1 jigo (2026: 1–1)</td></tr>
+            <tr><td>10:00 KST (Fri 8:00 PM ET)</td><td>Hong Seongji 9p (KR) vs. Lee Wonyoung 9p (KR)</td><td>Hong 6–4</td></tr>
+            <tr><td>10:00 KST (Fri 8:00 PM ET)</td><td>Park Minkyu 9p (KR) vs. Sada Atsushi 8p (JP)</td><td>First meeting</td></tr>
+            <tr><td>10:00 KST (Fri 8:00 PM ET)</td><td>Xu Jiayang 9p (CN) vs. Li Weiqing 9p (CN)</td><td>All-China clash</td></tr>
+            <tr><td>14:00 KST (Sat 12:00 AM ET)</td><td>Choi Jeong 9p (KR) vs. Ding Hao 9p (CN)</td><td>Ding 1–0 (2024 Samsung Cup)</td></tr>
+            <tr><td>14:00 KST (Sat 12:00 AM ET)</td><td>An Sungjoon 9p (KR) vs. Fukuoka Kotaro 9p (JP)</td><td>An 1–0</td></tr>
+            <tr><td>14:00 KST (Sat 12:00 AM ET)</td><td>Lee Wondo 9p (KR) vs. Yu Zhengqi 9p (JP)</td><td>First meeting</td></tr>
+            <tr><td>14:00 KST (Sat 12:00 AM ET)</td><td>Wang Xinghao 9p (CN) vs. Ha Quynh Anh 5d am. (VN)</td><td>1st Kiseon runner-up vs. Vietnam rep</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">Source: <a href="https://www.baduk.or.kr/news/report_view.asp?news_no=6082" target="_blank" rel="noopener">Korea Baduk Association</a>, <a href="https://mimura15.jp/blog/2026-12-18-kisen-2" target="_blank" rel="noopener">Tomoyasu Mimura 9p Blog</a>, <a href="https://igo-kifu.com/news/12227" target="_blank" rel="noopener">Igo-Kifu</a></p>
+    </section>
+
+    <section id="tsumego">
+      <h2>5. Today's Life &amp; Death</h2>
+      <div class="tsumego-box">
+        <p class="tsumego-title">Xuanxuan Qijing (Gateway to All Marvels), Problem #131 — Intermediate to Advanced</p>
+        <p style="margin-bottom:0;">Drawn from the 14th-century Chinese tsumego classic compiled by Yan Defu and Yan Tianzhang. The board diagram PNG will be embedded once uploaded; the public-domain text is available via <a href="https://tsumego.tasuki.org/books/xxqj-mobile.pdf" target="_blank" rel="noopener">tasuki.org (Xuanxuan Qijing PDF)</a>.</p>
+      </div>
+      <p class="source">Source: Xuanxuan Qijing (public domain), <a href="https://tsumego.tasuki.org/books/xxqj-mobile.pdf" target="_blank" rel="noopener">Tsumego Collections (tasuki.org)</a></p>
+    </section>
+
+    <footer>Go Fellow Daily · Issue 02 · December 19, 2026</footer>
+  </main>
+</body>
+</html>
