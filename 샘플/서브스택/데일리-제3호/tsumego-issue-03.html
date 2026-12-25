@@ -147,37 +147,143 @@
 
 <script>
 const SOUND_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/assets/sounds/";
-const STONE_FILES = ["0.mp3", "2.mp3", "3.mp3", "4.mp3"];
-const CAPTURE_FILES = ["capture0.mp3", "capture3.mp3", "capture4.mp3"];
+// KaTrain (MIT) Studio WAV Audio Engine — Web Audio API primary + preloaded HTMLAudioElement fallback
+const STONE_SOUND_FILES = ["stone1.wav", "stone2.wav", "stone3.wav", "stone4.wav", "stone5.wav"];
+const CAPTURE_SOUND_FILES = ["capturing.wav"];
+const STONE_GAIN = 0.72;
+const CAPTURE_GAIN = 0.85;
 
 let soundOn = true;
-let activeAudio = null;
+let audioCtx = null;
+let audioBuffersLoading = false;
+const stoneBuffers = [];
+const captureBuffers = [];
+let activeVoice = null;
+let lastStoneIdx = -1;
 
-const stonePool = STONE_FILES.map(f => {
-  const a = new Audio(SOUND_BASE + f);
-  a.preload = "auto";
-  a.volume = 0.72;
-  return a;
-});
-const capturePool = CAPTURE_FILES.map(f => {
-  const a = new Audio(SOUND_BASE + f);
-  a.preload = "auto";
-  a.volume = 0.42;
-  return a;
-});
+const stoneAudioPool = [];
+const captureAudioPool = [];
+let activeHtmlAudio = null;
+
+function initHtmlAudioPools() {
+  STONE_SOUND_FILES.forEach(file => {
+    const a = new Audio(SOUND_BASE + file);
+    a.volume = STONE_GAIN;
+    a.preload = "auto";
+    try { a.load(); } catch (e) {}
+    stoneAudioPool.push(a);
+  });
+  CAPTURE_SOUND_FILES.forEach(file => {
+    const a = new Audio(SOUND_BASE + file);
+    a.volume = CAPTURE_GAIN;
+    a.preload = "auto";
+    try { a.load(); } catch (e) {}
+    captureAudioPool.push(a);
+  });
+}
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  return audioCtx;
+}
+
+async function preloadWebAudioBuffers() {
+  if (audioBuffersLoading) return;
+  const ctx = getAudioContext();
+  if (!ctx || typeof fetch !== "function") return;
+  audioBuffersLoading = true;
+  try {
+    const decodeFile = async (file) => {
+      const res = await fetch(SOUND_BASE + file, { mode: "cors" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const buf = await res.arrayBuffer();
+      return await ctx.decodeAudioData(buf);
+    };
+    const [stones, captures] = await Promise.all([
+      Promise.all(STONE_SOUND_FILES.map(decodeFile)),
+      Promise.all(CAPTURE_SOUND_FILES.map(decodeFile))
+    ]);
+    stoneBuffers.length = 0;
+    captureBuffers.length = 0;
+    stoneBuffers.push(...stones);
+    captureBuffers.push(...captures);
+  } catch (e) {
+    // Fallback to preloaded HTMLAudioElement pool (e.g. file:// CORS)
+  } finally {
+    audioBuffersLoading = false;
+  }
+}
+
+function pickSoundIndex(len, isCapture) {
+  if (len <= 1) return 0;
+  if (isCapture) return Math.floor(Math.random() * len);
+  let idx = Math.floor(Math.random() * len);
+  if (idx === lastStoneIdx) idx = (idx + 1 + Math.floor(Math.random() * (len - 1))) % len;
+  lastStoneIdx = idx;
+  return idx;
+}
+
+initHtmlAudioPools();
+preloadWebAudioBuffers();
 
 function playStoneAudio(capturedCount) {
   if (!soundOn) return;
+  const isCapture = capturedCount > 0;
+  const targetGain = isCapture ? CAPTURE_GAIN : STONE_GAIN;
+
+  // Primary: Web Audio API
+  const ctx = getAudioContext();
+  const buffers = isCapture ? captureBuffers : stoneBuffers;
+  if (ctx && buffers.length > 0) {
+    try {
+      if (ctx.state === "suspended") {
+        const r = ctx.resume();
+        if (r && typeof r.catch === "function") r.catch(() => {});
+      }
+      const now = ctx.currentTime;
+      if (activeVoice) {
+        try {
+          activeVoice.gain.gain.cancelScheduledValues(now);
+          const cur = Math.max(0.0001, activeVoice.gain.gain.value);
+          activeVoice.gain.gain.setValueAtTime(cur, now);
+          activeVoice.gain.gain.linearRampToValueAtTime(0.0001, now + 0.012);
+          activeVoice.src.stop(now + 0.015);
+        } catch (e) {}
+        activeVoice = null;
+      }
+      const idx = pickSoundIndex(buffers.length, isCapture);
+      const src = ctx.createBufferSource();
+      src.buffer = buffers[idx];
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(targetGain, now);
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      const voice = { src, gain };
+      activeVoice = voice;
+      src.onended = () => {
+        if (activeVoice === voice) activeVoice = null;
+      };
+      src.start(now);
+      return;
+    } catch (e) {}
+  }
+
+  // Fallback: preloaded HTMLAudioElement pool
   try {
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio.currentTime = 0;
+    const pool = isCapture ? captureAudioPool : stoneAudioPool;
+    if (!pool.length) return;
+    if (activeHtmlAudio) {
+      activeHtmlAudio.pause();
+      activeHtmlAudio.currentTime = 0;
     }
-    const pool = capturedCount > 0 ? capturePool : stonePool;
-    const audio = pool[Math.floor(Math.random() * pool.length)];
+    const idx = pickSoundIndex(pool.length, isCapture);
+    const audio = pool[idx];
+    audio.volume = targetGain;
     audio.currentTime = 0;
-    audio.volume = capturedCount > 0 ? 0.42 : 0.72;
-    activeAudio = audio;
+    activeHtmlAudio = audio;
     const p = audio.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   } catch (e) {}
