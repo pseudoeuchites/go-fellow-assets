@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<!--
+  Go Fellow Daily Issue 03 (2026-12-26) · English Edition
+  Assets: https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/
+  Interactive Review: https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html
+  Interactive Tsumego: https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Go Fellow · Issue 03 · Saturday, December 26, 2026</title>
+  <style>
+    :root {
+      --paper: #F9FAF6;
+      --bg: #F2F0EA;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAF6;
+      --surface-tint: #EEF5F4;
+      --border: #E5E1D8;
+      --border-strong: #171614;
+      --ink: #171614;
+      --ink-body: #292723;
+      --ink-muted: #5C574E;
+      --ink-subtle: #78716C;
+      --accent: #1B5E5A;
+      --accent-dark: #134441;
+      --bronze: #8C6239;
+      --radius: 10px;
+      --font-serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.75;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { display: block; max-width: 100%; height: auto; border: 0; }
+
+    .page-shell { max-width: 720px; margin: 24px auto 48px; padding: 0 12px; }
+    .issue-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(23, 22, 20, 0.05);
+    }
+
+    /* Full-bleed seamless 4:1 Sumi-e Masthead (#F9FAF6 matched) */
+    .masthead {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 0 0 22px;
+    }
+    .masthead-banner {
+      width: 100%;
+      display: block;
+      background: var(--paper);
+    }
+    .masthead-meta { padding: 6px 28px 0; }
+    .issue-pill {
+      display: inline-block; padding: 4px 13px; border-radius: 999px;
+      background: var(--surface-tint); border: 1px solid #CFE0DD;
+      color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .masthead-intro {
+      margin: 12px auto 0; max-width: 600px;
+      font-size: 14px; line-height: 1.8; color: var(--ink-muted); word-break: keep-all;
+    }
+
+    .jump-nav {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
+      padding: 11px 18px; background: var(--surface); border-bottom: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .jump-nav a { color: var(--ink-muted); padding: 3px 7px; border-radius: 6px; }
+    .jump-nav a:hover { color: var(--accent); background: var(--surface-tint); text-decoration: none; }
+
+    .section { padding: 32px 32px 0; }
+    .section-head { border-top: 2px solid var(--border-strong); padding-top: 14px; margin-bottom: 16px; }
+    .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bronze); }
+    .section-title {
+      margin: 6px 0 0; font-family: var(--font-serif); font-size: 24px;
+      line-height: 1.35; font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .feature-headline {
+      margin: 0 0 16px; font-family: var(--font-serif); font-size: 21px;
+      line-height: 1.45; font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .prose {
+      margin: 0 0 14px; font-size: 15.25px; line-height: 1.85;
+      color: var(--ink-body); word-break: keep-all; overflow-wrap: break-word;
+    }
+
+    .figure { margin: 18px 0 18px; }
+    .figure img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); }
+    .figure.center img { max-width: 600px; margin: 0 auto; }
+    .figcaption { margin-top: 8px; font-size: 12.25px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
+    .figcaption.center { text-align: center; }
+
+    /* Interactive Board Banner placed DIRECTLY BELOW static board */
+    .board-banner {
+      margin: 14px 0 16px; padding: 18px 20px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #171614 0%, #1B5E5A 100%);
+      color: #FFFFFF; display: flex; align-items: center;
+      justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .board-banner-copy strong { display: block; font-size: 15.5px; font-weight: 700; margin-bottom: 3px; }
+    .board-banner-copy span { display: block; font-size: 12.75px; color: rgba(255,255,255,0.88); word-break: keep-all; }
+    .board-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; padding: 10px 18px; border-radius: 7px;
+      background: #FFFFFF; color: #171614; font-size: 13.5px; font-weight: 700; white-space: nowrap;
+    }
+    .btn-primary:hover { background: #EEF5F4; text-decoration: none; }
+    .btn-ghost {
+      display: inline-block; padding: 10px 14px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.45); color: #FFFFFF; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+
+    .sponsor-slot {
+      margin: 26px 32px 0; padding: 13px 18px; border-radius: var(--radius);
+      border: 1px dashed #C8C1B4; background: var(--surface-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sponsor-label {
+      display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      color: var(--ink-subtle); text-transform: uppercase; margin-right: 8px;
+    }
+    .sponsor-text { font-size: 13px; color: var(--ink-muted); word-break: keep-all; }
+    .sponsor-cta { font-size: 12.5px; font-weight: 700; color: var(--bronze); white-space: nowrap; }
+
+    .region-header { margin: 24px 0 12px; display: flex; align-items: center; gap: 10px; }
+    .region-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+      border-radius: 6px; background: var(--surface-tint); color: var(--accent);
+      font-size: 13px; font-weight: 700;
+    }
+    .region-line { flex: 1; height: 1px; background: var(--border); }
+
+    .news-card {
+      padding: 16px 18px; margin-bottom: 12px; border-radius: var(--radius);
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .news-card h3 {
+      margin: 0 0 8px; font-family: var(--font-serif); font-size: 16.5px;
+      line-height: 1.48; font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .news-card p {
+      margin: 0; font-size: 14.5px; line-height: 1.82;
+      color: var(--ink-body); word-break: keep-all; overflow-wrap: break-word;
+    }
+    .source-line { margin-top: 9px; font-size: 11.75px; color: var(--ink-subtle); }
+    .source-line a { color: var(--bronze); font-weight: 600; }
+
+    .table-sub { margin: -8px 0 12px; font-size: 13px; color: var(--ink-muted); word-break: keep-all; }
+    .table-wrap {
+      width: 100%; max-width: 100%; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: var(--radius); -webkit-overflow-scrolling: touch;
+    }
+    table.data-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 12.75px; }
+    table.data-table th {
+      padding: 10px 9px; text-align: left; background: #171614; color: #F9FAF6;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 9px 9px; border-bottom: 1px solid #EFECE5; color: var(--ink-body);
+      vertical-align: middle; word-break: keep-all;
+    }
+    table.data-table tr:nth-child(even) td { background: #FAF9F6; }
+    table.data-table tr:last-child td { border-bottom: 0; }
+    table.data-table td.winner { font-weight: 700; color: var(--ink); }
+    .tbl-btn {
+      display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 11.5px;
+      font-weight: 700; white-space: nowrap; border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--ink);
+    }
+    .tbl-btn.featured { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .tbl-btn.featured:hover { background: var(--accent-dark); text-decoration: none; }
+
+    .tsumego-box { padding: 18px; border-radius: var(--radius); background: var(--surface-soft); border: 1px solid var(--border); }
+    .tsumego-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .meta-chip {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: #FFFFFF; border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    }
+    .meta-chip.accent { background: var(--surface-tint); border-color: #CFE0DD; color: var(--accent); }
+    .tsumego-title { margin: 0 0 12px; font-family: var(--font-serif); font-size: 18.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+    .tsm-cta {
+      display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 7px;
+      background: var(--accent); color: #FFFFFF; font-size: 13.5px; font-weight: 700;
+    }
+    .tsm-cta:hover { background: var(--accent-dark); text-decoration: none; }
+    .hint-box {
+      margin-top: 12px; padding: 11px 14px; border-radius: 8px; background: #FFFFFF;
+      border-left: 3px solid var(--bronze); font-size: 13.75px; line-height: 1.75; color: var(--ink-body); word-break: keep-all;
+    }
+    .answer-list { margin: 14px 0 0; padding: 0; list-style: none; }
+    .answer-list li {
+      margin-bottom: 10px; padding: 11px 14px; border-radius: 8px; background: #FFFFFF;
+      border: 1px solid var(--border); font-size: 14px; line-height: 1.78; color: var(--ink-body); word-break: keep-all;
+    }
+    .answer-list li:last-child { margin-bottom: 0; }
+
+    .footer {
+      margin-top: 36px; padding: 22px 32px 28px; border-top: 1px solid var(--border);
+      background: var(--paper); text-align: center; font-size: 12px; line-height: 1.8; color: var(--ink-subtle);
+    }
+    .footer strong { color: var(--ink); }
+
+    @media (max-width: 620px) {
+      .page-shell { margin: 0 auto 24px; padding: 0; }
+      .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
+      .masthead-meta { padding: 6px 18px 0; }
+      .section { padding: 26px 18px 0; }
+      .sponsor-slot { margin: 22px 18px 0; }
+      .section-title { font-size: 21px; }
+      .feature-headline { font-size: 18.5px; }
+      .prose { font-size: 14.75px; }
+      .board-banner { padding: 16px; }
+      .tsumego-box { padding: 14px; }
+      .footer { padding: 20px 18px 28px; }
+    }
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <article class="issue-card">
+
+      <!-- Seamless 4:1 Sumi-e Masthead -->
+      <header class="masthead">
+        <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg" alt="Go Fellow" class="masthead-banner">
+        <div class="masthead-meta">
+          <div class="issue-pill">Issue 03 · Saturday, December 26, 2026</div>
+          <p class="masthead-intro">
+            Five minutes of global Go news, Monday through Friday—completely free.<br>
+            This Saturday sample includes numbered game diagrams, an interactive review board, and a playable tsumego board on the web.
+          </p>
+        </div>
+      </header>
+
+      <nav class="jump-nav" aria-label="Issue Navigation">
+        <a href="#feature">Game of the Day</a>
+        <a href="#briefing">World Go Briefing</a>
+        <a href="#results">Results</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#tsumego">Tsumego</a>
+        <a href="#comic">Go Kaleidoscope</a>
+        <a href="#answer">Solution</a>
+      </nav>
+
+      <!-- FEATURE · 01 -->
+      <section class="section" id="feature">
+        <div class="section-head">
+          <div class="kicker">FEATURE · 01</div>
+          <h2 class="section-title">Game of the Day</h2>
+        </div>
+
+        <h3 class="feature-headline">Shin Jinseo 9p Defeats Lee Wondo 9p in 223 Moves to Reach World Kiseon Final</h3>
+
+        <p class="prose">Korea's top-ranked player Shin Jinseo 9p defeated Lee Wondo 9p by resignation as Black in 223 moves on December 23 in the semifinals of the 2nd Shinhan Bank World Kiseon at Shinhan Bank Blue Campus in Yongin. In the other semifinal that same day, Shin Minjun 9p beat Lee Wonyoung 9p as White in 250 moves, locking in an all-Korean championship match after Korean players swept all four semifinal spots.</p>
+        <p class="prose">The final marks the first major world championship clash between Shin Jinseo and Shin Minjun—classmates who turned pro together through Korea's inaugural 2012 gifted-youth entrance tournament. Their lone previous international title final came in the single-game 2023 Kuksu Mountains Cup, which Shin Minjun won. The best-of-three final, carrying a 400 million won top prize, runs January 27–29, 2027, at Shinhan Bank headquarters in Seoul.</p>
+
+        <figure class="figure center">
+          <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_en.png" alt="Shin Jinseo vs Lee Wondo 223-move numbered full board">
+          <figcaption class="figcaption center">Shin Jinseo 9p (Black) vs. Lee Wondo 9p (White) · Black wins by resignation in 223 moves (Move 223 at L8 in red)</figcaption>
+        </figure>
+
+        <!-- Interactive Board Banner DIRECTLY BELOW static board -->
+        <div class="board-banner">
+          <div class="board-banner-copy">
+            <strong>Open Interactive Board</strong>
+            <span>Step through all 223 moves with stone sound effects and our BesoGo + LizziePlayer webzine viewer.</span>
+          </div>
+          <div class="board-banner-actions">
+            <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html" target="_blank" rel="noopener" class="btn-primary">Open Interactive Board</a>
+            <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf" target="_blank" rel="noopener" class="btn-ghost">Download SGF</a>
+          </div>
+        </div>
+
+        <div class="source-line">Sources: <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">Korea Baduk Association</a> · <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">Cyberoro</a> · SGF <a href="https://igo-kifu.com/en/kifu/110142" target="_blank" rel="noopener">Igo-Kifu (110142)</a></div>
+      </section>
+
+      <!-- Sponsor Banner Slot -->
+      <aside class="sponsor-slot" aria-label="Sponsor Banner">
+        <div class="sponsor-text">
+          <span class="sponsor-label">SPONSOR</span>
+          Direct sponsor slot for Go publishers, equipment makers, and clubs (banner + tracked link)
+        </div>
+        <a href="mailto:pseudo.euchites@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow" class="sponsor-cta">Advertise with Go Fellow →</a>
+      </aside>
+
+      <!-- WORLD GO BRIEFING · 02 -->
+      <section class="section" id="briefing">
+        <div class="section-head">
+          <div class="kicker">WORLD GO BRIEFING · 02</div>
+          <h2 class="section-title">World Go Briefing</h2>
+        </div>
+
+        <!-- 🇰🇷 Korea (4 items) -->
+        <div class="region-header">
+          <span class="region-badge">🇰🇷 Korea</span>
+          <span class="region-line"></span>
+        </div>
+
+        <article class="news-card">
+          <h3>2026 Korea Baduk Awards — Shin Jinseo Takes Seventh Straight MVP, Kim Eunji Wins Five</h3>
+          <p>Shin Jinseo 9p and Kim Eunji 9p claimed the men's and women's MVP honors at the 2026 Korea Baduk Awards on December 24 at the Korea Baduk Association headquarters in Seoul. Shin secured his seventh consecutive and eighth career MVP alongside Best Win Rate, Longest Winning Streak, and Fan Favorite awards for four trophies overall. Kim Eunji repeated as women's MVP while sweeping Most Wins, Best Win Rate, Longest Streak, and Fan Favorite for five honors. Byun Sangil 9p and Choi Jeong 9p received Excellence Awards, while Mok Jinseok 9p doubled up with Senior Player of the Year and Men's Most Wins (50–21). Lee Changho 9p received a Special Record Award for becoming the first professional to reach 2,000 career wins; Kim Seunggu 5p and Lee Nahyun 3p won Rookie Awards, and broadcasters Ryu Seunghee and Park Jungsang earned the newly established Broadcasting Awards.</p>
+          <div class="source-line">Sources: <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">Korea Baduk Association</a> · <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">Cyberoro</a></div>
+        </article>
+
+        <article class="news-card">
+          <h3>2nd Shinhan Bank World Kiseon Semifinals — Shin Minjun Reaches First Major Final Since 2021</h3>
+          <p>Shin Minjun 9p booked the first berth in the 2nd Shinhan Bank World Kiseon final on December 23, defeating Lee Wonyoung 9p by resignation as White in 250 moves at Shinhan Bank Blue Campus. With all Chinese and Japanese entrants eliminated in the quarterfinals, the all-Korean semifinal turned decisively in Shin Minjun's favor during the middlegame. The victory sends the 2021 LG Cup champion back to a major world title final after a six-year wait. He faces classmate Shin Jinseo 9p in the January 27–29 best-of-three showdown.</p>
+          <div class="source-line">Sources: <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">Korea Baduk Association</a> · SGF <a href="https://igo-kifu.com/en/kifu/110141" target="_blank" rel="noopener">Igo-Kifu (110141)</a></div>
+        </article>
+
+        <article class="news-card">
+          <h3>2026–2027 Hana Bank Korean Baduk League R3G2 — Hwaseong Rallies Past Ulsan</h3>
+          <p>Expansion side Hwaseong Special City pulled off a dramatic comeback victory over Ulsan Korea Zinc on December 25 in Round 3, Match 2 of the 2026–2027 Hana Bank Korean Baduk League. Ulsan jumped ahead 2–0 with quick wins from Choi Jaeyoung 9p over Na Hyun 9p and Futures call-up Kim Seunggu 5p over Lee Wonyoung 9p. Hwaseong struck back through Ryu Minhyung 9p's win over Park Hamin 9p before captain Kim Myounghoon 9p defeated World Kiseon finalist Shin Minjun 9p on the decisive captain's board. The holiday match drew fans in person to the Baduk TV studio for Christmas Day events.</p>
+          <div class="source-line">Sources: <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">Cyberoro</a> · <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">Korea Baduk Association</a></div>
+        </article>
+
+        <article class="news-card">
+          <h3>2026–2027 Hana Bank Korean Baduk League R3G1 — Hapcheon Breaks Through on Captain's Board</h3>
+          <p>Hapcheon earned its first victory of the 2026–2027 Korean Baduk League season on December 24, edging Jeonju via the captain's tiebreaker after the four boards split 2–2. Song Jihoon 9p beat Hong Mujin 7p on Board 1 for Hapcheon, while Jeonju answered through Kang Yootaek 9p over Han Seungjoo 9p and An Jungki 8p over Heo Youngrak 4p. On the decisive Board 3 captain's match, Kang Dongyun 9p turned the tables against An Sungjoon 9p to deliver the win. Having dropped its first two matches on 2–2 captain tiebreakers, Hapcheon finally landed on the right side of the new points format.</p>
+          <div class="source-line">Sources: <a href="https://www.baduk.or.kr/news/report_view.asp?news_no=6090" target="_blank" rel="noopener">Korea Baduk Association</a> · <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">Cyberoro</a></div>
+        </article>
+
+        <!-- 🇯🇵 Japan (3 items) -->
+        <div class="region-header">
+          <span class="region-badge">🇯🇵 Japan</span>
+          <span class="region-line"></span>
+        </div>
+
+        <article class="news-card">
+          <h3>65th Daiwa House Judan Quarterfinals — Murakawa Daisuke Edges Xu Jiayuan by Half a Point</h3>
+          <p>Kansai Ki-in representative Murakawa Daisuke 9p defeated Xu Jiayuan 9p by half a point as Black in 273 moves on December 24 in the quarterfinals of the 65th Daiwa House Judan tournament. The meeting of former Judan titleholders remained razor-close deep into the endgame before Murakawa preserved the slimmest possible margin at counting. The result sends Murakawa into the semifinals while ending Xu's run in this year's Judan main bracket. Murakawa now sits two wins away from returning to the five-game title challenge.</p>
+          <div class="source-line">Sources: <a href="https://www.nihonkiin.or.jp/" target="_blank" rel="noopener">Nihon Ki-in</a> · <a href="https://www.kansaikiin.jp/" target="_blank" rel="noopener">Kansai Ki-in</a> · <a href="https://igo-kifu.com/" target="_blank" rel="noopener">Igo-Kifu</a></div>
+        </article>
+
+        <article class="news-card">
+          <h3>52nd Meijin League &amp; 52nd Gosei Main Tournament — Seki Kotaro and Yamashita Keigo Score Wins</h3>
+          <p>Thursday's December 24 Nihon Ki-in schedule featured two major domestic title clashes ahead of the year-end break. In the 52nd Meijin League, Seki Kotaro 9p defeated Ida Atsushi 9p by resignation as White in 256 moves to notch an important early league victory. Over in Round 1 of the 52nd Gosei main tournament, veteran Yamashita Keigo 9p beat Yuki Satoshi 9p as Black to advance. Official Japanese title play now pauses briefly for the New Year holidays before resuming in January.</p>
+          <div class="source-line">Sources: <a href="https://www.nihonkiin.or.jp/" target="_blank" rel="noopener">Nihon Ki-in</a> · <a href="https://igo-kifu.com/" target="_blank" rel="noopener">Igo-Kifu</a></div>
+        </article>
+
+        <article class="news-card">
+          <h3>6th Teikei Group Shunei Cup — Ueno Asami 6p and Ikemoto Ryota 4p Reach Best-of-Three Final</h3>
+          <p>Ueno Asami 6p and Ikemoto Ryota 4p clinched first place in their respective league groups on December 23 to advance to the best-of-three final of the 6th Teikei Group Shunei Cup. Restricted to players aged 25 and under, the tournament gives reigning women's star Ueno another shot at an open youth title. On December 25, Ueno also joined Honinbo-Oza dual titleholder Fukuoka Kotaro 9p at the Nihon Ki-in Tokyo headquarters for a Kumamoto earthquake recovery charity event featuring public games and teaching sessions.</p>
+          <div class="source-line">Source: <a href="http://www.nihonkiin.or.jp/match/teikei_s/006.html" target="_blank" rel="noopener">Nihon Ki-in</a></div>
+        </article>
+
+        <!-- 🇨🇳 China (3 items) -->
+        <div class="region-header">
+          <span class="region-badge">🇨🇳 China</span>
+          <span class="region-line"></span>
+        </div>
+
+        <article class="news-card">
+          <h3>Ke Jie 9p's Essay on the AI Era Sparks Wide Debate Beyond the Go World</h3>
+          <p>Eight-time world champion Ke Jie 9p published a long-form Weibo essay titled "Some Thoughts on the AI Era" on the evening of December 24, drawing widespread discussion across both Go circles and China's tech community. Reflecting on his 2017 match against AlphaGo, Ke wrote candidly about how decades of accumulated joseki theory and professional intuition rapidly lost standalone value once superhuman engines arrived. He noted that AI has not automatically made professional matches more entertaining, citing the classic "Rotten Axe Handle" Go legend to observe that while technology leaps ahead by a thousand miles a day, human life is still lived one day at a time. Readers across software and academic fields shared the essay widely as a grounded perspective on AI-era career anxiety.</p>
+          <div class="source-line">Sources: <a href="https://www.thepaper.cn/newsDetail_forward_34783972" target="_blank" rel="noopener">The Paper</a> · Sina Go</div>
+        </article>
+
+        <article class="news-card">
+          <h3>Chinese Go Weighs Fast-Time Adjustments After World Kiseon Quarterfinal Exit</h3>
+          <p>Chinese Go commentators continued dissecting the country's quarterfinal exit from the 2nd Shinhan Bank World Kiseon after Ding Hao 9p and his teammates bowed out on December 22, leaving Korea to sweep the final four. After opening the Round of 32 at 3–1 on Day 1, Chinese contenders struggled through late-game pressure under the tournament's 30-minute plus 20-second Fischer clock. Analysts pointed to endgame accuracy and time management under Fischer increments as key training priorities heading into 2027's international fast-time events.</p>
+          <div class="source-line">Sources: <a href="https://www.foxwq.com/news/mlist/id/17012.html" target="_blank" rel="noopener">FoxWQ</a> · Sina Go</div>
+        </article>
+
+        <article class="news-card">
+          <h3>6th Chinese Women's Mingren &amp; FoxWQ Popularity Final — Yu Zhiying and Wang Yuanjun Take Titles</h3>
+          <p>The 6th Chinese Women's Mingren concluded with its December 23 closing ceremony in Suqian, Jiangsu, after challenger Yu Zhiying 8p swept defending champion Zhou Hongyu 7p 2–0 on December 21–22 to claim her third Mingren crown. Yu won Game 1 with White and closed out the match as Black in Game 2. Online, Taiwan's Wang Yuanjun 9p defeated Chinese rising star Tu Xiaoyu 9p in the single-game final of the 2026 FoxWQ Popularity Championship. Meanwhile, China's Weiqi League playoffs resume on December 29 with Round 4 home-and-away fixtures.</p>
+          <div class="source-line">Sources: <a href="https://www.foxwq.com/news/mlist/id/17012.html" target="_blank" rel="noopener">FoxWQ</a> · Sina Go</div>
+        </article>
+
+        <!-- 🌐 World (2 items) -->
+        <div class="region-header">
+          <span class="region-badge">🌐 World</span>
+          <span class="region-line"></span>
+        </div>
+
+        <article class="news-card">
+          <h3>AGA 2026 Boxing Day Tournament Opens in San Francisco; 2027 U.S. Go Congress Set for Seattle</h3>
+          <p>The San Francisco Go Club hosts the AGA-rated 2026 Boxing Day Go Tournament today, December 26, featuring four rounds under AGA rules across Open and Handicap divisions followed by a club dinner and awards ceremony. Looking ahead to next summer, the American Go Association has highlighted dates for the 43rd U.S. Go Congress, scheduled for July 17–24, 2027, at the SeaTac Hilton near Seattle, Washington. The weeklong gathering remains North America's flagship annual tournament and teaching festival.</p>
+          <div class="source-line">Sources: <a href="https://www.usgo.org/" target="_blank" rel="noopener">AGA E-Journal</a> · <a href="https://www.sfgo.club/tournaments" target="_blank" rel="noopener">SF Go Club</a></div>
+        </article>
+
+        <article class="news-card">
+          <h3>52nd London Open Set for December 28–31 Alongside Holiday Online Circuits</h3>
+          <p>One of Europe's largest year-end over-the-board tournaments, the 52nd London Open Go Congress, opens December 28 and runs through December 31. With the 2026 European Go Federation Grand Prix bonus cycle having wrapped up in Velika Gorica, Croatia, top European players are gearing up for London before January's Grand Prix Finale in Vienna. Online play continues through the holidays with the EGF's 2nd Speed Go Championship on OGS (running through February 21) and Pandanet's year-end World Go Marathon for 5-dan and stronger players (through January 15).</p>
+          <div class="source-line">Sources: <a href="https://www.eurogofed.org/calendar/" target="_blank" rel="noopener">EGF</a> · <a href="https://online-go.com/" target="_blank" rel="noopener">OGS</a></div>
+        </article>
+      </section>
+
+      <!-- RESULTS · 03 -->
+      <section class="section" id="results">
+        <div class="section-head">
+          <div class="kicker">RESULTS · 03</div>
+          <h2 class="section-title">Major Results</h2>
+        </div>
+        <p class="table-sub">Tier 1–2 Korea, Japan &amp; China Official Matches (Dec 22–25, 2026)</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Tournament</th>
+                <th>Winner</th>
+                <th>Opponent</th>
+                <th>Result</th>
+                <th>Record</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12/23</td>
+                <td>2nd World Kiseon SF</td>
+                <td class="winner">Shin Jinseo 9p (KR·B)</td>
+                <td>Lee Wondo 9p (KR·W)</td>
+                <td>B+Resign (223)</td>
+                <td><a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html" target="_blank" rel="noopener" class="tbl-btn featured">Review Board</a></td>
+              </tr>
+              <tr>
+                <td>12/23</td>
+                <td>2nd World Kiseon SF</td>
+                <td class="winner">Shin Minjun 9p (KR·W)</td>
+                <td>Lee Wonyoung 9p (KR·B)</td>
+                <td>W+Resign (250)</td>
+                <td><a href="https://igo-kifu.com/en/kifu/110141" target="_blank" rel="noopener" class="tbl-btn">SGF / Game</a></td>
+              </tr>
+              <tr>
+                <td>12/25</td>
+                <td>Korean Baduk League R3G2 (Captain)</td>
+                <td class="winner">Kim Myounghoon 9p (Hwaseong)</td>
+                <td>Shin Minjun 9p (Ulsan)</td>
+                <td>Hwaseong Rally</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>12/24</td>
+                <td>Korean Baduk League R3G1 (Captain)</td>
+                <td class="winner">Kang Dongyun 9p (Hapcheon)</td>
+                <td>An Sungjoon 9p (Jeonju)</td>
+                <td>Hapcheon 2–2 (Capt.)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>12/24</td>
+                <td>65th Judan Quarterfinal</td>
+                <td class="winner">Murakawa Daisuke 9p (B)</td>
+                <td>Xu Jiayuan 9p (W)</td>
+                <td>B+0.5 (273)</td>
+                <td><a href="https://igo-kifu.com/" target="_blank" rel="noopener" class="tbl-btn">Game</a></td>
+              </tr>
+              <tr>
+                <td>12/24</td>
+                <td>52nd Meijin League</td>
+                <td class="winner">Seki Kotaro 9p (W)</td>
+                <td>Ida Atsushi 9p (B)</td>
+                <td>W+Resign (256)</td>
+                <td><a href="https://igo-kifu.com/" target="_blank" rel="noopener" class="tbl-btn">Game</a></td>
+              </tr>
+              <tr>
+                <td>12/24</td>
+                <td>52nd Gosei Main R1</td>
+                <td class="winner">Yamashita Keigo 9p (B)</td>
+                <td>Yuki Satoshi 9p (W)</td>
+                <td>Black Win</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>12/22</td>
+                <td>6th Chinese Women's Mingren Final G2</td>
+                <td class="winner">Yu Zhiying 8p (B)</td>
+                <td>Zhou Hongyu 7p (W)</td>
+                <td>Black Win (2–0)</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source-line">Note: Six additional Korean Baduk League R3 side boards are summarized under the captain's match entries above.</div>
+      </section>
+
+      <!-- SCHEDULE · 04 -->
+      <section class="section" id="schedule">
+        <div class="section-head">
+          <div class="kicker">SCHEDULE · 04</div>
+          <h2 class="section-title">Upcoming Major Schedule</h2>
+        </div>
+        <p class="table-sub">Key Domestic &amp; International Fixtures (Dec 26 – January)</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Tournament</th>
+                <th>Matchup / Event</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12/26 18:00 KST</td>
+                <td>Korean Baduk League R3G3</td>
+                <td>Jangseong Dragons vs. GS Caltex (B1 Kim Seungjin–Park Minkyu, B2 An Kukhyun–Park Geonho)</td>
+                <td>Live on Baduk TV</td>
+              </tr>
+              <tr>
+                <td>12/26 (Local)</td>
+                <td>AGA 2026 Boxing Day Tournament</td>
+                <td>San Francisco Go Club · 4-Round Rated Event</td>
+                <td>Open &amp; Handicap</td>
+              </tr>
+              <tr>
+                <td>12/28–31</td>
+                <td>52nd London Open Go Congress</td>
+                <td>Flagship Year-End European Over-the-Board Event</td>
+                <td>EGF Calendar</td>
+              </tr>
+              <tr>
+                <td>12/29</td>
+                <td>Chinese Weiqi League Playoffs R4</td>
+                <td>Home-and-Away Playoff Round 4</td>
+                <td>China Top Division</td>
+              </tr>
+              <tr>
+                <td>Jan 27–29</td>
+                <td>2nd World Kiseon Final</td>
+                <td>Shin Jinseo 9p (KR) vs. Shin Minjun 9p (KR) · Best of 3</td>
+                <td>Seoul · ₩400M Prize</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TSUMEGO · 05 -->
+      <section class="section" id="tsumego">
+        <div class="section-head">
+          <div class="kicker">TSUMEGO · 05</div>
+          <h2 class="section-title">Today's Tsumego</h2>
+        </div>
+
+        <div class="tsumego-box">
+          <div class="tsumego-meta">
+            <span class="meta-chip accent">Intermediate (3k)</span>
+            <span class="meta-chip">Black to Play</span>
+            <span class="meta-chip">7 Moves</span>
+          </div>
+          <h3 class="tsumego-title">Upper-Right Capturing Race (TSM-00042) — Find Black's Winning Sequence</h3>
+          <figure class="figure" style="margin:0;">
+            <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener">
+              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png" alt="Today's Tsumego TSM-00042 (Click to solve interactively)">
+            </a>
+          </figure>
+          <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener" class="tsm-cta">Solve on Interactive Tsumego Board →</a>
+          <div class="hint-box">
+            <strong>Hint:</strong> Squeeze the liberties of the inside White group first; rushing to block along the edge invites an immediate counterattack.
+          </div>
+          <div class="source-line">Source: OpenTsumego (<a href="https://github.com/yanshuran/opentsumego" target="_blank" rel="noopener">yanshuran/opentsumego</a> · TSM-00042)</div>
+        </div>
+      </section>
+
+      <!-- KALEIDOSCOPE · 06 -->
+      <section class="section" id="comic">
+        <div class="section-head">
+          <div class="kicker">GO KALEIDOSCOPE · 06</div>
+          <h2 class="section-title">Go Kaleidoscope</h2>
+        </div>
+
+        <figure class="figure">
+          <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-en.jpg" alt="Go Kaleidoscope — 2026 Korea Baduk Awards and World Kiseon Final 4-panel comic">
+          <figcaption class="figcaption center">2026 Korea Baduk Awards highlights &amp; January's "Twin Shins" World Kiseon final (Go Fellow)</figcaption>
+        </figure>
+      </section>
+
+      <!-- ANSWER · 07 -->
+      <section class="section" id="answer">
+        <div class="section-head">
+          <div class="kicker">ANSWER · 07</div>
+          <h2 class="section-title">Tsumego Solution &amp; Variations</h2>
+        </div>
+
+        <div class="tsumego-box">
+          <figure class="figure" style="margin:0;">
+            <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-answer-en.png" alt="TSM-00042 Solution, Variation, and Failure Diagrams">
+          </figure>
+          <ul class="answer-list">
+            <li><strong>Main Solution (7 moves · B1 Q15):</strong> Start inside at Q15 (transposing with 1.Q14 also succeeds). Against White's strongest resistance 2.Q14, Black cuts at 3.Q13 and follows 4.S13 → 5.T14 → 6.S16 → 7.S17 to win the capturing race outright.</li>
+            <li><strong>Variation (5 moves · W4 S16):</strong> If White tries to expand liberties on top with 4.S16 after 3.Q13, Black seals the edge at 5.T15 for a clean 5-move finish.</li>
+            <li><strong>Failure (B1 S14):</strong> Blocking prematurely on the edge at S14 allows White to counter immediately at 2.S15, turning the capturing race against Black.</li>
+          </ul>
+          <div class="source-line">Verified by OpenTsumego NN-df-pn AND-OR proof · <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener">Open Interactive Tsumego Board</a></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <strong>Go Fellow</strong> · Daily Issue 03 (December 26, 2026 · Free Edition)<br>
+        Editorial &amp; Sponsorship Inquiries: <a href="mailto:pseudo.euchites@gmail.com">pseudo.euchites@gmail.com</a><br>
+        Copyright &copy; Go Fellow. All rights reserved.
+      </footer>
+
+    </article>
+  </div>
+</body>
+</html>

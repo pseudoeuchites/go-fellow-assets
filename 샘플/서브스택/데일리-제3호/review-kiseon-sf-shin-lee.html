@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>신진서 vs 이원도 (223수) · Go Fellow 인터랙티브 복기 해설판</title>
+  <style>
+    :root {
+      --paper: #F9FAF6;
+      --card: #FFFFFF;
+      --soft: #F3F1EA;
+      --ink: #171614;
+      --muted: #5C574E;
+      --border: #E5E1D8;
+      --accent: #1B5E5A;
+      --accent-dark: #134441;
+      --bronze: #8C6239;
+      --red: #B91C1C;
+      --serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
+      --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    header.top { background:var(--card); border-bottom:1px solid var(--border); }
+    .wrap { max-width:1180px; margin:0 auto; padding:0 18px; }
+    .top-in { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; color:var(--ink); }
+    .brand-tag { font-size:11.5px; font-weight:600; color:var(--accent); background:#EEF5F4; border:1px solid #CFE0DD; padding:2px 9px; border-radius:999px; }
+    .lang-grp { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; background:var(--soft); }
+    .lang-grp button { border:0; background:transparent; padding:5px 12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
+    .lang-grp button.on { background:var(--ink); color:#FFF; }
+
+    .hero { padding:22px 0 16px; border-bottom:1px solid var(--border); }
+    .kicker { font-size:11px; font-weight:700; letter-spacing:0.18em; color:var(--bronze); text-transform:uppercase; }
+    h1 { margin:6px 0 8px; font-family:var(--serif); font-size:clamp(21px, 3vw, 30px); line-height:1.35; word-break:keep-all; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:12px 20px; font-size:13px; color:var(--muted); }
+    .stone-dot { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid var(--ink); vertical-align:-1px; margin-right:5px; }
+    .stone-dot.b { background:#171614; } .stone-dot.w { background:#FFFFFF; }
+
+    /* Responsive BesoGo + LizziePlayer layout: PC 2-col (left board, right commentary/variations) / Mobile stacked */
+    .grid { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(320px, 0.85fr); gap:24px; padding:22px 0 28px; align-items:start; }
+    @media (max-width:920px) {
+      .grid { grid-template-columns:1fr; gap:18px; }
+    }
+
+    .panel-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; box-shadow:0 4px 18px rgba(23,22,20,0.04); }
+    #boardSvg { display:block; width:100%; height:auto; border-radius:6px; touch-action:manipulation; }
+
+    .ctrl-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:12px; }
+    .btn { border:1px solid var(--border); background:var(--soft); color:var(--ink); border-radius:6px; padding:7px 11px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .btn:hover { border-color:var(--ink); }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#FFF; }
+    .btn.primary:hover { background:var(--accent-dark); }
+    .btn.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
+    .btn:disabled { opacity:0.38; cursor:not-allowed; }
+    .slider-wrap { flex:1 1 150px; display:flex; align-items:center; gap:8px; }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    .counter { font-size:12.5px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+    .mode-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px; }
+    .seg { display:inline-flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+    .seg button { border:0; background:var(--soft); padding:5px 10px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; }
+    .seg button + button { border-left:1px solid var(--border); }
+    .seg button.on { background:var(--ink); color:#FFF; }
+
+    .right-stack { display:flex; flex-direction:column; gap:14px; }
+    .box-title { font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--bronze); margin:0 0 8px; }
+    .wr-svg-box { background:var(--soft); border:1px solid var(--border); border-radius:8px; padding:10px; }
+    .wr-empty { padding:14px 12px; border-radius:8px; background:var(--soft); border:1px dashed #C8C1B4; font-size:12.5px; color:var(--muted); line-height:1.65; word-break:keep-all; }
+    .wr-empty strong { color:var(--ink); display:block; margin-bottom:4px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { border:1px solid var(--border); background:var(--soft); color:var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    .chip.on { background:var(--accent); border-color:var(--accent); color:#FFF; }
+    .comment-title { margin:0 0 6px; font-family:var(--serif); font-size:17px; color:var(--ink); }
+    .comment-body { margin:0; font-size:14px; color:#292723; line-height:1.75; word-break:keep-all; }
+    .pv-banner { margin-top:10px; padding:10px 12px; border-radius:8px; background:#EEF5F4; border:1px solid #CFE0DD; font-size:12.5px; color:var(--accent-dark); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+
+    .sponsor { margin:8px 0 28px; padding:13px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); }
+    footer { border-top:1px solid var(--border); padding:18px 0 28px; text-align:center; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="brand">
+        <span>Go Fellow</span>
+        <span class="brand-tag" id="issueTag">데일리 제3호 · 복기 해설판</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn" id="soundBtn" title="돌 효과음">🔊 효과음 ON</button>
+        <div class="lang-grp">
+          <button data-lang="ko" class="on">KO</button>
+          <button data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker" id="kicker">2nd Shinhan Bank World Kiseon · Semifinal</div>
+      <h1 id="headline"></h1>
+      <div class="meta-row" id="metaRow"></div>
+    </section>
+
+    <div class="grid">
+      <!-- LEFT (PC) / TOP (Mobile): BesoGo-style Board -->
+      <section class="panel-card">
+        <svg id="boardSvg" viewBox="0 0 760 760" role="img" aria-label="Interactive Go Board"></svg>
+
+        <div class="ctrl-bar">
+          <button class="btn" id="bFirst">|◀</button>
+          <button class="btn" id="bPrev10">◀◀</button>
+          <button class="btn" id="bPrev">◀</button>
+          <button class="btn primary" id="bNext">▶</button>
+          <button class="btn" id="bNext10">▶▶</button>
+          <button class="btn" id="bLast">▶|</button>
+          <div class="slider-wrap">
+            <input type="range" id="moveSlider" min="0" max="223" value="0" aria-label="Move number">
+          </div>
+          <span class="counter" id="moveCounter">0 / 223</span>
+        </div>
+
+        <div class="mode-bar">
+          <div class="seg" role="group" aria-label="Move numbers">
+            <button data-num="off" id="numOffBtn">번호 끔</button>
+            <button data-num="recent" id="numRecBtn" class="on">최근 30수</button>
+            <button data-num="all" id="numAllBtn">전체 수순</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="pvToggleBtn" disabled>실전 ↔ AI 참고도</button>
+            <button class="btn" id="playBtn">▶ 자동재생</button>
+            <span id="capText" style="color:var(--muted);font-weight:600;"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT (PC) / BOTTOM (Mobile): LizziePlayer Winrate + AI Commentary + Key Jumps -->
+      <aside class="right-stack">
+        <!-- Winrate Graph (LizziePlayer style) -->
+        <div class="panel-card">
+          <div class="box-title" id="wrTitle">AI 승률 그래프 · 추천수 (LizziePlayer 식)</div>
+          <div id="wrContainer"></div>
+        </div>
+
+        <!-- Per-move Commentary & Variation Toggle -->
+        <div class="panel-card">
+          <div class="box-title" id="cmTitle">수별 해설 · 승부처</div>
+          <h3 class="comment-title" id="commentTitle"></h3>
+          <p class="comment-body" id="commentBody"></p>
+          <div class="pv-banner" id="pvBanner" style="display:none;"></div>
+        </div>
+
+        <!-- Key Moves / Winrate Drop Jumps -->
+        <div class="panel-card">
+          <div class="box-title" id="jumpTitle">주요 승부처 · 급락 지점 점프</div>
+          <div class="chips" id="jumpChips"></div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <a id="sgfLink" href="#" target="_blank" rel="noopener">원본 SGF 다운로드 →</a>
+            <span id="srcLabel" style="color:var(--muted);">출처: Igo-Kifu 110142</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Sponsor Banner Slot -->
+    <aside class="sponsor" aria-label="Sponsor Banner">
+      <div id="revSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)</div>
+      <a id="revSponsorCta" href="mailto:pseudo.euchites@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+    </aside>
+  </main>
+
+  <footer>
+    <strong>Go Fellow</strong> · Interactive Game Review (BesoGo + LizziePlayer + KataGo Pipeline) · <a href="mailto:pseudo.euchites@gmail.com">pseudo.euchites@gmail.com</a>
+  </footer>
+
+<script>
+const REVIEW_DATA = {"meta":{"event":{"ko":"제2회 신한은행 세계 기선전 본선 4강","en":"2nd Shinhan Bank World Kiseon · Semifinal"},"title":{"ko":"신진서 9단(흑) vs 이원도 9단(백) — 223수 끝, 흑 불계승","en":"Shin Jinseo 9p (B) vs. Lee Wondo 9p (W) — B+Resign (223 Moves)"},"date":"2026-12-23","venue":{"ko":"경기도 용인시 신한은행 블루캠퍼스","en":"Shinhan Bank Blue Campus, Yongin"},"rules":{"ko":"덤 6.5집 · 피셔 방식 각자 30분 + 매수 20초","en":"Komi 6.5 · Fischer 30m + 20s/move"},"source":"Igo-Kifu 110142","sgfUrl":"https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf"},"moves":[{"n":1,"c":"B","x":16,"y":16,"cap":0,"cb":0,"cw":0,"gtp":"Q16"},{"n":2,"c":"W","x":4,"y":16,"cap":0,"cb":0,"cw":0,"gtp":"D16"},{"n":3,"c":"B","x":17,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"R4"},{"n":4,"c":"W","x":4,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"D3"},{"n":5,"c":"B","x":3,"y":17,"cap":0,"cb":0,"cw":0,"gtp":"C17"},{"n":6,"c":"W","x":3,"y":16,"cap":0,"cb":0,"cw":0,"gtp":"C16"},{"n":7,"c":"B","x":4,"y":17,"cap":0,"cb":0,"cw":0,"gtp":"D17"},{"n":8,"c":"W","x":5,"y":16,"cap":0,"cb":0,"cw":0,"gtp":"E16"},{"n":9,"c":"B","x":6,"y":17,"cap":0,"cb":0,"cw":0,"gtp":"F17"},{"n":10,"c":"W","x":15,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"P3"},{"n":11,"c":"B","x":7,"y":18,"cap":0,"cb":0,"cw":0,"gtp":"G18"},{"n":12,"c":"W","x":4,"y":12,"cap":0,"cb":0,"cw":0,"gtp":"D12"},{"n":13,"c":"B","x":16,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"Q5"},{"n":14,"c":"W","x":17,"y":17,"cap":0,"cb":0,"cw":0,"gtp":"R17"},{"n":15,"c":"B","x":16,"y":17,"cap":0,"cb":0,"cw":0,"gtp":"Q17"},{"n":16,"c":"W","x":17,"y":16,"cap":0,"cb":0,"cw":0,"gtp":"R16"},{"n":17,"c":"B","x":17,"y":14,"cap":0,"cb":0,"cw":0,"gtp":"R14"},{"n":18,"c":"W","x":17,"y":15,"cap":0,"cb":0,"cw":0,"gtp":"R15"},{"n":19,"c":"B","x":16,"y":15,"cap":0,"cb":0,"cw":0,"gtp":"Q15"},{"n":20,"c":"W","x":18,"y":14,"cap":0,"cb":0,"cw":0,"gtp":"S14"},{"n":21,"c":"B","x":17,"y":13,"cap":0,"cb":0,"cw":0,"gtp":"R13"},{"n":22,"c":"W","x":18,"y":13,"cap":0,"cb":0,"cw":0,"gtp":"S13"},{"n":23,"c":"B","x":17,"y":12,"cap":0,"cb":0,"cw":0,"gtp":"R12"},{"n":24,"c":"W","x":18,"y":12,"cap":0,"cb":0,"cw":0,"gtp":"S12"},{"n":25,"c":"B","x":17,"y":11,"cap":0,"cb":0,"cw":0,"gtp":"R11"},{"n":26,"c":"W","x":12,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"M3"},{"n":27,"c":"B","x":4,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"D5"},{"n":28,"c":"W","x":3,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"C5"},{"n":29,"c":"B","x":3,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"C6"},{"n":30,"c":"W","x":3,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"C4"},{"n":31,"c":"B","x":4,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"D6"},{"n":32,"c":"W","x":3,"y":9,"cap":0,"cb":0,"cw":0,"gtp":"C9"},{"n":33,"c":"B","x":6,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"F4"},{"n":34,"c":"W","x":5,"y":9,"cap":0,"cb":0,"cw":0,"gtp":"E9"},{"n":35,"c":"B","x":6,"y":2,"cap":0,"cb":0,"cw":0,"gtp":"F2"},{"n":36,"c":"W","x":6,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"F6"},{"n":37,"c":"B","x":6,"y":7,"cap":0,"cb":0,"cw":0,"gtp":"F7"},{"n":38,"c":"W","x":7,"y":7,"cap":0,"cb":0,"cw":0,"gtp":"G7"},{"n":39,"c":"B","x":6,"y":8,"cap":0,"cb":0,"cw":0,"gtp":"F8"},{"n":40,"c":"W","x":7,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"G3"},{"n":41,"c":"B","x":4,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"D4"},{"n":42,"c":"W","x":4,"y":2,"cap":0,"cb":0,"cw":0,"gtp":"D2"},{"n":43,"c":"B","x":6,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"F3"},{"n":44,"c":"W","x":2,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"B6"},{"n":45,"c":"B","x":2,"y":7,"cap":0,"cb":0,"cw":0,"gtp":"B7"},{"n":46,"c":"W","x":2,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"B5"},{"n":47,"c":"B","x":4,"y":8,"cap":0,"cb":0,"cw":0,"gtp":"D8"},{"n":48,"c":"W","x":8,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"H5"},{"n":49,"c":"B","x":11,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"L4"},{"n":50,"c":"W","x":9,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"J3"},{"n":51,"c":"B","x":11,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"L3"},{"n":52,"c":"W","x":6,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"F5"},{"n":53,"c":"B","x":2,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"B3"},{"n":54,"c":"W","x":2,"y":2,"cap":0,"cb":0,"cw":0,"gtp":"B2"},{"n":55,"c":"B","x":3,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"C3"},{"n":56,"c":"W","x":3,"y":2,"cap":0,"cb":0,"cw":0,"gtp":"C2"},{"n":57,"c":"B","x":1,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"A6"},{"n":58,"c":"W","x":1,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"A3"},{"n":59,"c":"B","x":4,"y":9,"cap":0,"cb":0,"cw":0,"gtp":"D9"},{"n":60,"c":"W","x":4,"y":10,"cap":0,"cb":0,"cw":0,"gtp":"D10"},{"n":61,"c":"B","x":3,"y":10,"cap":0,"cb":0,"cw":0,"gtp":"C10"},{"n":62,"c":"W","x":3,"y":11,"cap":0,"cb":0,"cw":0,"gtp":"C11"},{"n":63,"c":"B","x":2,"y":10,"cap":0,"cb":0,"cw":0,"gtp":"B10"},{"n":64,"c":"W","x":5,"y":10,"cap":0,"cb":0,"cw":0,"gtp":"E10"},{"n":65,"c":"B","x":2,"y":11,"cap":0,"cb":0,"cw":0,"gtp":"B11"},{"n":66,"c":"W","x":2,"y":12,"cap":0,"cb":0,"cw":0,"gtp":"B12"},{"n":67,"c":"B","x":2,"y":9,"cap":0,"cb":0,"cw":0,"gtp":"B9"},{"n":68,"c":"W","x":15,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"P5"},{"n":69,"c":"B","x":15,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"P6"},{"n":70,"c":"W","x":14,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"O5"},{"n":71,"c":"B","x":16,"y":3,"cap":0,"cb":0,"cw":0,"gtp":"Q3"},{"n":72,"c":"W","x":16,"y":2,"cap":0,"cb":0,"cw":0,"gtp":"Q2"},{"n":73,"c":"B","x":17,"y":2,"cap":0,"cb":0,"cw":0,"gtp":"R2"},{"n":74,"c":"W","x":12,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"M5"},{"n":75,"c":"B","x":11,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"L5"},{"n":76,"c":"W","x":11,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"L6"},{"n":77,"c":"B","x":10,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"K6"},{"n":78,"c":"W","x":10,"y":7,"cap":0,"cb":0,"cw":0,"gtp":"K7"},{"n":79,"c":"B","x":9,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"J6"},{"n":80,"c":"W","x":9,"y":7,"cap":0,"cb":0,"cw":0,"gtp":"J7"},{"n":81,"c":"B","x":8,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"H6"},{"n":82,"c":"W","x":10,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"K5"},{"n":83,"c":"B","x":9,"y":5,"cap":0,"cb":0,"cw":0,"gtp":"J5"},{"n":84,"c":"W","x":9,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"J4"},{"n":85,"c":"B","x":12,"y":4,"cap":0,"cb":0,"cw":0,"gtp":"M4"},{"n":86,"c":"W","x":12,"y":6,"cap":0,"cb":0,"cw":0,"gtp":"M6"},{"n":87,"c":"B","x":10,"y":4,"cap":1,"cb":1,"cw":0,"gtp":"K4"},{"n":88,"c":"W","x":8,"y":7,"cap":0,"cb":1,"cw":0,"gtp":"H7"},{"n":89,"c":"B","x":13,"y":3,"cap":0,"cb":1,"cw":0,"gtp":"N3"},{"n":90,"c":"W","x":7,"y":6,"cap":0,"cb":1,"cw":0,"gtp":"G6"},{"n":91,"c":"B","x":15,"y":2,"cap":0,"cb":1,"cw":0,"gtp":"P2"},{"n":92,"c":"W","x":13,"y":4,"cap":0,"cb":1,"cw":0,"gtp":"N4"},{"n":93,"c":"B","x":14,"y":3,"cap":0,"cb":1,"cw":0,"gtp":"O3"},{"n":94,"c":"W","x":15,"y":4,"cap":0,"cb":1,"cw":0,"gtp":"P4"},{"n":95,"c":"B","x":16,"y":1,"cap":1,"cb":2,"cw":0,"gtp":"Q1"},{"n":96,"c":"W","x":10,"y":5,"cap":4,"cb":2,"cw":4,"gtp":"K5"},{"n":97,"c":"B","x":7,"y":15,"cap":0,"cb":2,"cw":4,"gtp":"G15"},{"n":98,"c":"W","x":11,"y":15,"cap":0,"cb":2,"cw":4,"gtp":"L15"},{"n":99,"c":"B","x":11,"y":13,"cap":0,"cb":2,"cw":4,"gtp":"L13"},{"n":100,"c":"W","x":11,"y":17,"cap":0,"cb":2,"cw":4,"gtp":"L17"},{"n":101,"c":"B","x":13,"y":17,"cap":0,"cb":2,"cw":4,"gtp":"N17"},{"n":102,"c":"W","x":13,"y":16,"cap":0,"cb":2,"cw":4,"gtp":"N16"},{"n":103,"c":"B","x":14,"y":16,"cap":0,"cb":2,"cw":4,"gtp":"O16"},{"n":104,"c":"W","x":12,"y":16,"cap":0,"cb":2,"cw":4,"gtp":"M16"},{"n":105,"c":"B","x":13,"y":14,"cap":0,"cb":2,"cw":4,"gtp":"N14"},{"n":106,"c":"W","x":9,"y":14,"cap":0,"cb":2,"cw":4,"gtp":"J14"},{"n":107,"c":"B","x":9,"y":16,"cap":0,"cb":2,"cw":4,"gtp":"J16"},{"n":108,"c":"W","x":10,"y":16,"cap":0,"cb":2,"cw":4,"gtp":"K16"},{"n":109,"c":"B","x":9,"y":15,"cap":0,"cb":2,"cw":4,"gtp":"J15"},{"n":110,"c":"W","x":9,"y":17,"cap":0,"cb":2,"cw":4,"gtp":"J17"},{"n":111,"c":"B","x":8,"y":17,"cap":0,"cb":2,"cw":4,"gtp":"H17"},{"n":112,"c":"W","x":9,"y":18,"cap":0,"cb":2,"cw":4,"gtp":"J18"},{"n":113,"c":"B","x":17,"y":18,"cap":0,"cb":2,"cw":4,"gtp":"R18"},{"n":114,"c":"W","x":18,"y":18,"cap":0,"cb":2,"cw":4,"gtp":"S18"},{"n":115,"c":"B","x":18,"y":17,"cap":0,"cb":2,"cw":4,"gtp":"S17"},{"n":116,"c":"W","x":16,"y":18,"cap":0,"cb":2,"cw":4,"gtp":"Q18"},{"n":117,"c":"B","x":18,"y":15,"cap":0,"cb":2,"cw":4,"gtp":"S15"},{"n":118,"c":"W","x":17,"y":19,"cap":1,"cb":2,"cw":5,"gtp":"R19"},{"n":119,"c":"B","x":18,"y":16,"cap":0,"cb":2,"cw":5,"gtp":"S16"},{"n":120,"c":"W","x":17,"y":18,"cap":0,"cb":2,"cw":5,"gtp":"R18"},{"n":121,"c":"B","x":18,"y":11,"cap":0,"cb":2,"cw":5,"gtp":"S11"},{"n":122,"c":"W","x":19,"y":17,"cap":0,"cb":2,"cw":5,"gtp":"T17"},{"n":123,"c":"B","x":14,"y":8,"cap":0,"cb":2,"cw":5,"gtp":"O8"},{"n":124,"c":"W","x":10,"y":2,"cap":0,"cb":2,"cw":5,"gtp":"K2"},{"n":125,"c":"B","x":11,"y":2,"cap":0,"cb":2,"cw":5,"gtp":"L2"},{"n":126,"c":"W","x":13,"y":10,"cap":0,"cb":2,"cw":5,"gtp":"N10"},{"n":127,"c":"B","x":5,"y":4,"cap":0,"cb":2,"cw":5,"gtp":"E4"},{"n":128,"c":"W","x":15,"y":10,"cap":0,"cb":2,"cw":5,"gtp":"P10"},{"n":129,"c":"B","x":16,"y":9,"cap":0,"cb":2,"cw":5,"gtp":"Q9"},{"n":130,"c":"W","x":16,"y":10,"cap":0,"cb":2,"cw":5,"gtp":"Q10"},{"n":131,"c":"B","x":17,"y":10,"cap":0,"cb":2,"cw":5,"gtp":"R10"},{"n":132,"c":"W","x":14,"y":15,"cap":0,"cb":2,"cw":5,"gtp":"O15"},{"n":133,"c":"B","x":14,"y":17,"cap":0,"cb":2,"cw":5,"gtp":"O17"},{"n":134,"c":"W","x":13,"y":15,"cap":0,"cb":2,"cw":5,"gtp":"N15"},{"n":135,"c":"B","x":15,"y":14,"cap":0,"cb":2,"cw":5,"gtp":"P14"},{"n":136,"c":"W","x":5,"y":8,"cap":0,"cb":2,"cw":5,"gtp":"E8"},{"n":137,"c":"B","x":5,"y":7,"cap":0,"cb":2,"cw":5,"gtp":"E7"},{"n":138,"c":"W","x":3,"y":8,"cap":0,"cb":2,"cw":5,"gtp":"C8"},{"n":139,"c":"B","x":4,"y":7,"cap":0,"cb":2,"cw":5,"gtp":"D7"},{"n":140,"c":"W","x":1,"y":11,"cap":0,"cb":2,"cw":5,"gtp":"A11"},{"n":141,"c":"B","x":1,"y":10,"cap":0,"cb":2,"cw":5,"gtp":"A10"},{"n":142,"c":"W","x":1,"y":12,"cap":0,"cb":2,"cw":5,"gtp":"A12"},{"n":143,"c":"B","x":3,"y":7,"cap":0,"cb":2,"cw":5,"gtp":"C7"},{"n":144,"c":"W","x":6,"y":15,"cap":0,"cb":2,"cw":5,"gtp":"F15"},{"n":145,"c":"B","x":7,"y":14,"cap":0,"cb":2,"cw":5,"gtp":"G14"},{"n":146,"c":"W","x":6,"y":14,"cap":0,"cb":2,"cw":5,"gtp":"F14"},{"n":147,"c":"B","x":7,"y":13,"cap":0,"cb":2,"cw":5,"gtp":"G13"},{"n":148,"c":"W","x":14,"y":9,"cap":0,"cb":2,"cw":5,"gtp":"O9"},{"n":149,"c":"B","x":15,"y":8,"cap":0,"cb":2,"cw":5,"gtp":"P8"},{"n":150,"c":"W","x":8,"y":18,"cap":0,"cb":2,"cw":5,"gtp":"H18"},{"n":151,"c":"B","x":10,"y":14,"cap":0,"cb":2,"cw":5,"gtp":"K14"},{"n":152,"c":"W","x":8,"y":16,"cap":0,"cb":2,"cw":5,"gtp":"H16"},{"n":153,"c":"B","x":7,"y":17,"cap":0,"cb":2,"cw":5,"gtp":"G17"},{"n":154,"c":"W","x":7,"y":19,"cap":0,"cb":2,"cw":5,"gtp":"G19"},{"n":155,"c":"B","x":5,"y":17,"cap":0,"cb":2,"cw":5,"gtp":"E17"},{"n":156,"c":"W","x":10,"y":15,"cap":0,"cb":2,"cw":5,"gtp":"K15"},{"n":157,"c":"B","x":8,"y":15,"cap":0,"cb":2,"cw":5,"gtp":"H15"},{"n":158,"c":"W","x":14,"y":14,"cap":0,"cb":2,"cw":5,"gtp":"O14"},{"n":159,"c":"B","x":11,"y":11,"cap":0,"cb":2,"cw":5,"gtp":"L11"},{"n":160,"c":"W","x":9,"y":11,"cap":0,"cb":2,"cw":5,"gtp":"J11"},{"n":161,"c":"B","x":2,"y":16,"cap":0,"cb":2,"cw":5,"gtp":"B16"},{"n":162,"c":"W","x":2,"y":15,"cap":0,"cb":2,"cw":5,"gtp":"B15"},{"n":163,"c":"B","x":2,"y":17,"cap":0,"cb":2,"cw":5,"gtp":"B17"},{"n":164,"c":"W","x":6,"y":13,"cap":0,"cb":2,"cw":5,"gtp":"F13"},{"n":165,"c":"B","x":9,"y":13,"cap":0,"cb":2,"cw":5,"gtp":"J13"},{"n":166,"c":"W","x":6,"y":19,"cap":0,"cb":2,"cw":5,"gtp":"F19"},{"n":167,"c":"B","x":1,"y":5,"cap":0,"cb":2,"cw":5,"gtp":"A5"},{"n":168,"c":"W","x":2,"y":4,"cap":2,"cb":2,"cw":7,"gtp":"B4"},{"n":169,"c":"B","x":7,"y":11,"cap":0,"cb":2,"cw":7,"gtp":"G11"},{"n":170,"c":"W","x":6,"y":16,"cap":0,"cb":2,"cw":7,"gtp":"F16"},{"n":171,"c":"B","x":7,"y":16,"cap":1,"cb":3,"cw":7,"gtp":"G16"},{"n":172,"c":"W","x":12,"y":12,"cap":0,"cb":3,"cw":7,"gtp":"M12"},{"n":173,"c":"B","x":5,"y":11,"cap":0,"cb":3,"cw":7,"gtp":"E11"},{"n":174,"c":"W","x":5,"y":12,"cap":0,"cb":3,"cw":7,"gtp":"E12"},{"n":175,"c":"B","x":10,"y":11,"cap":0,"cb":3,"cw":7,"gtp":"K11"},{"n":176,"c":"W","x":11,"y":14,"cap":0,"cb":3,"cw":7,"gtp":"L14"},{"n":177,"c":"B","x":10,"y":13,"cap":0,"cb":3,"cw":7,"gtp":"K13"},{"n":178,"c":"W","x":4,"y":19,"cap":0,"cb":3,"cw":7,"gtp":"D19"},{"n":179,"c":"B","x":19,"y":12,"cap":0,"cb":3,"cw":7,"gtp":"T12"},{"n":180,"c":"W","x":19,"y":16,"cap":0,"cb":3,"cw":7,"gtp":"T16"},{"n":181,"c":"B","x":1,"y":15,"cap":0,"cb":3,"cw":7,"gtp":"A15"},{"n":182,"c":"W","x":1,"y":14,"cap":0,"cb":3,"cw":7,"gtp":"A14"},{"n":183,"c":"B","x":1,"y":16,"cap":0,"cb":3,"cw":7,"gtp":"A16"},{"n":184,"c":"W","x":2,"y":14,"cap":0,"cb":3,"cw":7,"gtp":"B14"},{"n":185,"c":"B","x":6,"y":11,"cap":0,"cb":3,"cw":7,"gtp":"F11"},{"n":186,"c":"W","x":4,"y":11,"cap":0,"cb":3,"cw":7,"gtp":"D11"},{"n":187,"c":"B","x":9,"y":10,"cap":0,"cb":3,"cw":7,"gtp":"J10"},{"n":188,"c":"W","x":14,"y":6,"cap":0,"cb":3,"cw":7,"gtp":"O6"},{"n":189,"c":"B","x":14,"y":7,"cap":0,"cb":3,"cw":7,"gtp":"O7"},{"n":190,"c":"W","x":16,"y":6,"cap":0,"cb":3,"cw":7,"gtp":"Q6"},{"n":191,"c":"B","x":15,"y":7,"cap":0,"cb":3,"cw":7,"gtp":"P7"},{"n":192,"c":"W","x":17,"y":9,"cap":0,"cb":3,"cw":7,"gtp":"R9"},{"n":193,"c":"B","x":17,"y":8,"cap":0,"cb":3,"cw":7,"gtp":"R8"},{"n":194,"c":"W","x":8,"y":10,"cap":0,"cb":3,"cw":7,"gtp":"H10"},{"n":195,"c":"B","x":8,"y":11,"cap":0,"cb":3,"cw":7,"gtp":"H11"},{"n":196,"c":"W","x":9,"y":9,"cap":0,"cb":3,"cw":7,"gtp":"J9"},{"n":197,"c":"B","x":10,"y":10,"cap":0,"cb":3,"cw":7,"gtp":"K10"},{"n":198,"c":"W","x":1,"y":7,"cap":0,"cb":3,"cw":7,"gtp":"A7"},{"n":199,"c":"B","x":1,"y":8,"cap":1,"cb":4,"cw":7,"gtp":"A8"},{"n":200,"c":"W","x":15,"y":13,"cap":0,"cb":4,"cw":7,"gtp":"P13"},{"n":201,"c":"B","x":12,"y":13,"cap":0,"cb":4,"cw":7,"gtp":"M13"},{"n":202,"c":"W","x":13,"y":12,"cap":0,"cb":4,"cw":7,"gtp":"N12"},{"n":203,"c":"B","x":12,"y":18,"cap":0,"cb":4,"cw":7,"gtp":"M18"},{"n":204,"c":"W","x":11,"y":18,"cap":0,"cb":4,"cw":7,"gtp":"L18"},{"n":205,"c":"B","x":15,"y":18,"cap":0,"cb":4,"cw":7,"gtp":"P18"},{"n":206,"c":"W","x":15,"y":15,"cap":0,"cb":4,"cw":7,"gtp":"P15"},{"n":207,"c":"B","x":16,"y":14,"cap":0,"cb":4,"cw":7,"gtp":"Q14"},{"n":208,"c":"W","x":2,"y":18,"cap":0,"cb":4,"cw":7,"gtp":"B18"},{"n":209,"c":"B","x":8,"y":2,"cap":0,"cb":4,"cw":7,"gtp":"H2"},{"n":210,"c":"W","x":7,"y":2,"cap":0,"cb":4,"cw":7,"gtp":"G2"},{"n":211,"c":"B","x":7,"y":1,"cap":0,"cb":4,"cw":7,"gtp":"G1"},{"n":212,"c":"W","x":16,"y":11,"cap":0,"cb":4,"cw":7,"gtp":"Q11"},{"n":213,"c":"B","x":13,"y":13,"cap":0,"cb":4,"cw":7,"gtp":"N13"},{"n":214,"c":"W","x":14,"y":13,"cap":0,"cb":4,"cw":7,"gtp":"O13"},{"n":215,"c":"B","x":12,"y":19,"cap":0,"cb":4,"cw":7,"gtp":"M19"},{"n":216,"c":"W","x":15,"y":9,"cap":0,"cb":4,"cw":7,"gtp":"P9"},{"n":217,"c":"B","x":16,"y":8,"cap":0,"cb":4,"cw":7,"gtp":"Q8"},{"n":218,"c":"W","x":16,"y":4,"cap":0,"cb":4,"cw":7,"gtp":"Q4"},{"n":219,"c":"B","x":17,"y":5,"cap":0,"cb":4,"cw":7,"gtp":"R5"},{"n":220,"c":"W","x":13,"y":7,"cap":0,"cb":4,"cw":7,"gtp":"N7"},{"n":221,"c":"B","x":12,"y":11,"cap":0,"cb":4,"cw":7,"gtp":"M11"},{"n":222,"c":"W","x":13,"y":11,"cap":0,"cb":4,"cw":7,"gtp":"N11"},{"n":223,"c":"B","x":11,"y":8,"cap":0,"cb":4,"cw":7,"gtp":"L8"}],"keyMoves":[{"n":1,"tag":{"ko":"포석 시작","en":"Opening"},"title":{"ko":"1수 흑 Q16 — 우상귀 화점 출발","en":"Move 1, Black Q16 — Upper-Right Star Point"},"body":{"ko":"신진서 9단이 흑으로 우상귀 화점(Q16)에 첫 수를 놓았다. 2수 백 D16, 3수 흑 R4, 4수 백 D3로 양 기사가 네 귀를 나눠 가지며 포석을 열었다.","en":"Shin Jinseo 9p opened as Black on the upper-right star point (Q16). White D16, Black R4, and White D3 split the four corners to begin the semifinal."}},{"n":96,"tag":{"ko":"하변 4점 따냄","en":"4-Stone Capture"},"title":{"ko":"96수 백 K5 — 하변 4점 포획","en":"Move 96, White K5 — Capturing 4 Black Stones"},"body":{"ko":"이원도 9단이 96수 K5로 하변 흑 4점을 따내며 중반 전투가 본격화됐다. AI 승률·참고도는 Colab KataGo 분석 JSON 주입 시 자동 표시된다.","en":"Lee Wondo 9p captured four Black stones at K5 on move 96 as the middlegame intensified. AI win rate and variations appear once Colab KataGo JSON is injected."}},{"n":168,"tag":{"ko":"좌하 2점 따냄","en":"Lower-Left Capture"},"title":{"ko":"168수 백 B4 — 좌하 2점 포획","en":"Move 168, White B4 — Lower-Left Exchange"},"body":{"ko":"좌하귀 공방에서 백이 168수 B4로 흑 2점을 따냈다. 이후 신진서 9단은 중앙과 우변 정리로 우세를 굳혀 나갔다.","en":"White took two Black stones at B4 on move 168 in the lower-left fight, before Shin Jinseo consolidated across the center and right side."}},{"n":223,"tag":{"ko":"종국","en":"Final Move"},"title":{"ko":"223수 흑 L8 — 신진서 9단 흑 불계승","en":"Move 223, Black L8 — Shin Jinseo Wins by Resignation"},"body":{"ko":"223수 흑 L8을 끝으로 이원도 9단이 돌을 거뒀다. 신진서 9단은 제2회 신한은행 세계 기선전 결승 3번기에 올라 신민준 9단과 맞붙는다.","en":"Lee Wondo 9p resigned after move 223 (Black L8). Shin Jinseo advances to the best-of-three final against Shin Minjun 9p."}}]};
+
+/* __KATAGO_DATA_START__ */
+const KATAGO_ANALYSIS = null;
+/* __KATAGO_DATA_END__ */
+
+const N = 19, COLS = "ABCDEFGHJKLMNOPQRST";
+let lang = "ko", curMove = 0, numMode = "recent", showPV = false, soundOn = true, timer = null;
+
+// Web Audio API realistic wooden stone clack (inspired by deebloo/go-board, zero external MP3 needed!)
+let audioCtx = null;
+function playStoneSound() {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(680, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.06);
+  } catch (e) {}
+}
+
+function parseGtp(s) {
+  if (!s || s.toUpperCase() === "PASS") return null;
+  const x = COLS.indexOf(s[0].toUpperCase());
+  const y = 19 - parseInt(s.slice(1), 10);
+  return (x >= 0 && y >= 0 && x < 19 && y < 19) ? {x, y} : null;
+}
+
+function computePosition(limit, extraMoves) {
+  const b = Array.from({length:19}, () => Array(19).fill(0));
+  const mnum = Array.from({length:19}, () => Array(19).fill(0));
+  let cb = 0, cw = 0;
+  function neighbors(x, y) {
+    const r = [];
+    if (x > 0) r.push([x-1,y]); if (x < 18) r.push([x+1,y]);
+    if (y > 0) r.push([x,y-1]); if (y < 18) r.push([x,y+1]);
+    return r;
+  }
+  function getGroup(sx, sy) {
+    const col = b[sy][sx], st = [[sx, sy]], vis = new Set([sy*19+sx]), grp = [[sx, sy]];
+    let libs = 0;
+    while (st.length) {
+      const [cx, cy] = st.pop();
+      for (const [nx, ny] of neighbors(cx, cy)) {
+        if (b[ny][nx] === 0) libs++;
+        else if (b[ny][nx] === col && !vis.has(ny*19+nx)) {
+          vis.add(ny*19+nx); grp.push([nx, ny]); st.push([nx, ny]);
+        }
+      }
+    }
+    return {grp, libs};
+  }
+  function place(x, y, col, num) {
+    b[y][x] = col; mnum[y][x] = num;
+    const opp = col === 1 ? 2 : 1;
+    let cap = 0;
+    for (const [nx, ny] of neighbors(x, y)) {
+      if (b[ny][nx] === opp) {
+        const g = getGroup(nx, ny);
+        if (g.libs === 0) {
+          for (const [gx, gy] of g.grp) { b[gy][gx] = 0; mnum[gy][gx] = 0; cap++; }
+        }
+      }
+    }
+    if (col === 1) cb += cap; else cw += cap;
+  }
+  for (let i = 0; i < limit; i++) {
+    const mv = REVIEW_DATA.moves[i];
+    place(mv.x - 1, 19 - mv.y, mv.c === "B" ? 1 : 2, mv.n);
+  }
+  const pvStones = [];
+  if (extraMoves && extraMoves.length) {
+    let turn = (limit % 2 === 0) ? 1 : 2;
+    extraMoves.forEach((g, idx) => {
+      const p = parseGtp(g);
+      if (p) {
+        place(p.x, p.y, turn, -(idx + 1));
+        pvStones.push({x:p.x, y:p.y, c:turn, idx:idx+1});
+      }
+      turn = turn === 1 ? 2 : 1;
+    });
+  }
+  return {b, mnum, cb, cw, pvStones};
+}
+
+function renderBoard() {
+  const svg = document.getElementById("boardSvg");
+  const recs = (KATAGO_ANALYSIS && KATAGO_ANALYSIS.recommendations) ? (KATAGO_ANALYSIS.recommendations[String(curMove)] || []) : [];
+  const pvSeq = (showPV && recs.length && recs[0].pv) ? recs[0].pv : [];
+  const pos = computePosition(curMove, pvSeq);
+
+  const size = 760, pad = 42, step = (size - pad * 2) / 18;
+  let out = `<rect width="760" height="760" fill="#E3C38A" rx="6"/>`;
+  out += `<rect x="${pad}" y="${pad}" width="${size-pad*2}" height="${size-pad*2}" fill="none" stroke="#3E2F1B" stroke-width="1.8"/>`;
+  for (let i = 0; i < 19; i++) {
+    const p = pad + i * step;
+    out += `<line x1="${p}" y1="${pad}" x2="${p}" y2="${size-pad}" stroke="#3E2F1B" stroke-width="${(i===0||i===18)?1.8:1}"/>`;
+    out += `<line x1="${pad}" y1="${p}" x2="${size-pad}" y2="${p}" stroke="#3E2F1B" stroke-width="${(i===0||i===18)?1.8:1}"/>`;
+    out += `<text x="${p}" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4A3A24">${COLS[i]}</text>`;
+    out += `<text x="${p}" y="${size-14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4A3A24">${COLS[i]}</text>`;
+    out += `<text x="18" y="${p+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4A3A24">${19-i}</text>`;
+    out += `<text x="${size-18}" y="${p+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4A3A24">${19-i}</text>`;
+  }
+  for (const sx of [3, 9, 15]) for (const sy of [3, 9, 15]) {
+    out += `<circle cx="${pad+sx*step}" cy="${pad+sy*step}" r="3.6" fill="#2B2012"/>`;
+  }
+
+  const r = step * 0.47;
+  const lastMv = curMove > 0 ? REVIEW_DATA.moves[curMove - 1] : null;
+  for (let y = 0; y < 19; y++) {
+    for (let x = 0; x < 19; x++) {
+      const col = pos.b[y][x];
+      if (!col) continue;
+      const cx = pad + x * step, cy = pad + y * step;
+      const mn = pos.mnum[y][x];
+      const isPV = mn < 0;
+      const isLast = !showPV && lastMv && (lastMv.x - 1 === x && 19 - lastMv.y === y);
+      out += `<circle cx="${cx+1.2}" cy="${cy+1.5}" r="${r}" fill="rgba(20,15,10,0.22)"/>`;
+      if (isPV) {
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'#1B5E5A':'#ECFDF5'}" stroke="#134441" stroke-width="1.8"/>`;
+        out += `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${col===1?'#FFF':'#134441'}">${-mn}</text>`;
+      } else {
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'#1C1B19':'#FAF8F4'}" stroke="${col===1?'#000':'#524B42'}" stroke-width="1"/>`;
+        const showN = (numMode === "all") || (numMode === "recent" && mn > curMove - 30) || isLast;
+        if (showN && mn > 0) {
+          const fs = mn >= 100 ? 10.5 : 12;
+          out += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${isLast?'#F87171':(col===1?'#FFF':'#171614')}">${mn}</text>`;
+        }
+        if (isLast) {
+          out += `<circle cx="${cx}" cy="${cy}" r="${r-2}" fill="none" stroke="#DC2626" stroke-width="2.2"/>`;
+        }
+      }
+    }
+  }
+
+  // LizziePlayer-style recommended candidate circles (when KataGo JSON is loaded & not in PV mode)
+  if (!showPV && recs.length) {
+    recs.slice(0, 3).forEach((rec, i) => {
+      const p = parseGtp(rec.move);
+      if (!p || pos.b[p.y][p.x] !== 0) return;
+      const cx = pad + p.x * step, cy = pad + p.y * step;
+      const ring = i === 0 ? "#16A34A" : "#2563EB";
+      out += `<circle cx="${cx}" cy="${cy}" r="${r*0.86}" fill="rgba(255,255,255,0.88)" stroke="${ring}" stroke-width="2.5"/>`;
+      out += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${ring}">${Math.round(rec.blackWinrate)}%</text>`;
+    });
+  }
+
+  svg.innerHTML = out;
+  document.getElementById("moveSlider").value = curMove;
+  document.getElementById("moveCounter").textContent = `${curMove} / ${REVIEW_DATA.moves.length}`;
+  document.getElementById("capText").textContent = lang === "ko"
+    ? `사석 흑 ${pos.cb} · 백 ${pos.cw}`
+    : `Captures B:${pos.cb} · W:${pos.cw}`;
+
+  const pvBtn = document.getElementById("pvToggleBtn");
+  pvBtn.disabled = !(recs.length && recs[0].pv && recs[0].pv.length);
+  pvBtn.classList.toggle("on", showPV);
+  pvBtn.textContent = showPV
+    ? (lang === "ko" ? "실전으로 돌아가기" : "Back to Game")
+    : (lang === "ko" ? "실전 ↔ AI 참고도" : "Game ↔ AI Variation");
+
+  renderCommentary(recs);
+  renderWinrate();
+}
+
+function renderWinrate() {
+  const box = document.getElementById("wrContainer");
+  if (!KATAGO_ANALYSIS || !KATAGO_ANALYSIS.winrates || !KATAGO_ANALYSIS.winrates.length) {
+    box.innerHTML = lang === "ko"
+      ? `<div class="wr-empty"><strong>KataGo AI 승률 분석 미주입 (빈 상태)</strong>가짜 승률을 넣지 않는 원칙에 따라 현재는 빈 상태로 표시됩니다. <code>tools/katago_colab_analyze.ipynb</code>로 Google Colab 무료 GPU 분석 JSON을 생성한 뒤 <code>tools/inject_katago_review.py</code>로 주입하면 LizziePlayer식 승률 그래프·추천수·AI 참고도가 자동 활성화됩니다.</div>`
+      : `<div class="wr-empty"><strong>KataGo AI Analysis Not Yet Injected</strong>Per our zero-fabrication policy, no synthetic win-rate curve is shown. Run <code>tools/katago_colab_analyze.ipynb</code> on Google Colab free GPU and inject via <code>tools/inject_katago_review.py</code> to activate the LizziePlayer win-rate graph, candidate moves, and AI variations.</div>`;
+    return;
+  }
+  const wrs = KATAGO_ANALYSIS.winrates;
+  const W = 520, H = 130, total = Math.max(1, REVIEW_DATA.moves.length);
+  const pts = wrs.map(w => `${(w.move / total) * W},${H - (w.blackWinrate / 100) * H}`).join(" ");
+  const curX = (curMove / total) * W;
+  const curW = wrs.find(w => w.move === curMove);
+  box.innerHTML = `<div class="wr-svg-box">
+    <svg id="wrSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;cursor:pointer;">
+      <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+      <polyline fill="none" stroke="#1B5E5A" stroke-width="2.2" points="${pts}"/>
+      <line x1="${curX}" y1="0" x2="${curX}" y2="${H}" stroke="#B91C1C" stroke-width="1.6"/>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;">
+      <span>${KATAGO_ANALYSIS.engine}</span>
+      <span>${curW ? (lang==="ko" ? `흑 승률 ${curW.blackWinrate}% (집차 ${curW.blackScoreLead>0?'+':''}${curW.blackScoreLead})` : `Black WR ${curW.blackWinrate}% (${curW.blackScoreLead>0?'+':''}${curW.blackScoreLead})`) : ''}</span>
+    </div>
+  </div>`;
+  document.getElementById("wrSvg").addEventListener("click", (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    goMove(Math.round(ratio * total), true);
+  });
+}
+
+function renderCommentary(recs) {
+  const exact = REVIEW_DATA.keyMoves.find(k => k.n === curMove);
+  const tp = (KATAGO_ANALYSIS && KATAGO_ANALYSIS.turningPoints) ? KATAGO_ANALYSIS.turningPoints.find(t => t.move === curMove) : null;
+  const titleEl = document.getElementById("commentTitle");
+  const bodyEl = document.getElementById("commentBody");
+  const pvEl = document.getElementById("pvBanner");
+
+  if (exact) {
+    titleEl.textContent = exact.title[lang];
+    bodyEl.textContent = exact.body[lang];
+  } else if (tp) {
+    titleEl.textContent = lang === "ko"
+      ? `${tp.move}수 승률 급변 (${tp.deltaBlackWinrate > 0 ? '+' : ''}${tp.deltaBlackWinrate}%p)`
+      : `Move ${tp.move} Turning Point (${tp.deltaBlackWinrate > 0 ? '+' : ''}${tp.deltaBlackWinrate}%p)`;
+    bodyEl.textContent = lang === "ko"
+      ? `실전 ${tp.played} 대신 AI 추천수는 ${tp.bestMove || '-'}입니다. '실전 ↔ AI 참고도' 버튼으로 변화도를 확인하세요.`
+      : `KataGo preferred ${tp.bestMove || '-'} over ${tp.played}. Toggle 'Game ↔ AI Variation' to inspect the PV.`;
+  } else if (curMove === 0) {
+    titleEl.textContent = lang === "ko" ? "대국 개시 전" : "Before Move 1";
+    bodyEl.textContent = lang === "ko"
+      ? "▶ 버튼이나 슬라이더, 아래 주요 승부처 칩을 눌러 223수 전체 기보를 따라가 보세요."
+      : "Use the controls, slider, or key-move chips below to step through all 223 moves.";
+  } else {
+    const mv = REVIEW_DATA.moves[curMove - 1];
+    titleEl.textContent = lang === "ko"
+      ? `${mv.n}수 ${mv.c==='B'?'흑':'백'} ${mv.gtp}`
+      : `Move ${mv.n} · ${mv.c==='B'?'Black':'White'} ${mv.gtp}`;
+    bodyEl.textContent = lang === "ko"
+      ? "주요 승부처 칩을 누르거나 슬라이더로 이동해 수순을 확인할 수 있습니다."
+      : "Jump to a key move chip below or step forward through the record.";
+  }
+
+  if (recs && recs.length && recs[0].pv && recs[0].pv.length) {
+    pvEl.style.display = "flex";
+    pvEl.innerHTML = `<span><strong>AI Best:</strong> ${recs[0].move} (${recs[0].blackWinrate}%) · PV: ${recs[0].pv.slice(0,6).join(" → ")}</span>`;
+  } else {
+    pvEl.style.display = "none";
+  }
+}
+
+function renderJumpChips() {
+  const el = document.getElementById("jumpChips");
+  const items = [];
+  REVIEW_DATA.keyMoves.forEach(k => items.push({n: k.n, label: `${k.n}수 · ${k.tag[lang]}`, enLabel: `#${k.n} ${k.tag.en}`}));
+  if (KATAGO_ANALYSIS && KATAGO_ANALYSIS.turningPoints) {
+    KATAGO_ANALYSIS.turningPoints.forEach(tp => {
+      if (!items.some(i => i.n === tp.move)) {
+        items.push({n: tp.move, label: `⚡ ${tp.move}수 (${tp.deltaBlackWinrate>0?'+':''}${tp.deltaBlackWinrate}%p)`, enLabel: `⚡ #${tp.move} (${tp.deltaBlackWinrate>0?'+':''}${tp.deltaBlackWinrate}%p)`});
+      }
+    });
+  }
+  items.sort((a, b) => a.n - b.n);
+  el.innerHTML = items.map(i => `<button class="chip ${curMove===i.n?'on':''}" data-m="${i.n}">${lang==='ko'?i.label:i.enLabel}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => goMove(parseInt(b.dataset.m, 10), true)));
+}
+
+function goMove(m, sound = false) {
+  curMove = Math.max(0, Math.min(REVIEW_DATA.moves.length, m));
+  showPV = false;
+  if (sound) playStoneSound();
+  renderBoard();
+  renderJumpChips();
+}
+
+function applyLang() {
+  const m = REVIEW_DATA.meta;
+  document.getElementById("issueTag").textContent = lang === "ko" ? "데일리 제3호 · 복기 해설판" : "Daily Issue 03 · Interactive Review";
+  document.getElementById("kicker").textContent = m.event[lang];
+  document.getElementById("headline").textContent = m.title[lang];
+  document.getElementById("metaRow").innerHTML = lang === "ko"
+    ? `<span><i class="stone-dot b"></i><strong>흑</strong> 신진서 9단 (한국)</span><span><i class="stone-dot w"></i><strong>백</strong> 이원도 9단 (한국)</span><span>${m.date} · ${m.venue.ko}</span><span>${m.rules.ko}</span>`
+    : `<span><i class="stone-dot b"></i><strong>Black</strong> Shin Jinseo 9p (KR)</span><span><i class="stone-dot w"></i><strong>White</strong> Lee Wondo 9p (KR)</span><span>${m.date} · ${m.venue.en}</span><span>${m.rules.en}</span>`;
+  document.getElementById("wrTitle").textContent = lang === "ko" ? "AI 승률 그래프 · 추천수 (LizziePlayer 식)" : "AI Win Rate & Candidate Moves";
+  document.getElementById("cmTitle").textContent = lang === "ko" ? "수별 해설 · 승부처" : "Move Commentary";
+  document.getElementById("jumpTitle").textContent = lang === "ko" ? "주요 승부처 · 급락 지점 점프" : "Key Moves & Win-Rate Drop Jumps";
+  document.getElementById("sgfLink").href = m.sgfUrl;
+  document.getElementById("sgfLink").textContent = lang === "ko" ? "원본 SGF 다운로드 →" : "Download Original SGF →";
+  document.getElementById("soundBtn").textContent = soundOn ? (lang==="ko"?"🔊 효과음 ON":"🔊 Sound ON") : (lang==="ko"?"🔇 효과음 OFF":"🔇 Sound OFF");
+  document.getElementById("numOffBtn").textContent = lang === "ko" ? "번호 끔" : "No Nums";
+  document.getElementById("numRecBtn").textContent = lang === "ko" ? "최근 30수" : "Last 30";
+  document.getElementById("numAllBtn").textContent = lang === "ko" ? "전체 수순" : "All";
+  if (!timer) document.getElementById("playBtn").textContent = lang === "ko" ? "▶ 자동재생" : "▶ Play";
+  document.getElementById("srcLabel").textContent = lang === "ko" ? "출처: Igo-Kifu 110142" : "Source: Igo-Kifu 110142";
+  document.getElementById("revSponsorText").innerHTML = lang === "ko"
+    ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)"
+    : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Interactive Review)";
+  document.getElementById("revSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Advertise with Go Fellow →";
+  renderBoard();
+  renderJumpChips();
+}
+
+document.getElementById("bFirst").onclick = () => goMove(0);
+document.getElementById("bPrev10").onclick = () => goMove(curMove - 10, true);
+document.getElementById("bPrev").onclick = () => goMove(curMove - 1, true);
+document.getElementById("bNext").onclick = () => goMove(curMove + 1, true);
+document.getElementById("bNext10").onclick = () => goMove(curMove + 10, true);
+document.getElementById("bLast").onclick = () => goMove(REVIEW_DATA.moves.length, true);
+document.getElementById("moveSlider").oninput = (e) => goMove(parseInt(e.target.value, 10), false);
+document.getElementById("pvToggleBtn").onclick = () => { showPV = !showPV; renderBoard(); };
+document.getElementById("soundBtn").onclick = () => { soundOn = !soundOn; applyLang(); };
+document.getElementById("playBtn").onclick = () => {
+  const btn = document.getElementById("playBtn");
+  if (timer) { clearInterval(timer); timer = null; btn.textContent = lang==="ko"?"▶ 자동재생":"▶ Play"; return; }
+  btn.textContent = lang==="ko"?"⏸ 일시정지":"⏸ Pause";
+  timer = setInterval(() => {
+    if (curMove >= REVIEW_DATA.moves.length) { clearInterval(timer); timer = null; btn.textContent = lang==="ko"?"▶ 자동재생":"▶ Play"; return; }
+    goMove(curMove + 1, true);
+  }, 700);
+};
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".seg button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); numMode = b.dataset.num; renderBoard();
+});
+document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".lang-grp button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); lang = b.dataset.lang; applyLang();
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") goMove(curMove + 1, true);
+  else if (e.key === "ArrowLeft") goMove(curMove - 1, true);
+});
+applyLang();
+</script>
+</body>
+</html>

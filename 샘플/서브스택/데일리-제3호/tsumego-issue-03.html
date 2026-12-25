@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 사활 (TSM-00042) · Go Fellow 인터랙티브 사활판</title>
+  <style>
+    :root {
+      --paper: #F9FAF6; --card: #FFFFFF; --soft: #F3F1EA; --ink: #171614;
+      --muted: #5C574E; --border: #E5E1D8; --accent: #1B5E5A; --bronze: #8C6239;
+      --ok: #15803D; --fail: #B91C1C;
+      --serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
+      --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.65; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 18px; }
+    header { background:var(--card); border-bottom:1px solid var(--border); }
+    .top-in { display:flex; justify-content:space-between; align-items:center; padding:12px 0; gap:10px; }
+    .brand { font-weight:800; font-size:15px; display:flex; align-items:center; gap:9px; }
+    .pill { font-size:11.5px; font-weight:700; color:var(--accent); background:#EEF5F4; border:1px solid #CFE0DD; padding:2px 9px; border-radius:999px; }
+    .lang-grp { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; background:var(--soft); }
+    .lang-grp button { border:0; background:transparent; padding:5px 12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
+    .lang-grp button.on { background:var(--ink); color:#FFF; }
+
+    .grid { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(290px, 0.9fr); gap:22px; padding:24px 0 32px; align-items:start; }
+    @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 4px 16px rgba(23,22,20,0.04); }
+    #tsmBoard { display:block; width:100%; height:auto; cursor:pointer; border-radius:6px; touch-action:manipulation; }
+    .status-box { padding:14px; border-radius:10px; background:var(--soft); border-left:4px solid var(--accent); margin-bottom:14px; font-size:14px; word-break:keep-all; }
+    .status-box.ok { background:#F0FDF4; border-left-color:var(--ok); color:#14532D; }
+    .status-box.fail { background:#FEF2F2; border-left-color:var(--fail); color:#7F1D1D; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn { border:1px solid var(--border); background:var(--soft); color:var(--ink); border-radius:7px; padding:8px 13px; font-size:13px; font-weight:700; cursor:pointer; }
+    .btn:hover { border-color:var(--ink); }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#FFF; }
+    .hint-panel { margin-top:12px; padding:12px 14px; border-radius:8px; background:#FAF8F4; border-left:3px solid var(--bronze); font-size:13.5px; display:none; }
+    .seq-log { margin-top:12px; font-size:12.5px; color:var(--muted); font-family:monospace; }
+    .sponsor { margin:6px 0 28px; padding:12px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--muted); }
+    a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-in">
+      <div class="brand">
+        <span>Go Fellow</span>
+        <span class="pill" id="tagText">인터랙티브 사활판 · TSM-00042</span>
+      </div>
+      <div class="lang-grp">
+        <button data-lang="ko" class="on">KO</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card">
+        <svg id="tsmBoard" viewBox="0 0 600 690" role="img" aria-label="Interactive Tsumego Board"></svg>
+      </section>
+
+      <aside class="card">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;color:var(--bronze);text-transform:uppercase;" id="kicker">TSUMEGO · ISSUE 03</div>
+        <h1 style="margin:6px 0 12px;font-family:var(--serif);font-size:21px;line-height:1.4;" id="title"></h1>
+        <div class="status-box" id="statusBox"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="resetBtn">처음부터</button>
+          <button class="btn" id="undoBtn">한 수 무르기</button>
+          <button class="btn" id="hintBtn">힌트 보기</button>
+          <button class="btn" id="answerBtn">정답 7수 재생</button>
+        </div>
+        <div class="hint-panel" id="hintPanel"></div>
+        <div class="seq-log" id="seqLog"></div>
+        <div id="tsmSource" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+          출처: OpenTsumego (<code>yanshuran/opentsumego</code> · TSM-00042 · 7수 증명 완료)
+        </div>
+      </aside>
+    </div>
+
+    <aside class="sponsor">
+      <div id="tsmSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯</div>
+      <a id="tsmSponsorCta" href="mailto:pseudo.euchites@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+    </aside>
+  </main>
+
+<script>
+const TSM = {"code":"TSM-00042","rank":"3K","initBlack":["P16","Q16","R16","O15","O14","O13","R13","P12","Q12"],"initWhite":["N16","O16","P15","R15","P14","R14","P13","N12","O12"],"tree":{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[],"comment":"定型","move":"S17","player":"B","status":"ok"}],"comment":"","move":"S16","player":"W","status":"ok"}],"comment":"","move":"T14","player":"B","status":"ok"}],"comment":"","move":"S13","player":"W","status":"ok"},{"children":[{"children":[],"comment":"定型","move":"T15","player":"B","status":"ok"}],"comment":"","move":"S16","player":"W","status":"ok"}],"comment":"","move":"Q13","player":"B","status":"ok"}],"comment":"","move":"Q14","player":"W","status":"ok"},{"children":[{"children":[],"comment":"局部已定型，脱先不逆转生死","move":"Q13","player":"B","status":"ok"}],"comment":"","move":"N15","player":"W","status":"ok"}],"comment":"","move":"Q15","player":"B","status":"ok"},{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[],"comment":"定型","move":"S17","player":"B","status":"ok"}],"comment":"","move":"S16","player":"W","status":"ok"}],"comment":"","move":"T14","player":"B","status":"ok"}],"comment":"","move":"S13","player":"W","status":"ok"}],"comment":"","move":"Q13","player":"B","status":"ok"}],"comment":"","move":"Q15","player":"W","status":"ok"}],"comment":"","move":"Q14","player":"B","status":"ok"},{"children":[{"children":[],"comment":"错着 S14（AND-OR 证伪，反击成立）","move":"S15","player":"W","status":"fail"}],"comment":"","move":"S14","player":"B","status":"fail"},{"children":[{"children":[{"children":[{"children":[],"comment":"错着 Q13（AND-OR 证伪，反击成立）","move":"S14","player":"W","status":"fail"}],"comment":"","move":"S16","player":"B","status":"fail"}],"comment":"","move":"Q15","player":"W","status":"fail"}],"comment":"","move":"Q13","player":"B","status":"fail"},{"children":[],"comment":"错着 S16（AND-OR 证伪，反击成立）","move":"S16","player":"B","status":"fail"}],"comment":"","move":null,"player":null,"status":"root"},"branches":[{"comment":"定型","label":"正解图","moves":["Q15","Q14","Q13","S13","T14","S16","S17"],"status":"ok","stop_reason":"settled"},{"comment":"定型","label":"变化图","moves":["Q15","Q14","Q13","S16","T15"],"status":"ok","stop_reason":"settled"},{"comment":"局部已定型，脱先不逆转生死","label":"变化图","moves":["Q15","N15","Q13"],"status":"ok","stop_reason":"tenuki_settled"},{"comment":"定型","label":"等价正解","moves":["Q14","Q15","Q13","S13","T14","S16","S17"],"status":"ok","stop_reason":"settled"},{"comment":"错着 S14（AND-OR 证伪，反击成立）","label":"失败图 (S14)","moves":["S14","S15"],"status":"fail","stop_reason":"refuted"},{"comment":"错着 Q13（AND-OR 证伪，反击成立）","label":"失败图 (Q13)","moves":["Q13","Q15","S16","S14"],"status":"fail","stop_reason":"refuted"},{"comment":"错着 S16（AND-OR 证伪，反击成立）","label":"失败图 (S16)","moves":["S16"],"status":"fail","stop_reason":"refuted"}],"hint":{"ko":"안쪽 백 돌의 활로를 먼저 조여 끊어 보세요. 바깥쪽 변부터 성급하게 막으면 역으로 단수에 걸립니다.","en":"Squeeze the liberties of the inside White group first; rushing to block along the edge invites an immediate counterattack."}};
+const ALL_COLS = "ABCDEFGHJKLMNOPQRST";
+const MIN_C = 11, MAX_C = 18, MIN_R = 10, MAX_R = 19; // M..T, 10..19
+const N_COLS = 8, N_ROWS = 10;
+
+let lang = "ko", historyMoves = [], curNode = TSM.tree, statusState = "play", statusMsg = null;
+
+function gtpToXY(s) {
+  return { x: ALL_COLS.indexOf(s[0]), y: 19 - parseInt(s.slice(1), 10) };
+}
+function xyToGtp(x, y) {
+  return ALL_COLS[x] + String(19 - y);
+}
+
+function simulateBoard() {
+  const b = Array.from({length:19}, () => Array(19).fill(0));
+  const mnum = Array.from({length:19}, () => Array(19).fill(0));
+  TSM.initBlack.forEach(s => { const p = gtpToXY(s); b[p.y][p.x] = 1; });
+  TSM.initWhite.forEach(s => { const p = gtpToXY(s); b[p.y][p.x] = 2; });
+  function nb(x, y) {
+    const r = [];
+    if (x>0) r.push([x-1,y]); if (x<18) r.push([x+1,y]);
+    if (y>0) r.push([x,y-1]); if (y<18) r.push([x,y+1]);
+    return r;
+  }
+  function grp(sx, sy) {
+    const col = b[sy][sx], st = [[sx,sy]], vis = new Set([sy*19+sx]), g = [[sx,sy]]; let libs = 0;
+    while (st.length) {
+      const [cx, cy] = st.pop();
+      for (const [nx, ny] of nb(cx, cy)) {
+        if (b[ny][nx] === 0) libs++;
+        else if (b[ny][nx] === col && !vis.has(ny*19+nx)) { vis.add(ny*19+nx); g.push([nx,ny]); st.push([nx,ny]); }
+      }
+    }
+    return {g, libs};
+  }
+  historyMoves.forEach((mv, idx) => {
+    const p = gtpToXY(mv.gtp);
+    const col = mv.c === "B" ? 1 : 2, opp = col === 1 ? 2 : 1;
+    b[p.y][p.x] = col; mnum[p.y][p.x] = idx + 1;
+    for (const [nx, ny] of nb(p.x, p.y)) {
+      if (b[ny][nx] === opp) {
+        const g = grp(nx, ny);
+        if (g.libs === 0) g.g.forEach(([gx, gy]) => { b[gy][gx] = 0; mnum[gy][gx] = 0; });
+      }
+    }
+  });
+  return {b, mnum};
+}
+
+function render() {
+  const {b, mnum} = simulateBoard();
+  const svg = document.getElementById("tsmBoard");
+  const W = 600, H = 690, padL = 44, padT = 48, step = 64;
+  const gx0 = padL + 20, gy0 = padT + 14;
+  let out = `<rect width="${W}" height="${H}" fill="#E3C38A" rx="8"/>`;
+
+  for (let i = 0; i < N_COLS; i++) {
+    const x = gx0 + i * step;
+    out += `<line x1="${x}" y1="${gy0}" x2="${x}" y2="${gy0 + (N_ROWS-1)*step + 22}" stroke="#3E2F1B" stroke-width="${i===N_COLS-1?2.5:1.2}"/>`;
+    out += `<text x="${x}" y="${gy0-22}" text-anchor="middle" font-size="14" font-weight="700" fill="#4A3A24">${ALL_COLS[MIN_C+i]}</text>`;
+  }
+  for (let j = 0; j < N_ROWS; j++) {
+    const y = gy0 + j * step;
+    out += `<line x1="${gx0 - 22}" y1="${y}" x2="${gx0 + (N_COLS-1)*step}" y2="${y}" stroke="#3E2F1B" stroke-width="${j===0?2.5:1.2}"/>`;
+    out += `<text x="${gx0 + (N_COLS-1)*step + 32}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#4A3A24">${MAX_R-j}</text>`;
+  }
+  // Star Q16
+  out += `<circle cx="${gx0 + (15-MIN_C)*step}" cy="${gy0 + 3*step}" r="4.5" fill="#2B2012"/>`;
+
+  const r = step * 0.455;
+  for (let j = 0; j < N_ROWS; j++) {
+    for (let i = 0; i < N_COLS; i++) {
+      const bx = MIN_C + i, by = j;
+      const cx = gx0 + i * step, cy = gy0 + j * step;
+      const col = b[by][bx];
+      if (col) {
+        const mn = mnum[by][bx];
+        out += `<circle cx="${cx+1.5}" cy="${cy+2}" r="${r}" fill="rgba(20,15,10,0.25)"/>`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'#1C1B19':'#FAF8F4'}" stroke="${col===1?'#000':'#524B42'}" stroke-width="1.2"/>`;
+        if (mn > 0) {
+          const isLast = mn === historyMoves.length;
+          out += `<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" font-weight="800" fill="${isLast?'#F87171':(col===1?'#FFF':'#171614')}">${mn}</text>`;
+        }
+      } else {
+        out += `<circle class="hit" data-x="${bx}" data-y="${by}" cx="${cx}" cy="${cy}" r="${r*0.9}" fill="transparent"/>`;
+      }
+    }
+  }
+  svg.innerHTML = out;
+  svg.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("click", () => onUserMove(parseInt(el.dataset.x, 10), parseInt(el.dataset.y, 10)));
+  });
+  updateUI();
+}
+
+function onUserMove(x, y) {
+  if (statusState !== "play") return;
+  const gtp = xyToGtp(x, y);
+  const children = (curNode && curNode.children) ? curNode.children : [];
+  const match = children.find(ch => ch.move === gtp);
+
+  if (!match) {
+    historyMoves.push({c: "B", gtp});
+    statusState = "fail";
+    statusMsg = {
+      ko: `${gtp}는 정답 수순이 아닙니다. '한 수 무르기'나 '힌트 보기'를 눌러 다시 시도해 보세요.`,
+      en: `${gtp} is not on the winning line. Try Undo or Hint and test again.`
+    };
+    render();
+    return;
+  }
+
+  historyMoves.push({c: "B", gtp});
+  curNode = match;
+
+  if (!curNode.children || curNode.children.length === 0) {
+    if (curNode.status === "ok") {
+      statusState = "ok";
+      statusMsg = {
+        ko: `정답입니다! (${historyMoves.length}수 완주) 흑이 백 대마를 깔끔하게 잡았습니다.`,
+        en: `Solved! (${historyMoves.length} moves) Black wins the capturing race cleanly.`
+      };
+    } else {
+      statusState = "fail";
+      statusMsg = {
+        ko: `실패입니다 (${gtp}). 백의 반격에 걸렸습니다. 다시 도전해 보세요.`,
+        en: `Incorrect (${gtp}). White counterattacks successfully—try again.`
+      };
+    }
+    render();
+    return;
+  }
+
+  // Auto-play White's strongest response from OpenTsumego tree
+  const wReply = curNode.children[0];
+  historyMoves.push({c: "W", gtp: wReply.move});
+  curNode = wReply;
+  if (!curNode.children || curNode.children.length === 0) {
+    if (curNode.status === "ok") {
+      statusState = "ok";
+      statusMsg = {
+        ko: `정답입니다! 백의 최선 버팀에도 흑이 승부를 끝냈습니다.`,
+        en: `Solved! Black prevails even against White's strongest resistance.`
+      };
+    } else {
+      statusState = "fail";
+      statusMsg = {
+        ko: `실패입니다. 백 ${wReply.move} 반격으로 흑이 잡지 못했습니다.`,
+        en: `Failed. White's counter at ${wReply.move} refutes Black's attempt.`
+      };
+    }
+  } else {
+    statusMsg = {
+      ko: `백이 ${wReply.move}로 응수했습니다. 다음 흑 수를 놓아 보세요.`,
+      en: `White responds at ${wReply.move}. Find Black's next move.`
+    };
+  }
+  render();
+}
+
+function updateUI() {
+  document.getElementById("tagText").textContent = lang === "ko" ? "인터랙티브 사활판 · TSM-00042" : "Interactive Tsumego · TSM-00042";
+  document.getElementById("title").textContent = lang === "ko" ? "우상귀 수상전 · 흑선 (중급 · 7수)" : "Upper-Right Capturing Race · Black to Play (7 Moves)";
+  const box = document.getElementById("statusBox");
+  box.className = "status-box" + (statusState === "ok" ? " ok" : (statusState === "fail" ? " fail" : ""));
+  box.textContent = statusMsg ? statusMsg[lang] : (lang === "ko"
+    ? "바둑판 위 교차점을 직접 눌러 흑의 첫 수를 놓아 보세요. 백은 최선의 수로 자동 응수합니다."
+    : "Click an intersection on the board to play Black's first move. White replies automatically.");
+  document.getElementById("resetBtn").textContent = lang === "ko" ? "처음부터" : "Reset";
+  document.getElementById("undoBtn").textContent = lang === "ko" ? "한 수 무르기" : "Undo";
+  document.getElementById("hintBtn").textContent = lang === "ko" ? "힌트 보기" : "Hint";
+  document.getElementById("answerBtn").textContent = lang === "ko" ? "정답 7수 보기" : "Show 7-Move Solution";
+  document.getElementById("hintPanel").textContent = TSM.hint[lang];
+  document.getElementById("tsmSource").innerHTML = lang === "ko"
+    ? "출처: OpenTsumego (<code>yanshuran/opentsumego</code> · TSM-00042 · 7수 증명 완료)"
+    : "Source: OpenTsumego (<code>yanshuran/opentsumego</code> · TSM-00042 · 7-move proof)";
+  document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
+    ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯"
+    : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Tsumego)";
+  document.getElementById("tsmSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Advertise with Go Fellow →";
+  document.getElementById("seqLog").textContent = historyMoves.length
+    ? (lang === "ko" ? "진행 수순: " : "Moves: ") + historyMoves.map((m, i) => `${i+1}.${m.c}${m.gtp}`).join(" ")
+    : "";
+}
+
+document.getElementById("resetBtn").onclick = () => { historyMoves = []; curNode = TSM.tree; statusState = "play"; statusMsg = null; render(); };
+document.getElementById("undoBtn").onclick = () => {
+  if (!historyMoves.length) return;
+  const popN = (historyMoves.length >= 2 && historyMoves[historyMoves.length - 1].c === "W") ? 2 : 1;
+  historyMoves = historyMoves.slice(0, -popN);
+  curNode = TSM.tree;
+  for (const m of historyMoves) {
+    curNode = (curNode && curNode.children) ? curNode.children.find(c => c.move === m.gtp) : null;
+  }
+  statusState = "play"; statusMsg = null; render();
+};
+document.getElementById("hintBtn").onclick = () => {
+  const hp = document.getElementById("hintPanel");
+  hp.style.display = hp.style.display === "block" ? "none" : "block";
+};
+document.getElementById("answerBtn").onclick = () => {
+  const mainLine = ["Q15","Q14","Q13","S13","T14","S16","S17"];
+  historyMoves = mainLine.map((g, i) => ({c: i % 2 === 0 ? "B" : "W", gtp: g}));
+  statusState = "ok";
+  statusMsg = {
+    ko: "정답 7수: 1.흑Q15 → 2.백Q14 → 3.흑Q13 → 4.백S13 → 5.흑T14 → 6.백S16 → 7.흑S17 (동형 수순 1.Q14도 성립)",
+    en: "Main 7-move line: 1.B Q15 → 2.W Q14 → 3.B Q13 → 4.W S13 → 5.B T14 → 6.W S16 → 7.B S17 (1.Q14 also works)"
+  };
+  render();
+};
+document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".lang-grp button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); lang = b.dataset.lang; updateUI();
+});
+render();
+</script>
+</body>
+</html>
