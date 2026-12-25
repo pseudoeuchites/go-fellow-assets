@@ -16,9 +16,11 @@
       --paper: #F9FAF6;
       --bg: #F2F0EA;
       --surface: #FFFFFF;
-      --surface-soft: #F9FAF6;
+      --surface-soft: #FAF9F6;
+      --surface-lead: #F3F8F7;
       --surface-tint: #EEF5F4;
       --border: #E5E1D8;
+      --border-lead: #C8DDD9;
       --border-strong: #171614;
       --ink: #171614;
       --ink-body: #292723;
@@ -61,14 +63,14 @@
       display: block;
       background: var(--paper);
     }
-    .masthead-meta { padding: 6px 28px 0; }
+    .masthead-meta { padding: 8px 28px 0; }
     .issue-pill {
       display: inline-block; padding: 4px 13px; border-radius: 999px;
       background: var(--surface-tint); border: 1px solid #CFE0DD;
       color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
     }
     .masthead-intro {
-      margin: 12px auto 0; max-width: 600px;
+      margin: 12px auto 0; max-width: 590px;
       font-size: 14px; line-height: 1.8; color: var(--ink-muted); word-break: keep-all;
     }
 
@@ -102,7 +104,49 @@
     .figcaption { margin-top: 8px; font-size: 12.25px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
     .figcaption.center { text-align: center; }
 
-    /* Interactive Board Banner placed DIRECTLY BELOW static board */
+    /* KataGo Turning Point Card */
+    .turning-point {
+      margin: 18px 0 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--surface-lead);
+      border: 1px solid var(--border-lead);
+      border-left: 4px solid var(--accent);
+    }
+    .tp-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .tp-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 4px;
+      background: var(--accent); color: #FFFFFF;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .tp-meta { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .tp-title {
+      margin: 0 0 12px; font-family: var(--font-serif); font-size: 18px;
+      line-height: 1.4; font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .tp-figure { margin: 0 0 12px; }
+    .tp-figure img {
+      width: 100%; max-width: 560px; margin: 0 auto;
+      border-radius: 8px; border: 1px solid var(--border-lead); background: #FFFFFF;
+    }
+    .tp-stats {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .tp-stat {
+      display: inline-block; padding: 3px 10px; border-radius: 6px;
+      background: #FFFFFF; border: 1px solid var(--border-lead);
+      font-size: 12px; font-weight: 700; color: var(--ink);
+    }
+    .tp-stat span { color: var(--accent); }
+    .tp-copy {
+      margin: 0; font-size: 14.25px; line-height: 1.78;
+      color: var(--ink-body); word-break: keep-all;
+    }
+
+    /* Interactive Board Banner */
     .board-banner {
       margin: 14px 0 16px; padding: 18px 20px; border-radius: var(--radius);
       background: linear-gradient(135deg, #171614 0%, #1B5E5A 100%);
@@ -143,16 +187,47 @@
     }
     .region-line { flex: 1; height: 1px; background: var(--border); }
 
+    /* 2-Tier Newspaper Visual Hierarchy */
     .news-card {
-      padding: 16px 18px; margin-bottom: 12px; border-radius: var(--radius);
-      background: var(--surface-soft); border: 1px solid var(--border);
+      margin-bottom: 12px; border-radius: var(--radius);
+      border: 1px solid var(--border);
     }
-    .news-card h3 {
-      margin: 0 0 8px; font-family: var(--font-serif); font-size: 16.5px;
-      line-height: 1.48; font-weight: 700; color: var(--ink); word-break: keep-all;
+    .news-card.lead {
+      padding: 18px 20px;
+      background: var(--surface-lead);
+      border-color: var(--border-lead);
+      border-left: 4px solid var(--accent);
     }
-    .news-card p {
-      margin: 0; font-size: 14.5px; line-height: 1.82;
+    .lead-pill {
+      display: inline-block; margin-bottom: 8px; padding: 2px 9px;
+      border-radius: 4px; background: var(--accent); color: #FFFFFF;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+    }
+    .news-card.lead h3 {
+      margin: 0 0 10px; font-family: var(--font-serif); font-size: 18.5px;
+      line-height: 1.44; font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .why-matters {
+      margin: 0 0 11px; padding: 8px 12px; border-radius: 6px;
+      background: #FFFFFF; border-left: 3px solid var(--bronze);
+      font-size: 13.5px; line-height: 1.65; color: var(--ink); word-break: keep-all;
+    }
+    .why-matters strong { color: var(--bronze); margin-right: 4px; }
+    .news-card.lead p {
+      margin: 0; font-size: 14.75px; line-height: 1.82;
+      color: var(--ink-body); word-break: keep-all; overflow-wrap: break-word;
+    }
+
+    .news-card.brief {
+      padding: 14px 16px;
+      background: var(--surface-soft);
+    }
+    .news-card.brief h3 {
+      margin: 0 0 7px; font-family: var(--font-serif); font-size: 15.5px;
+      line-height: 1.46; font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .news-card.brief p {
+      margin: 0; font-size: 14px; line-height: 1.76;
       color: var(--ink-body); word-break: keep-all; overflow-wrap: break-word;
     }
     .source-line { margin-top: 9px; font-size: 11.75px; color: var(--ink-subtle); }
@@ -200,15 +275,37 @@
       margin-top: 12px; padding: 11px 14px; border-radius: 8px; background: #FFFFFF;
       border-left: 3px solid var(--bronze); font-size: 13.75px; line-height: 1.75; color: var(--ink-body); word-break: keep-all;
     }
-    .answer-list { margin: 14px 0 0; padding: 0; list-style: none; }
-    .answer-list li {
-      margin-bottom: 10px; padding: 11px 14px; border-radius: 8px; background: #FFFFFF;
-      border: 1px solid var(--border); font-size: 14px; line-height: 1.78; color: var(--ink-body); word-break: keep-all;
+    .tsm-note { margin: 10px 0 0; font-size: 12.75px; color: var(--ink-muted); word-break: keep-all; }
+
+    /* Substack 1-Click Poll Block */
+    .poll-box {
+      margin: 28px 32px 0;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--surface-lead);
+      border: 1px solid var(--border-lead);
     }
-    .answer-list li:last-child { margin-bottom: 0; }
+    .poll-kicker {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+    }
+    .poll-q {
+      margin: 0 0 12px; font-family: var(--font-serif); font-size: 16.5px;
+      font-weight: 700; color: var(--ink); word-break: keep-all;
+    }
+    .poll-options { display: grid; gap: 8px; }
+    .poll-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 13px; border-radius: 7px; background: #FFFFFF;
+      border: 1px solid var(--border-lead); font-size: 13.75px; font-weight: 600; color: var(--ink);
+    }
+    .poll-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid var(--accent); flex-shrink: 0;
+    }
 
     .footer {
-      margin-top: 36px; padding: 22px 32px 28px; border-top: 1px solid var(--border);
+      margin-top: 28px; padding: 22px 32px 28px; border-top: 1px solid var(--border);
       background: var(--paper); text-align: center; font-size: 12px; line-height: 1.8; color: var(--ink-subtle);
     }
     .footer strong { color: var(--ink); }
@@ -216,17 +313,20 @@
     @media (max-width: 620px) {
       .page-shell { margin: 0 auto 24px; padding: 0; }
       .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
-      .masthead-meta { padding: 6px 18px 0; }
+      .masthead-meta { padding: 8px 18px 0; }
       .section { padding: 26px 18px 0; }
       .sponsor-slot { margin: 22px 18px 0; }
+      .poll-box { margin: 24px 18px 0; }
       .section-title { font-size: 21px; }
       .feature-headline { font-size: 18.5px; }
+      .news-card.lead h3 { font-size: 17px; }
       .prose { font-size: 14.75px; }
+      .turning-point { padding: 15px 16px; }
       .board-banner { padding: 16px; }
       .tsumego-box { padding: 14px; }
       .footer { padding: 20px 18px 28px; }
     }
-</style>
+  </style>
 </head>
 <body>
   <div class="page-shell">
@@ -238,8 +338,7 @@
         <div class="masthead-meta">
           <div class="issue-pill">제3호 · 2026년 12월 26일 토요일</div>
           <p class="masthead-intro">
-            세계 바둑 소식을 5분 남짓한 분량으로 추려 매주 월~금 무료로 전해 드립니다.<br>
-            이 호는 토요일 샘플호이며, 정적 총보·인터랙티브 복기 해설판·사활판 모두 웹에서 무료로 이용할 수 있습니다.
+            세계 바둑 소식을 5분 남짓한 분량으로 추려 월요일부터 금요일까지 무료로 보내 드립니다. 이번 호는 토요일 샘플호입니다. 정적 총보와 인터랙티브 복기 해설판, 사활판은 모두 웹에서 무료로 볼 수 있습니다.
           </p>
         </div>
       </header>
@@ -251,7 +350,6 @@
         <a href="#schedule">주요 일정</a>
         <a href="#tsumego">오늘의 사활</a>
         <a href="#comic">바둑 만화경</a>
-        <a href="#answer">사활 정답</a>
       </nav>
 
       <!-- FEATURE · 01 -->
@@ -263,19 +361,37 @@
 
         <h3 class="feature-headline">신진서 9단, 이원도 9단 꺾고 세계 기선전 결승행 — 223수 끝 흑 불계승</h3>
 
-        <p class="prose">23일 경기도 용인시 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 본선 4강전에서 한국 랭킹 1위 신진서 9단이 이원도 9단을 223수 만에 흑 불계로 꺾었다. 같은 날 다른 4강전에서는 신민준 9단이 이원영 9단에게 250수 백 불계승을 거뒀다. 한국 기사 네 명이 4강을 모두 차지한 가운데, 두 기사가 나란히 결승 3번기 티켓을 손에 넣었다.</p>
-        <p class="prose">이번 결승은 2012년 제1회 영재입단대회 동기인 신진서 9단과 신민준 9단이 메이저 세계대회 결승 무대에서 처음으로 만나는 승부다. 두 기사는 2023년 국수산맥배 단판 결승에서 맞붙은 적이 있으며 당시에는 신민준 9단이 이겼다. 우승상금 4억 원이 걸린 결승 3번기는 2027년 1월 27일부터 29일까지 서울 신한은행 본점에서 치러진다.</p>
+        <p class="prose">한국 랭킹 1위 신진서 9단이 23일 경기도 용인시 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 본선 4강전에서 이원도 9단에게 223수 만에 흑 불계승했다. 같은 날 다른 4강전에서는 신민준 9단이 이원영 9단에게 250수 만에 백 불계승했다. 4강 네 자리를 모두 한국 기사가 차지했고, 결승 3번기는 신진서·신민준 9단이 맞붙는다.</p>
+        <p class="prose">두 기사는 2012년 제1회 영재입단대회 입단 동기다. 메이저 세계대회 결승에서 만나는 것은 이번이 처음이다. 2023년 국수산맥배 단판 결승에서 한 번 맞붙었고, 그때는 신민준 9단이 이겼다. 우승상금 4억 원이 걸린 결승 3번기는 2027년 1월 27일부터 29일까지 서울 신한은행 본점에서 열린다.</p>
 
         <figure class="figure center">
           <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_ko.png" alt="신진서 vs 이원도 223수 한글 총보 (돌 위 수순 번호 표기)">
           <figcaption class="figcaption center">신진서 9단(흑) vs 이원도 9단(백) · 223수 끝 흑 불계승 (돌 위 숫자: 마지막 착수 수순 · 223수 L8 붉은 표시)</figcaption>
         </figure>
 
-        <!-- Interactive Board Banner DIRECTLY BELOW static board -->
+        <!-- KataGo Turning Point (Move 116) -->
+        <div class="turning-point">
+          <div class="tp-head">
+            <span class="tp-badge">KATAGO TURNING POINT</span>
+            <span class="tp-meta">116수 · 실전 백 Q18 vs AI 최선 T17</span>
+          </div>
+          <h4 class="tp-title">오늘의 승부처 (The Turning Point · 116수)</h4>
+          <figure class="tp-figure">
+            <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png" alt="제2회 신한은행 세계 기선전 4강 신진서 vs 이원도 116수 승부처 부분 확대도">
+          </figure>
+          <div class="tp-stats">
+            <div class="tp-stat">흑 승률 <span>74.6% → 85.8% (+11.2%p)</span></div>
+            <div class="tp-stat">집차 <span>+1.7집 → +3.4집</span></div>
+            <div class="tp-stat">AI 최선 <span>T17</span></div>
+          </div>
+          <p class="tp-copy">실전 116수 백 Q18에서 흑 승률이 74.6%에서 85.8%(+11.2%p)로 뛰며 집차도 +1.7집에서 +3.4집으로 벌어졌다. KataGo는 우상귀 끝내기 급소인 T17을 최선으로 꼽았다. 이 한 수의 차이로 신진서 9단이 종반 주도권을 굳혔다.</p>
+        </div>
+
+        <!-- Interactive Board Banner DIRECTLY BELOW Turning Point -->
         <div class="board-banner">
           <div class="board-banner-copy">
             <strong>인터랙티브 바둑판 바로가기</strong>
-            <span>223수 전체 수순·돌 효과음·BesoGo/LizziePlayer 테마 복기판에서 직접 놓아 보세요.</span>
+            <span>223수 전체 수순·승률 그래프·실전/AI 참고도 전환·돌 효과음과 함께 직접 복기해 보세요.</span>
           </div>
           <div class="board-banner-actions">
             <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html" target="_blank" rel="noopener" class="btn-primary">인터랙티브 바둑판 바로가기</a>
@@ -295,111 +411,119 @@
         <a href="mailto:pseudo.euchites@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow" class="sponsor-cta">제휴 문의 →</a>
       </aside>
 
-      <!-- GLOBAL BRIEFING · 02 (세계 바둑 브리핑) -->
+      <!-- WORLD GO BRIEFING · 02 (2-Tier Newspaper Visual Hierarchy) -->
       <section class="section" id="briefing">
         <div class="section-head">
           <div class="kicker">WORLD GO BRIEFING · 02</div>
           <h2 class="section-title">세계 바둑 브리핑</h2>
         </div>
 
-        <!-- 🇰🇷 한국 (4건) -->
+        <!-- 🇰🇷 한국 (4건: 주목 1 + 일반 3) -->
         <div class="region-header">
           <span class="region-badge">🇰🇷 한국</span>
           <span class="region-line"></span>
         </div>
 
-        <article class="news-card">
+        <article class="news-card lead">
+          <span class="lead-pill">주목</span>
           <h3>2026 바둑대상 시상식 — 신진서 7년 연속 MVP·김은지 5관왕·이창호 2,000승 특별상</h3>
-          <p>24일 서울 성동구 한국기원 신관 1층 라운지에서 열린 '2026 바둑대상' 시상식에서 신진서 9단과 김은지 9단이 남녀 최우수기사상(MVP)을 받았다. 신진서 9단은 7년 연속이자 통산 8번째 MVP에 오르며 승률상·연승상·인기기사상까지 4관왕을 차지했다. 김은지 9단은 2년 연속 여자 MVP와 함께 다승상·승률상·연승상·인기기사상을 휩쓸며 5관왕에 올랐다. 우수기사상은 변상일 9단과 최정 9단이 받았고, 목진석 9단은 시니어기사상과 남자 다승상(50승 21패)을 동시에 수상했다. 세계 프로바둑 통산 최초 2,000승을 달성한 이창호 9단은 특별 기록상을 받았고, 신인상은 김승구 5단·이나현 3단, 신설 방송상은 류승희 캐스터와 박정상 해설위원에게 돌아갔다.</p>
+          <div class="why-matters"><strong>핵심 맥락</strong> 신진서·김은지 두 기사가 올해도 개인상을 휩쓸었다. 이창호 9단의 세계 최초 통산 2,000승도 공식 기록상으로 새겨졌다.</div>
+          <p>24일 서울 성동구 한국기원 신관 1층 라운지에서 열린 '2026 바둑대상' 시상식에서 신진서 9단과 김은지 9단이 남녀 최우수기사상(MVP)을 받았다. 신진서 9단은 7년 연속이자 통산 8번째 MVP에 승률상·연승상·인기기사상까지 더해 4관왕이 됐다. 김은지 9단은 2년 연속 여자 MVP와 다승상·승률상·연승상·인기기사상을 모두 받아 5관왕에 올랐다. 우수기사상은 변상일 9단과 최정 9단, 시니어기사상과 남자 다승상(50승 21패)은 목진석 9단이 수상했다. 세계 프로바둑 사상 처음 2,000승을 거둔 이창호 9단은 특별 기록상을 받았다. 신인상은 김승구 5단·이나현 3단, 신설 방송상은 류승희 캐스터와 박정상 해설위원에게 돌아갔다.</p>
           <div class="source-line">출처: <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">한국기원</a> · <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">사이버오로</a></div>
         </article>
 
-        <article class="news-card">
+        <article class="news-card brief">
           <h3>제2회 신한은행 세계 기선전 4강 — 신민준 9단, 이원영 9단 제압하고 결승 선착</h3>
-          <p>23일 용인 신한은행 블루캠퍼스에서 치러진 제2회 신한은행 세계 기선전 본선 4강 첫 경기에서 신민준 9단이 이원영 9단을 250수 만에 백 불계로 꺾고 결승에 먼저 올랐다. 8강에서 중국과 일본 기사들이 모두 탈락한 뒤 열린 한국 선수 간 준결승에서 신민준 9단은 중반 이후 주도권을 놓치지 않았다. 신민준 9단은 2021년 LG배 우승 이후 6년 만의 메이저 세계대회 정상 복귀에 도전한다. 결승 상대는 입단 동기 신진서 9단으로, 두 기사는 1월 27일부터 3번기 승부를 벌인다.</p>
+          <p>23일 용인 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 본선 4강 첫 경기에서 신민준 9단이 이원영 9단에게 250수 만에 백 불계승해 먼저 결승에 올랐다. 8강에서 중국·일본 기사가 모두 탈락한 뒤 치러진 한국 기사 간 준결승에서 신민준 9단은 중반 이후 주도권을 지켰다. 2021년 LG배 우승 이후 6년 만의 메이저 세계대회 정상 복귀에 도전한다. 결승 상대는 입단 동기 신진서 9단이다.</p>
           <div class="source-line">출처: <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">한국기원</a> · 기보 <a href="https://igo-kifu.com/en/kifu/110141" target="_blank" rel="noopener">Igo-Kifu (110141)</a></div>
         </article>
 
-        <article class="news-card">
+        <article class="news-card brief">
           <h3>2026-2027 하나은행 한국바둑리그 3R 2경기 — 화성특례시, 울산 고려아연에 역전승</h3>
-          <p>25일 바둑TV 스튜디오에서 열린 2026-2027 하나은행 한국바둑리그 3라운드 2경기에서 신생팀 화성특례시가 울산 고려아연을 상대로 극적인 역전승을 거뒀다. 울산 고려아연은 1국 최재영 9단(승 나현)과 2국 퓨처스 콜업 김승구 5단(승 이원영)이 내리 이기며 초반 기세를 잡았다. 그러나 화성특례시는 4국 류민형 9단이 박하민 9단을 꺾은 데 이어, 승패를 가른 3국 주장전에서 김명훈 9단이 세계 기선전 결승 진출자 신민준 9단을 제압하며 경기를 뒤집었다. 바둑리그는 성탄절 연휴 기간 팬 초청 현장 이벤트와 함께 열렸다.</p>
+          <p>25일 바둑TV 스튜디오에서 열린 2026-2027 하나은행 한국바둑리그 3라운드 2경기에서 신생팀 화성특례시가 울산 고려아연에 역전승했다. 울산 고려아연은 1국 최재영 9단(승 나현)과 2국 퓨처스 콜업 김승구 5단(승 이원영)이 잇달아 이기며 2-0으로 앞섰다. 화성특례시는 4국에서 류민형 9단이 박하민 9단을 꺾은 뒤, 3국 주장전에서 김명훈 9단이 세계 기선전 결승 진출자 신민준 9단을 이겨 경기를 뒤집었다. 이날 경기는 성탄절 연휴 팬 초청 현장 행사와 함께 진행됐다.</p>
           <div class="source-line">출처: <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">사이버오로</a> · <a href="https://www.baduk.or.kr/" target="_blank" rel="noopener">한국기원</a></div>
         </article>
 
-        <article class="news-card">
+        <article class="news-card brief">
           <h3>2026-2027 하나은행 한국바둑리그 3R 1경기 — 수려한합천, 주장 강동윤 결승점으로 첫 승</h3>
-          <p>24일 치러진 2026-2027 하나은행 한국바둑리그 3라운드 1경기에서 수려한합천이 한옥마을 전주와 2승 2패로 맞선 끝에 주장전 승리로 시즌 첫 승을 신고했다. 수려한합천은 1국 송지훈 9단이 홍무진 7단을 꺾었지만 2국 한승주 9단과 4국 허영락 4단이 각각 강유택 9단·안정기 8단에게 패했다. 승부가 걸린 3국 주장전에서 강동윤 9단이 안성준 9단을 상대로 역전승을 거두며 팀에 귀중한 승점을 안겼다. 앞선 두 경기에서 연속 2-2 주장전 패배를 안았던 수려한합천은 세 번째 승부 끝에 첫 승을 챙겼다.</p>
+          <p>24일 열린 2026-2027 하나은행 한국바둑리그 3라운드 1경기에서 수려한합천이 한옥마을 전주와 2-2로 맞선 끝에 주장전을 이겨 시즌 첫 승을 거뒀다. 수려한합천은 1국 송지훈 9단이 홍무진 7단을 꺾었지만 2국 한승주 9단과 4국 허영락 4단이 각각 강유택 9단·안정기 8단에게 졌다. 승패가 갈린 3국 주장전에서 강동윤 9단이 안성준 9단에게 역전승했다. 앞선 두 경기를 모두 2-2 주장전 패배로 내줬던 수려한합천은 세 번째 승부 만에 승점을 챙겼다.</p>
           <div class="source-line">출처: <a href="https://www.baduk.or.kr/news/report_view.asp?news_no=6090" target="_blank" rel="noopener">한국기원</a> · <a href="https://www.cyberoro.com/" target="_blank" rel="noopener">사이버오로</a></div>
         </article>
 
-        <!-- 🇯🇵 일본 (3건) -->
+        <!-- 🇯🇵 일본 (3건: 주목 1 + 일반 2) -->
         <div class="region-header">
           <span class="region-badge">🇯🇵 일본</span>
           <span class="region-line"></span>
         </div>
 
-        <article class="news-card">
+        <article class="news-card lead">
+          <span class="lead-pill">주목</span>
           <h3>제65기 다이와하우스배 십단전 본선 8강 — 무라카와 다이스케 9단, 쉬자위안 9단에 흑 반집승</h3>
-          <p>24일 일본에서 열린 제65기 다이와하우스배 십단전 본선 8강전에서 간사이 기원 소속 무라카와 다이스케 9단이 흑을 잡고 쉬자위안 9단을 273수 만에 반집 차로 눌렀다. 과거 십단 타이틀을 보유했던 두 기사의 맞대결은 끝내기까지 팽팽한 미세 승부로 이어졌고, 마지막 계가에서 무라카와 9단이 반집을 남기며 4강에 합류했다. 쉬자위안 9단은 올해 일본 주요 기전에서 꾸준한 성적을 이어왔으나 십단전 본선 행진은 8강에서 멈췄다. 무라카와 9단은 도전자 자리를 놓고 준결승에 나선다.</p>
+          <div class="why-matters"><strong>핵심 맥락</strong> 전직 십단 보유자끼리의 단판 승부에서 간사이 기원 소속 무라카와 9단이 끝내기 끝에 살아남았다. 오사카권 기사의 타이틀 복귀 가능성이 다시 열렸다.</div>
+          <p>24일 일본에서 열린 제65기 다이와하우스배 십단전 본선 8강전에서 간사이 기원 소속 무라카와 다이스케 9단이 흑으로 쉬자위안 9단을 273수 만에 반집으로 이겼다. 전직 십단 보유자들의 대결은 끝내기까지 팽팽했고, 마지막 계가에서 무라카와 9단이 반집을 남기며 4강에 올랐다. 쉬자위안 9단은 올해 일본 주요 기전에서 꾸준했지만 십단전은 8강에서 멈췄다. 무라카와 9단은 도전자 자리를 걸고 준결승에 나선다.</p>
           <div class="source-line">출처: <a href="https://www.nihonkiin.or.jp/" target="_blank" rel="noopener">일본기원</a> · <a href="https://www.kansaikiin.jp/" target="_blank" rel="noopener">간사이 기원</a> · <a href="https://igo-kifu.com/" target="_blank" rel="noopener">Igo-Kifu</a></div>
         </article>
 
-        <article class="news-card">
+        <article class="news-card brief">
           <h3>제52기 명인전 리그·제52기 기성전(碁聖戦) 본선 — 세키 고타로·야마시타 게이고 승리</h3>
-          <p>24일 일본기원 목요 공식전에서 주요 타이틀전 본선 대국이 잇따라 열렸다. 제52기 명인전 리그에서는 세키 고타로 9단이 백을 잡고 이다 아쓰시 9단을 256수 만에 백 불계로 꺾으며 리그 귀중한 1승을 챙겼다. 같은 날 제52기 기성전(碁聖戦) 본선 1회전에서는 야마시타 게이고 9단이 유키 사토시 9단에게 흑으로 승리해 다음 라운드에 진출했다. 연말 휴식기를 앞둔 일본 바둑계는 목요 공식전을 끝으로 주요 타이틀전 본선 일정을 정리하고 새해 대국을 준비한다.</p>
+          <p>24일 일본기원 목요 공식전에서 주요 타이틀전 본선 대국이 나란히 열렸다. 제52기 명인전 리그에서는 세키 고타로 9단이 백으로 이다 아쓰시 9단에게 256수 만에 불계승했다. 같은 날 제52기 기성전(碁聖戦) 본선 1회전에서는 야마시타 게이고 9단이 흑으로 유키 사토시 9단을 꺾고 다음 라운드에 올랐다. 일본 바둑계는 이날 대국을 끝으로 연말 휴식기에 들어가 새해 일정을 준비한다.</p>
           <div class="source-line">출처: <a href="https://www.nihonkiin.or.jp/" target="_blank" rel="noopener">일본기원</a> · <a href="https://igo-kifu.com/" target="_blank" rel="noopener">Igo-Kifu</a></div>
         </article>
 
-        <article class="news-card">
+        <article class="news-card brief">
           <h3>제6회 테이케이그룹배 준영전 — 우에노 아사미 6단·이케모토 료타 4단 결승 3번기 진출</h3>
-          <p>23일 열린 제6회 테이케이그룹배 준영전 리그 최종 5회전에서 우에노 아사미 6단과 이케모토 료타 4단이 각각 A·B조 1위를 확정하며 결승 3번기에 진출했다. 준영전은 25세 이하 젊은 프로기사들이 겨루는 신예 기전으로, 최근 여자 타이틀을 석권해 온 우에노 아사미 6단이 남녀 통합 신예전 우승에 도전한다. 한편 25일 일본기원 도쿄본원에서는 후쿠오카 고타로 본인방·왕좌와 우에노 아사미 여류명인 등이 참여한 구마모토 지진 부흥 지원 자선 바둑 행사가 열려 팬들과 교류했다.</p>
+          <p>23일 열린 제6회 테이케이그룹배 준영전 리그 최종 5회전에서 우에노 아사미 6단과 이케모토 료타 4단이 각각 A·B조 1위를 확정해 결승 3번기에 올랐다. 25세 이하 프로기사가 겨루는 신예 기전으로, 최근 여자 타이틀을 석권해 온 우에노 아사미 6단이 남녀 통합 신예전 우승에 도전한다. 한편 25일 일본기원 도쿄본원에서는 후쿠오카 고타로 본인방·왕좌와 우에노 아사미 여류명인 등이 참여한 구마모토 지진 부흥 지원 자선 바둑 행사가 열렸다.</p>
           <div class="source-line">출처: <a href="http://www.nihonkiin.or.jp/match/teikei_s/006.html" target="_blank" rel="noopener">일본기원</a></div>
         </article>
 
-        <!-- 🇨🇳 중국 (3건) -->
+        <!-- 🇨🇳 중국 (3건: 주목 1 + 일반 2) -->
         <div class="region-header">
           <span class="region-badge">🇨🇳 중국</span>
           <span class="region-line"></span>
         </div>
 
-        <article class="news-card">
+        <article class="news-card lead">
+          <span class="lead-pill">주목</span>
           <h3>커제 9단, 장문 《AI 시대의 몇 가지 생각》 공개 — 바둑계 넘어 사회적 반향</h3>
-          <p>세계대회 8관왕 커제 9단이 24일 밤 개인 웨이보에 《AI 시대의 몇 가지 생각》이라는 장문을 올려 중국 바둑계와 온라인 전반에서 폭넓은 공감을 얻었다. 2017년 알파고와 맞붙었던 경험을 돌아본 커제 9단은 프로 기사들이 수십 년 쌓아 온 정석과 경험의 가치가 AI 앞에서 순식간에 재편된 현실을 솔직히 짚었다. 이어 "AI가 등장했다고 해서 바둑 경기가 더 흥미진진해진 것은 아니다"라고 밝히며 바둑 고사 '난가(爛柯)'를 인용해 "시대는 하루아침에 천 리를 가도, 사람의 삶은 여전히 하루하루 살아가야 한다"고 적었다. 글은 AI 시대 직업 불안을 겪는 IT·학계 독자들 사이에서도 빠르게 공유됐다.</p>
+          <div class="why-matters"><strong>핵심 맥락</strong> AI를 가장 먼저 체감한 프로기사 커제가 알파고 대국 9년 뒤에 남긴 성찰이다. 바둑계를 넘어 AI 시대 직업 불안을 겪는 일반 독자들에게도 널리 공유됐다.</div>
+          <p>세계대회 8관왕 커제 9단이 24일 밤 개인 웨이보에 《AI 시대의 몇 가지 생각》이라는 장문을 올렸다. 2017년 알파고 대국을 돌아본 커제 9단은 수십 년 쌓아 온 정석과 경험의 가치가 AI 앞에서 순식간에 달라진 현실을 솔직히 적었다. "AI가 등장했다고 해서 바둑 경기가 더 흥미진진해진 것은 아니다"라며 바둑 고사 '난가(爛柯)'를 인용해 "시대는 하루아침에 천 리를 가도, 사람의 삶은 여전히 하루하루 살아가야 한다"고 덧붙였다. 이 글은 IT·학계 독자들 사이에서도 빠르게 퍼졌다.</p>
           <div class="source-line">출처: <a href="https://www.thepaper.cn/newsDetail_forward_34783972" target="_blank" rel="noopener">펑파이신문(The Paper)</a> · 시나바둑</div>
         </article>
 
-        <article class="news-card">
+        <article class="news-card brief">
           <h3>제2회 신한은행 세계 기선전 중국 8강 전원 탈락 여파 — 피셔 속기전 대응 논의</h3>
-          <p>제2회 신한은행 세계 기선전에서 딩하오 9단 등 중국 출전 기사들이 22일 8강전을 끝으로 전원 탈락하고 한국이 4강을 독식하면서 중국 바둑계 내부의 반성이 이어지고 있다. 각자 30분에 매수 20초가 추가되는 피셔 속기 방식에서 중국 주력 기사들이 후반 시간 압박과 미세 승부에서 잇따라 흔들렸다는 지적이 나왔다. 32강 첫날 3승 1패로 순조롭게 출발했던 중국 선수단은 16강과 8강에서 연패하며 결승 진출에 실패했다. 중국 바둑 매체들은 내년 국제 속기전 대비 훈련 방식 보완 필요성을 제기했다.</p>
+          <p>제2회 신한은행 세계 기선전에서 딩하오 9단 등 중국 출전 기사들이 22일 8강전을 끝으로 전원 탈락했다. 32강 첫날 3승 1패로 출발했지만 16강과 8강에서 연패했고, 한국이 4강 네 자리를 모두 가져갔다. 중국 바둑계 안에서는 각자 30분에 매수 20초 추가되는 피셔 속기 방식에서 주력 기사들이 후반 시간 압박과 미세 승부에 흔들렸다는 지적이 나온다. 현지 매체들은 내년 국제 속기전 대비 훈련 방식을 손볼 필요가 있다고 짚었다.</p>
           <div class="source-line">출처: <a href="https://www.foxwq.com/news/mlist/id/17012.html" target="_blank" rel="noopener">예후바둑(FoxWQ)</a> · 시나바둑</div>
         </article>
 
-        <article class="news-card">
-          <h3>제6회 중국 여자 위기명인전 위즈잉 통산 3회 우승 · 예후 인기쟁패전 왕위안쥔 정상</h3>
-          <p>중국 장쑤성 쑤첸에서 열린 제6회 중국 여자 위기명인전이 23일 폐막식 및 시상식을 끝으로 막을 내렸다. 도전자 위즈잉 8단은 21~22일 치러진 결승 3번기에서 타이틀 보유자 저우훙위 7단을 1국 백승, 2국 흑승으로 연파하며 2-0 완승으로 통산 세 번째 명인 타이틀을 품에 안았다. 한편 연말 온라인 화제를 모은 2026 예후(FoxWQ) 인기쟁패전 결승 단판에서는 대만의 왕위안쥔 9단이 중국 신예 투샤오위 9단을 꺾고 우승했다. 중국 갑조리그 총결승 4라운드는 오는 29일 각 팀 홈구장에서 재개된다.</p>
+        <article class="news-card brief">
+          <h3>제6기 중국 여자 위기명인전 위즈잉 통산 3회 우승 · 예후 인기쟁패전 왕위안쥔 정상</h3>
+          <p>중국 장쑤성 쑤첸에서 열린 제6기 중국 여자 위기명인전이 23일 폐막식과 시상식으로 마무리됐다. 도전자 위즈잉 8단은 21~22일 결승 3번기에서 타이틀 보유자 저우훙위 7단을 1국 백승, 2국 흑승으로 연파해 2-0으로 통산 세 번째 명인 타이틀을 땄다. 온라인에서 열린 2026 예후(FoxWQ) 인기쟁패전 결승 단판에서는 대만의 왕위안쥔 9단이 중국 신예 투샤오위 9단을 꺾었다. 중국 갑조리그 총결승 4라운드는 오는 29일 각 팀 홈구장에서 재개된다.</p>
           <div class="source-line">출처: <a href="https://www.foxwq.com/news/mlist/id/17012.html" target="_blank" rel="noopener">예후바둑(FoxWQ)</a> · 시나바둑</div>
         </article>
 
-        <!-- 🌐 세계 (2건) -->
+        <!-- 🌐 세계 (2건: 주목 1 + 일반 1) -->
         <div class="region-header">
           <span class="region-badge">🌐 세계</span>
           <span class="region-line"></span>
         </div>
 
-        <article class="news-card">
+        <article class="news-card lead">
+          <span class="lead-pill">주목</span>
           <h3>미국 바둑협회(AGA) 2026 박싱데이 토너먼트 개막 · 2027 US 바둑 콩그레스 예고</h3>
-          <p>미국 바둑협회(AGA) 공식 레이팅 대회인 '2026 박싱데이 바둑 토너먼트'가 26일(현지시간) 샌프란시스코 바둑클럽에서 열린다. 이번 대회는 AGA 규칙 기준 4라운드 경기로 오픈부와 핸디캡부로 나뉘어 진행되며, 대국 후 연말 클럽 만찬과 시상식이 이어진다. 한편 AGA는 2027년 7월 17일부터 24일까지 워싱턴주 시애틀 인근 시택 힐튼에서 열리는 '제43회 US 바둑 콩그레스' 공식 일정을 안내하며 북미권 참가자 모집 준비에 들어갔다.</p>
+          <div class="why-matters"><strong>핵심 맥락</strong> 북미권 연말 공식 대회가 현장에서 이어지는 가운데, 2027년 시애틀에서 열릴 최대 바둑 행사 일정이 확정됐다.</div>
+          <p>미국 바둑협회(AGA) 공식 레이팅 대회인 '2026 박싱데이 바둑 토너먼트'가 26일(현지시간) 샌프란시스코 바둑클럽에서 열린다. AGA 규칙 기준 4라운드 경기로 오픈부와 핸디캡부가 나뉘어 치러지고, 대국 후 연말 클럽 만찬과 시상식이 이어진다. AGA는 2027년 7월 17일부터 24일까지 워싱턴주 시애틀 인근 시택 힐튼에서 열리는 '제43회 US 바둑 콩그레스' 공식 일정도 안내했다.</p>
           <div class="source-line">출처: <a href="https://www.usgo.org/" target="_blank" rel="noopener">AGA E-Journal</a> · <a href="https://www.sfgo.club/tournaments" target="_blank" rel="noopener">SF Go Club</a></div>
         </article>
 
-        <article class="news-card">
-          <h3>유럽바둑연맹(EGF) 제52회 런던오픈 카운트다운 · OGS·판다넷 연말 온라인 대회</h3>
-          <p>유럽 연말 최대 규모 오프라인 대회 가운데 하나인 제52회 런던오픈 바둑대회가 오는 28일부터 31일까지 나흘간 열린다. 2026 EGF 그랑프리 보너스 일정이 12월 중순 크로아티아 벨리카고리차 대회를 끝으로 마무리되면서, 유럽 상위 기사들은 런던오픈에 이어 내년 1월 말 오스트리아 빈에서 열리는 그랑프리 파이널을 겨냥하고 있다. 온라인에서는 OGS에서 진행 중인 EGF 제2회 스피드 바둑 선수권(내년 2월 21일까지)과 판다넷 5단 이상 고단자 월드 마라톤(내년 1월 15일까지)이 연휴 기간에도 활발히 이어지고 있다.</p>
+        <article class="news-card brief">
+          <h3>유럽바둑연맹(EGF) 제52회 런던오픈 28일 개막 · OGS·판다넷 연말 온라인 대회</h3>
+          <p>유럽 연말 최대 오프라인 대회 가운데 하나인 제52회 런던오픈 바둑대회가 오는 28일부터 31일까지 열린다. 2026 EGF 그랑프리 보너스 일정은 12월 중순 크로아티아 벨리카고리차 대회를 끝으로 마쳤다. 유럽 상위 기사들은 런던오픈에 이어 내년 1월 말 오스트리아 빈에서 열리는 그랑프리 파이널을 준비하고 있다. 온라인에서는 OGS의 EGF 제2회 스피드 바둑 선수권(내년 2월 21일까지)과 판다넷 5단 이상 고단자 월드 마라톤(내년 1월 15일까지)이 연휴에도 이어진다.</p>
           <div class="source-line">출처: <a href="https://www.eurogofed.org/calendar/" target="_blank" rel="noopener">EGF</a> · <a href="https://online-go.com/" target="_blank" rel="noopener">OGS</a></div>
         </article>
       </section>
 
-      <!-- RESULTS · 03 (한·중·일 주요 대국 결과, 최대 9국, 대회명 명시) -->
+      <!-- RESULTS · 03 -->
       <section class="section" id="results">
         <div class="section-head">
           <div class="kicker">RESULTS · 03</div>
@@ -478,7 +602,7 @@
               </tr>
               <tr>
                 <td>12/22</td>
-                <td>제6회 중국 여자 위기명인전 결승 2국</td>
+                <td>제6기 중국 여자 위기명인전 결승 2국</td>
                 <td class="winner">위즈잉 8단 (흑)</td>
                 <td>저우훙위 7단 (백)</td>
                 <td>흑승 (2-0 우승)</td>
@@ -544,7 +668,7 @@
         </div>
       </section>
 
-      <!-- TSUMEGO · 05 -->
+      <!-- TSUMEGO · 05 (NO answer section in body!) -->
       <section class="section" id="tsumego">
         <div class="section-head">
           <div class="kicker">TSUMEGO · 05</div>
@@ -553,25 +677,26 @@
 
         <div class="tsumego-box">
           <div class="tsumego-meta">
-            <span class="meta-chip accent">중급 (3K)</span>
+            <span class="meta-chip accent">중급</span>
             <span class="meta-chip">흑선</span>
             <span class="meta-chip">정답 7수</span>
+            <span class="meta-chip">함정수 5종</span>
           </div>
-          <h3 class="tsumego-title">우상귀 수상전 (TSM-00042) — 흑선으로 백 대마를 잡는 수순은?</h3>
+          <h3 class="tsumego-title">고전 귀 사활 (L+1형) — 흑선으로 백을 잡는 첫 수는?</h3>
           <figure class="figure" style="margin:0;">
             <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener">
-              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png" alt="오늘의 사활 TSM-00042 문제도 (클릭 시 인터랙티브 사활판으로 이동)">
+              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png" alt="오늘의 사활 · 고전 귀 L+1형 문제도 (클릭 시 인터랙티브 사활판으로 이동)">
             </a>
           </figure>
-          <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener" class="tsm-cta">인터랙티브 사활판에서 직접 풀기 →</a>
+          <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener" class="tsm-cta">턴제 인터랙티브 사활판에서 직접 풀기 →</a>
           <div class="hint-box">
-            <strong>힌트:</strong> 안쪽 백 돌의 활로를 먼저 조여 끊어 보세요. 바깥쪽 변부터 성급하게 막으면 역으로 단수에 걸립니다.
+            <strong>힌트:</strong> 첫 수로 귀의 모양을 좁혀 백이 두 집 낼 자리를 없애 보세요. 1선 안쪽을 먼저 치중하면 패를 허용할 수 있습니다.
           </div>
-          <div class="source-line">출처: OpenTsumego (<a href="https://github.com/yanshuran/opentsumego" target="_blank" rel="noopener">yanshuran/opentsumego</a> · TSM-00042)</div>
+          <p class="tsm-note">정답과 다른 응수, 함정수 반격 수순은 인터랙티브 사활판에서 한 수씩 직접 두고 확인할 수 있습니다.</p>
         </div>
       </section>
 
-      <!-- KALEIDOSCOPE · 06 (바둑 만화경) -->
+      <!-- KALEIDOSCOPE · 06 -->
       <section class="section" id="comic">
         <div class="section-head">
           <div class="kicker">GO KALEIDOSCOPE · 06</div>
@@ -584,25 +709,16 @@
         </figure>
       </section>
 
-      <!-- ANSWER · 07 -->
-      <section class="section" id="answer">
-        <div class="section-head">
-          <div class="kicker">ANSWER · 07</div>
-          <h2 class="section-title">오늘의 사활 정답 및 변화도</h2>
+      <!-- Substack 1-Click Reader Poll -->
+      <aside class="poll-box" aria-label="독자 1클릭 투표">
+        <div class="poll-kicker">SUBSTACK 1-CLICK POLL · 독자 투표</div>
+        <h3 class="poll-q">2027년 1월 제2회 신한은행 세계 기선전 결승 3번기, 최종 승자와 스코어는?</h3>
+        <div class="poll-options">
+          <div class="poll-option"><span class="poll-dot"></span>신진서 9단 2-0 우승</div>
+          <div class="poll-option"><span class="poll-dot"></span>신진서 9단 2-1 우승</div>
+          <div class="poll-option"><span class="poll-dot"></span>신민준 9단 우승 (2-1 또는 2-0)</div>
         </div>
-
-        <div class="tsumego-box">
-          <figure class="figure" style="margin:0;">
-            <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-answer-ko.png" alt="TSM-00042 정답도·변화도·실패도">
-          </figure>
-          <ul class="answer-list">
-            <li><strong>정답 (7수 끝 · 흑1 Q15):</strong> 흑1(Q15)로 안쪽 급소를 먼저 조인다(동형 수순 흑1 Q14도 성립). 백2(Q14) 최선 버팀에 흑3(Q13)으로 끊어 수를 줄이고, 백4(S13) → 흑5(T14) → 백6(S16) → 흑7(S17)까지 두면 백 대마를 깔끔하게 잡는다.</li>
-            <li><strong>변화도 (5수 끝 · 백4 S16):</strong> 흑3(Q13) 뒤 백4(S16)로 위쪽 활로를 넓히려 해도 흑5(T15)로 막아 5수 만에 승부를 끝낸다.</li>
-            <li><strong>실패도 (흑1 S14):</strong> 바깥쪽 변인 S14부터 성급하게 막으면 백2(S15)로 반격당해 흑이 오히려 수상전에서 패한다.</li>
-          </ul>
-          <div class="source-line">검증: OpenTsumego NN-df-pn AND-OR 7수 증명 완료 · <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener">인터랙티브 사활판 열기</a></div>
-        </div>
-      </section>
+      </aside>
 
       <footer class="footer">
         <strong>Go Fellow</strong> · 데일리 제3호 (2026년 12월 26일 · 무료 발행)<br>

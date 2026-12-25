@@ -6,7 +6,7 @@ Five minutes of global Go news, Monday through Friday—completely free. This Sa
 
 ---
 
-## Game of the Day
+## 01. Game of the Day
 
 ### Shin Jinseo 9p Defeats Lee Wondo 9p in 223 Moves to Reach World Kiseon Final
 
@@ -17,9 +17,16 @@ The final marks the first major world championship clash between Shin Jinseo and
 ![Shin Jinseo vs Lee Wondo 223-Move Full Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_en.png)
 *Shin Jinseo 9p (Black) vs. Lee Wondo 9p (White) · Black wins by resignation in 223 moves (Move 223 at L8 in red)*
 
+### The Turning Point (Move 116)
+
+![Local crop of Move 116 turning point in Shin Jinseo vs Lee Wondo](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_en.png)
+
+> **KataGo Analysis (Move 116 · Actual W Q18 vs. AI Best T17)**
+> Move 116 (White Q18) produced the game's largest swing, lifting Black's KataGo win rate from 74.6% to 85.8% (+11.2%p) and doubling Black's lead from +1.7 to +3.4 points. KataGo favored T17 in the upper-right corner instead. From this point on, Shin Jinseo kept firm control through the endgame.
+
 👉 **[Open Interactive Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[Download SGF](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
-*Sources: Korea Baduk Association · Cyberoro · SGF [Igo-Kifu (110142)](https://igo-kifu.com/en/kifu/110142)*
+*Sources: [Korea Baduk Association](https://www.baduk.or.kr/) · [Cyberoro](https://www.cyberoro.com/) · SGF [Igo-Kifu (110142)](https://igo-kifu.com/en/kifu/110142)*
 
 ---
 
@@ -27,47 +34,55 @@ The final marks the first major world championship clash between Shin Jinseo and
 
 ---
 
-## World Go Briefing
+## 02. World Go Briefing
 
 ### 🇰🇷 Korea
 
-**2026 Korea Baduk Awards — Shin Jinseo Takes Seventh Straight MVP, Kim Eunji Wins Five**
-Shin Jinseo 9p and Kim Eunji 9p claimed the men's and women's MVP honors at the 2026 Korea Baduk Awards on December 24 at the Korea Baduk Association headquarters in Seoul. Shin secured his seventh consecutive and eighth career MVP alongside Best Win Rate, Longest Winning Streak, and Fan Favorite awards for four trophies overall. Kim Eunji repeated as women's MVP while sweeping Most Wins, Best Win Rate, Longest Streak, and Fan Favorite for five honors. Byun Sangil 9p and Choi Jeong 9p received Excellence Awards, while Mok Jinseok 9p doubled up with Senior Player of the Year and Men's Most Wins (50–21). Lee Changho 9p received a Special Record Award for becoming the first professional to reach 2,000 career wins; Kim Seunggu 5p and Lee Nahyun 3p won Rookie Awards, and broadcasters Ryu Seunghee and Park Jungsang earned the newly established Broadcasting Awards. *(Sources: Korea Baduk Association · Cyberoro)*
+**[HEADLINE] 2026 Korea Baduk Awards — Shin Jinseo Takes Seventh Straight MVP, Kim Eunji Wins Five**
+> **Why it matters:** Shin Jinseo and Kim Eunji once again swept Korea's top individual honors, while Lee Changho's historic 2,000th career win entered the official record books.
+
+Shin Jinseo 9p and Kim Eunji 9p claimed the men's and women's MVP honors at the 2026 Korea Baduk Awards on December 24 at the Korea Baduk Association headquarters in Seoul. Shin secured his seventh consecutive and eighth career MVP alongside Best Win Rate, Longest Winning Streak, and Fan Favorite awards for four trophies overall. Kim Eunji repeated as women's MVP while sweeping Most Wins, Best Win Rate, Longest Streak, and Fan Favorite for five honors. Byun Sangil 9p and Choi Jeong 9p received Excellence Awards, while Mok Jinseok 9p doubled up with Senior Player of the Year and Men's Most Wins (50–21). Lee Changho 9p received a Special Record Award for becoming the first professional to reach 2,000 career wins; Kim Seunggu 5p and Lee Nahyun 3p won Rookie Awards, and broadcasters Ryu Seunghee and Park Jungsang earned the newly established Broadcasting Awards. *(Sources: [Korea Baduk Association](https://www.baduk.or.kr/) · [Cyberoro](https://www.cyberoro.com/))*
 
 **2nd Shinhan Bank World Kiseon Semifinals — Shin Minjun Reaches First Major Final Since 2021**
-Shin Minjun 9p booked the first berth in the 2nd Shinhan Bank World Kiseon final on December 23, defeating Lee Wonyoung 9p by resignation as White in 250 moves at Shinhan Bank Blue Campus. With all Chinese and Japanese entrants eliminated in the quarterfinals, the all-Korean semifinal turned decisively in Shin Minjun's favor during the middlegame. The victory sends the 2021 LG Cup champion back to a major world title final after a six-year wait. He faces classmate Shin Jinseo 9p in the January 27–29 best-of-three showdown. *(Sources: Korea Baduk Association · [Igo-Kifu 110141](https://igo-kifu.com/en/kifu/110141))*
+Shin Minjun 9p booked the first berth in the 2nd Shinhan Bank World Kiseon final on December 23, defeating Lee Wonyoung 9p by resignation as White in 250 moves at Shinhan Bank Blue Campus. With all Chinese and Japanese entrants eliminated in the quarterfinals, the all-Korean semifinal turned decisively in Shin Minjun's favor during the middlegame. The victory sends the 2021 LG Cup champion back to a major world title final after a six-year wait. He faces classmate Shin Jinseo 9p in the January 27–29 best-of-three showdown. *(Sources: [Korea Baduk Association](https://www.baduk.or.kr/) · [Igo-Kifu 110141](https://igo-kifu.com/en/kifu/110141))*
 
 **2026–2027 Hana Bank Korean Baduk League R3G2 — Hwaseong Rallies Past Ulsan**
-Expansion side Hwaseong Special City pulled off a dramatic comeback victory over Ulsan Korea Zinc on December 25 in Round 3, Match 2 of the 2026–2027 Hana Bank Korean Baduk League. Ulsan jumped ahead 2–0 with quick wins from Choi Jaeyoung 9p over Na Hyun 9p and Futures call-up Kim Seunggu 5p over Lee Wonyoung 9p. Hwaseong struck back through Ryu Minhyung 9p's win over Park Hamin 9p before captain Kim Myounghoon 9p defeated World Kiseon finalist Shin Minjun 9p on the decisive captain's board. The holiday match drew fans in person to the Baduk TV studio for Christmas Day events. *(Sources: Cyberoro · Korea Baduk Association)*
+Expansion side Hwaseong Special City rallied to beat Ulsan Korea Zinc on December 25 in Round 3, Match 2 of the 2026–2027 Hana Bank Korean Baduk League. Ulsan jumped ahead 2–0 with quick wins from Choi Jaeyoung 9p over Na Hyun 9p and Futures call-up Kim Seunggu 5p over Lee Wonyoung 9p. Hwaseong struck back through Ryu Minhyung 9p's win over Park Hamin 9p before captain Kim Myounghoon 9p defeated World Kiseon finalist Shin Minjun 9p on the decisive captain's board (designated tiebreaker board if a four-game match ends 2–2). The holiday match drew fans in person to the Baduk TV studio for Christmas Day events. *(Sources: [Cyberoro](https://www.cyberoro.com/) · [Korea Baduk Association](https://www.baduk.or.kr/))*
 
 **2026–2027 Hana Bank Korean Baduk League R3G1 — Hapcheon Breaks Through on Captain's Board**
-Hapcheon earned its first victory of the 2026–2027 Korean Baduk League season on December 24, edging Jeonju via the captain's tiebreaker after the four boards split 2–2. Song Jihoon 9p beat Hong Mujin 7p on Board 1 for Hapcheon, while Jeonju answered through Kang Yootaek 9p over Han Seungjoo 9p and An Jungki 8p over Heo Youngrak 4p. On the decisive Board 3 captain's match, Kang Dongyun 9p turned the tables against An Sungjoon 9p to deliver the win. Having dropped its first two matches on 2–2 captain tiebreakers, Hapcheon finally landed on the right side of the new points format. *(Sources: [Korea Baduk Association](https://www.baduk.or.kr/news/report_view.asp?news_no=6090) · Cyberoro)*
+Hapcheon earned its first victory of the 2026–2027 Korean Baduk League season on December 24, edging Jeonju via the captain's tiebreaker after the four boards split 2–2. Song Jihoon 9p beat Hong Mujin 7p on Board 1 for Hapcheon, while Jeonju answered through Kang Yootaek 9p over Han Seungjoo 9p and An Jungki 8p over Heo Youngrak 4p. On the decisive Board 3 captain's match, Kang Dongyun 9p turned the tables against An Sungjoon 9p to deliver the win. Having dropped its first two matches on 2–2 captain tiebreakers, Hapcheon finally landed on the right side of the new points format. *(Sources: [Korea Baduk Association](https://www.baduk.or.kr/news/report_view.asp?news_no=6090) · [Cyberoro](https://www.cyberoro.com/))*
 
 ### 🇯🇵 Japan
 
-**65th Daiwa House Judan Quarterfinals — Murakawa Daisuke Edges Xu Jiayuan by Half a Point**
-Kansai Ki-in representative Murakawa Daisuke 9p defeated Xu Jiayuan 9p by half a point as Black in 273 moves on December 24 in the quarterfinals of the 65th Daiwa House Judan tournament. The meeting of former Judan titleholders remained razor-close deep into the endgame before Murakawa preserved the slimmest possible margin at counting. The result sends Murakawa into the semifinals while ending Xu's run in this year's Judan main bracket. Murakawa now sits two wins away from returning to the five-game title challenge. *(Sources: Nihon Ki-in · Kansai Ki-in · Igo-Kifu)*
+**[HEADLINE] 65th Daiwa House Judan Quarterfinals — Murakawa Daisuke Edges Xu Jiayuan by Half a Point**
+> **Why it matters:** A half-point endgame escape over a fellow former Judan puts Osaka's top contender two wins away from bringing the crown back to the Kansai Ki-in.
+
+Kansai Ki-in (Osaka-based independent Japanese pro association) representative Murakawa Daisuke 9p defeated Xu Jiayuan 9p by half a point as Black in 273 moves on December 24 in the quarterfinals of the 65th Daiwa House Judan tournament. The meeting of former Judan titleholders remained razor-close deep into the endgame before Murakawa preserved the slimmest possible margin at counting. The result sends Murakawa into the semifinals while ending Xu's run in this year's Judan main bracket. Murakawa now sits two wins away from returning to the five-game title challenge. *(Sources: [Nihon Ki-in](https://www.nihonkiin.or.jp/) · [Kansai Ki-in](https://www.kansaikiin.jp/) · [Igo-Kifu](https://igo-kifu.com/))*
 
 **52nd Meijin League & 52nd Gosei Main Tournament — Seki Kotaro and Yamashita Keigo Score Wins**
-Thursday's December 24 Nihon Ki-in schedule featured two major domestic title clashes ahead of the year-end break. In the 52nd Meijin League, Seki Kotaro 9p defeated Ida Atsushi 9p by resignation as White in 256 moves to notch an important early league victory. Over in Round 1 of the 52nd Gosei main tournament, veteran Yamashita Keigo 9p beat Yuki Satoshi 9p as Black to advance. Official Japanese title play now pauses briefly for the New Year holidays before resuming in January. *(Sources: Nihon Ki-in · Igo-Kifu)*
+Thursday's December 24 Nihon Ki-in schedule featured two major domestic title clashes ahead of the year-end break. In the 52nd Meijin League (round-robin qualifier for the title match), Seki Kotaro 9p defeated Ida Atsushi 9p by resignation as White in 256 moves to notch an important early league victory. Over in Round 1 of the 52nd Gosei main tournament, veteran Yamashita Keigo 9p beat Yuki Satoshi 9p as Black to advance. Official Japanese title play now pauses briefly for the New Year holidays before resuming in January. *(Sources: [Nihon Ki-in](https://www.nihonkiin.or.jp/) · [Igo-Kifu](https://igo-kifu.com/))*
 
 **6th Teikei Group Shunei Cup — Ueno Asami 6p and Ikemoto Ryota 4p Reach Best-of-Three Final**
-Ueno Asami 6p and Ikemoto Ryota 4p clinched first place in their respective league groups on December 23 to advance to the best-of-three final of the 6th Teikei Group Shunei Cup. Restricted to players aged 25 and under, the tournament gives reigning women's star Ueno another shot at an open youth title. On December 25, Ueno also joined Honinbo-Oza dual titleholder Fukuoka Kotaro 9p at the Nihon Ki-in Tokyo headquarters for a Kumamoto earthquake recovery charity event featuring public games and teaching sessions. *(Source: [Nihon Ki-in](http://www.nihonkiin.or.jp/match/teikei_s/006.html))*
+Ueno Asami 6p and Ikemoto Ryota 4p clinched first place in their respective league groups on December 23 to advance to the best-of-three final of the 6th Teikei Group Shunei Cup. Restricted to players aged 25 and under, the tournament gives reigning women's star Ueno another shot at an open youth title. On December 25, Ueno also joined Honinbo-Oza dual titleholder (two of Japan's seven major crowns) Fukuoka Kotaro 9p at the Nihon Ki-in Tokyo headquarters for a Kumamoto earthquake recovery charity event featuring public games and teaching sessions. *(Source: [Nihon Ki-in](http://www.nihonkiin.or.jp/match/teikei_s/006.html))*
 
 ### 🇨🇳 China
 
-**Ke Jie 9p's Essay on the AI Era Sparks Wide Debate Beyond the Go World**
-Eight-time world champion Ke Jie 9p published a long-form Weibo essay titled "Some Thoughts on the AI Era" on the evening of December 24, drawing widespread discussion across both Go circles and China's tech community. Reflecting on his 2017 match against AlphaGo, Ke wrote candidly about how decades of accumulated joseki theory and professional intuition rapidly lost standalone value once superhuman engines arrived. He noted that AI has not automatically made professional matches more entertaining, citing the classic "Rotten Axe Handle" Go legend to observe that while technology leaps ahead by a thousand miles a day, human life is still lived one day at a time. Readers across software and academic fields shared the essay widely as a grounded perspective on AI-era career anxiety. *(Sources: [The Paper](https://www.thepaper.cn/newsDetail_forward_34783972) · Sina Go)*
+**[HEADLINE] Ke Jie 9p's Essay on the AI Era Sparks Wide Debate Beyond the Go World**
+> **Why it matters:** Written nine years after facing AlphaGo, China's most outspoken world champion turned Go's disruption into a widely shared reflection on living through the AI wave.
+
+Eight-time world champion Ke Jie 9p published a long-form Weibo essay titled "Some Thoughts on the AI Era" on the evening of December 24, drawing widespread discussion across both Go circles and China's tech community. Reflecting on his 2017 match against AlphaGo, Ke wrote candidly about how decades of accumulated joseki (standard corner opening sequences) and professional intuition rapidly lost standalone value once superhuman engines arrived. He noted that AI has not automatically made professional matches more entertaining, citing the classic "Rotten Axe Handle" Go legend to observe that while technology leaps ahead by a thousand miles a day, human life is still lived one day at a time. Readers across software and academic fields shared the essay widely as a grounded perspective on AI-era career anxiety. *(Sources: [The Paper](https://www.thepaper.cn/newsDetail_forward_34783972) · Sina Go)*
 
 **Chinese Go Weighs Fast-Time Adjustments After World Kiseon Quarterfinal Exit**
-Chinese Go commentators continued dissecting the country's quarterfinal exit from the 2nd Shinhan Bank World Kiseon after Ding Hao 9p and his teammates bowed out on December 22, leaving Korea to sweep the final four. After opening the Round of 32 at 3–1 on Day 1, Chinese contenders struggled through late-game pressure under the tournament's 30-minute plus 20-second Fischer clock. Analysts pointed to endgame accuracy and time management under Fischer increments as key training priorities heading into 2027's international fast-time events. *(Sources: [FoxWQ](https://www.foxwq.com/news/mlist/id/17012.html) · Sina Go)*
+Chinese Go commentators continued dissecting the country's quarterfinal exit from the 2nd Shinhan Bank World Kiseon after Ding Hao 9p and his teammates bowed out on December 22, leaving Korea to sweep the final four. After opening the Round of 32 at 3–1 on Day 1, Chinese contenders struggled through late-game pressure under the tournament's 30-minute plus 20-second Fischer clock (time added back after every move). Analysts pointed to endgame accuracy and time management under Fischer increments as key training priorities heading into 2027's international fast-time events. *(Sources: [FoxWQ](https://www.foxwq.com/news/mlist/id/17012.html) · Sina Go)*
 
 **6th Chinese Women's Mingren & FoxWQ Popularity Final — Yu Zhiying and Wang Yuanjun Take Titles**
-The 6th Chinese Women's Mingren concluded with its December 23 closing ceremony in Suqian, Jiangsu, after challenger Yu Zhiying 8p swept defending champion Zhou Hongyu 7p 2–0 on December 21–22 to claim her third Mingren crown. Yu won Game 1 with White and closed out the match as Black in Game 2. Online, Taiwan's Wang Yuanjun 9p defeated Chinese rising star Tu Xiaoyu 9p in the single-game final of the 2026 FoxWQ Popularity Championship. Meanwhile, China's Weiqi League playoffs resume on December 29 with Round 4 home-and-away fixtures. *(Sources: [FoxWQ](https://www.foxwq.com/news/mlist/id/17012.html) · Sina Go)*
+The 6th Chinese Women's Mingren concluded with its December 23 closing ceremony in Suqian, Jiangsu, after challenger Yu Zhiying 8p swept defending champion Zhou Hongyu 7p 2–0 on December 21–22 to claim her third Mingren crown. Yu won Game 1 with White and closed out the match as Black in Game 2. Online, Taiwan's Wang Yuanjun 9p defeated Chinese rising star Tu Xiaoyu 9p in the single-game final of the 2026 FoxWQ Popularity Championship. Meanwhile, China's Weiqi League (China's top pro team league) playoffs resume on December 29 with Round 4 home-and-away fixtures. *(Sources: [FoxWQ](https://www.foxwq.com/news/mlist/id/17012.html) · Sina Go)*
 
 ### 🌐 World
 
-**AGA 2026 Boxing Day Tournament Opens in San Francisco; 2027 U.S. Go Congress Set for Seattle**
+**[HEADLINE] AGA 2026 Boxing Day Tournament Opens in San Francisco; 2027 U.S. Go Congress Set for Seattle**
+> **Why it matters:** Over-the-board play closes out 2026 in San Francisco just as North America's flagship summer gathering locks in its return to the Pacific Northwest.
+
 The San Francisco Go Club hosts the AGA-rated 2026 Boxing Day Go Tournament today, December 26, featuring four rounds under AGA rules across Open and Handicap divisions followed by a club dinner and awards ceremony. Looking ahead to next summer, the American Go Association has highlighted dates for the 43rd U.S. Go Congress, scheduled for July 17–24, 2027, at the SeaTac Hilton near Seattle, Washington. The weeklong gathering remains North America's flagship annual tournament and teaching festival. *(Sources: [AGA E-Journal](https://www.usgo.org/) · [SF Go Club](https://www.sfgo.club/tournaments))*
 
 **52nd London Open Set for December 28–31 Alongside Holiday Online Circuits**
@@ -75,7 +90,7 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 ---
 
-## Major Results
+## 03. Major Results
 
 | Date | Tournament | Winner | Opponent | Result | Record |
 | --- | --- | --- | --- | --- | --- |
@@ -90,7 +105,7 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 ---
 
-## Upcoming Major Schedule
+## 04. Upcoming Major Schedule
 
 - **12/26 18:00 KST** · Korean Baduk League R3G3 — Jangseong Dragons vs. GS Caltex (B1 Kim Seungjin–Park Minkyu, B2 An Kukhyun–Park Geonho)
 - **12/26 (Local)** · AGA 2026 Boxing Day Tournament — San Francisco Go Club (4 Rounds)
@@ -100,34 +115,33 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 ---
 
-## Today's Tsumego
+## 05. Today's Tsumego
 
-**Upper-Right Capturing Race (TSM-00042) · Intermediate (3k) · Black to Play · 7 Moves**
+**Classic Corner Life & Death (L+1 Shape) · Black to Play · Intermediate · 7 Moves (5 Trap Lines)**
 
-[![Today's Tsumego TSM-00042](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
+[![Today's Tsumego · Classic L+1 Corner Problem](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
 
-👉 **[Solve on Interactive Tsumego Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
+👉 **[Solve on Turn-Based Interactive Board (Solution, Variations & Trap Moves)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
 
-> **Hint:** Squeeze the liberties of the inside White group first; rushing to block along the edge invites an immediate counterattack.
+> **Hint:** Narrow the corner space on the very first move to deny White room for two eyes. Poking directly on the first line invites a ko instead.
 
-*Source: OpenTsumego (`yanshuran/opentsumego` · TSM-00042)*
+*Check the full solution, alternative responses, and trap refutations move-by-move on the interactive board.*
 
 ---
 
-## Go Kaleidoscope
+## 06. Go Kaleidoscope
 
 ![Go Kaleidoscope Issue 03](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-en.jpg)
 *2026 Korea Baduk Awards highlights & January's "Twin Shins" World Kiseon final (Go Fellow)*
 
 ---
 
-## Tsumego Solution & Variations
+### Reader Poll (Substack 1-Click)
 
-![TSM-00042 Solution](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-answer-en.png)
-
-- **Main Solution (7 moves · B1 Q15):** Start inside at Q15 (transposing with 1.Q14 also succeeds). Against White's strongest resistance 2.Q14, Black cuts at 3.Q13 and follows 4.S13 → 5.T14 → 6.S16 → 7.S17 to win the capturing race outright.
-- **Variation (5 moves · W4 S16):** If White tries to expand liberties on top with 4.S16 after 3.Q13, Black seals the edge at 5.T15 for a clean 5-move finish.
-- **Failure (B1 S14):** Blocking prematurely on the edge at S14 allows White to counter immediately at 2.S15, turning the capturing race against Black.
+**Who wins the 2nd Shinhan Bank World Kiseon best-of-three final in January?**
+- Shin Jinseo 9p, 2–0
+- Shin Jinseo 9p, 2–1
+- Shin Minjun 9p wins (2–1 or 2–0)
 
 ---
 *Copyright © Go Fellow · Contact: pseudo.euchites@gmail.com*
