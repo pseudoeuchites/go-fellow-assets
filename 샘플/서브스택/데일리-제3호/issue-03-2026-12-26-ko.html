@@ -101,6 +101,8 @@
     .figure { margin: 18px 0 18px; }
     .figure img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); }
     .figure.center img { max-width: 600px; margin: 0 auto; }
+    .match-photo { margin: 0 0 18px; }
+    .match-photo img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
     .figcaption { margin-top: 8px; font-size: 12.25px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
     .figcaption.center { text-align: center; }
 
@@ -144,6 +146,22 @@
     .tp-copy {
       margin: 0; font-size: 14.25px; line-height: 1.78;
       color: var(--ink-body); word-break: keep-all;
+    }
+    .tp-secondary-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid var(--border-lead);
+    }
+    .tp-mini-card {
+      margin: 0; padding: 10px; border-radius: 8px;
+      background: #FFFFFF; border: 1px solid var(--border-lead);
+    }
+    .tp-mini-card img {
+      width: 100%; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .tp-mini-card figcaption {
+      margin-top: 7px; font-size: 11.75px; line-height: 1.55;
+      color: var(--ink-body); font-weight: 600; word-break: keep-all;
     }
 
     /* Interactive Board Banner */
@@ -322,6 +340,7 @@
       .news-card.lead h3 { font-size: 17px; }
       .prose { font-size: 14.75px; }
       .turning-point { padding: 15px 16px; }
+      .tp-secondary-grid { grid-template-columns: 1fr; }
       .board-banner { padding: 16px; }
       .tsumego-box { padding: 14px; }
       .footer { padding: 20px 18px 28px; }
@@ -361,6 +380,11 @@
 
         <h3 class="feature-headline">신진서 9단, 이원도 9단 꺾고 세계 기선전 결승행 — 223수 끝 흑 불계승</h3>
 
+        <figure class="figure match-photo">
+          <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/photo_kiseon_sf_shin_lee.jpg" alt="제2회 신한은행 세계 기선전 4강전 이원도 9단 vs 신진서 9단 대국 사진">
+          <figcaption class="figcaption">23일 용인 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 4강전. 왼쪽 이원도 9단(백), 오른쪽 신진서 9단(흑). (사진: 사이버오로)</figcaption>
+        </figure>
+
         <p class="prose">한국 랭킹 1위 신진서 9단이 23일 경기도 용인시 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 본선 4강전에서 이원도 9단에게 223수 만에 흑 불계승했다. 같은 날 다른 4강전에서는 신민준 9단이 이원영 9단에게 250수 만에 백 불계승했다. 4강 네 자리를 모두 한국 기사가 차지했고, 결승 3번기는 신진서·신민준 9단이 맞붙는다.</p>
         <p class="prose">두 기사는 2012년 제1회 영재입단대회 입단 동기다. 메이저 세계대회 결승에서 만나는 것은 이번이 처음이다. 2023년 국수산맥배 단판 결승에서 한 번 맞붙었고, 그때는 신민준 9단이 이겼다. 우승상금 4억 원이 걸린 결승 3번기는 2027년 1월 27일부터 29일까지 서울 신한은행 본점에서 열린다.</p>
 
@@ -377,7 +401,7 @@
           </div>
           <h4 class="tp-title">오늘의 승부처 (The Turning Point · 116수)</h4>
           <figure class="tp-figure">
-            <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png" alt="제2회 신한은행 세계 기선전 4강 신진서 vs 이원도 116수 승부처 부분 확대도">
+            <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png" alt="제2회 신한은행 세계 기선전 4강 신진서 vs 이원도 116수 실전 vs AI 최선 수순 비교도">
           </figure>
           <div class="tp-stats">
             <div class="tp-stat">흑 승률 <span>74.6% → 85.8% (+11.2%p)</span></div>
@@ -385,6 +409,16 @@
             <div class="tp-stat">AI 최선 <span>T17</span></div>
           </div>
           <p class="tp-copy">실전 116수 백 Q18에서 흑 승률이 74.6%에서 85.8%(+11.2%p)로 뛰며 집차도 +1.7집에서 +3.4집으로 벌어졌다. KataGo는 우상귀 끝내기 급소인 T17을 최선으로 꼽았다. 이 한 수의 차이로 신진서 9단이 종반 주도권을 굳혔다.</p>
+          <div class="tp-secondary-grid">
+            <figure class="tp-mini-card">
+              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_ko.png" alt="핵심 승부처 ② 74수 백 M5 vs AI 최선 E8 비교도">
+              <figcaption>핵심 승부처 ② · 74수 백 M5 vs AI 최선 E8 (흑 승률 82.8% → 92.4%, +9.5%p)</figcaption>
+            </figure>
+            <figure class="tp-mini-card">
+              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_ko.png" alt="핵심 승부처 ③ 49수 흑 L4 vs AI 최선 D9 비교도">
+              <figcaption>핵심 승부처 ③ · 49수 흑 L4 vs AI 최선 D9 (흑 승률 76.9% → 67.5%, -9.3%p)</figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- Interactive Board Banner DIRECTLY BELOW Turning Point -->
@@ -677,20 +711,20 @@
 
         <div class="tsumego-box">
           <div class="tsumego-meta">
-            <span class="meta-chip accent">중급</span>
-            <span class="meta-chip">흑선</span>
+            <span class="meta-chip accent">우상 수상전</span>
+            <span class="meta-chip">흑선 백사</span>
+            <span class="meta-chip">중급</span>
             <span class="meta-chip">정답 7수</span>
-            <span class="meta-chip">함정수 5종</span>
           </div>
-          <h3 class="tsumego-title">고전 귀 사활 (L+1형) — 흑선으로 백을 잡는 첫 수는?</h3>
+          <h3 class="tsumego-title">우상 수상전 · 흑선 백사 · 중급 · 정답 7수</h3>
           <figure class="figure" style="margin:0;">
             <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener">
-              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png" alt="오늘의 사활 · 고전 귀 L+1형 문제도 (클릭 시 인터랙티브 사활판으로 이동)">
+              <img src="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png" alt="오늘의 사활 · 우상 수상전 문제도 (클릭 시 인터랙티브 사활판으로 이동)">
             </a>
           </figure>
           <a href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html" target="_blank" rel="noopener" class="tsm-cta">턴제 인터랙티브 사활판에서 직접 풀기 →</a>
           <div class="hint-box">
-            <strong>힌트:</strong> 첫 수로 귀의 모양을 좁혀 백이 두 집 낼 자리를 없애 보세요. 1선 안쪽을 먼저 치중하면 패를 허용할 수 있습니다.
+            <strong>힌트:</strong> 바깥쪽에서 무작정 조이면 반격에 걸립니다. 중앙의 급소를 먼저 찔러 백의 수를 줄여 보세요.
           </div>
           <p class="tsm-note">정답과 다른 응수, 함정수 반격 수순은 인터랙티브 사활판에서 한 수씩 직접 두고 확인할 수 있습니다.</p>
         </div>

@@ -54,8 +54,13 @@
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#FFF; }
     .btn.primary:hover:not(:disabled) { background:var(--accent-dark); }
     .btn.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
+    .btn.pill { border-radius:999px; padding:5px 11px; font-size:12px; }
+    .btn.pill.on { background:#2D6A4F; border-color:#2D6A4F; color:#FAFAF7; }
     .btn.sound { border-radius:999px; padding:5px 11px; font-size:12px; }
     .btn:disabled { opacity:0.38; cursor:not-allowed; }
+    .tp-diagram-box { margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
+    .tp-diagram-box img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(23,22,20,0.06); }
+    .tp-diagram-cap { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; font-size:11.5px; color:var(--muted); }
     .slider-wrap { flex:1 1 150px; display:flex; align-items:center; gap:8px; }
     input[type=range] { width:100%; accent-color:var(--accent); }
     .counter { font-size:12.5px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -131,6 +136,7 @@
             <button type="button" data-num="all" id="numAllBtn">전체 수순</button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn pill on" id="recToggleBtn" type="button">추천수 ON</button>
             <button class="btn" id="pvToggleBtn" type="button" disabled>실전 ↔ AI 참고도</button>
             <button class="btn" id="playBtn" type="button">▶ 자동재생</button>
             <span id="capText" style="color:var(--muted);font-weight:600;"></span>
@@ -149,6 +155,7 @@
           <h3 class="comment-title" id="commentTitle"></h3>
           <p class="comment-body" id="commentBody"></p>
           <div class="pv-banner" id="pvBanner" style="display:none;"></div>
+          <div class="tp-diagram-box" id="tpDiagramBox" style="display:none;"></div>
         </div>
 
         <div class="panel-card">
@@ -180,16 +187,48 @@ const KATAGO_ANALYSIS = {"engine":"KataGo v1.19.0 (OpenCL, b18c384nbt)","maxVisi
 /* __KATAGO_DATA_END__ */
 
 const SOUND_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/assets/sounds/";
+const TP_IMG_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/";
+const TP_DIAGRAM_MOVES = new Set([49, 74, 116]);
 const N = 19, COLS = "ABCDEFGHJKLMNOPQRST";
-let lang = "ko", curMove = 0, numMode = "recent", showPV = false, soundOn = true, timer = null;
+let lang = "ko", curMove = 0, numMode = "recent", showPV = false, showRecs = true, soundOn = true, timer = null;
+
+// Preloaded Sabaki Audio Engine (no `new Audio()` on click)
+const STONE_SOUND_FILES = ["0.mp3", "2.mp3", "3.mp3", "4.mp3"];
+const CAPTURE_SOUND_FILES = ["capture0.mp3", "capture3.mp3", "capture4.mp3"];
+const stoneAudioPool = [];
+const captureAudioPool = [];
+let activeAudio = null;
+
+function initAudioPools() {
+  STONE_SOUND_FILES.forEach(file => {
+    const a = new Audio(SOUND_BASE + file);
+    a.volume = 0.72;
+    a.preload = "auto";
+    a.load();
+    stoneAudioPool.push(a);
+  });
+  CAPTURE_SOUND_FILES.forEach(file => {
+    const a = new Audio(SOUND_BASE + file);
+    a.volume = 0.42;
+    a.preload = "auto";
+    a.load();
+    captureAudioPool.push(a);
+  });
+}
+initAudioPools();
 
 function playStoneSound(capturedCount = 0) {
   if (!soundOn) return;
   try {
-    const idx = Math.floor(Math.random() * 5);
-    const file = capturedCount > 0 ? `capture${idx}.mp3` : `${idx}.mp3`;
-    const audio = new Audio(SOUND_BASE + file);
-    audio.volume = capturedCount > 0 ? 0.7 : 0.62;
+    const pool = capturedCount > 0 ? captureAudioPool : stoneAudioPool;
+    if (!pool.length) return;
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    }
+    const audio = pool[Math.floor(Math.random() * pool.length)];
+    audio.currentTime = 0;
+    activeAudio = audio;
     const p = audio.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   } catch (e) {}
@@ -336,8 +375,16 @@ function renderBoard() {
       const isLast = !showPV && lastMv && (lastMv.x - 1 === x && 19 - lastMv.y === y);
 
       if (isPV) {
-        out += `<g filter="url(#stoneShadow)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'#1B5E5A':'#ECFDF5'}" stroke="#134441" stroke-width="1.8"/></g>`;
-        out += `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${col===1?'#FFF':'#134441'}">${-mn}</text>`;
+        const pvStroke = col === 1 ? "rgba(255,255,255,0.55)" : "rgba(30,25,20,0.45)";
+        out += `<g opacity="0.85" filter="url(#stoneShadow)">`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'url(#blackStone)':'url(#whiteStone)'}" stroke="${pvStroke}" stroke-width="1.2"/>`;
+        if (col === 1) {
+          out += `<ellipse cx="${cx - r * 0.30}" cy="${cy - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.13}" transform="rotate(-32 ${cx - r * 0.30} ${cy - r * 0.32})" fill="rgba(255,255,255,0.20)"/>`;
+        } else {
+          out += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.30}" rx="${r * 0.20}" ry="${r * 0.11}" transform="rotate(-32 ${cx - r * 0.28} ${cy - r * 0.30})" fill="rgba(255,255,255,0.65)"/>`;
+        }
+        out += `</g>`;
+        out += `<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="800" fill="${col===1?'#FAFAF7':'#171614'}">${-mn}</text>`;
       } else {
         out += `<g filter="url(#stoneShadow)">`;
         out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'url(#blackStone)':'url(#whiteStone)'}" stroke="${col===1?'#0A0908':'#9E927E'}" stroke-width="${col===1?0.5:0.8}"/>`;
@@ -359,14 +406,18 @@ function renderBoard() {
     }
   }
 
-  if (!showPV && recs.length) {
+  if (!showPV && showRecs && recs.length) {
     recs.slice(0, 3).forEach((rec, i) => {
       const p = parseGtp(rec.move);
       if (!p || pos.b[p.y][p.x] !== 0) return;
       const cx = pad + p.x * step, cy = pad + p.y * step;
-      const ring = i === 0 ? "#16A34A" : "#2563EB";
-      out += `<circle cx="${cx}" cy="${cy}" r="${r*0.86}" fill="rgba(255,255,255,0.9)" stroke="${ring}" stroke-width="2.5"/>`;
-      out += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${ring}">${Math.round(rec.blackWinrate)}%</text>`;
+      const isTop = i === 0;
+      const fill = isTop ? "rgba(45, 106, 79, 0.84)" : "rgba(71, 85, 105, 0.72)";
+      const stroke = isTop ? "#d4af37" : "rgba(255,255,255,0.45)";
+      const sw = isTop ? 1.2 : 1;
+      const textFill = isTop ? "#fafaf7" : "#f8fafc";
+      out += `<circle cx="${cx}" cy="${cy}" r="${r*0.80}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      out += `<text x="${cx}" y="${cy+3.7}" text-anchor="middle" font-size="10.2" font-weight="700" fill="${textFill}">${Math.round(rec.blackWinrate)}%</text>`;
     });
   }
 
@@ -376,6 +427,12 @@ function renderBoard() {
   document.getElementById("capText").textContent = lang === "ko"
     ? `사석 흑 ${pos.cb} · 백 ${pos.cw}`
     : `Captures B:${pos.cb} · W:${pos.cw}`;
+
+  const recBtn = document.getElementById("recToggleBtn");
+  recBtn.classList.toggle("on", showRecs);
+  recBtn.textContent = showRecs
+    ? (lang === "ko" ? "추천수 ON" : "AI Hints ON")
+    : (lang === "ko" ? "추천수 OFF" : "AI Hints OFF");
 
   const pvBtn = document.getElementById("pvToggleBtn");
   pvBtn.disabled = !(recs.length && recs[0].pv && recs[0].pv.length);
@@ -457,6 +514,23 @@ function renderCommentary(recs) {
   } else {
     pvEl.style.display = "none";
   }
+
+  const tpBox = document.getElementById("tpDiagramBox");
+  if (TP_DIAGRAM_MOVES.has(curMove)) {
+    const imgUrl = `${TP_IMG_BASE}turning_point_${curMove}_${lang}.png`;
+    const altText = lang === "ko"
+      ? `${curMove}수 실전 vs AI 최선 참고도 비교도`
+      : `Move ${curMove} Actual vs AI Best PV Comparison Diagram`;
+    const capLabel = lang === "ko"
+      ? "실전 부분도 vs AI 최선 참고도 (1~6수)"
+      : "Actual vs. AI Best PV Comparison (Moves 1–6)";
+    const openLabel = lang === "ko" ? "원본 크게 보기 →" : "Open full size →";
+    tpBox.style.display = "block";
+    tpBox.innerHTML = `<a href="${imgUrl}" target="_blank" rel="noopener"><img src="${imgUrl}" alt="${altText}" loading="lazy"></a><div class="tp-diagram-cap"><span>${capLabel}</span><a href="${imgUrl}" target="_blank" rel="noopener">${openLabel}</a></div>`;
+  } else {
+    tpBox.style.display = "none";
+    tpBox.innerHTML = "";
+  }
 }
 
 function renderJumpChips() {
@@ -520,6 +594,7 @@ document.getElementById("bNext").onclick = () => goMove(curMove + 1, true);
 document.getElementById("bNext10").onclick = () => goMove(curMove + 10, true);
 document.getElementById("bLast").onclick = () => goMove(REVIEW_DATA.moves.length, true);
 document.getElementById("moveSlider").oninput = (e) => goMove(parseInt(e.target.value, 10), false);
+document.getElementById("recToggleBtn").onclick = () => { showRecs = !showRecs; renderBoard(); };
 document.getElementById("pvToggleBtn").onclick = () => { showPV = !showPV; renderBoard(); };
 document.getElementById("soundBtn").onclick = () => { soundOn = !soundOn; applyLang(); };
 document.getElementById("playBtn").onclick = () => {

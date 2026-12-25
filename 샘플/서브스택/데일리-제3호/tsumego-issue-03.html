@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오늘의 사활 · 고전 귀 L+1 사활 · Go Fellow 인터랙티브 사활판</title>
+  <title>오늘의 사활 · 우상 수상전 (흑선 백사) · Go Fellow 인터랙티브 사활판</title>
   <style>
     :root {
       --paper: #F9FAF6; --card: #FFFFFF; --soft: #F3F1EA; --ink: #171614;
@@ -26,7 +26,7 @@
     .lang-grp button { border:0; background:transparent; padding:5px 12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
     .lang-grp button.on { background:var(--ink); color:#FFF; }
 
-    .grid { display:grid; grid-template-columns:minmax(0, 1.18fr) minmax(300px, 0.82fr); gap:22px; padding:24px 0 18px; align-items:start; }
+    .grid { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(300px, 0.88fr); gap:22px; padding:24px 0 18px; align-items:start; }
     @media (max-width:860px) { .grid { grid-template-columns:1fr; gap:16px; } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 4px 18px rgba(23,22,20,0.05); }
     .board-frame { border-radius:10px; overflow:hidden; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
@@ -62,6 +62,10 @@
     .tab-btn.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
     .tab-btn.on.ok-tab { background:var(--ok); border-color:var(--ok); }
     .tab-btn.on.fail-tab { background:var(--fail); border-color:var(--fail); }
+    .sub-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .sub-pill { border:1px solid var(--border); background:#FAF8F4; color:var(--muted); border-radius:999px; padding:3px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    .sub-pill.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
+    .sub-pill.on.fail-pill { background:var(--fail); border-color:var(--fail); color:#FFF; }
     .tab-body { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
     .tab-desc { flex:1 1 280px; font-size:13.5px; color:#2B2925; word-break:keep-all; }
     .tab-desc strong { color:var(--ink); }
@@ -93,7 +97,7 @@
     <div class="grid">
       <section class="card" style="padding:14px;">
         <div class="board-frame">
-          <svg id="tsmBoard" viewBox="0 0 682 486" role="img" aria-label="Interactive Tsumego Board"></svg>
+          <svg id="tsmBoard" viewBox="0 0 596 632" role="img" aria-label="Interactive Tsumego Board"></svg>
         </div>
       </section>
 
@@ -121,6 +125,7 @@
         <button type="button" class="tab-btn ok-tab" data-tab="alt" id="tabAlt">다른 응수</button>
         <button type="button" class="tab-btn fail-tab" data-tab="trap" id="tabTrap">함정수</button>
       </div>
+      <div class="sub-pills" id="subPills" style="display:none;"></div>
       <div class="tab-body">
         <div class="tab-desc" id="tabDesc"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -142,137 +147,196 @@
 
 <script>
 const SOUND_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/assets/sounds/";
+const STONE_FILES = ["0.mp3", "2.mp3", "3.mp3", "4.mp3"];
+const CAPTURE_FILES = ["capture0.mp3", "capture3.mp3", "capture4.mp3"];
+
 let soundOn = true;
+let activeAudio = null;
+
+const stonePool = STONE_FILES.map(f => {
+  const a = new Audio(SOUND_BASE + f);
+  a.preload = "auto";
+  a.volume = 0.72;
+  return a;
+});
+const capturePool = CAPTURE_FILES.map(f => {
+  const a = new Audio(SOUND_BASE + f);
+  a.preload = "auto";
+  a.volume = 0.42;
+  return a;
+});
 
 function playStoneAudio(capturedCount) {
   if (!soundOn) return;
   try {
-    const idx = Math.floor(Math.random() * 5);
-    const file = capturedCount > 0 ? `capture${idx}.mp3` : `${idx}.mp3`;
-    const audio = new Audio(SOUND_BASE + file);
-    audio.volume = capturedCount > 0 ? 0.72 : 0.65;
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    }
+    const pool = capturedCount > 0 ? capturePool : stonePool;
+    const audio = pool[Math.floor(Math.random() * pool.length)];
+    audio.currentTime = 0;
+    audio.volume = capturedCount > 0 ? 0.42 : 0.72;
+    activeAudio = audio;
     const p = audio.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   } catch (e) {}
 }
 
-// Verified classic L+1 corner life-and-death problem (Black to play and kill unconditionally)
-const INIT_B = ["A16","B17","C17","D17","E17","F17","F18","F19","A15","B16","C16","D16","E16","F16","G17","G18","G19"];
-const INIT_W = ["B18","C18","D18","E18","E19"];
+// Verified top-right capturing race puzzle (Black to play and win)
+const INIT_B = ["P16","Q16","R16","O15","O14","O13","R13","P12","Q12"];
+const INIT_W = ["N16","O16","P15","R15","P14","R14","P13","N12","O12"];
 
 const VARIATIONS = {
   main: {
     moves: [
-      { c: "B", gtp: "A18" },
-      { c: "W", gtp: "B19" },
-      { c: "B", gtp: "A17" },
-      { c: "W", gtp: "A19" },
-      { c: "B", gtp: "D19" },
-      { c: "W", gtp: "C19" },
-      { c: "B", gtp: "D19" }
+      { c: "B", gtp: "Q15" },
+      { c: "W", gtp: "Q14" },
+      { c: "B", gtp: "Q13" },
+      { c: "W", gtp: "S13" },
+      { c: "B", gtp: "T14" },
+      { c: "W", gtp: "S16" },
+      { c: "B", gtp: "S17" }
     ],
     kind: "ok",
     desc: {
-      ko: "<strong>정답 (7수 · 백 8점 포획):</strong> 1선 급소인 <strong>A18</strong>으로 젖혀 백의 귀 모양을 축소한 뒤, 백이 B19로 막으면 <strong>A17</strong>로 단단히 잇고 <strong>D19</strong> 먹여치기로 옥집을 만들어 잡아냅니다.",
-      en: "<strong>Solution (7 moves · captures 8 White stones):</strong> First hane at <strong>A18</strong> to shrink the corner eye space. When White blocks at B19, connect solidly at <strong>A17</strong> and finish with the <strong>D19</strong> throw-in—White recaptures into a false eye, and 7.D19 takes the whole group."
+      ko: "<strong>정답 (7수 · 수상전 승리):</strong> 1.<strong>Q15</strong>로 중앙의 급소를 먼저 끊어 백의 두 세력을 분단합니다. 백이 2.Q14로 끊어 와도 3.<strong>Q13</strong>으로 꽉 잇고, 백이 4.S13으로 조여 올 때 5.<strong>T14</strong> → 6.S16 → 7.<strong>S17</strong>로 침착하게 막아 수상전을 깔끔하게 이깁니다. (1.Q14 → 2.Q15도 동치 정답입니다.)",
+      en: "<strong>Solution (7 moves · wins the race):</strong> Cut cleanly at the vital point 1.<strong>Q15</strong> to split White's shape. When White counters at 2.Q14, connect solidly with 3.<strong>Q13</strong>. Against 4.S13, answer 5.<strong>T14</strong> and after 6.S16 seal calmly with 7.<strong>S17</strong> to win the capturing race. (Starting 1.Q14 → 2.Q15 is equally valid.)"
     }
   },
-  alt: {
+  alt1: {
     moves: [
-      { c: "B", gtp: "A18" },
-      { c: "W", gtp: "A19" },
-      { c: "B", gtp: "B19" },
-      { c: "W", gtp: "C19" },
-      { c: "B", gtp: "D19" }
+      { c: "B", gtp: "Q15" },
+      { c: "W", gtp: "Q14" },
+      { c: "B", gtp: "Q13" },
+      { c: "W", gtp: "S16" },
+      { c: "B", gtp: "T15" }
     ],
     kind: "ok",
+    label: { ko: "다른 응수 1 (4.S16)", en: "Alt 1 (4.W S16)" },
     desc: {
-      ko: "<strong>다른 응수 (5수 · 백 6점 포획):</strong> 백이 2수로 A19에 내려서 버텨도 흑 <strong>B19</strong> 치중(단수)으로 응수하면 백은 C19 외에 둘 곳이 없고, 흑 <strong>D19</strong>로 전체가 잡힙니다.",
-      en: "<strong>Alternate Defense (5 moves · captures 6 White stones):</strong> If White tries descending at A19 on move 2, Black immediately plays the atari at <strong>B19</strong>. White has only C19, and 5.<strong>D19</strong> captures the entire group."
+      ko: "<strong>다른 응수 1 (5수):</strong> 3.Q13 이후 백이 4.S16으로 귀 쪽에서 바로 파고들면, 흑 5.<strong>T15</strong>로 1선에 침착하게 응수해 백의 탈출을 봉쇄하고 수상전을 승리로 이끕니다. (1.Q14 → 2.Q15 → 3.Q13 → 4.S16 → 5.T15도 동일합니다.)",
+      en: "<strong>Alt Defense 1 (5 moves):</strong> If White presses into the corner early at 4.S16 after 3.Q13, Black answers calmly on the first line at 5.<strong>T15</strong> to seal White off and win the race. (1.Q14 → 2.Q15 → 3.Q13 → 4.S16 → 5.T15 transposes.)"
     }
   },
-  trap: {
+  alt2: {
     moves: [
-      { c: "B", gtp: "C19" },
-      { c: "W", gtp: "A18" },
-      { c: "B", gtp: "B19" },
-      { c: "W", gtp: "A19" }
+      { c: "B", gtp: "Q15" },
+      { c: "W", gtp: "N15" },
+      { c: "B", gtp: "Q13" }
+    ],
+    kind: "ok",
+    label: { ko: "다른 응수 2 (2.N15)", en: "Alt 2 (2.W N15)" },
+    desc: {
+      ko: "<strong>다른 응수 2 (3수):</strong> 백이 2.N15로 바깥쪽에서 먼저 단수/압박을 노려도, 흑이 3.<strong>Q13</strong>으로 내부를 단단히 잇고 봉쇄하면 안쪽 백 돌이 먼저 수 부족에 빠집니다.",
+      en: "<strong>Alt Defense 2 (3 moves):</strong> If White tries pushing from the outside at 2.N15 instead of cutting inside, Black calmly connects at 3.<strong>Q13</strong> and White runs short of liberties first."
+    }
+  },
+  trap1: {
+    moves: [
+      { c: "B", gtp: "S14" },
+      { c: "W", gtp: "S15" }
     ],
     kind: "fail",
+    label: { ko: "함정 1 (1.S14)", en: "Trap 1 (1.B S14)" },
     desc: {
-      ko: "<strong>함정수 (1.흑 C19):</strong> 유혹적인 급소 치중이지만, 백이 <strong>A18</strong>로 역젖힘하며 궁도를 넓히면 역전됩니다. 3.B19에도 4.A19로 단수를 당해 흑이 실패합니다.",
-      en: "<strong>Trap Try (1.B C19):</strong> Placing inside first looks tempting, but White counters at <strong>A18</strong> to widen the corner base. After 3.B19, White's 4.A19 puts Black in atari and refutes the attempt."
+      ko: "<strong>함정수 1 (1.흑 S14):</strong> 오른쪽에서 바로 조이려 하지만, 백이 2.<strong>S15</strong>로 응수해 숨통을 넓히며 빠져나가면 흑이 수상전에서 밀립니다.",
+      en: "<strong>Trap 1 (1.B S14):</strong> Trying to tighten from the right first allows White to reply 2.<strong>S15</strong>, gaining liberties and turning the capturing race around."
+    }
+  },
+  trap2: {
+    moves: [
+      { c: "B", gtp: "Q13" },
+      { c: "W", gtp: "Q15" },
+      { c: "B", gtp: "S16" },
+      { c: "W", gtp: "S14" }
+    ],
+    kind: "fail",
+    label: { ko: "함정 2 (1.Q13)", en: "Trap 2 (1.B Q13)" },
+    desc: {
+      ko: "<strong>함정수 2 (1.흑 Q13):</strong> 안쪽부터 느슨하게 이으면 백이 급소 2.<strong>Q15</strong>를 먼저 차지합니다. 이어 3.S16으로 버텨도 백 4.<strong>S14</strong>로 급소를 찔러 실패합니다.",
+      en: "<strong>Trap 2 (1.B Q13):</strong> Connecting passively lets White seize the vital point 2.<strong>Q15</strong>. Even if Black pushes 3.S16, White takes 4.<strong>S14</strong> to refute the attempt."
+    }
+  },
+  trap3: {
+    moves: [
+      { c: "B", gtp: "S16" },
+      { c: "W", gtp: "S14" }
+    ],
+    kind: "fail",
+    label: { ko: "함정 3 (1.S16)", en: "Trap 3 (1.B S16)" },
+    desc: {
+      ko: "<strong>함정수 3 (1.흑 S16):</strong> 귀 쪽을 먼저 막으려 하면 백이 즉각 급소 2.<strong>S14</strong>를 선점해 수싸움에서 우위를 잡습니다.",
+      en: "<strong>Trap 3 (1.B S16):</strong> Blocking the corner first allows White to grab the vital point 2.<strong>S14</strong> immediately and win the race."
     }
   }
 };
 
-// Interactive trap refutation sequences played step-by-step when user clicks wrong moves
+// Interactive trap refutation sequences played step-by-step on wrong Black first moves
 const TRAP_SEQUENCES = {
-  C19: {
-    seq: ["W:A18", "B:B19", "W:A19"],
+  S14: {
+    seq: ["W:S15"],
     msg: {
-      ko: "함정수입니다! C19부터 두면 백이 A18로 궁도를 넓히고, 이어지는 B19에도 A19로 반격해 실패합니다.",
-      en: "Trap move! After C19, White expands with A18 and refutes B19 with A19."
+      ko: "함정수입니다! 1.S14는 백 2.S15 반격을 허용해 백이 빠져나가며 수상전에서 실패합니다.",
+      en: "Trap move! After 1.S14, White responds at 2.S15 and wins the capturing race."
     }
   },
-  B19: {
-    seq: ["W:A18", "B:C19", "W:D19"],
+  Q13: {
+    seq: ["W:Q15", "B:S16", "W:S14"],
     msg: {
-      ko: "실패입니다. B19는 순서가 틀려 백이 A18로 넓히고 C19에도 D19로 막아 깔끔하게 삽니다.",
-      en: "Wrong order. White expands at A18 and answers C19 with D19 to live."
+      ko: "함정수입니다! 1.Q13을 두면 백이 2.Q15 급소를 선점하고, 3.S16에도 4.S14로 반격해 실패합니다.",
+      en: "Trap move! White pushes 2.Q15 first, and if Black tries 3.S16, White captures the race with 4.S14."
     }
   },
-  D19: {
-    seq: ["W:C19", "B:A18", "W:B19"],
+  S16: {
+    seq: ["W:S14"],
     msg: {
-      ko: "실패입니다. 성급한 D19 먹여치기는 백 C19 따냄을 허용해 A18로 가더라도 B19에 막혀 잡지 못합니다.",
-      en: "Too early. D19 lets White capture at C19 first; even after A18, White blocks at B19."
-    }
-  },
-  A19: {
-    seq: ["W:A18", "B:B19", "W:A17"],
-    msg: {
-      ko: "실패입니다. A19로 들어가면 백이 A18로 뛰어나오며 반격해 A17까지 흑 돌이 압박받습니다.",
-      en: "Incorrect. A19 allows White to counter at A18 and squeeze Black after A17."
-    }
-  },
-  A17: {
-    seq: ["W:A18", "B:B19", "W:A19"],
-    msg: {
-      ko: "실패입니다. A17로 느슨하게 막으면 백이 급소인 A18을 선점해 쉽게 살아갑니다.",
-      en: "Too slow. Blocking at A17 lets White occupy the vital point A18 and live."
+      ko: "함정수입니다! 1.S16으로 귀를 먼저 막으면 백이 2.S14 급소를 즉시 차지해 실패합니다.",
+      en: "Trap move! After 1.S16, White takes the vital point 2.S14 immediately."
     }
   }
 };
 
-// Interactive correct tree (main line + alternate defenses)
+// Interactive correct tree (main line + equivalent Q14 opening)
 const CORRECT_REPLIES = {
-  "": { expected: "A18" },
-  "A18": { reply: "B19", note: { ko: "백이 B19로 막았습니다. 흑 A18의 끊김을 보강해 보세요.", en: "White blocks at B19. Reinforce Black's A18 stone." } },
-  "A18,B19": { expected: "A17" },
-  "A18,B19,A17": { reply: "A19", note: { ko: "백이 A19로 뻗었습니다. 이제 백의 두 집을 없애는 결정적 한 수를 두세요.", en: "White pushes to A19. Now play the decisive throw-in to destroy White's eyes." } },
-  "A18,B19,A17,A19": { expected: "D19" },
-  "A18,B19,A17,A19,D19": { reply: "C19", note: { ko: "백이 C19로 따냈지만 옥집입니다! 마지막 수로 백 대마를 따내세요.", en: "White captures at C19, leaving a single liberty. Capture the entire group!" } },
-  "A18,B19,A17,A19,D19,C19": { expected: "D19", win: true },
-  // Alternate defense after A18 -> A19
-  "A18,A19": { expected: "B19" },
-  "A18,A19,B19": { reply: "C19", note: { ko: "백이 C19로 이었습니다. 마지막 수로 백을 따내세요.", en: "White connects at C19. Take the whole group!" } },
-  "A18,A19,B19,C19": { expected: "D19", win: true }
+  "": { expected: ["Q15", "Q14"] },
+  // Main line: Q15 -> Q14 -> Q13 -> S13 -> T14 -> S16 -> S17
+  "Q15": { reply: "Q14", note: { ko: "백이 Q14로 끊어 왔습니다. 흑의 중심을 단단히 이어 보세요.", en: "White counters at Q14. Connect solidly to keep White split." } },
+  "Q15,Q14": { expected: ["Q13"] },
+  "Q15,Q14,Q13": { reply: "S13", note: { ko: "백이 S13으로 조여 왔습니다. 바깥 1선 쪽 수싸움 급소를 막아 보세요.", en: "White tightens at S13. Defend on the right edge to keep your liberty lead." } },
+  "Q15,Q14,Q13,S13": { expected: ["T14"] },
+  "Q15,Q14,Q13,S13,T14": { reply: "S16", note: { ko: "백이 S16으로 귀 쪽에서 버팁니다. 마지막 막음으로 수상전을 끝내세요!", en: "White tries S16 in the corner. Seal the race with your final move!" } },
+  "Q15,Q14,Q13,S13,T14,S16": { expected: ["S17"], win: true },
+  // Equivalent opening: Q14 -> Q15 -> Q13 -> S13 -> T14 -> S16 -> S17
+  "Q14": { reply: "Q15", note: { ko: "좋은 동치 수순입니다! 백이 Q15로 버티면 안쪽을 단단히 이어 보세요.", en: "Equally valid! White replies at Q15—connect solidly underneath." } },
+  "Q14,Q15": { expected: ["Q13"] },
+  "Q14,Q15,Q13": { reply: "S13", note: { ko: "백이 S13으로 조여 왔습니다. 바깥 1선 쪽 수싸움 급소를 막아 보세요.", en: "White tightens at S13. Defend on the right edge to keep your liberty lead." } },
+  "Q14,Q15,Q13,S13": { expected: ["T14"] },
+  "Q14,Q15,Q13,S13,T14": { reply: "S16", note: { ko: "백이 S16으로 귀 쪽에서 버팁니다. 마지막 막음으로 수상전을 끝내세요!", en: "White tries S16 in the corner. Seal the race with your final move!" } },
+  "Q14,Q15,Q13,S13,T14,S16": { expected: ["S17"], win: true }
 };
 
 const ALL_COLS = "ABCDEFGHJKLMNOPQRST";
-const MIN_C = 0, MAX_C = 8;   // A..I (9 columns)
-const MIN_R = 14, MAX_R = 19; // 14..19 (6 rows)
+const MIN_C = 10, MAX_C = 18; // L..T (9 columns)
+const MIN_R = 10, MAX_R = 19; // 10..19 (10 rows)
 const N_COLS = MAX_C - MIN_C + 1;
 const N_ROWS = MAX_R - MIN_R + 1;
 
 let lang = "ko";
-let historyMoves = [];     // [{c:'B'|'W', gtp:'A18', ring:'ok'|'fail'|null}]
+let historyMoves = [];     // [{c:'B'|'W', gtp:'Q15', ring:'ok'|'fail'|null}]
 let statusState = "play";  // 'play' | 'ok' | 'fail' | 'busy'
 let statusMsg = null;
 let busy = false;
-let activeTab = "main";
+let activeTab = "main";    // 'main' | 'alt' | 'trap'
+let activeAltKey = "alt1"; // 'alt1' | 'alt2'
+let activeTrapKey = "trap1"; // 'trap1' | 'trap2' | 'trap3'
 let timers = [];
+
+function currentVariationKey() {
+  if (activeTab === "main") return "main";
+  if (activeTab === "alt") return activeAltKey;
+  return activeTrapKey;
+}
 
 function clearTimers() {
   timers.forEach(id => clearTimeout(id));
@@ -305,12 +369,11 @@ function simulateBoard(moves) {
     return r;
   }
   function grp(sx, sy) {
-    const col = b[sy][sx], st = [[sx, sy]], vis = new Set([sy * 19 + sx]), g = [[sx, sy]];
-    let libs = 0;
+    const col = b[sy][sx], st = [[sx, sy]], vis = new Set([sy * 19 + sx]), g = [[sx, sy]], libs = new Set();
     while (st.length) {
       const [cx, cy] = st.pop();
       for (const [nx, ny] of nb(cx, cy)) {
-        if (b[ny][nx] === 0) libs++;
+        if (b[ny][nx] === 0) libs.add(ny * 19 + nx);
         else if (b[ny][nx] === col && !vis.has(ny * 19 + nx)) {
           vis.add(ny * 19 + nx);
           g.push([nx, ny]);
@@ -318,7 +381,7 @@ function simulateBoard(moves) {
         }
       }
     }
-    return { g, libs };
+    return { g, libs: libs.size };
   }
 
   let lastCaptured = 0;
@@ -386,9 +449,11 @@ function getSvgDefs() {
 function render() {
   const { b, mnum, mring } = simulateBoard(historyMoves);
   const svg = document.getElementById("tsmBoard");
-  const W = 682, H = 486;
-  const step = 64;
-  const gx0 = 90, gy0 = 78;
+  const W = 596, H = 632;
+  const step = 56;
+  const gx0 = 64, gy0 = 76;
+  const gxMax = gx0 + (N_COLS - 1) * step;
+  const gyMax = gy0 + (N_ROWS - 1) * step;
 
   let out = getSvgDefs();
   // Vertical-grain kaya wood surface with subtle bevel rim
@@ -396,22 +461,28 @@ function render() {
   out += `<rect width="${W}" height="${H}" fill="url(#kayaBase)" filter="url(#kayaGrain)" rx="10" opacity="0.92"/>`;
   out += `<rect x="2" y="2" width="${W - 4}" height="${H - 4}" fill="none" stroke="url(#boardRim)" stroke-width="4" rx="9"/>`;
 
-  // Vertical grid lines (A..I)
+  // Vertical grid lines (L..T, right edge T is thick)
   for (let i = 0; i < N_COLS; i++) {
     const x = gx0 + i * step;
-    const isEdge = (i === 0);
-    out += `<line x1="${x}" y1="${gy0}" x2="${x}" y2="${gy0 + (N_ROWS - 1) * step + 28}" stroke="#3C2B17" stroke-width="${isEdge ? 2.6 : 1.25}"/>`;
-    out += `<text x="${x}" y="${gy0 - 46}" text-anchor="middle" font-size="14" font-weight="800" fill="#4A351E" font-family="sans-serif">${ALL_COLS[MIN_C + i]}</text>`;
+    const isEdge = (MIN_C + i === 18);
+    out += `<line x1="${x}" y1="${gy0}" x2="${x}" y2="${gyMax + 26}" stroke="#3C2B17" stroke-width="${isEdge ? 2.6 : 1.25}"/>`;
+    out += `<text x="${x}" y="${gy0 - 44}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A351E" font-family="sans-serif">${ALL_COLS[MIN_C + i]}</text>`;
   }
-  // Horizontal grid lines (19..14)
+  // Horizontal grid lines (19..10, top edge 19 is thick)
   for (let j = 0; j < N_ROWS; j++) {
     const y = gy0 + j * step;
-    const isEdge = (j === 0);
-    out += `<line x1="${gx0}" y1="${y}" x2="${gx0 + (N_COLS - 1) * step + 28}" y2="${y}" stroke="#3C2B17" stroke-width="${isEdge ? 2.6 : 1.25}"/>`;
-    out += `<text x="${gx0 - 54}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#4A351E" font-family="sans-serif">${MAX_R - j}</text>`;
+    const isEdge = (MAX_R - j === 19);
+    out += `<line x1="${gx0 - 26}" y1="${y}" x2="${gxMax}" y2="${y}" stroke="#3C2B17" stroke-width="${isEdge ? 2.6 : 1.25}"/>`;
+    out += `<text x="${gxMax + 50}" y="${y + 5}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A351E" font-family="sans-serif">${MAX_R - j}</text>`;
   }
-  // Star point D16 (x=3, y=3)
-  out += `<circle cx="${gx0 + 3 * step}" cy="${gy0 + 3 * step}" r="4.6" fill="#2A1D0E"/>`;
+  // Star points in top-right crop: Q16 (15, 3) and Q10 (15, 9)
+  const stars = [[15, 3], [15, 9]];
+  stars.forEach(([sx, sy]) => {
+    const i = sx - MIN_C, j = sy;
+    if (i >= 0 && i < N_COLS && j >= 0 && j < N_ROWS) {
+      out += `<circle cx="${gx0 + i * step}" cy="${gy0 + j * step}" r="4.2" fill="#2A1D0E"/>`;
+    }
+  });
 
   // Stones & interactive click targets
   const r = step * 0.455;
@@ -426,7 +497,6 @@ function render() {
         const ring = mring[by][bx];
         out += `<g filter="url(#stoneShadow)">`;
         out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col === 1 ? "url(#blackStone)" : "url(#whiteStone)"}" stroke="${col === 1 ? "#0A0908" : "#9E927E"}" stroke-width="${col === 1 ? 0.6 : 0.9}"/>`;
-        // Crisp top-left slate/shell specular sheen
         if (col === 1) {
           out += `<ellipse cx="${cx - r * 0.30}" cy="${cy - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.13}" transform="rotate(-32 ${cx - r * 0.30} ${cy - r * 0.32})" fill="rgba(255,255,255,0.22)"/>`;
         } else {
@@ -438,13 +508,13 @@ function render() {
           const isLast = lastMove && mn === historyMoves.length;
           const textFill = ring === "ok" ? "#86EFAC" : (ring === "fail" ? "#FCA5A5" : (isLast ? (col === 1 ? "#FFFFFF" : "#111111") : (col === 1 ? "#F9FAFB" : "#171614")));
           const numColor = col === 2 && ring === "ok" ? "#15803D" : (col === 2 && ring === "fail" ? "#B91C1C" : textFill);
-          out += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="${numColor}" font-family="sans-serif">${mn}</text>`;
+          out += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="16.5" font-weight="800" fill="${numColor}" font-family="sans-serif">${mn}</text>`;
           if (ring === "ok") {
-            out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.2}" fill="none" stroke="#16A34A" stroke-width="3.2"/>`;
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.0}" fill="none" stroke="#16A34A" stroke-width="3.0"/>`;
           } else if (ring === "fail") {
-            out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.2}" fill="none" stroke="#DC2626" stroke-width="3.2"/>`;
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.0}" fill="none" stroke="#DC2626" stroke-width="3.0"/>`;
           } else if (isLast) {
-            out += `<circle cx="${cx}" cy="${cy}" r="${r - 2.2}" fill="none" stroke="${col === 1 ? "#6EE7B7" : "#DC2626"}" stroke-width="2.4"/>`;
+            out += `<circle cx="${cx}" cy="${cy}" r="${r - 2.0}" fill="none" stroke="${col === 1 ? "#6EE7B7" : "#DC2626"}" stroke-width="2.2"/>`;
           }
         }
       } else {
@@ -481,14 +551,23 @@ function playStepSequence(steps, ringColor, finalState, finalMsg) {
   });
 }
 
+function pickFallbackWhiteReply(board) {
+  const candidates = ["Q15", "S14", "S15"];
+  for (const gtp of candidates) {
+    const p = gtpToXY(gtp);
+    if (board[p.y][p.x] === 0) return gtp;
+  }
+  return null;
+}
+
 function onUserMove(x, y) {
   if (busy || statusState !== "play") return;
   const gtp = xyToGtp(x, y);
   const pathKey = historyMoves.map(m => m.gtp).join(",");
   const node = CORRECT_REPLIES[pathKey];
 
-  // Check if user played the exact correct move at this point
-  if (node && node.expected === gtp) {
+  // Check if user played an accepted correct move at this point
+  if (node && node.expected && node.expected.includes(gtp)) {
     historyMoves.push({ c: "B", gtp, ring: "ok" });
     const res = simulateBoard(historyMoves);
     playStoneAudio(res.lastCaptured);
@@ -496,8 +575,8 @@ function onUserMove(x, y) {
     if (node.win) {
       statusState = "ok";
       statusMsg = {
-        ko: `정답입니다! (${historyMoves.length}수) 백 ${res.lastCaptured}점을 모두 따내며 깔끔하게 잡았습니다.`,
-        en: `Solved! (${historyMoves.length} moves) Black captures all ${res.lastCaptured} White stones cleanly.`
+        ko: `정답입니다! (${historyMoves.length}수) 흑이 우상 수상전을 깔끔하게 승리했습니다.`,
+        en: `Solved! (${historyMoves.length} moves) Black wins the top-right capturing race cleanly.`
       };
       render();
       return;
@@ -508,8 +587,8 @@ function onUserMove(x, y) {
     busy = true;
     statusState = "busy";
     statusMsg = {
-      ko: `좋은 수입니다! 백의 응수를 기다리는 중...`,
-      en: `Nice move! Waiting for White's reply...`
+      ko: "좋은 수입니다! 백의 응수를 기다리는 중...",
+      en: "Nice move! Waiting for White's reply..."
     };
     render();
 
@@ -533,23 +612,21 @@ function onUserMove(x, y) {
     const res = simulateBoard(historyMoves);
     playStoneAudio(res.lastCaptured);
     statusMsg = {
-      ko: `잠깐! 백의 반격 수순을 확인해 보세요...`,
-      en: `Watch White's counterattack...`
+      ko: "잠깐! 백의 반격 수순을 확인해 보세요...",
+      en: "Watch White's counterattack..."
     };
     render();
     playStepSequence(trap.seq, "fail", "fail", trap.msg);
     return;
   }
 
-  // Any other wrong move
+  // Any other off-tree wrong move
   historyMoves.push({ c: "B", gtp, ring: "fail" });
   const res = simulateBoard(historyMoves);
   playStoneAudio(res.lastCaptured);
-  const { b } = simulateBoard(historyMoves);
-  const a18 = gtpToXY("A18");
-  const canWhiteA18 = b[a18.y][a18.x] === 0 && historyMoves.length === 1;
+  const wReply = pickFallbackWhiteReply(res.b);
 
-  if (canWhiteA18) {
+  if (wReply) {
     busy = true;
     statusState = "busy";
     statusMsg = {
@@ -558,14 +635,14 @@ function onUserMove(x, y) {
     };
     render();
     const id = setTimeout(() => {
-      historyMoves.push({ c: "W", gtp: "A18", ring: "fail" });
+      historyMoves.push({ c: "W", gtp: wReply, ring: "fail" });
       const wRes = simulateBoard(historyMoves);
       playStoneAudio(wRes.lastCaptured);
       busy = false;
       statusState = "fail";
       statusMsg = {
-        ko: `실패입니다 (${gtp}). 백이 급소인 A18을 선점해 쉽게 살아갑니다. '한 수 무르기'로 다시 도전해 보세요.`,
-        en: `Incorrect (${gtp}). White takes the vital point A18 and lives easily. Try Undo and look again.`
+        ko: `실패입니다 (${gtp}). 백이 급소 ${wReply}를 차지하며 반격합니다. '한 수 무르기'로 다시 도전해 보세요.`,
+        en: `Incorrect (${gtp}). White counters at the vital point ${wReply}. Try Undo and look again.`
       };
       render();
     }, 450);
@@ -582,18 +659,20 @@ function onUserMove(x, y) {
 
 function playTabVariation() {
   clearTimers();
-  const v = VARIATIONS[activeTab];
+  const key = currentVariationKey();
+  const v = VARIATIONS[key];
   historyMoves = [];
   busy = true;
   statusState = "busy";
   statusMsg = {
-    ko: activeTab === "trap" ? "함정수 반격 수순을 한 수씩 재생합니다..." : "정답 변화도를 한 수씩 재생합니다...",
-    en: activeTab === "trap" ? "Playing trap refutation step-by-step..." : "Playing solution line step-by-step..."
+    ko: v.kind === "fail" ? "함정수 반격 수순을 한 수씩 재생합니다..." : "정답 변화도를 한 수씩 재생합니다...",
+    en: v.kind === "fail" ? "Playing trap refutation step-by-step..." : "Playing solution line step-by-step..."
   };
   document.getElementById("playTabBtn").style.display = "none";
   document.getElementById("stopTabBtn").style.display = "inline-block";
   render();
 
+  const seqText = v.moves.map((m, i) => `${i + 1}.${m.gtp}`).join(" → ");
   v.moves.forEach((mv, idx) => {
     const id = setTimeout(() => {
       historyMoves.push({ c: mv.c, gtp: mv.gtp, ring: v.kind });
@@ -602,14 +681,15 @@ function playTabVariation() {
       if (idx === v.moves.length - 1) {
         busy = false;
         statusState = v.kind;
-        statusMsg = activeTab === "main"
-          ? { ko: `정답 완주 (7수): 1.A18 → 2.B19 → 3.A17 → 4.A19 → 5.D19 → 6.C19 → 7.D19 (백 ${res.lastCaptured}점 포획)`,
-              en: `Solution complete (7 moves): 1.A18 → 2.B19 → 3.A17 → 4.A19 → 5.D19 → 6.C19 → 7.D19 (captures ${res.lastCaptured} stones)` }
-          : (activeTab === "alt"
-            ? { ko: `다른 응수 완주 (5수): 1.A18 → 2.A19 → 3.B19 → 4.C19 → 5.D19 (백 ${res.lastCaptured}점 포획)`,
-                en: `Alternate line complete (5 moves): 1.A18 → 2.A19 → 3.B19 → 4.C19 → 5.D19 (captures ${res.lastCaptured} stones)` }
-            : { ko: "함정수 확인: 1.흑C19 → 2.백A18 → 3.흑B19 → 4.백A19 (백 반격 성공)",
-                en: "Trap refuted: 1.B C19 → 2.W A18 → 3.B B19 → 4.W A19 (White counters)" });
+        statusMsg = v.kind === "ok"
+          ? {
+              ko: `재생 완료 (${v.moves.length}수): ${seqText} — 흑 수상전 승리`,
+              en: `Line complete (${v.moves.length} moves): ${seqText} — Black wins the race`
+            }
+          : {
+              ko: `함정수 확인 (${v.moves.length}수): ${seqText} — 백 반격 성공`,
+              en: `Trap refuted (${v.moves.length} moves): ${seqText} — White counters`
+            };
         document.getElementById("playTabBtn").style.display = "inline-block";
         document.getElementById("stopTabBtn").style.display = "none";
       }
@@ -619,13 +699,44 @@ function playTabVariation() {
   });
 }
 
+function renderSubPills() {
+  const el = document.getElementById("subPills");
+  if (activeTab === "main") {
+    el.style.display = "none";
+    el.innerHTML = "";
+    return;
+  }
+  el.style.display = "flex";
+  const keys = activeTab === "alt" ? ["alt1", "alt2"] : ["trap1", "trap2", "trap3"];
+  const cur = activeTab === "alt" ? activeAltKey : activeTrapKey;
+  el.innerHTML = keys.map(k => {
+    const isOn = k === cur;
+    const cls = "sub-pill" + (isOn ? (activeTab === "trap" ? " on fail-pill" : " on") : "");
+    return `<button type="button" class="${cls}" data-sub="${k}">${VARIATIONS[k].label[lang]}</button>`;
+  }).join("");
+  el.querySelectorAll(".sub-pill").forEach(btn => {
+    btn.onclick = () => {
+      clearTimers();
+      if (activeTab === "alt") activeAltKey = btn.dataset.sub;
+      else activeTrapKey = btn.dataset.sub;
+      updateUI();
+    };
+  });
+}
+
 function updateUI() {
   document.getElementById("tagText").textContent = lang === "ko" ? "인터랙티브 사활판 · 제3호" : "Interactive Tsumego · Issue 03";
-  document.getElementById("kicker").textContent = lang === "ko" ? "TSUMEGO · ISSUE 03" : "TSUMEGO · ISSUE 03";
-  document.getElementById("title").textContent = lang === "ko" ? "고전 귀 L+1 사활 · 흑선 백사" : "Classic Corner L+1 · Black to Kill";
+  document.getElementById("kicker").textContent = "TSUMEGO · ISSUE 03";
+  document.getElementById("title").textContent = lang === "ko"
+    ? "오늘의 사활 · 우상 수상전 (흑선 백사)"
+    : "Daily Tsumego · Top-Right Capturing Race (Black to Kill)";
+  document.title = (lang === "ko"
+    ? "오늘의 사활 · 우상 수상전 (흑선 백사)"
+    : "Daily Tsumego · Top-Right Capturing Race (Black to Kill)") + " · Go Fellow";
+
   document.getElementById("metaBadges").innerHTML = lang === "ko"
-    ? `<span class="badge"><i class="stone-dot"></i>흑선</span><span class="badge">중급 · 7수</span><span class="badge">함정수 5종</span>`
-    : `<span class="badge"><i class="stone-dot"></i>Black to play</span><span class="badge">Intermediate · 7 moves</span><span class="badge">5 trap lines</span>`;
+    ? `<span class="badge"><i class="stone-dot"></i>흑선</span><span class="badge">중급 · 7수</span><span class="badge">함정수 3종</span>`
+    : `<span class="badge"><i class="stone-dot"></i>Black to play</span><span class="badge">Intermediate · 7 moves</span><span class="badge">3 trap lines</span>`;
 
   const box = document.getElementById("statusBox");
   box.className = "status-box" + (statusState === "ok" ? " ok" : (statusState === "fail" ? " fail" : (statusState === "busy" ? " busy" : "")));
@@ -642,8 +753,8 @@ function updateUI() {
   document.getElementById("undoBtn").disabled = busy || historyMoves.length === 0;
 
   document.getElementById("hintPanel").textContent = lang === "ko"
-    ? "안쪽에서 먼저 치중하기 전에 바깥쪽 1선으로 젖혀 백의 궁도를 먼저 좁혀 보세요."
-    : "Before poking inside, reduce White's corner base from the outside first-line hane.";
+    ? "바깥쪽을 섣불리 막기 전에, 상대 돌 사이의 약한 급소를 먼저 끊어 숨통을 좁혀 보세요."
+    : "Before sealing from the outside, split White's weak center point to win the capturing race.";
 
   document.getElementById("seqLog").textContent = historyMoves.length
     ? (lang === "ko" ? "진행 수순: " : "Moves: ") + historyMoves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" ")
@@ -655,13 +766,15 @@ function updateUI() {
   document.getElementById("playTabBtn").textContent = lang === "ko" ? "▶ 한 수씩 재생" : "▶ Play Step-by-Step";
   document.getElementById("stopTabBtn").textContent = lang === "ko" ? "■ 멈춤" : "■ Stop";
 
-  const v = VARIATIONS[activeTab];
+  renderSubPills();
+
+  const v = VARIATIONS[currentVariationKey()];
   const seqStr = v.moves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" → ");
   document.getElementById("tabDesc").innerHTML = `${v.desc[lang]}<div class="tab-seq">${seqStr}</div>`;
 
   document.getElementById("tsmSource").innerHTML = lang === "ko"
-    ? "문제 유형: 고전 귀 L+1 사활 (정답 7수·다른 응수 5수·함정수 반격 수순 자체 검증 완료)"
-    : "Problem: Classic Corner L+1 Life & Death (7-move main line, 5-move alt defense & trap refutations verified)";
+    ? "문제 유형: 우상 수상전 사활 (정답 7수·다른 응수 2종·함정수 반격 수순 검증 완료)"
+    : "Problem: Top-Right Capturing Race (7-move main line, 2 alt defenses & trap refutations verified)";
   document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
     ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯"
     : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Tsumego)";

@@ -10,6 +10,9 @@ Five minutes of global Go news, Monday through Friday—completely free. This Sa
 
 ### Shin Jinseo 9p Defeats Lee Wondo 9p in 223 Moves to Reach World Kiseon Final
 
+![2nd Shinhan Bank World Kiseon Semifinal: Lee Wondo 9p vs. Shin Jinseo 9p](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/photo_kiseon_sf_shin_lee.jpg)
+*Semifinal of the 2nd Shinhan Bank World Kiseon at Blue Campus, Yongin (Dec 23): Lee Wondo 9p (left, White) vs. Shin Jinseo 9p (right, Black). (Photo: Cyberoro)*
+
 Korea's top-ranked player Shin Jinseo 9p defeated Lee Wondo 9p by resignation as Black in 223 moves on December 23 in the semifinals of the 2nd Shinhan Bank World Kiseon at Shinhan Bank Blue Campus in Yongin. In the other semifinal that same day, Shin Minjun 9p beat Lee Wonyoung 9p as White in 250 moves, locking in an all-Korean championship match after Korean players swept all four semifinal spots.
 
 The final marks the first major world championship clash between Shin Jinseo and Shin Minjun—classmates who turned pro together through Korea's inaugural 2012 gifted-youth entrance tournament. Their lone previous international title final came in the single-game 2023 Kuksu Mountains Cup, which Shin Minjun won. The best-of-three final, carrying a 400 million won top prize, runs January 27–29, 2027, at Shinhan Bank headquarters in Seoul.
@@ -19,10 +22,16 @@ The final marks the first major world championship clash between Shin Jinseo and
 
 ### The Turning Point (Move 116)
 
-![Local crop of Move 116 turning point in Shin Jinseo vs Lee Wondo](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_en.png)
+![Move 116 turning point: Actual vs. AI Best PV comparison in Shin Jinseo vs. Lee Wondo](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_en.png)
 
 > **KataGo Analysis (Move 116 · Actual W Q18 vs. AI Best T17)**
 > Move 116 (White Q18) produced the game's largest swing, lifting Black's KataGo win rate from 74.6% to 85.8% (+11.2%p) and doubling Black's lead from +1.7 to +3.4 points. KataGo favored T17 in the upper-right corner instead. From this point on, Shin Jinseo kept firm control through the endgame.
+
+![Key Turning Point 2: Move 74 W M5 vs. AI Best E8](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_en.png)
+*Key Turning Point ② · Move 74 W M5 vs. AI Best E8 (Black WR 82.8% → 92.4%, +9.5%p)*
+
+![Key Turning Point 3: Move 49 B L4 vs. AI Best D9](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_en.png)
+*Key Turning Point ③ · Move 49 B L4 vs. AI Best D9 (Black WR 76.9% → 67.5%, -9.3%p)*
 
 👉 **[Open Interactive Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[Download SGF](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
@@ -117,13 +126,13 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 ## 05. Today's Tsumego
 
-**Classic Corner Life & Death (L+1 Shape) · Black to Play · Intermediate · 7 Moves (5 Trap Lines)**
+**Top-Right Capturing Race · Black to Kill · Intermediate · 7-Move Solution**
 
-[![Today's Tsumego · Classic L+1 Corner Problem](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
+[![Today's Tsumego: Top-Right Capturing Race](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
 
 👉 **[Solve on Turn-Based Interactive Board (Solution, Variations & Trap Moves)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
 
-> **Hint:** Narrow the corner space on the very first move to deny White room for two eyes. Poking directly on the first line invites a ko instead.
+> **Hint:** Tightening from the outside walks straight into a counterattack. Strike the central vital point first to shorten White's liberties.
 
 *Check the full solution, alternative responses, and trap refutations move-by-move on the interactive board.*
 

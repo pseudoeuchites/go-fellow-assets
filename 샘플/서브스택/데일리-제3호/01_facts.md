@@ -9,7 +9,8 @@
 - 결과: 223수 끝, 흑 불계승 (마지막 수: 223수 흑 L8, 남은 돌 212점)
 - SGF 출처: Igo-Kifu (`https://igo-kifu.com/en/kifu/110142`), 로컬 저장 `2026-12-23_kiseon_sf_shin_lee.sgf`
 - 결승 확정: 신진서 9단 vs 신민준 9단 (신민준은 4강에서 이원영 9단에 250수 백 불계승, Igo-Kifu `110141`). 결승 3번기 2027-01-27~29 서울 신한은행 본점, 우승상금 4억 원.
-- AI 승률/참고도: 미주입 (가짜 승률 금지 — Colab KataGo 노트북 실행 후 주입 구조 연결)
+- 대국 사진: `photo_kiseon_sf_shin_lee.jpg` — 사이버오로 공식 기사 #533052 (`https://m.cyberoro.com/news/news_view.oro?div_no=A1&num=533052`, 원본 `https://photo.cyberoro.com/photo/202612/[533052]026-shin-jinseo-lee-wondo-wide.jpg`, 680×442, 출처 표기: `사진: 사이버오로` / `Photo: Cyberoro`)
+- AI 승률/참고도: Google Colab T4 GPU `KataGo v1.19.0 (OpenCL, b18c384nbt)` 분석 완료 (`katago_analysis.json`, 총 224턴, 승부처 6개: 116수 +11.21%p, 74수 +9.53%p, 49수 -9.32%p, 134수 +8.71%p, 83수 -8.66%p, 64수 +8.50%p)
 
 ## 2. 세계 바둑 브리핑 (1차 출처 교차검증 완료)
 ### 🇰🇷 한국 (4건)
@@ -32,8 +33,9 @@
 1. **AGA 2026 박싱데이 토너먼트(12/26) & 2027 US 바둑 콩그레스**: 샌프란시스코 바둑클럽에서 12월 26일 AGA 공식 4라운드 박싱데이 대회 개최. 제43회 US 바둑 콩그레스(2027-07-17~24, 시애틀 시택 힐튼) 일정 안내. (출처: AGA `usgo.org`, SF Go Club `sfgo.club/tournaments`)
 2. **EGF 제52회 런던오픈(12/28~31) & OGS·판다넷 연말 대회**: 유럽 연말 최대 오프라인 대회 제52회 런던오픈 개막 임박. OGS 진행 EGF 제2회 스피드 바둑 선수권(11/1~2/21)과 판다넷 고단자 월드 마라톤(12/1~1/15) 연말 진행. (출처: EGF `eurogofed.org/calendar/`, OGS `online-go.com`)
 
-## 3. 오늘의 사활 (검증 완료)
-- 출처: OpenTsumego (`yanshuran/opentsumego`, `TSM-00042`, 3K 중급, Go Game Guru 제외)
-- 정답 (7수): `1.흑Q15 → 2.백Q14 → 3.흑Q13 → 4.백S13 → 5.흑T14 → 6.백S16 → 7.흑S17` (동형 `1.Q14 → 2.Q15 → 3.Q13` 성립)
-- 변화도 (5수): `1.흑Q15 → 2.백Q14 → 3.흑Q13 → 4.백S16 → 5.흑T15`
-- 실패도: `1.흑S14 → 2.백S15`
+## 3. 오늘의 사활 (내부 출처 확인용 — 독자 화면 미노출)
+- 출처 DB: `yanshuran/opentsumego` (MIT License) — `web_studio/studio_data.js` & `benchmarks/golden_15.json`, 문제 ID `TSM-00042` (3K 중급, Go Game Guru 420문제 제외)
+- 초기 배치 (19×19 GTP): 흑 `P16, Q16, R16, O15, O14, O13, R13, P12, Q12` / 백 `N16, O16, P15, R15, P14, R14, P13, N12, O12`
+- 정답 (7수): `1.흑Q15 → 2.백Q14 → 3.흑Q13 → 4.백S13 → 5.흑T14 → 6.백S16 → 7.흑S17` (동형 `1.Q14 → 2.Q15 → 3.Q13 → 4.S13 → 5.T14 → 6.S16 → 7.S17` 성립)
+- 변화도 (5수/3수): `1.Q15 → 2.Q14 → 3.Q13 → 4.S16 → 5.T15` / `1.Q15 → 2.N15 → 3.Q13`
+- 함정수 반격: `1.S14 → 2.S15` / `1.Q13 → 2.Q15 → 3.S16 → 4.S14` / `1.S16 → 2.S14`
