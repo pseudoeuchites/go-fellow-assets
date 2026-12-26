@@ -121,6 +121,13 @@
       .wrap { padding:0 12px; }
       .btn, .tab-btn, .sub-pill { min-height:40px; display:inline-flex; align-items:center; justify-content:center; }
     }
+    .sub-bar { margin:6px 0 10px; padding:12px 16px; border:1px solid #CFE0DD; border-radius:10px; background:#EEF5F4; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .sub-bar-text { font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.45; word-break:keep-all; flex:1 1 240px; min-width:0; }
+    .sub-bar-cta { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 18px; border-radius:999px; background:var(--accent); color:#FFF; font-size:13px; font-weight:800; white-space:nowrap; flex-shrink:0; text-decoration:none; transition:background 0.15s ease; }
+    .sub-bar-cta:hover { background:var(--accent-dark); text-decoration:none; }
+    .solved-sub-bar { display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:9px 12px; border:1px solid #CFE0DD; border-radius:8px; background:#EEF5F4; }
+    .solved-sub-bar .sub-bar-text { font-size:12.5px; flex:1 1 180px; }
+    .solved-sub-bar .sub-bar-cta { min-height:34px; padding:0 14px; font-size:12px; }
     .sponsor { margin:6px 0 28px; padding:12px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--muted); }
     footer { border-top:1px solid var(--border); padding:16px 0 26px; text-align:center; font-size:12px; color:var(--muted); }
   </style>
@@ -164,6 +171,10 @@
         <h1 id="title"></h1>
         <div class="meta-badges" id="metaBadges"></div>
         <div class="status-box" id="statusBox" aria-live="polite"></div>
+        <aside class="solved-sub-bar" id="solvedSubBar" aria-label="Subscribe to Go Fellow">
+          <div class="sub-bar-text" id="solvedSubText">내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요</div>
+          <a class="sub-bar-cta" id="solvedSubCta" href="https://gofellow.substack.com" target="_blank" rel="noopener">구독하기 →</a>
+        </aside>
 
         <div class="btn-row">
           <button class="btn primary" id="resetBtn" type="button">처음부터</button>
@@ -201,6 +212,11 @@
         </div>
       </div>
     </section>
+
+    <aside class="sub-bar" aria-label="Subscribe to Go Fellow">
+      <div class="sub-bar-text" id="tsmSubText">내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요</div>
+      <a class="sub-bar-cta" id="tsmSubCta" href="https://gofellow.substack.com" target="_blank" rel="noopener">구독하기 →</a>
+    </aside>
 
     <aside class="sponsor" aria-label="Sponsor Banner">
       <div id="tsmSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯</div>
@@ -1342,6 +1358,18 @@ function updateUI() {
   document.getElementById("tsmSource").innerHTML = lang === "ko"
     ? "문제 유형: 우상 수상전 사활 (정답 7수·다른 응수 2종·함정수 반격 수순 검증 완료)"
     : "Problem: Top-Right Capturing Race (7-move main line, 2 alt defenses & trap refutations verified)";
+  const subTextCopy = lang === "ko"
+    ? "내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요"
+    : "Get tomorrow's pro game & tsumego free in your inbox";
+  const subCtaCopy = lang === "ko" ? "구독하기 →" : "Subscribe →";
+  document.getElementById("tsmSubText").textContent = subTextCopy;
+  document.getElementById("tsmSubCta").textContent = subCtaCopy;
+  const solvedSubBar = document.getElementById("solvedSubBar");
+  if (solvedSubBar) {
+    solvedSubBar.style.display = (!freePlayMode && statusState === "ok") ? "flex" : "none";
+  }
+  document.getElementById("solvedSubText").textContent = subTextCopy;
+  document.getElementById("solvedSubCta").textContent = subCtaCopy;
   document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
     ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯"
     : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Tsumego)";

@@ -988,7 +988,48 @@
       color: var(--muted);
     }
 
-    /* ── Sponsor & Footer ────────────────────────────────── */
+    /* ── Subscribe Bar, Sponsor & Footer ─────────────────── */
+    .sub-bar {
+      margin: 4px 0 10px;
+      padding: 12px 16px;
+      border: 1px solid #CFE0DD;
+      border-radius: 10px;
+      background: #EEF5F4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-bar-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      word-break: keep-all;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .sub-bar-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #1B5E5A;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .sub-bar-cta:hover {
+      background: #134441;
+      text-decoration: none;
+    }
     .sponsor {
       margin: 4px 0 22px;
       padding: 12px 15px;
@@ -1141,6 +1182,11 @@
         </div>
       </aside>
     </div>
+
+    <aside class="sub-bar" aria-label="Subscribe to Go Fellow">
+      <div class="sub-bar-text" id="revSubText">내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요</div>
+      <a class="sub-bar-cta" id="revSubCta" href="https://gofellow.substack.com" target="_blank" rel="noopener">구독하기 →</a>
+    </aside>
 
     <aside class="sponsor" aria-label="Sponsor Banner">
       <div id="revSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)</div>
@@ -2268,6 +2314,10 @@ function applyLang() {
   document.getElementById("sgfLink").href = m.sgfUrl;
   document.getElementById("sgfLink").textContent = lang === "ko" ? "원본 SGF 다운로드 →" : "Download Original SGF →";
   document.getElementById("srcLabel").textContent = lang === "ko" ? "출처: Igo-Kifu 110142" : "Source: Igo-Kifu 110142";
+  document.getElementById("revSubText").textContent = lang === "ko"
+    ? "내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요"
+    : "Get tomorrow's pro game & tsumego free in your inbox";
+  document.getElementById("revSubCta").textContent = lang === "ko" ? "구독하기 →" : "Subscribe →";
   document.getElementById("revSponsorText").innerHTML = lang === "ko"
     ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)"
     : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Interactive Review)";
