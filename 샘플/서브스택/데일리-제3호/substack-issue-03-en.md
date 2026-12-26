@@ -22,18 +22,18 @@ The final marks the first major world championship clash between Shin Jinseo and
 
 ### The Turning Point (Move 116)
 
-![Move 116 turning point: Actual vs. AI Best PV comparison in Shin Jinseo vs. Lee Wondo](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_en.png)
+[![Move 116 turning point: Actual vs. AI Best PV comparison in Shin Jinseo vs. Lee Wondo](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en&move=116)
 
 > **KataGo Analysis (Move 116 · Actual W Q18 vs. AI Best T17)**
-> Move 116 (White Q18) produced the game's largest swing, lifting Black's KataGo win rate from 74.6% to 85.8% (+11.2%p) and doubling Black's lead from +1.7 to +3.4 points. KataGo favored T17 in the upper-right corner instead. From this point on, Shin Jinseo kept firm control through the endgame.
+> Move 116 (White Q18) produced the game's largest swing, lifting Black's KataGo win rate from 74.6% to 85.8% (+11.2%p) and doubling Black's lead from +1.7 to +3.4 points. KataGo favored T17 in the upper-right corner instead. From this point on, Shin Jinseo kept firm control through the endgame. [Jump to Move 116 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en&move=116)
 
-![Key Turning Point 2: Move 74 W M5 vs. AI Best E8](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_en.png)
-*Key Turning Point ② · Move 74 W M5 vs. AI Best E8 (Black WR 82.8% → 92.4%, +9.5%p)*
+[![Key Turning Point 2: Move 74 W M5 vs. AI Best E8](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en&move=74)
+*Key Turning Point ② · Move 74 W M5 vs. AI Best E8 (Black WR 82.8% → 92.4%, +9.5%p)* · [Move 74 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en&move=74)
 
-![Key Turning Point 3: Move 49 B L4 vs. AI Best D9](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_en.png)
-*Key Turning Point ③ · Move 49 B L4 vs. AI Best D9 (Black WR 76.9% → 67.5%, -9.3%p)*
+[![Key Turning Point 3: Move 49 B L4 vs. AI Best D9](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en&move=49)
+*Key Turning Point ③ · Move 49 B L4 vs. AI Best D9 (Black WR 76.9% → 67.5%, -9.3%p)* · [Move 49 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en&move=49)
 
-👉 **[Open Interactive Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[Download SGF](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
+👉 **[Open Interactive Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en)** | **[Download SGF](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
 *Sources: [Korea Baduk Association](https://www.baduk.or.kr/) · [Cyberoro](https://www.cyberoro.com/) · SGF [Igo-Kifu (110142)](https://igo-kifu.com/en/kifu/110142)*
 
@@ -72,7 +72,7 @@ Kansai Ki-in (Osaka-based independent Japanese pro association) representative M
 Thursday's December 24 Nihon Ki-in schedule featured two major domestic title clashes ahead of the year-end break. In the 52nd Meijin League (round-robin qualifier for the title match), Seki Kotaro 9p defeated Ida Atsushi 9p by resignation as White in 256 moves to notch an important early league victory. Over in Round 1 of the 52nd Gosei main tournament, veteran Yamashita Keigo 9p beat Yuki Satoshi 9p as Black to advance. Official Japanese title play now pauses briefly for the New Year holidays before resuming in January. *(Sources: [Nihon Ki-in](https://www.nihonkiin.or.jp/) · [Igo-Kifu](https://igo-kifu.com/))*
 
 **6th Teikei Group Shunei Cup — Ueno Asami 6p and Ikemoto Ryota 4p Reach Best-of-Three Final**
-Ueno Asami 6p and Ikemoto Ryota 4p clinched first place in their respective league groups on December 23 to advance to the best-of-three final of the 6th Teikei Group Shunei Cup. Restricted to players aged 25 and under, the tournament gives reigning women's star Ueno another shot at an open youth title. On December 25, Ueno also joined Honinbo-Oza dual titleholder (two of Japan's seven major crowns) Fukuoka Kotaro 9p at the Nihon Ki-in Tokyo headquarters for a Kumamoto earthquake recovery charity event featuring public games and teaching sessions. *(Source: [Nihon Ki-in](http://www.nihonkiin.or.jp/match/teikei_s/006.html))*
+Ueno Asami 6p and Ikemoto Ryota 4p clinched first place in their respective league groups on December 23 to advance to the best-of-three final of the 6th Teikei Group Shunei Cup. Restricted to players aged 25 and under, the tournament gives reigning women's star Ueno another shot at an open youth title. On December 25, Ueno also joined Honinbo and Oza titleholder Fukuoka Kotaro (two of Japan's seven major crowns) at the Nihon Ki-in Tokyo headquarters for a Kumamoto earthquake recovery charity event featuring public games and teaching sessions. *(Source: [Nihon Ki-in](https://www.nihonkiin.or.jp/match/teikei_s/006.html))*
 
 ### 🇨🇳 China
 
@@ -85,7 +85,7 @@ Eight-time world champion Ke Jie 9p published a long-form Weibo essay titled "So
 Chinese Go commentators continued dissecting the country's quarterfinal exit from the 2nd Shinhan Bank World Kiseon after Ding Hao 9p and his teammates bowed out on December 22, leaving Korea to sweep the final four. After opening the Round of 32 at 3–1 on Day 1, Chinese contenders struggled through late-game pressure under the tournament's 30-minute plus 20-second Fischer clock (time added back after every move). Analysts pointed to endgame accuracy and time management under Fischer increments as key training priorities heading into 2027's international fast-time events. *(Sources: [FoxWQ](https://www.foxwq.com/news/mlist/id/17012.html) · Sina Go)*
 
 **6th Chinese Women's Mingren & FoxWQ Popularity Final — Yu Zhiying and Wang Yuanjun Take Titles**
-The 6th Chinese Women's Mingren concluded with its December 23 closing ceremony in Suqian, Jiangsu, after challenger Yu Zhiying 8p swept defending champion Zhou Hongyu 7p 2–0 on December 21–22 to claim her third Mingren crown. Yu won Game 1 with White and closed out the match as Black in Game 2. Online, Taiwan's Wang Yuanjun 9p defeated Chinese rising star Tu Xiaoyu 9p in the single-game final of the 2026 FoxWQ Popularity Championship. Meanwhile, China's Weiqi League (China's top pro team league) playoffs resume on December 29 with Round 4 home-and-away fixtures. *(Sources: [FoxWQ](https://www.foxwq.com/news/mlist/id/17012.html) · Sina Go)*
+The 6th Chinese Women's Mingren concluded with its December 23 closing ceremony in Suqian, Jiangsu, after challenger Yu Zhiying 8p swept defending champion Zhou Hongyu 7p 2–0 on December 21–22 to claim her third Mingren crown. Yu won Game 1 with White and closed out the match as Black in Game 2. Online, Taiwan's Wang Yuanjun 9p defeated Chinese rising star Tu Xiaoyu 9p in the single-game final of the 2026 FoxWQ Popularity Championship. Meanwhile, China's Weiqi League (China's top pro team league) playoffs resume on December 29 with Round 4 home-and-away fixtures. *(Sources: [FoxWQ](https://www.foxwq.com/) · Sina Go)*
 
 ### 🌐 World
 
@@ -101,16 +101,14 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 ## 03. Major Results
 
-| Date | Tournament | Winner | Opponent | Result | Record |
-| --- | --- | --- | --- | --- | --- |
-| 12/23 | 2nd World Kiseon SF | **Shin Jinseo 9p (KR·B)** | Lee Wondo 9p (KR·W) | B+Resign (223) | [Review Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html) |
-| 12/23 | 2nd World Kiseon SF | **Shin Minjun 9p (KR·W)** | Lee Wonyoung 9p (KR·B) | W+Resign (250) | [SGF / Game](https://igo-kifu.com/en/kifu/110141) |
-| 12/25 | Korean Baduk League R3G2 (Captain) | **Kim Myounghoon 9p (Hwaseong)** | Shin Minjun 9p (Ulsan) | Hwaseong Rally | — |
-| 12/24 | Korean Baduk League R3G1 (Captain) | **Kang Dongyun 9p (Hapcheon)** | An Sungjoon 9p (Jeonju) | Hapcheon 2–2 (Capt.) | — |
-| 12/24 | 65th Judan Quarterfinal | **Murakawa Daisuke 9p (B)** | Xu Jiayuan 9p (W) | B+0.5 (273) | [Game](https://igo-kifu.com/) |
-| 12/24 | 52nd Meijin League | **Seki Kotaro 9p (W)** | Ida Atsushi 9p (B) | W+Resign (256) | [Game](https://igo-kifu.com/) |
-| 12/24 | 52nd Gosei Main R1 | **Yamashita Keigo 9p (B)** | Yuki Satoshi 9p (W) | Black Win | — |
-| 12/22 | 6th Chinese Women's Mingren Final G2 | **Yu Zhiying 8p (B)** | Zhou Hongyu 7p (W) | Black Win (2–0) | — |
+- **12/23** · 2nd World Kiseon SF — **Shin Jinseo 9p (KR·B)** def. Lee Wondo 9p (KR·W) · B+Resign (223) · [Review Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?lang=en)
+- **12/23** · 2nd World Kiseon SF — **Shin Minjun 9p (KR·W)** def. Lee Wonyoung 9p (KR·B) · W+Resign (250) · [SGF / Game](https://igo-kifu.com/en/kifu/110141)
+- **12/25** · Korean Baduk League R3G2 (Captain) — **Kim Myounghoon 9p (Hwaseong)** def. Shin Minjun 9p (Ulsan) · Hwaseong Rally
+- **12/24** · Korean Baduk League R3G1 (Captain) — **Kang Dongyun 9p (Hapcheon)** def. An Sungjoon 9p (Jeonju) · Hapcheon 2–2 (Capt.)
+- **12/24** · 65th Judan Quarterfinal — **Murakawa Daisuke 9p (B)** def. Xu Jiayuan 9p (W) · B+0.5 (273) · [Game](https://igo-kifu.com/)
+- **12/24** · 52nd Meijin League — **Seki Kotaro 9p (W)** def. Ida Atsushi 9p (B) · W+Resign (256) · [Game](https://igo-kifu.com/)
+- **12/24** · 52nd Gosei Main R1 — **Yamashita Keigo 9p (B)** def. Yuki Satoshi 9p (W) · Black Win
+- **12/22** · 6th Chinese Women's Mingren Final G2 — **Yu Zhiying 8p (B)** def. Zhou Hongyu 7p (W) · Black Win (2–0)
 
 ---
 
@@ -128,9 +126,9 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 **Top-Right Capturing Race · Black to Kill · Intermediate · 7-Move Solution**
 
-[![Today's Tsumego: Top-Right Capturing Race](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
+[![Today's Tsumego: Top-Right Capturing Race](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html?lang=en)
 
-👉 **[Solve on Turn-Based Interactive Board (Solution, Variations & Trap Moves)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
+👉 **[Solve on Turn-Based Interactive Board (Solution, Variations & Trap Moves)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html?lang=en)**
 
 > **Hint:** Tightening from the outside walks straight into a counterattack. Strike the central vital point first to shorten White's liberties.
 

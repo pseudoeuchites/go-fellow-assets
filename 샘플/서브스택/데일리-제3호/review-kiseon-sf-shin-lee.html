@@ -6,96 +6,1029 @@
   <title>신진서 vs 이원도 (223수) · Go Fellow 인터랙티브 복기 해설판</title>
   <style>
     :root {
-      --paper: #F9FAF6;
+      --paper: #F7F5EF;
       --card: #FFFFFF;
-      --soft: #F3F1EA;
+      --soft: #F2EFE7;
+      --soft-2: #EAE5D9;
       --ink: #171614;
-      --muted: #5C574E;
-      --border: #E5E1D8;
-      --accent: #1B5E5A;
-      --accent-dark: #134441;
-      --bronze: #8C6239;
-      --red: #B91C1C;
+      --ink-2: #2D2A26;
+      --muted: #625C52;
+      --border: #E2DDD1;
+      --border-strong: #C9C1B1;
+      --accent: #171614;
+      --gold: #B4915C;
+      --gold-soft: #FBF6EC;
+      --gold-ring: #D8B66D;
+      --crimson: #B42318;
+      --crimson-bg: #FEF3F2;
+      --crimson-bd: #FECDCA;
+      --amber: #B54708;
+      --amber-bg: #FFFAEB;
+      --amber-bd: #FEDF89;
+      --solid: #1E3A2F;
+      --solid-bg: #EEF4F0;
+      --solid-bd: #C6D9CD;
       --serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
-      --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
+
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.65; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    header.top { background:var(--card); border-bottom:1px solid var(--border); }
-    .wrap { max-width:1180px; margin:0 auto; padding:0 18px; }
-    .top-in { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; color:var(--ink); }
-    .brand-tag { font-size:11.5px; font-weight:600; color:var(--accent); background:#EEF5F4; border:1px solid #CFE0DD; padding:2px 9px; border-radius:999px; }
-    .lang-grp { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; background:var(--soft); }
-    .lang-grp button { border:0; background:transparent; padding:5px 12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
-    .lang-grp button.on { background:var(--ink); color:#FFF; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #7C5A2C; text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    .hero { padding:22px 0 16px; border-bottom:1px solid var(--border); }
-    .kicker { font-size:11px; font-weight:700; letter-spacing:0.18em; color:var(--bronze); text-transform:uppercase; }
-    h1 { margin:6px 0 8px; font-family:var(--serif); font-size:clamp(21px, 3vw, 30px); line-height:1.35; word-break:keep-all; }
-    .meta-row { display:flex; flex-wrap:wrap; gap:12px 20px; font-size:13px; color:var(--muted); }
-    .stone-dot { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid var(--ink); vertical-align:-1px; margin-right:5px; }
-    .stone-dot.b { background:#171614; } .stone-dot.w { background:#FFFFFF; }
-
-    .grid { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(320px, 0.85fr); gap:24px; padding:22px 0 28px; align-items:start; }
-    @media (max-width:920px) {
-      .grid { grid-template-columns:1fr; gap:18px; }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
-    .panel-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; box-shadow:0 4px 18px rgba(23,22,20,0.04); }
-    .board-frame { border-radius:8px; overflow:hidden; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
-    #boardSvg { display:block; width:100%; height:auto; touch-action:manipulation; user-select:none; }
+    /* ── Slim 1-Row Top Header (~56px) ───────────────────── */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-in {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .brand-mark {
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .brand-mark:hover {
+      color: #7C5A2C;
+      text-decoration: none;
+    }
+    .back-issue-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: color 0.14s, border-color 0.14s;
+    }
+    .back-issue-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+    .event-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid #E6D3B1;
+      color: #6B4D21;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .top-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-pill {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-pill:hover { border-color: var(--ink); }
+    .icon-pill.muted { color: var(--muted); }
+    .lang-grp {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .lang-grp button {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .lang-grp button.on {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
 
-    .ctrl-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:12px; }
-    .btn { border:1px solid var(--border); background:var(--soft); color:var(--ink); border-radius:6px; padding:7px 11px; font-size:12.5px; font-weight:700; cursor:pointer; }
-    .btn:hover:not(:disabled) { border-color:var(--ink); }
-    .btn.primary { background:var(--accent); border-color:var(--accent); color:#FFF; }
-    .btn.primary:hover:not(:disabled) { background:var(--accent-dark); }
-    .btn.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
-    .btn.pill { border-radius:999px; padding:5px 11px; font-size:12px; }
-    .btn.pill.on { background:#2D6A4F; border-color:#2D6A4F; color:#FAFAF7; }
-    .btn.sound { border-radius:999px; padding:5px 11px; font-size:12px; }
-    .btn:disabled { opacity:0.38; cursor:not-allowed; }
-    .tp-diagram-box { margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
-    .tp-diagram-box img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(23,22,20,0.06); }
-    .tp-diagram-cap { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; font-size:11.5px; color:var(--muted); }
-    .slider-wrap { flex:1 1 150px; display:flex; align-items:center; gap:8px; }
-    input[type=range] { width:100%; accent-color:var(--accent); }
-    .counter { font-size:12.5px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    @media (max-width: 720px) {
+      .event-pill { display: none; }
+      .top-title { font-size: 12px; }
+      .wrap { padding: 0 12px; }
+    }
 
-    .mode-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px; }
-    .seg { display:inline-flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
-    .seg button { border:0; background:var(--soft); padding:5px 10px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; }
-    .seg button + button { border-left:1px solid var(--border); }
-    .seg button.on { background:var(--ink); color:#FFF; }
+    /* ── Main 2-Column Workspace ─────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(350px, 0.88fr);
+      gap: 18px;
+      padding: 14px 0 22px;
+      align-items: start;
+    }
+    @media (max-width: 959px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 12px 0 20px;
+      }
+    }
 
-    .right-stack { display:flex; flex-direction:column; gap:14px; }
-    .box-title { font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--bronze); margin:0 0 8px; }
-    .wr-svg-box { background:var(--soft); border:1px solid var(--border); border-radius:8px; padding:10px; }
-    .wr-empty { padding:10px 12px; border-radius:8px; background:var(--soft); border:1px solid var(--border); font-size:13px; color:var(--muted); text-align:center; }
-    .chips { display:flex; flex-wrap:wrap; gap:6px; }
-    .chip { border:1px solid var(--border); background:var(--soft); color:var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; }
-    .chip.on { background:var(--accent); border-color:var(--accent); color:#FFF; }
-    .comment-title { margin:0 0 6px; font-family:var(--serif); font-size:17px; color:var(--ink); }
-    .comment-body { margin:0; font-size:14px; color:#292723; line-height:1.75; word-break:keep-all; }
-    .pv-banner { margin-top:10px; padding:10px 12px; border-radius:8px; background:#EEF5F4; border:1px solid #CFE0DD; font-size:12.5px; color:var(--accent-dark); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 18px rgba(23, 22, 20, 0.04);
+      min-width: 0;
+    }
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
 
-    .sponsor { margin:8px 0 28px; padding:13px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); }
-    footer { border-top:1px solid var(--border); padding:18px 0 28px; text-align:center; font-size:12px; color:var(--muted); }
+    /* ── Live Player & Turn Status Strip ─────────────────── */
+    .status-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .player-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .player-badge.right {
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .player-badge.active {
+      background: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(180, 145, 92, 0.18);
+    }
+    .p-stone {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset -1px -1px 2px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+    .p-stone.b {
+      background: radial-gradient(circle at 35% 30%, #5C5954, #171614 68%, #050504);
+      border: 1px solid #0B0A09;
+    }
+    .p-stone.w {
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #F5F1E8 58%, #CFC5B4);
+      border: 1px solid #9D927F;
+    }
+    .p-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.25;
+    }
+    .p-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .p-cap {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+    .turn-pill.b {
+      background: #F4F0E6;
+      color: #171614;
+      border-color: #C9B99B;
+    }
+    .turn-pill.w {
+      background: #FFFFFF;
+      color: #171614;
+      border-color: #8C8375;
+    }
+    .turn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .turn-pill.b .turn-dot {
+      background: radial-gradient(circle at 35% 30%, #5C5954, #171614 68%, #050504);
+      border: 1px solid #0B0A09;
+      box-shadow: inset -1px -1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.22);
+    }
+    .turn-pill.w .turn-dot {
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #F5F1E8 60%, #CFC5B4);
+      border: 1.5px solid #4A443C;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+    }
+
+    @media (max-width: 520px) {
+      .status-strip { padding: 6px 7px; gap: 5px; }
+      .player-badge { padding: 3px 5px; gap: 5px; }
+      .p-name { font-size: 11.5px; }
+      .p-cap { font-size: 10px; }
+      .turn-pill { padding: 4px 8px; font-size: 10.5px; gap: 4px; }
+    }
+
+    /* ── Board Frame & Hover Tooltip ─────────────────────── */
+    .board-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(56, 36, 12, 0.22), 0 2px 6px rgba(56, 36, 12, 0.14);
+      background: #DCBA79;
+    }
+    #boardSvg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .board-toast {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(23, 22, 20, 0.88);
+      color: #FAFAF7;
+      border: 1px solid rgba(216, 182, 109, 0.65);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      z-index: 6;
+    }
+    .board-toast.show { opacity: 1; }
+
+    /* ── Clean 2-Row Board Controls ──────────────────────── */
+    .ctrl-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .playback-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
+      line-height: 1.1;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--ink); background: var(--soft-2); }
+    .btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAFAF7;
+      min-width: 44px;
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: #2D2A26;
+      border-color: #2D2A26;
+    }
+    .btn.on {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAFAF7;
+    }
+    .btn.gold-on {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #5E431B;
+    }
+    .btn.play-btn {
+      margin-left: auto;
+      padding: 7px 11px;
+    }
+    .btn.play-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* Slider with Turning Point Tick Marks */
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-track-box {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      height: 26px;
+    }
+    .slider-ticks {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 12px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .slider-tick {
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 11px;
+      transform: translate(-50%, -50%);
+      border-radius: 2px;
+      background: #D97706;
+      opacity: 0.85;
+    }
+    .slider-tick.major {
+      width: 5px;
+      height: 14px;
+      background: var(--crimson);
+      opacity: 0.95;
+    }
+    input[type=range]#moveSlider {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 22px;
+      margin: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+    input[type=range]#moveSlider::-webkit-slider-runnable-track {
+      height: 5px;
+      background: #DDD6C8;
+      border-radius: 999px;
+    }
+    input[type=range]#moveSlider::-moz-range-track {
+      height: 5px;
+      background: #DDD6C8;
+      border-radius: 999px;
+    }
+    input[type=range]#moveSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--gold-ring);
+      margin-top: -6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    input[type=range]#moveSlider::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--gold-ring);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .counter {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .display-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button.on {
+      background: var(--ink);
+      color: #FAFAF7;
+    }
+    .toggle-grp {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .playback-row {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .playback-row .btn {
+        min-height: 40px;
+        padding: 0 4px;
+        font-size: 12px;
+      }
+      .playback-row .btn.play-btn {
+        grid-column: 1 / -1;
+        margin-left: 0;
+        min-height: 38px;
+        margin-top: 2px;
+      }
+      .display-row .seg button,
+      .display-row .btn {
+        min-height: 36px;
+      }
+    }
+
+    /* ── Card Section Headers ────────────────────────────── */
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .box-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7C5A2C;
+      margin: 0;
+    }
+    .tab-mini {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .tab-mini button {
+      border: 0;
+      background: transparent;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-mini button + button { border-left: 1px solid var(--border); }
+    .tab-mini button.on {
+      background: var(--ink);
+      color: #FAFAF7;
+    }
+
+    /* ── Live Split Tug-of-War Bar ───────────────────────── */
+    .tow-wrap {
+      margin-bottom: 10px;
+    }
+    .tow-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .tow-side {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .tow-lead-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .tow-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #C8BFA9;
+      background: #FFFDF8;
+    }
+    .tow-black {
+      background: linear-gradient(90deg, #171614 0%, #322F2B 100%);
+      transition: width 0.16s ease;
+    }
+    .tow-white {
+      background: linear-gradient(90deg, #FBF8F1 0%, #EFE8D9 100%);
+      transition: width 0.16s ease;
+    }
+
+    /* ── Dual-Tone Area SVG Graph ────────────────────────── */
+    .wr-svg-box {
+      position: relative;
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px 4px;
+    }
+    #wrSvg {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .wr-tooltip {
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(23, 22, 20, 0.9);
+      color: #FAFAF7;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      z-index: 4;
+      white-space: nowrap;
+    }
+    .wr-tooltip.show { opacity: 1; }
+    .wr-meta-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Commentary Card & 2-Col Comparison ──────────────── */
+    .cm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .move-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .verdict-badge.blunder {
+      background: var(--crimson-bg);
+      border-color: var(--crimson-bd);
+      color: var(--crimson);
+    }
+    .verdict-badge.inaccuracy {
+      background: var(--amber-bg);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+    .verdict-badge.solid {
+      background: var(--solid-bg);
+      border-color: var(--solid-bd);
+      color: var(--solid);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 440px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .cmp-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      min-width: 0;
+    }
+    .cmp-box.best {
+      background: var(--gold-soft);
+      border-color: #E3CCA4;
+    }
+    .cmp-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .cmp-box.best .cmp-kicker { color: #7C5A2C; }
+    .cmp-move {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .cmp-stat {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .cmp-cta {
+      margin-top: 7px;
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FAFAF7;
+      cursor: pointer;
+    }
+    .cmp-cta:hover:not(:disabled) { background: #2D2A26; }
+    .cmp-cta.alt-active {
+      background: #FFFFFF;
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+    .cmp-cta:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ── PV Step Control Strip ───────────────────────────── */
+    .pv-strip {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #F6F1E6;
+      border: 1px solid #D8B66D;
+    }
+    .pv-strip.show { display: flex; }
+    .pv-strip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4A351E;
+      font-variant-numeric: tabular-nums;
+    }
+    .pv-seq-line {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #5C472C;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .pv-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pv-btn-row .btn {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      background: #FFFFFF;
+    }
+
+    .comment-title {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .comment-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* ── Turning Point Diagram PNG ───────────────────────── */
+    .tp-diagram-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .tp-diagram-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(23, 22, 20, 0.06);
+    }
+    .tp-diagram-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── Turning Point Timeline List ─────────────────────── */
+    .tp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .tp-row {
+      display: grid;
+      grid-template-columns: 50px 16px auto minmax(0, 1fr);
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+      font-family: inherit;
+    }
+    .tp-row:hover {
+      border-color: var(--ink);
+      background: #ECE7DA;
+    }
+    .tp-row.on {
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1.5px var(--ink);
+    }
+    .tp-row.major {
+      background: var(--crimson-bg);
+      border-color: var(--crimson-bd);
+    }
+    .tp-row.major.on {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 1.5px var(--crimson);
+    }
+    .tp-num {
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .tp-badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      background: #E7E1D4;
+      color: #3E3931;
+    }
+    .tp-badge.swing-neg {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-bd);
+    }
+    .tp-badge.swing-major {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+    .tp-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .timeline-foot {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    /* ── Sponsor & Footer ────────────────────────────────── */
+    .sponsor {
+      margin: 4px 0 22px;
+      padding: 12px 15px;
+      border: 1px dashed #C8C1B4;
+      border-radius: 10px;
+      background: var(--card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 0 24px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .kbd-hint {
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: #7D766B;
+    }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap top-in">
-      <div class="brand">
-        <span>Go Fellow</span>
-        <span class="brand-tag" id="issueTag">데일리 제3호 · 복기 해설판</span>
+      <div class="top-left">
+        <a class="brand-mark" href="https://gofellow.substack.com" target="_blank" rel="noopener">Go Fellow</a>
+        <a class="back-issue-link" id="backIssueLink" href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-2026-12-26-ko.html">← 제3호 본문</a>
+        <span class="event-pill" id="eventPill">제2회 신한은행 세계 기선전 4강</span>
+        <span class="top-title" id="topTitle">신진서 vs 이원도 · 223수 흑 불계승</span>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="btn sound" id="soundBtn" type="button" title="돌 효과음">🔊 소리 ON</button>
-        <div class="lang-grp">
+      <div class="top-right">
+        <button class="icon-pill" id="soundBtn" type="button" title="돌 효과음">🔊 소리</button>
+        <div class="lang-grp" role="group" aria-label="Language">
           <button type="button" data-lang="ko" class="on">KO</button>
           <button type="button" data-lang="en">EN</button>
         </div>
@@ -104,66 +1037,106 @@
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <div class="kicker" id="kicker">2nd Shinhan Bank World Kiseon · Semifinal</div>
-      <h1 id="headline"></h1>
-      <div class="meta-row" id="metaRow"></div>
-    </section>
-
     <div class="grid">
+      <!-- Left: Status Strip + Board + 2-Row Controls -->
       <section class="panel-card">
+        <div class="status-strip" id="statusStrip">
+          <div class="player-badge" id="pBlackBadge">
+            <span class="p-stone b"></span>
+            <div class="p-info">
+              <span class="p-name" id="pBlackName">신진서 9단</span>
+              <span class="p-cap" id="pBlackCap">사석 0</span>
+            </div>
+          </div>
+          <div class="turn-pill b" id="turnPill">
+            <span class="turn-dot"></span>
+            <span id="turnText">흑 차례 (1수)</span>
+          </div>
+          <div class="player-badge right" id="pWhiteBadge">
+            <div class="p-info">
+              <span class="p-name" id="pWhiteName">이원도 9단</span>
+              <span class="p-cap" id="pWhiteCap">사석 0</span>
+            </div>
+            <span class="p-stone w"></span>
+          </div>
+        </div>
+
         <div class="board-frame">
+          <div class="board-toast" id="boardToast"></div>
           <svg id="boardSvg" viewBox="0 0 760 760" role="img" aria-label="Interactive Go Board"></svg>
         </div>
 
-        <div class="ctrl-bar">
-          <button class="btn" id="bFirst" type="button">|◀</button>
-          <button class="btn" id="bPrev10" type="button">◀◀</button>
-          <button class="btn" id="bPrev" type="button">◀</button>
-          <button class="btn primary" id="bNext" type="button">▶</button>
-          <button class="btn" id="bNext10" type="button">▶▶</button>
-          <button class="btn" id="bLast" type="button">▶|</button>
-          <div class="slider-wrap">
-            <input type="range" id="moveSlider" min="0" max="223" value="0" aria-label="Move number">
+        <div class="ctrl-wrap">
+          <div class="playback-row">
+            <button class="btn" id="bFirst" type="button" title="처음">|◀</button>
+            <button class="btn" id="bPrev5" type="button" title="5수 이전">◀5</button>
+            <button class="btn" id="bPrev" type="button" title="이전 수">◀</button>
+            <button class="btn primary" id="bNext" type="button" title="다음 수">▶</button>
+            <button class="btn" id="bNext5" type="button" title="5수 다음">5▶</button>
+            <button class="btn" id="bLast" type="button" title="끝">▶|</button>
+            <button class="btn play-btn" id="playBtn" type="button">▶ 자동재생</button>
           </div>
-          <span class="counter" id="moveCounter">0 / 223</span>
-        </div>
 
-        <div class="mode-bar">
-          <div class="seg" role="group" aria-label="Move numbers">
-            <button type="button" data-num="off" id="numOffBtn">번호 끔</button>
-            <button type="button" data-num="recent" id="numRecBtn" class="on">최근 30수</button>
-            <button type="button" data-num="all" id="numAllBtn">전체 수순</button>
+          <div class="scrubber-row">
+            <div class="slider-track-box">
+              <div class="slider-ticks" id="sliderTicks"></div>
+              <input type="range" id="moveSlider" min="0" max="223" value="0" aria-label="Move number">
+            </div>
+            <span class="counter" id="moveCounter">0 / 223</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button class="btn pill on" id="recToggleBtn" type="button">추천수 ON</button>
-            <button class="btn" id="pvToggleBtn" type="button" disabled>실전 ↔ AI 참고도</button>
-            <button class="btn" id="playBtn" type="button">▶ 자동재생</button>
-            <span id="capText" style="color:var(--muted);font-weight:600;"></span>
+
+          <div class="display-row">
+            <div class="seg" role="group" aria-label="Move numbers">
+              <button type="button" data-num="off" id="numOffBtn">끔</button>
+              <button type="button" data-num="recent" id="numRecBtn" class="on">최근 10</button>
+              <button type="button" data-num="all" id="numAllBtn">전체</button>
+            </div>
+            <div class="toggle-grp">
+              <button class="btn gold-on" id="recToggleBtn" type="button">AI 추천수 ON</button>
+              <button class="btn on" id="coordToggleBtn" type="button">좌표 ON</button>
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- Right: Tug-of-War & Graph / Commentary & Alt PV / Timeline -->
       <aside class="right-stack">
         <div class="panel-card">
-          <div class="box-title" id="wrTitle">AI 승률 그래프 · 추천수</div>
+          <div class="card-head">
+            <h2 class="box-title" id="wrTitle">형세 · AI 승률 그래프</h2>
+            <div class="tab-mini" role="group" aria-label="Graph Mode">
+              <button type="button" data-gm="wr" id="gmWrBtn" class="on">승률(%)</button>
+              <button type="button" data-gm="score" id="gmScoreBtn">집차(집)</button>
+            </div>
+          </div>
+
+          <div class="tow-wrap" id="towWrap"></div>
           <div id="wrContainer"></div>
         </div>
 
         <div class="panel-card">
-          <div class="box-title" id="cmTitle">수별 해설 · 승부처</div>
+          <div class="card-head" style="margin-bottom:8px;">
+            <h2 class="box-title" id="cmTitle">수별 해설 · AI 비교</h2>
+          </div>
+
+          <div class="cm-header" id="cmHeader"></div>
+          <div class="compare-grid" id="compareGrid"></div>
+          <div class="pv-strip" id="pvStrip"></div>
+
           <h3 class="comment-title" id="commentTitle"></h3>
           <p class="comment-body" id="commentBody"></p>
-          <div class="pv-banner" id="pvBanner" style="display:none;"></div>
           <div class="tp-diagram-box" id="tpDiagramBox" style="display:none;"></div>
         </div>
 
         <div class="panel-card">
-          <div class="box-title" id="jumpTitle">주요 승부처 · 급락 지점 점프</div>
-          <div class="chips" id="jumpChips"></div>
-          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div class="card-head" style="margin-bottom:8px;">
+            <h2 class="box-title" id="jumpTitle">승부처 타임라인</h2>
+            <span id="jumpCount" style="font-size:11px;font-weight:700;color:var(--muted);">10 scenes</span>
+          </div>
+          <div class="tp-list" id="tpList"></div>
+          <div class="timeline-foot">
             <a id="sgfLink" href="#" target="_blank" rel="noopener">원본 SGF 다운로드 →</a>
-            <span id="srcLabel" style="color:var(--muted);">출처: Igo-Kifu 110142</span>
+            <span id="srcLabel">출처: Igo-Kifu 110142</span>
           </div>
         </div>
       </aside>
@@ -177,6 +1150,7 @@
 
   <footer>
     <strong>Go Fellow</strong> · Interactive Game Review · <a href="mailto:pseudo.euchites@gmail.com">pseudo.euchites@gmail.com</a>
+    <div class="kbd-hint" id="kbdHint">단축키: ← / → (±1수) · Shift + ← / → (±5수) · Space (자동재생) · V (이 수의 AI 대안)</div>
   </footer>
 
 <script>
@@ -189,8 +1163,27 @@ const KATAGO_ANALYSIS = {"engine":"KataGo v1.19.0 (OpenCL, b18c384nbt)","maxVisi
 const SOUND_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/assets/sounds/";
 const TP_IMG_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/";
 const TP_DIAGRAM_MOVES = new Set([49, 74, 116]);
+
 const N = 19, COLS = "ABCDEFGHJKLMNOPQRST";
-let lang = "ko", curMove = 0, numMode = "recent", showPV = false, showRecs = true, soundOn = true, timer = null;
+const TOTAL_MOVES = REVIEW_DATA.moves.length;
+
+let lang = "ko";
+let curMove = 0;
+let numMode = "recent"; // "off" | "recent" | "all"
+let showRecs = true;
+let showCoords = true;
+let soundOn = true;
+let graphMode = "wr"; // "wr" | "score"
+let timer = null;
+
+// PV State:
+// pvMode = "none" | "alt" (alternative for curMove, base=curMove-1) | "next" (candidate for next move, base=curMove)
+let pvMode = "none";
+let pvCandIdx = 0;
+let pvStep = 0;
+
+// Hover preview state (temporary, never alters pinned pvMode)
+let hoverCandIdx = -1;
 
 // KaTrain (MIT) Studio WAV Audio Engine — Web Audio API primary + preloaded HTMLAudioElement fallback
 const STONE_SOUND_FILES = ["stone1.wav", "stone2.wav", "stone3.wav", "stone4.wav", "stone5.wav"];
@@ -376,245 +1369,739 @@ function parseGtp(s) {
   if (!s || s.toUpperCase() === "PASS") return null;
   const x = COLS.indexOf(s[0].toUpperCase());
   const y = 19 - parseInt(s.slice(1), 10);
-  return (x >= 0 && y >= 0 && x < 19 && y < 19) ? {x, y} : null;
+  return (x >= 0 && y >= 0 && x < 19 && y < 19) ? { x, y } : null;
+}
+
+function getWrEntry(moveNum) {
+  if (!KATAGO_ANALYSIS || !KATAGO_ANALYSIS.winrates) return null;
+  return KATAGO_ANALYSIS.winrates.find(w => w.move === moveNum) || null;
+}
+
+function getRecs(posMoveNum) {
+  if (!KATAGO_ANALYSIS || !KATAGO_ANALYSIS.recommendations) return [];
+  return KATAGO_ANALYSIS.recommendations[String(posMoveNum)] || [];
+}
+
+function getPlayerWinrate(blackWr, color) {
+  return color === "B" ? blackWr : (100 - blackWr);
+}
+
+function getPlayerScoreLead(blackLead, color) {
+  return color === "B" ? blackLead : -blackLead;
+}
+
+function fmtSigned(v, digits = 1) {
+  const num = Number(v);
+  if (!isFinite(num)) return "0.0";
+  const rounded = num.toFixed(digits);
+  if (Number(rounded) === 0) return "0.0";
+  return (num > 0 ? "+" : "") + rounded;
+}
+
+function fmtLeadLabel(blackLead) {
+  const abs = Math.abs(blackLead).toFixed(1);
+  if (Math.abs(blackLead) < 0.05) {
+    return lang === "ko" ? "호가" : "Even";
+  }
+  if (blackLead > 0) {
+    return lang === "ko" ? `흑 +${abs}집` : `Black +${abs}`;
+  }
+  return lang === "ko" ? `백 +${abs}집` : `White +${abs}`;
+}
+
+function getActivePvSpec() {
+  // Temporary hover preview takes priority when not pinned
+  if (hoverCandIdx >= 0 && pvMode === "none") {
+    const recs = getRecs(curMove);
+    const rec = recs[hoverCandIdx];
+    if (rec && rec.pv && rec.pv.length) {
+      const seq = rec.pv.slice(0, 6);
+      return { baseMove: curMove, seq, step: seq.length, kind: "hover", rec, candIdx: hoverCandIdx };
+    }
+  }
+  if (pvMode === "alt" && curMove > 0) {
+    const altRecs = getRecs(curMove - 1);
+    const rec = altRecs[0];
+    if (rec && rec.pv && rec.pv.length) {
+      const seq = rec.pv.slice(0, 6);
+      const step = Math.max(1, Math.min(seq.length, pvStep || seq.length));
+      return { baseMove: curMove - 1, seq, step, kind: "alt", rec, candIdx: 0 };
+    }
+  }
+  if (pvMode === "next") {
+    const nextRecs = getRecs(curMove);
+    const rec = nextRecs[pvCandIdx] || nextRecs[0];
+    if (rec && rec.pv && rec.pv.length) {
+      const seq = rec.pv.slice(0, 6);
+      const step = Math.max(1, Math.min(seq.length, pvStep || seq.length));
+      return { baseMove: curMove, seq, step, kind: "next", rec, candIdx: pvCandIdx };
+    }
+  }
+  return null;
 }
 
 function computePosition(limit, extraMoves) {
-  const b = Array.from({length:19}, () => Array(19).fill(0));
-  const mnum = Array.from({length:19}, () => Array(19).fill(0));
+  const b = Array.from({ length: 19 }, () => Array(19).fill(0));
+  const mnum = Array.from({ length: 19 }, () => Array(19).fill(0));
   let cb = 0, cw = 0;
+
   function neighbors(x, y) {
     const r = [];
-    if (x > 0) r.push([x-1,y]); if (x < 18) r.push([x+1,y]);
-    if (y > 0) r.push([x,y-1]); if (y < 18) r.push([x,y+1]);
+    if (x > 0) r.push([x - 1, y]);
+    if (x < 18) r.push([x + 1, y]);
+    if (y > 0) r.push([x, y - 1]);
+    if (y < 18) r.push([x, y + 1]);
     return r;
   }
   function getGroup(sx, sy) {
-    const col = b[sy][sx], st = [[sx, sy]], vis = new Set([sy*19+sx]), grp = [[sx, sy]];
+    const col = b[sy][sx];
+    const st = [[sx, sy]];
+    const vis = new Set([sy * 19 + sx]);
+    const grp = [[sx, sy]];
     let libs = 0;
     while (st.length) {
       const [cx, cy] = st.pop();
       for (const [nx, ny] of neighbors(cx, cy)) {
         if (b[ny][nx] === 0) libs++;
-        else if (b[ny][nx] === col && !vis.has(ny*19+nx)) {
-          vis.add(ny*19+nx); grp.push([nx, ny]); st.push([nx, ny]);
+        else if (b[ny][nx] === col && !vis.has(ny * 19 + nx)) {
+          vis.add(ny * 19 + nx);
+          grp.push([nx, ny]);
+          st.push([nx, ny]);
         }
       }
     }
-    return {grp, libs};
+    return { grp, libs };
   }
   function place(x, y, col, num) {
-    b[y][x] = col; mnum[y][x] = num;
+    b[y][x] = col;
+    mnum[y][x] = num;
     const opp = col === 1 ? 2 : 1;
     let cap = 0;
     for (const [nx, ny] of neighbors(x, y)) {
       if (b[ny][nx] === opp) {
         const g = getGroup(nx, ny);
         if (g.libs === 0) {
-          for (const [gx, gy] of g.grp) { b[gy][gx] = 0; mnum[gy][gx] = 0; cap++; }
+          for (const [gx, gy] of g.grp) {
+            b[gy][gx] = 0;
+            mnum[gy][gx] = 0;
+            cap++;
+          }
         }
       }
     }
-    if (col === 1) cb += cap; else cw += cap;
+    if (col === 1) cb += cap;
+    else cw += cap;
   }
+
   for (let i = 0; i < limit; i++) {
     const mv = REVIEW_DATA.moves[i];
     place(mv.x - 1, 19 - mv.y, mv.c === "B" ? 1 : 2, mv.n);
   }
-  const pvStones = [];
   if (extraMoves && extraMoves.length) {
     let turn = (limit % 2 === 0) ? 1 : 2;
     extraMoves.forEach((g, idx) => {
       const p = parseGtp(g);
-      if (p) {
-        place(p.x, p.y, turn, -(idx + 1));
-        pvStones.push({x:p.x, y:p.y, c:turn, idx:idx+1});
-      }
+      if (p) place(p.x, p.y, turn, -(idx + 1));
       turn = turn === 1 ? 2 : 1;
     });
   }
-  return {b, mnum, cb, cw, pvStones};
+  return { b, mnum, cb, cw };
 }
 
-function renderBoard() {
-  const svg = document.getElementById("boardSvg");
-  const recs = (KATAGO_ANALYSIS && KATAGO_ANALYSIS.recommendations) ? (KATAGO_ANALYSIS.recommendations[String(curMove)] || []) : [];
-  const pvSeq = (showPV && recs.length && recs[0].pv) ? recs[0].pv : [];
-  const pos = computePosition(curMove, pvSeq);
+function showBoardToast(text) {
+  const el = document.getElementById("boardToast");
+  if (!el) return;
+  if (!text) {
+    el.classList.remove("show");
+    return;
+  }
+  el.textContent = text;
+  el.classList.add("show");
+}
 
-  const size = 760, pad = 42, step = (size - pad * 2) / 18;
+function renderStatusStrip(cb, cw) {
+  const nextTurn = (curMove % 2 === 0) ? "B" : "W";
+  const bBadge = document.getElementById("pBlackBadge");
+  const wBadge = document.getElementById("pWhiteBadge");
+  const pill = document.getElementById("turnPill");
+  const turnText = document.getElementById("turnText");
+
+  const isGameOver = curMove >= TOTAL_MOVES;
+  bBadge.classList.toggle("active", !isGameOver && nextTurn === "B");
+  wBadge.classList.toggle("active", !isGameOver && nextTurn === "W");
+
+  document.getElementById("pBlackName").textContent = lang === "ko" ? "신진서 9단" : "Shin Jinseo 9p";
+  document.getElementById("pWhiteName").textContent = lang === "ko" ? "이원도 9단" : "Lee Wondo 9p";
+  document.getElementById("pBlackCap").textContent = lang === "ko" ? `사석 ${cb}` : `Cap ${cb}`;
+  document.getElementById("pWhiteCap").textContent = lang === "ko" ? `사석 ${cw}` : `Cap ${cw}`;
+
+  if (isGameOver) {
+    pill.className = "turn-pill b";
+    turnText.textContent = lang === "ko" ? "종국 · 흑 불계승" : "End · B+Resign";
+  } else {
+    pill.className = `turn-pill ${nextTurn === "B" ? "b" : "w"}`;
+    const numNext = curMove + 1;
+    if (lang === "ko") {
+      turnText.textContent = `${nextTurn === "B" ? "흑" : "백"} 차례 (${numNext}수)`;
+    } else {
+      turnText.textContent = `${nextTurn === "B" ? "Black" : "White"} to play (#${numNext})`;
+    }
+  }
+}
+
+function renderBoardSvgOnly() {
+  const svg = document.getElementById("boardSvg");
+  const pvSpec = getActivePvSpec();
+  const baseLimit = pvSpec ? pvSpec.baseMove : curMove;
+  const pvSlice = pvSpec ? pvSpec.seq.slice(0, pvSpec.step) : [];
+  const pos = computePosition(baseLimit, pvSlice);
+  const actualPos = pvSpec ? computePosition(curMove, null) : pos;
+
+  const size = 760;
+  const pad = showCoords ? 42 : 28;
+  const step = (size - pad * 2) / 18;
+  const r = step * 0.47;
+
   let out = getSvgDefs();
   out += `<rect width="760" height="760" fill="url(#kayaBase)" rx="8"/>`;
   out += `<rect width="760" height="760" fill="url(#kayaBase)" filter="url(#kayaGrain)" rx="8" opacity="0.92"/>`;
   out += `<rect x="2" y="2" width="756" height="756" fill="none" stroke="url(#boardRim)" stroke-width="4" rx="7"/>`;
-  out += `<rect x="${pad}" y="${pad}" width="${size-pad*2}" height="${size-pad*2}" fill="none" stroke="#3C2B17" stroke-width="1.9"/>`;
+  out += `<rect x="${pad}" y="${pad}" width="${size - pad * 2}" height="${size - pad * 2}" fill="none" stroke="#3C2B17" stroke-width="1.9"/>`;
 
   for (let i = 0; i < 19; i++) {
     const p = pad + i * step;
-    out += `<line x1="${p}" y1="${pad}" x2="${p}" y2="${size-pad}" stroke="#3C2B17" stroke-width="${(i===0||i===18)?1.9:1}"/>`;
-    out += `<line x1="${pad}" y1="${p}" x2="${size-pad}" y2="${p}" stroke="#3C2B17" stroke-width="${(i===0||i===18)?1.9:1}"/>`;
-    out += `<text x="${p}" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${COLS[i]}</text>`;
-    out += `<text x="${p}" y="${size-14}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${COLS[i]}</text>`;
-    out += `<text x="18" y="${p+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${19-i}</text>`;
-    out += `<text x="${size-18}" y="${p+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${19-i}</text>`;
+    const isEdge = i === 0 || i === 18;
+    out += `<line x1="${p}" y1="${pad}" x2="${p}" y2="${size - pad}" stroke="#3C2B17" stroke-width="${isEdge ? 1.9 : 1}"/>`;
+    out += `<line x1="${pad}" y1="${p}" x2="${size - pad}" y2="${p}" stroke="#3C2B17" stroke-width="${isEdge ? 1.9 : 1}"/>`;
+    if (showCoords) {
+      out += `<text x="${p}" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${COLS[i]}</text>`;
+      out += `<text x="${p}" y="${size - 14}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${COLS[i]}</text>`;
+      out += `<text x="18" y="${p + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${19 - i}</text>`;
+      out += `<text x="${size - 18}" y="${p + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4A351E">${19 - i}</text>`;
+    }
   }
-  for (const sx of [3, 9, 15]) for (const sy of [3, 9, 15]) {
-    out += `<circle cx="${pad+sx*step}" cy="${pad+sy*step}" r="3.6" fill="#2A1D0E"/>`;
+  for (const sx of [3, 9, 15]) {
+    for (const sy of [3, 9, 15]) {
+      out += `<circle cx="${pad + sx * step}" cy="${pad + sy * step}" r="3.6" fill="#2A1D0E"/>`;
+    }
   }
 
-  const r = step * 0.47;
-  const lastMv = curMove > 0 ? REVIEW_DATA.moves[curMove - 1] : null;
+  // If in ALT PV mode, mark the actual played move lightly with a dashed crimson ring so reader sees "actual vs alt"
+  if (pvSpec && pvSpec.kind === "alt" && curMove > 0) {
+    const actualMv = REVIEW_DATA.moves[curMove - 1];
+    if (actualMv) {
+      const ax = pad + (actualMv.x - 1) * step;
+      const ay = pad + (19 - actualMv.y) * step;
+      if (pos.b[19 - actualMv.y][actualMv.x - 1] === 0) {
+        out += `<circle cx="${ax}" cy="${ay}" r="${r * 0.42}" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="3 2.5" opacity="0.88"/>`;
+      }
+    }
+  }
+
+  const lastActualMove = baseLimit > 0 ? REVIEW_DATA.moves[baseLimit - 1] : null;
   for (let y = 0; y < 19; y++) {
     for (let x = 0; x < 19; x++) {
       const col = pos.b[y][x];
       if (!col) continue;
-      const cx = pad + x * step, cy = pad + y * step;
+      const cx = pad + x * step;
+      const cy = pad + y * step;
       const mn = pos.mnum[y][x];
       const isPV = mn < 0;
-      const isLast = !showPV && lastMv && (lastMv.x - 1 === x && 19 - lastMv.y === y);
+      const isLast = !pvSpec && lastActualMove && (lastActualMove.x - 1 === x && 19 - lastActualMove.y === y);
 
       if (isPV) {
-        const pvStroke = col === 1 ? "rgba(255,255,255,0.55)" : "rgba(30,25,20,0.45)";
+        const pvIdx = -mn;
+        const isCurrentPvStep = pvSpec && pvSpec.kind !== "hover" && pvIdx === pvSpec.step;
+        const pvStroke = isCurrentPvStep
+          ? "#B42318"
+          : (col === 1 ? "rgba(255,255,255,0.58)" : "rgba(30,25,20,0.50)");
         out += `<g opacity="0.85" filter="url(#stoneShadow)">`;
-        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'url(#blackStone)':'url(#whiteStone)'}" stroke="${pvStroke}" stroke-width="1.2"/>`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col === 1 ? 'url(#blackStone)' : 'url(#whiteStone)'}" stroke="${pvStroke}" stroke-width="${isCurrentPvStep ? 2.1 : 1.2}"/>`;
         if (col === 1) {
           out += `<ellipse cx="${cx - r * 0.30}" cy="${cy - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.13}" transform="rotate(-32 ${cx - r * 0.30} ${cy - r * 0.32})" fill="rgba(255,255,255,0.20)"/>`;
         } else {
           out += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.30}" rx="${r * 0.20}" ry="${r * 0.11}" transform="rotate(-32 ${cx - r * 0.28} ${cy - r * 0.30})" fill="rgba(255,255,255,0.65)"/>`;
         }
         out += `</g>`;
-        out += `<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="800" fill="${col===1?'#FAFAF7':'#171614'}">${-mn}</text>`;
+        out += `<text x="${cx}" y="${cy + 4.3}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${col === 1 ? '#FAFAF7' : '#171614'}">${pvIdx}</text>`;
       } else {
         out += `<g filter="url(#stoneShadow)">`;
-        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col===1?'url(#blackStone)':'url(#whiteStone)'}" stroke="${col===1?'#0A0908':'#9E927E'}" stroke-width="${col===1?0.5:0.8}"/>`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col === 1 ? 'url(#blackStone)' : 'url(#whiteStone)'}" stroke="${col === 1 ? '#0A0908' : '#9E927E'}" stroke-width="${col === 1 ? 0.5 : 0.8}"/>`;
         if (col === 1) {
           out += `<ellipse cx="${cx - r * 0.30}" cy="${cy - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.13}" transform="rotate(-32 ${cx - r * 0.30} ${cy - r * 0.32})" fill="rgba(255,255,255,0.22)"/>`;
         } else {
-          out += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.30}" rx="${r * 0.20}" ry="${r * 0.11}" transform="rotate(-32 ${cx - r * 0.28} ${cy - r * 0.30})" fill="rgba(255,255,255,0.7)"/>`;
+          out += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.30}" rx="${r * 0.20}" ry="${r * 0.11}" transform="rotate(-32 ${cx - r * 0.28} ${cy - r * 0.30})" fill="rgba(255,255,255,0.70)"/>`;
         }
         out += `</g>`;
-        const showN = (numMode === "all") || (numMode === "recent" && mn > curMove - 30) || isLast;
+        const showN = (numMode === "all") || (numMode === "recent" && mn > baseLimit - 10) || isLast;
         if (showN && mn > 0) {
-          const fs = mn >= 100 ? 10.5 : 12;
-          out += `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${isLast?(col===1?'#FCA5A5':'#B91C1C'):(col===1?'#F9FAFB':'#171614')}">${mn}</text>`;
+          const fs = mn >= 100 ? 10.2 : 12;
+          out += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${isLast ? (col === 1 ? '#FCA5A5' : '#B42318') : (col === 1 ? '#F9FAFB' : '#171614')}">${mn}</text>`;
         }
         if (isLast) {
-          out += `<circle cx="${cx}" cy="${cy}" r="${r-1.8}" fill="none" stroke="#DC2626" stroke-width="2.2"/>`;
+          out += `<circle cx="${cx}" cy="${cy}" r="${r - 1.8}" fill="none" stroke="#DC2626" stroke-width="2.1"/>`;
         }
       }
     }
   }
 
-  if (!showPV && showRecs && recs.length) {
+  // AI Candidate Moves — STRICT Single-Color-Per-Turn Rule!
+  const nextTurn = (curMove % 2 === 0) ? "B" : "W";
+  const recs = getRecs(curMove);
+  if (pvMode === "none" && showRecs && recs.length && curMove < TOTAL_MOVES) {
     recs.slice(0, 3).forEach((rec, i) => {
       const p = parseGtp(rec.move);
-      if (!p || pos.b[p.y][p.x] !== 0) return;
-      const cx = pad + p.x * step, cy = pad + p.y * step;
+      if (!p) return;
+      // Don't hide the hovered candidate's stone "1", only skip occupied base stones
+      if (pos.b[p.y][p.x] !== 0 && hoverCandIdx < 0) return;
+      if (hoverCandIdx >= 0) return; // Show clean PV stones while hovering
+      const cx = pad + p.x * step;
+      const cy = pad + p.y * step;
       const isTop = i === 0;
-      const fill = isTop ? "rgba(45, 106, 79, 0.84)" : "rgba(71, 85, 105, 0.72)";
-      const stroke = isTop ? "#d4af37" : "rgba(255,255,255,0.45)";
-      const sw = isTop ? 1.2 : 1;
-      const textFill = isTop ? "#fafaf7" : "#f8fafc";
-      out += `<circle cx="${cx}" cy="${cy}" r="${r*0.80}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
-      out += `<text x="${cx}" y="${cy+3.7}" text-anchor="middle" font-size="10.2" font-weight="700" fill="${textFill}">${Math.round(rec.blackWinrate)}%</text>`;
+
+      let fill, stroke, sw, textFill;
+      if (nextTurn === "B") {
+        fill = isTop ? "rgba(18, 17, 15, 0.82)" : "rgba(18, 17, 15, 0.44)";
+        stroke = isTop ? "#D8B66D" : "rgba(255,255,255,0.45)";
+        sw = isTop ? 1.5 : 1;
+        textFill = isTop ? "#FAFAF7" : "#FFFFFF";
+      } else {
+        fill = isTop ? "rgba(255, 253, 248, 0.92)" : "rgba(255, 253, 248, 0.60)";
+        stroke = isTop ? "#171614" : "rgba(42,32,20,0.55)";
+        sw = isTop ? 1.6 : 1;
+        textFill = isTop ? "#171614" : "#1F1D1A";
+      }
+
+      const displayWr = nextTurn === "B"
+        ? Math.round(rec.blackWinrate)
+        : Math.round(100 - rec.blackWinrate);
+
+      out += `<g class="cand-node" data-idx="${i}" style="cursor:pointer;">`;
+      out += `<circle cx="${cx}" cy="${cy}" r="${r * 0.82}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      out += `<text x="${cx}" y="${cy + 3.8}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${textFill}" pointer-events="none">${displayWr}%</text>`;
+      out += `</g>`;
     });
   }
 
+  // If hovering a candidate, add an invisible hit target on the hovered intersection so mouseleave works smoothly
+  if (hoverCandIdx >= 0 && pvMode === "none" && recs[hoverCandIdx]) {
+    const hp = parseGtp(recs[hoverCandIdx].move);
+    if (hp) {
+      out += `<circle class="cand-hover-catcher" cx="${pad + hp.x * step}" cy="${pad + hp.y * step}" r="${r * 1.15}" fill="transparent" style="cursor:pointer;"/>`;
+    }
+  }
+
   svg.innerHTML = out;
-  document.getElementById("moveSlider").value = curMove;
-  document.getElementById("moveCounter").textContent = `${curMove} / ${REVIEW_DATA.moves.length}`;
-  document.getElementById("capText").textContent = lang === "ko"
-    ? `사석 흑 ${pos.cb} · 백 ${pos.cw}`
-    : `Captures B:${pos.cb} · W:${pos.cw}`;
 
-  const recBtn = document.getElementById("recToggleBtn");
-  recBtn.classList.toggle("on", showRecs);
-  recBtn.textContent = showRecs
-    ? (lang === "ko" ? "추천수 ON" : "AI Hints ON")
-    : (lang === "ko" ? "추천수 OFF" : "AI Hints OFF");
+  // Bind candidate hover & click events
+  const isTouchOnly = window.matchMedia && window.matchMedia("(hover: none)").matches;
+  if (hoverCandIdx < 0) {
+    svg.querySelectorAll(".cand-node").forEach(node => {
+      const idx = parseInt(node.dataset.idx, 10);
+      if (!isTouchOnly) {
+        node.addEventListener("mouseenter", () => {
+          hoverCandIdx = idx;
+          const rItem = recs[idx];
+          if (rItem) {
+            const sideWr = getPlayerWinrate(rItem.blackWinrate, nextTurn).toFixed(1);
+            const pvStr = (rItem.pv || []).slice(0, 6).join("→");
+            showBoardToast(`${rItem.move} (${sideWr}%) · PV: ${pvStr}`);
+          }
+          renderBoardSvgOnly();
+        });
+      }
+      node.addEventListener("click", (e) => {
+        e.stopPropagation();
+        hoverCandIdx = -1;
+        showBoardToast("");
+        const rItem = recs[idx];
+        if (rItem && rItem.pv && rItem.pv.length) {
+          pvMode = "next";
+          pvCandIdx = idx;
+          pvStep = Math.min(6, rItem.pv.length);
+          playStoneSound(0);
+          renderAll();
+        }
+      });
+    });
+  } else {
+    const catcher = svg.querySelector(".cand-hover-catcher");
+    if (catcher) {
+      if (!isTouchOnly) {
+        catcher.addEventListener("mouseleave", () => {
+          hoverCandIdx = -1;
+          showBoardToast("");
+          renderBoardSvgOnly();
+        });
+      }
+      catcher.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idx = hoverCandIdx;
+        hoverCandIdx = -1;
+        showBoardToast("");
+        const rItem = recs[idx];
+        if (rItem && rItem.pv && rItem.pv.length) {
+          pvMode = "next";
+          pvCandIdx = idx;
+          pvStep = Math.min(6, rItem.pv.length);
+          playStoneSound(0);
+          renderAll();
+        }
+      });
+    }
+  }
 
-  const pvBtn = document.getElementById("pvToggleBtn");
-  pvBtn.disabled = !(recs.length && recs[0].pv && recs[0].pv.length);
-  pvBtn.classList.toggle("on", showPV);
-  pvBtn.textContent = showPV
-    ? (lang === "ko" ? "실전으로 돌아가기" : "Back to Game")
-    : (lang === "ko" ? "실전 ↔ AI 참고도" : "Game ↔ AI Variation");
+  renderStatusStrip(actualPos.cb, actualPos.cw);
+}
 
-  renderCommentary(recs);
-  renderWinrate();
+function renderSliderTicks() {
+  const ticksEl = document.getElementById("sliderTicks");
+  if (!ticksEl || !KATAGO_ANALYSIS || !KATAGO_ANALYSIS.turningPoints) return;
+  const maxAbs = Math.max(...KATAGO_ANALYSIS.turningPoints.map(t => Math.abs(t.deltaBlackWinrate)));
+  ticksEl.innerHTML = KATAGO_ANALYSIS.turningPoints.map(tp => {
+    const pct = (tp.move / TOTAL_MOVES) * 100;
+    const isMajor = Math.abs(tp.deltaBlackWinrate) >= maxAbs - 0.01;
+    return `<span class="slider-tick ${isMajor ? 'major' : ''}" style="left:${pct.toFixed(2)}%;" title="${tp.move}수"></span>`;
+  }).join("");
 }
 
 function renderWinrate() {
+  const towEl = document.getElementById("towWrap");
   const box = document.getElementById("wrContainer");
-  if (!KATAGO_ANALYSIS || !KATAGO_ANALYSIS.winrates || !KATAGO_ANALYSIS.winrates.length) {
+  const wrs = (KATAGO_ANALYSIS && KATAGO_ANALYSIS.winrates) ? KATAGO_ANALYSIS.winrates : [];
+  if (!wrs.length) {
+    towEl.innerHTML = "";
     box.innerHTML = lang === "ko"
-      ? `<div class="wr-empty">AI 승률·참고도 분석 준비 중</div>`
-      : `<div class="wr-empty">AI win-rate analysis coming soon</div>`;
+      ? `<div style="padding:10px;text-align:center;color:var(--muted);font-size:12.5px;">AI 승률 분석 준비 중</div>`
+      : `<div style="padding:10px;text-align:center;color:var(--muted);font-size:12.5px;">AI win-rate analysis coming soon</div>`;
     return;
   }
-  const wrs = KATAGO_ANALYSIS.winrates;
-  const W = 520, H = 130, total = Math.max(1, REVIEW_DATA.moves.length);
-  const pts = wrs.map(w => `${(w.move / total) * W},${H - (w.blackWinrate / 100) * H}`).join(" ");
-  const curX = (curMove / total) * W;
-  const curW = wrs.find(w => w.move === curMove);
-  box.innerHTML = `<div class="wr-svg-box">
-    <svg id="wrSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;cursor:pointer;">
-      <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#CBD5E1" stroke-dasharray="4 4"/>
-      <polyline fill="none" stroke="#1B5E5A" stroke-width="2.2" points="${pts}"/>
-      <line x1="${curX}" y1="0" x2="${curX}" y2="${H}" stroke="#B91C1C" stroke-width="1.6"/>
-    </svg>
-    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;">
-      <span>${KATAGO_ANALYSIS.engine}</span>
-      <span>${curW ? (lang==="ko" ? `흑 승률 ${curW.blackWinrate}% (집차 ${curW.blackScoreLead>0?'+':''}${curW.blackScoreLead})` : `Black WR ${curW.blackWinrate}% (${curW.blackScoreLead>0?'+':''}${curW.blackScoreLead})`) : ''}</span>
+
+  const curW = wrs.find(w => w.move === curMove) || wrs[0];
+  const bWr = Number(curW.blackWinrate);
+  const wWr = Math.max(0, 100 - bWr);
+  const leadStr = fmtLeadLabel(curW.blackScoreLead);
+
+  const bName = lang === "ko" ? "신진서" : "Shin";
+  const wName = lang === "ko" ? "이원도" : "Lee";
+
+  towEl.innerHTML = `
+    <div class="tow-labels">
+      <span class="tow-side"><i class="p-stone b" style="width:10px;height:10px;"></i>${bName} ${bWr.toFixed(1)}%</span>
+      <span class="tow-lead-pill">${leadStr}</span>
+      <span class="tow-side">${wWr.toFixed(1)}% ${wName}<i class="p-stone w" style="width:10px;height:10px;"></i></span>
     </div>
-  </div>`;
-  document.getElementById("wrSvg").addEventListener("click", (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    goMove(Math.round(ratio * total), true);
+    <div class="tow-bar" role="progressbar" aria-valuenow="${bWr.toFixed(1)}" aria-valuemin="0" aria-valuemax="100">
+      <div class="tow-black" style="width:${bWr.toFixed(2)}%;"></div>
+      <div class="tow-white" style="width:${wWr.toFixed(2)}%;"></div>
+    </div>
+  `;
+
+  // Dual-Tone Area SVG Graph
+  const W = 540, H = 166;
+  const ml = 54, mr = 10, mt = 12, mb = 24;
+  const pw = W - ml - mr;
+  const ph = H - mt - mb;
+  const midY = mt + ph / 2;
+
+  const mapX = (m) => ml + (m / TOTAL_MOVES) * pw;
+  const mapY = (w) => {
+    if (graphMode === "wr") {
+      return mt + ((100 - w.blackWinrate) / 100) * ph;
+    }
+    const clamped = Math.max(-15, Math.min(15, w.blackScoreLead));
+    return mt + ((15 - clamped) / 30) * ph;
+  };
+
+  const linePts = wrs.map(w => `${mapX(w.move).toFixed(1)},${mapY(w).toFixed(1)}`).join(" ");
+  const firstX = mapX(wrs[0].move).toFixed(1);
+  const lastX = mapX(wrs[wrs.length - 1].move).toFixed(1);
+  const areaPath = `M ${firstX},${midY.toFixed(1)} L ${linePts.replace(/ /g, " L ")} L ${lastX},${midY.toFixed(1)} Z`;
+
+  const curX = mapX(curMove);
+  const curY = mapY(curW);
+
+  const ticks = [0, 50, 100, 150, 200, TOTAL_MOVES];
+  const tickSvg = ticks.map(t => {
+    const x = mapX(t).toFixed(1);
+    return `<line x1="${x}" y1="${mt + ph}" x2="${x}" y2="${mt + ph + 4}" stroke="#BDB5A5" stroke-width="1"/>
+            <text x="${x}" y="${H - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6F685C">${t}</text>`;
+  }).join("");
+
+  const yTopLabel = graphMode === "wr"
+    ? (lang === "ko" ? "● 흑 100%" : "● B 100%")
+    : (lang === "ko" ? "● 흑 +15" : "● B +15");
+  const yMidLabel = graphMode === "wr" ? "50%" : "0";
+  const yBotLabel = graphMode === "wr"
+    ? (lang === "ko" ? "○ 백 100%" : "○ W 100%")
+    : (lang === "ko" ? "○ 백 +15" : "○ W +15");
+
+  const tps = (KATAGO_ANALYSIS && KATAGO_ANALYSIS.turningPoints) ? KATAGO_ANALYSIS.turningPoints : [];
+  const maxAbs = tps.length ? Math.max(...tps.map(t => Math.abs(t.deltaBlackWinrate))) : 99;
+  const tpDotsSvg = tps.map(tp => {
+    const wItem = wrs.find(w => w.move === tp.move);
+    if (!wItem) return "";
+    const cx = mapX(tp.move).toFixed(1);
+    const cy = mapY(wItem).toFixed(1);
+    const isAct = tp.move === curMove;
+    const isMajor = Math.abs(tp.deltaBlackWinrate) >= maxAbs - 0.01;
+    const rad = isAct ? 6.0 : 4.2;
+    const fill = isMajor ? "#B42318" : "#D97706";
+    return `<circle class="tp-dot" data-m="${tp.move}" cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" stroke="#FFFFFF" stroke-width="1.6" style="cursor:pointer;"/>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="wr-svg-box">
+      <div class="wr-tooltip" id="wrTooltip"></div>
+      <svg id="wrSvg" viewBox="0 0 ${W} ${H}" aria-label="AI Win Rate Graph">
+        <defs>
+          <clipPath id="clipBlackHalf">
+            <rect x="${ml}" y="${mt}" width="${pw}" height="${ph / 2}"/>
+          </clipPath>
+          <clipPath id="clipWhiteHalf">
+            <rect x="${ml}" y="${midY}" width="${pw}" height="${ph / 2}"/>
+          </clipPath>
+        </defs>
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FFFFFF" stroke="#E5DFD2" stroke-width="1"/>
+        <path d="${areaPath}" fill="rgba(23, 22, 20, 0.16)" clip-path="url(#clipBlackHalf)"/>
+        <path d="${areaPath}" fill="rgba(180, 145, 92, 0.20)" clip-path="url(#clipWhiteHalf)"/>
+        <line x1="${ml}" y1="${midY}" x2="${ml + pw}" y2="${midY}" stroke="#A8A090" stroke-width="1" stroke-dasharray="4 3"/>
+        <polyline fill="none" stroke="#171614" stroke-width="2.1" stroke-linejoin="round" points="${linePts}"/>
+        <line id="wrHoverLine" x1="0" y1="${mt}" x2="0" y2="${mt + ph}" stroke="#8C6239" stroke-width="1.1" stroke-dasharray="3 2" visibility="hidden"/>
+        <line x1="${curX.toFixed(1)}" y1="${mt}" x2="${curX.toFixed(1)}" y2="${mt + ph}" stroke="#B42318" stroke-width="1.5"/>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="4.0" fill="#171614" stroke="#FFFFFF" stroke-width="1.5"/>
+        ${tpDotsSvg}
+        <text x="${ml - 6}" y="${mt + 8}" text-anchor="end" font-size="9.5" font-weight="800" fill="#171614">${yTopLabel}</text>
+        <text x="${ml - 6}" y="${midY + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#7A7366">${yMidLabel}</text>
+        <text x="${ml - 6}" y="${mt + ph - 1}" text-anchor="end" font-size="9.5" font-weight="800" fill="#7C5A2C">${yBotLabel}</text>
+        ${tickSvg}
+      </svg>
+    </div>
+    <div class="wr-meta-foot">
+      <span>${KATAGO_ANALYSIS.engine}</span>
+      <span>${lang === "ko" ? `제${curMove}수 · 흑 ${bWr.toFixed(1)}% (${fmtSigned(curW.blackScoreLead)}집)` : `Move ${curMove} · B ${bWr.toFixed(1)}% (${fmtSigned(curW.blackScoreLead)})`}</span>
+    </div>
+  `;
+
+  const wrSvg = document.getElementById("wrSvg");
+  const tooltip = document.getElementById("wrTooltip");
+  const hoverLine = document.getElementById("wrHoverLine");
+
+  wrSvg.querySelectorAll(".tp-dot").forEach(dot => {
+    dot.addEventListener("click", (e) => {
+      e.stopPropagation();
+      goMove(parseInt(dot.dataset.m, 10), true);
+    });
+  });
+
+  function pointerToMove(e) {
+    const rect = wrSvg.getBoundingClientRect();
+    const xSvg = ((e.clientX - rect.left) / rect.width) * W;
+    const ratio = Math.max(0, Math.min(1, (xSvg - ml) / pw));
+    return Math.round(ratio * TOTAL_MOVES);
+  }
+
+  wrSvg.addEventListener("pointermove", (e) => {
+    const m = pointerToMove(e);
+    const entry = wrs.find(w => w.move === m);
+    if (!entry) return;
+    const hx = mapX(m).toFixed(1);
+    hoverLine.setAttribute("x1", hx);
+    hoverLine.setAttribute("x2", hx);
+    hoverLine.setAttribute("visibility", "visible");
+    const leadTxt = fmtSigned(entry.blackScoreLead);
+    tooltip.textContent = lang === "ko"
+      ? `${m}수 · 흑 ${entry.blackWinrate.toFixed(1)}% (${leadTxt}집)`
+      : `#${m} · B ${entry.blackWinrate.toFixed(1)}% (${leadTxt})`;
+    tooltip.classList.add("show");
+  });
+  wrSvg.addEventListener("pointerleave", () => {
+    hoverLine.setAttribute("visibility", "hidden");
+    tooltip.classList.remove("show");
+  });
+  wrSvg.addEventListener("click", (e) => {
+    goMove(pointerToMove(e), true);
   });
 }
 
-function renderCommentary(recs) {
-  const exact = REVIEW_DATA.keyMoves.find(k => k.n === curMove);
-  const tp = (KATAGO_ANALYSIS && KATAGO_ANALYSIS.turningPoints) ? KATAGO_ANALYSIS.turningPoints.find(t => t.move === curMove) : null;
+function renderCommentary() {
+  const headerEl = document.getElementById("cmHeader");
+  const cmpEl = document.getElementById("compareGrid");
+  const pvStrip = document.getElementById("pvStrip");
   const titleEl = document.getElementById("commentTitle");
   const bodyEl = document.getElementById("commentBody");
-  const pvEl = document.getElementById("pvBanner");
+  const tpBox = document.getElementById("tpDiagramBox");
 
-  if (exact) {
-    titleEl.textContent = exact.title[lang];
-    bodyEl.textContent = exact.body[lang];
-  } else if (tp) {
-    titleEl.textContent = lang === "ko"
-      ? `${tp.move}수 승률 급변 (${tp.deltaBlackWinrate > 0 ? '+' : ''}${tp.deltaBlackWinrate}%p)`
-      : `Move ${tp.move} Turning Point (${tp.deltaBlackWinrate > 0 ? '+' : ''}${tp.deltaBlackWinrate}%p)`;
+  const exact = REVIEW_DATA.keyMoves.find(k => k.n === curMove);
+  const wrNow = getWrEntry(curMove);
+  const wrPrev = curMove > 0 ? getWrEntry(curMove - 1) : null;
+  const altRecs = curMove > 0 ? getRecs(curMove - 1) : [];
+  const altBest = altRecs[0] || null;
+  const nextRecs = getRecs(curMove);
+
+  if (curMove === 0) {
+    headerEl.innerHTML = `<span class="move-badge">${lang === "ko" ? "대국 개시 전" : "Opening Position"}</span>`;
+    cmpEl.style.display = "none";
+    cmpEl.innerHTML = "";
+    titleEl.textContent = lang === "ko" ? "제2회 신한은행 세계 기선전 4강" : "2nd Shinhan Bank World Kiseon · Semifinal";
     bodyEl.textContent = lang === "ko"
-      ? `실전 ${tp.played} 대신 AI 추천수는 ${tp.bestMove || '-'}입니다. '실전 ↔ AI 참고도' 버튼으로 변화도를 확인하세요.`
-      : `AI preferred ${tp.bestMove || '-'} over ${tp.played}. Toggle 'Game ↔ AI Variation' to inspect the PV.`;
-  } else if (curMove === 0) {
-    titleEl.textContent = lang === "ko" ? "대국 개시 전" : "Before Move 1";
-    bodyEl.textContent = lang === "ko"
-      ? "▶ 버튼이나 슬라이더, 아래 주요 승부처 칩을 눌러 223수 전체 기보를 따라가 보세요."
-      : "Use the controls, slider, or key-move chips below to step through all 223 moves.";
+      ? "▶ 버튼, 슬라이더 또는 아래 승부처 타임라인을 눌러 223수 전체 기보와 KataGo AI 추천수를 바로 살펴보세요."
+      : "Use ▶, the slider, or the turning point timeline below to step through all 223 moves with KataGo candidate moves.";
   } else {
     const mv = REVIEW_DATA.moves[curMove - 1];
-    titleEl.textContent = lang === "ko"
-      ? `${mv.n}수 ${mv.c==='B'?'흑':'백'} ${mv.gtp}`
-      : `Move ${mv.n} · ${mv.c==='B'?'Black':'White'} ${mv.gtp}`;
-    bodyEl.textContent = lang === "ko"
-      ? "주요 승부처 칩을 누르거나 슬라이더로 이동해 수순을 확인할 수 있습니다."
-      : "Jump to a key move chip below or step forward through the record.";
+    const isB = mv.c === "B";
+    const moveLabel = lang === "ko"
+      ? `${isB ? "흑" : "백"} ${mv.n}수 · ${mv.gtp}`
+      : `${isB ? "Black" : "White"} #${mv.n} · ${mv.gtp}`;
+
+    // Real KataGo delta for the player who just moved
+    let deltaP = 0;
+    if (wrNow && wrPrev) {
+      deltaP = isB
+        ? (wrNow.blackWinrate - wrPrev.blackWinrate)
+        : (wrPrev.blackWinrate - wrNow.blackWinrate);
+    }
+
+    let verdictCls = "solid";
+    let verdictText = "";
+    if (deltaP <= -8.0) {
+      verdictCls = "blunder";
+      verdictText = lang === "ko"
+        ? `실착 ${fmtSigned(deltaP)}%p`
+        : `Blunder ${fmtSigned(deltaP)}%p`;
+    } else if (deltaP <= -3.0) {
+      verdictCls = "inaccuracy";
+      verdictText = lang === "ko"
+        ? `아쉬운 수 ${fmtSigned(deltaP)}%p`
+        : `Inaccuracy ${fmtSigned(deltaP)}%p`;
+    } else {
+      verdictCls = "solid";
+      verdictText = lang === "ko" ? "정수 / 호수" : "Solid / Top Choice";
+    }
+
+    headerEl.innerHTML = `
+      <span class="move-badge"><i class="p-stone ${isB ? 'b' : 'w'}" style="width:11px;height:11px;"></i>${moveLabel}</span>
+      <span class="verdict-badge ${verdictCls}">${verdictText}</span>
+    `;
+
+    // 2-Column Actual vs AI Best Comparison Card (for ALL moves curMove > 0)
+    const actualWrP = wrNow ? getPlayerWinrate(wrNow.blackWinrate, mv.c) : null;
+    const actualLeadP = wrNow ? getPlayerScoreLead(wrNow.blackScoreLead, mv.c) : null;
+    const bestWrP = altBest ? getPlayerWinrate(altBest.blackWinrate, mv.c) : null;
+    const bestLeadP = altBest ? getPlayerScoreLead(altBest.blackScoreLead, mv.c) : null;
+    const hasAltPv = !!(altBest && altBest.pv && altBest.pv.length);
+    const isAltActive = pvMode === "alt";
+    const isSameAsBest = altBest && altBest.move === mv.gtp;
+
+    cmpEl.style.display = "grid";
+    cmpEl.innerHTML = `
+      <div class="cmp-box">
+        <div class="cmp-kicker">${lang === "ko" ? "실전" : "Actual"}</div>
+        <div class="cmp-move">${isB ? (lang === "ko" ? "흑" : "B") : (lang === "ko" ? "백" : "W")} ${mv.gtp}</div>
+        <div class="cmp-stat">${actualWrP !== null ? (lang === "ko" ? `승률 ${actualWrP.toFixed(1)}% · ${fmtSigned(actualLeadP)}집` : `WR ${actualWrP.toFixed(1)}% · ${fmtSigned(actualLeadP)}`) : "-"}</div>
+      </div>
+      <div class="cmp-box best">
+        <div class="cmp-kicker">${lang === "ko" ? "AI 최선" : "AI Best"}</div>
+        <div class="cmp-move">${altBest ? `${isB ? (lang === "ko" ? "흑" : "B") : (lang === "ko" ? "백" : "W")} ${altBest.move}` : "-"}</div>
+        <div class="cmp-stat">${bestWrP !== null ? (lang === "ko" ? `승률 ${bestWrP.toFixed(1)}% · ${fmtSigned(bestLeadP)}집` : `WR ${bestWrP.toFixed(1)}% · ${fmtSigned(bestLeadP)}`) : "-"}</div>
+        <button type="button" class="cmp-cta ${isAltActive ? 'alt-active' : ''}" id="altToggleBtn" ${hasAltPv ? "" : "disabled"}>
+          ${isAltActive
+            ? (lang === "ko" ? "실전으로 돌아가기" : "Back to Actual")
+            : (lang === "ko" ? "이 수의 AI 대안 보기 ▶" : "View AI Alternative ▶")}
+        </button>
+      </div>
+    `;
+
+    const altBtn = document.getElementById("altToggleBtn");
+    if (altBtn) {
+      altBtn.onclick = () => {
+        if (pvMode === "alt") {
+          pvMode = "none";
+          pvStep = 0;
+        } else {
+          pvMode = "alt";
+          pvCandIdx = 0;
+          pvStep = 1; // start cleanly at move 1 of the alternative!
+          playStoneSound(0);
+        }
+        renderAll();
+      };
+    }
+
+    // Editorial note
+    if (exact) {
+      titleEl.textContent = exact.title[lang];
+      bodyEl.textContent = exact.body[lang];
+    } else if (isSameAsBest) {
+      titleEl.textContent = lang === "ko"
+        ? `AI 최선과 일치 (${mv.gtp})`
+        : `Matches AI Top Choice (${mv.gtp})`;
+      bodyEl.textContent = lang === "ko"
+        ? `실전 ${mv.gtp}는 KataGo가 지목한 1순위 수와 같습니다. '이 수의 AI 대안 보기'로 AI 예상 후속 수순을 한 수씩 따라갈 수 있습니다.`
+        : `The actual move (${mv.gtp}) matches KataGo's #1 choice. Click 'View AI Alternative' to step through the expected continuation.`;
+    } else if (altBest) {
+      titleEl.textContent = lang === "ko"
+        ? `AI는 ${altBest.move}를 우선 추천`
+        : `AI Preferred ${altBest.move}`;
+      bodyEl.textContent = lang === "ko"
+        ? `실전 ${mv.gtp} 대신 KataGo는 ${altBest.move}를 1순위로 보았습니다(승률 차이 ${fmtSigned(deltaP)}%p). 위 버튼으로 ${curMove - 1}수 국면 기준 참고도를 바로 비교해 보세요.`
+        : `KataGo ranked ${altBest.move} ahead of ${mv.gtp} (win-rate swing ${fmtSigned(deltaP)}%p). Use the button above to inspect the variation from move ${curMove - 1}.`;
+    } else {
+      titleEl.textContent = moveLabel;
+      bodyEl.textContent = lang === "ko"
+        ? `실전 ${mv.gtp} 진행 후 흑 승률 ${wrNow ? wrNow.blackWinrate.toFixed(1) : "-"}%입니다.`
+        : `After ${mv.gtp}, Black's win rate is ${wrNow ? wrNow.blackWinrate.toFixed(1) : "-"}%.`;
+    }
   }
 
-  if (recs && recs.length && recs[0].pv && recs[0].pv.length) {
-    pvEl.style.display = "flex";
-    pvEl.innerHTML = `<span><strong>AI Best:</strong> ${recs[0].move} (${recs[0].blackWinrate}%) · PV: ${recs[0].pv.slice(0,6).join(" → ")}</span>`;
+  // PV Step Control Strip (when pinned in alt or next mode)
+  const pvSpec = getActivePvSpec();
+  if (pvSpec && pvSpec.kind !== "hover") {
+    const isAlt = pvSpec.kind === "alt";
+    const totalPv = pvSpec.seq.length;
+    const seqFormatted = pvSpec.seq.map((g, i) => {
+      const idx = i + 1;
+      return idx === pvSpec.step ? `<strong>${idx}.${g}</strong>` : `${idx}.${g}`;
+    }).join(" → ");
+    const heading = isAlt
+      ? (lang === "ko" ? `AI 참고도 (${curMove}수 대안): ${pvSpec.step}/${totalPv}수` : `AI Alternative (#${curMove}): ${pvSpec.step}/${totalPv}`)
+      : (lang === "ko" ? `AI 추천 변화도 (다음 수): ${pvSpec.step}/${totalPv}수` : `AI Candidate PV (Next): ${pvSpec.step}/${totalPv}`);
+    pvStrip.className = "pv-strip show";
+    pvStrip.innerHTML = `
+      <div class="pv-strip-top">
+        <span>${heading}</span>
+        <span>${pvSpec.rec.move}</span>
+      </div>
+      <div class="pv-seq-line">${seqFormatted}</div>
+      <div class="pv-btn-row">
+        <button type="button" class="btn" id="pvPrevBtn" ${pvSpec.step <= 1 ? "disabled" : ""}>${lang === "ko" ? "◀ 이전 수" : "◀ Prev"}</button>
+        <button type="button" class="btn" id="pvNextBtn" ${pvSpec.step >= totalPv ? "disabled" : ""}>${lang === "ko" ? "▶ 다음 수" : "▶ Next"}</button>
+        <button type="button" class="btn" id="pvAllBtn">${lang === "ko" ? `전체 ${totalPv}수` : `All ${totalPv}`}</button>
+        <button type="button" class="btn" id="pvExitBtn">${lang === "ko" ? "실전으로 돌아가기" : "Back to Game"}</button>
+      </div>
+    `;
+    document.getElementById("pvPrevBtn").onclick = () => {
+      if (pvStep > 1) { pvStep--; playStoneSound(0); renderAll(); }
+    };
+    document.getElementById("pvNextBtn").onclick = () => {
+      if (pvStep < totalPv) { pvStep++; playStoneSound(0); renderAll(); }
+    };
+    document.getElementById("pvAllBtn").onclick = () => {
+      pvStep = totalPv;
+      playStoneSound(0);
+      renderAll();
+    };
+    document.getElementById("pvExitBtn").onclick = () => {
+      pvMode = "none";
+      pvStep = 0;
+      renderAll();
+    };
   } else {
-    pvEl.style.display = "none";
+    pvStrip.className = "pv-strip";
+    pvStrip.innerHTML = "";
   }
 
-  const tpBox = document.getElementById("tpDiagramBox");
+  // Side-by-Side Turning Point Comparison PNG (Moves 49, 74, 116)
   if (TP_DIAGRAM_MOVES.has(curMove)) {
     const imgUrl = `${TP_IMG_BASE}turning_point_${curMove}_${lang}.png`;
     const altText = lang === "ko"
@@ -625,98 +2112,270 @@ function renderCommentary(recs) {
       : "Actual vs. AI Best PV Comparison (Moves 1–6)";
     const openLabel = lang === "ko" ? "원본 크게 보기 →" : "Open full size →";
     tpBox.style.display = "block";
-    tpBox.innerHTML = `<a href="${imgUrl}" target="_blank" rel="noopener"><img src="${imgUrl}" alt="${altText}" loading="lazy"></a><div class="tp-diagram-cap"><span>${capLabel}</span><a href="${imgUrl}" target="_blank" rel="noopener">${openLabel}</a></div>`;
+    tpBox.innerHTML = `
+      <a href="${imgUrl}" target="_blank" rel="noopener"><img src="${imgUrl}" alt="${altText}" loading="lazy"></a>
+      <div class="tp-diagram-cap">
+        <span>${capLabel}</span>
+        <a href="${imgUrl}" target="_blank" rel="noopener">${openLabel}</a>
+      </div>
+    `;
   } else {
     tpBox.style.display = "none";
     tpBox.innerHTML = "";
   }
 }
 
-function renderJumpChips() {
-  const el = document.getElementById("jumpChips");
-  const items = [];
-  REVIEW_DATA.keyMoves.forEach(k => items.push({n: k.n, label: `${k.n}수 · ${k.tag[lang]}`, enLabel: `#${k.n} ${k.tag.en}`}));
-  if (KATAGO_ANALYSIS && KATAGO_ANALYSIS.turningPoints) {
-    KATAGO_ANALYSIS.turningPoints.forEach(tp => {
-      if (!items.some(i => i.n === tp.move)) {
-        items.push({n: tp.move, label: `⚡ ${tp.move}수 (${tp.deltaBlackWinrate>0?'+':''}${tp.deltaBlackWinrate}%p)`, enLabel: `⚡ #${tp.move} (${tp.deltaBlackWinrate>0?'+':''}${tp.deltaBlackWinrate}%p)`});
-      }
-    });
+function renderTimeline() {
+  const listEl = document.getElementById("tpList");
+  const countEl = document.getElementById("jumpCount");
+  const items = REVIEW_DATA.keyMoves.slice().sort((a, b) => a.n - b.n);
+  countEl.textContent = lang === "ko" ? `${items.length}개 장면` : `${items.length} scenes`;
+
+  listEl.innerHTML = items.map(k => {
+    const mv = REVIEW_DATA.moves[k.n - 1];
+    const isB = mv ? mv.c === "B" : true;
+    const isMajor = k.n === 116;
+    const isSwing = [49, 64, 74, 83, 134].includes(k.n);
+    const badgeCls = isMajor ? "swing-major" : (isSwing ? "swing-neg" : "");
+    const rawTag = k.tag[lang];
+    const rawTitle = k.title[lang];
+    // Trim leading "116수 백 Q18 — " for crisp scannability
+    const shortLabel = rawTitle.includes("—") ? rawTitle.split("—").slice(1).join("—").trim() : rawTitle;
+    return `
+      <button type="button" class="tp-row ${isMajor ? 'major' : ''} ${curMove === k.n ? 'on' : ''}" data-m="${k.n}">
+        <span class="tp-num">${lang === "ko" ? `${k.n}수` : `#${k.n}`}</span>
+        <span class="p-stone ${isB ? 'b' : 'w'}" style="width:12px;height:12px;"></span>
+        <span class="tp-badge ${badgeCls}">${rawTag}</span>
+        <span class="tp-label">${shortLabel}</span>
+      </button>
+    `;
+  }).join("");
+
+  listEl.querySelectorAll(".tp-row").forEach(btn => {
+    btn.addEventListener("click", () => goMove(parseInt(btn.dataset.m, 10), true));
+  });
+}
+
+function syncControlsUI() {
+  document.getElementById("moveSlider").value = curMove;
+  document.getElementById("moveCounter").textContent = `${curMove} / ${TOTAL_MOVES}`;
+
+  document.getElementById("bFirst").disabled = curMove <= 0;
+  document.getElementById("bPrev5").disabled = curMove <= 0;
+  document.getElementById("bPrev").disabled = curMove <= 0;
+  document.getElementById("bNext").disabled = curMove >= TOTAL_MOVES;
+  document.getElementById("bNext5").disabled = curMove >= TOTAL_MOVES;
+  document.getElementById("bLast").disabled = curMove >= TOTAL_MOVES;
+
+  const recBtn = document.getElementById("recToggleBtn");
+  recBtn.classList.toggle("gold-on", showRecs);
+  recBtn.textContent = showRecs
+    ? (lang === "ko" ? "AI 추천수 ON" : "AI Hints ON")
+    : (lang === "ko" ? "AI 추천수 OFF" : "AI Hints OFF");
+
+  const coordBtn = document.getElementById("coordToggleBtn");
+  coordBtn.classList.toggle("on", showCoords);
+  coordBtn.textContent = showCoords
+    ? (lang === "ko" ? "좌표 ON" : "Coords ON")
+    : (lang === "ko" ? "좌표 OFF" : "Coords OFF");
+
+  const sndBtn = document.getElementById("soundBtn");
+  sndBtn.classList.toggle("muted", !soundOn);
+  sndBtn.textContent = soundOn
+    ? (lang === "ko" ? "🔊 소리" : "🔊 Sound")
+    : (lang === "ko" ? "🔇 음소거" : "🔇 Muted");
+
+  document.getElementById("numOffBtn").textContent = lang === "ko" ? "끔" : "Off";
+  document.getElementById("numRecBtn").textContent = lang === "ko" ? "최근 10" : "Last 10";
+  document.getElementById("numAllBtn").textContent = lang === "ko" ? "전체" : "All";
+
+  const playBtn = document.getElementById("playBtn");
+  playBtn.classList.toggle("active", !!timer);
+  playBtn.textContent = timer
+    ? (lang === "ko" ? "⏸ 정지" : "⏸ Pause")
+    : (lang === "ko" ? "▶ 자동재생" : "▶ Play");
+}
+
+function renderAll() {
+  renderBoardSvgOnly();
+  renderWinrate();
+  renderCommentary();
+  renderTimeline();
+  syncControlsUI();
+}
+
+function stopAutoPlay() {
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
   }
-  items.sort((a, b) => a.n - b.n);
-  el.innerHTML = items.map(i => `<button type="button" class="chip ${curMove===i.n?'on':''}" data-m="${i.n}">${lang==='ko'?i.label:i.enLabel}</button>`).join("");
-  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => goMove(parseInt(b.dataset.m, 10), true)));
+}
+
+function toggleAutoPlay() {
+  if (timer) {
+    stopAutoPlay();
+    syncControlsUI();
+    return;
+  }
+  if (curMove >= TOTAL_MOVES) curMove = 0;
+  timer = setInterval(() => {
+    if (curMove >= TOTAL_MOVES) {
+      stopAutoPlay();
+      syncControlsUI();
+      return;
+    }
+    goMove(curMove + 1, true);
+  }, 700);
+  syncControlsUI();
 }
 
 function goMove(m, sound = false) {
-  curMove = Math.max(0, Math.min(REVIEW_DATA.moves.length, m));
-  showPV = false;
+  const target = Math.max(0, Math.min(TOTAL_MOVES, m));
+  if (target === curMove && pvMode === "none") return;
+  curMove = target;
+  pvMode = "none";
+  pvStep = 0;
+  hoverCandIdx = -1;
+  showBoardToast("");
   if (sound && curMove > 0) {
     const mv = REVIEW_DATA.moves[curMove - 1];
     playStoneSound(mv ? (mv.cap || 0) : 0);
   }
-  renderBoard();
-  renderJumpChips();
+  renderAll();
 }
 
 function applyLang() {
   const m = REVIEW_DATA.meta;
-  document.getElementById("issueTag").textContent = lang === "ko" ? "데일리 제3호 · 복기 해설판" : "Daily Issue 03 · Interactive Review";
-  document.getElementById("kicker").textContent = m.event[lang];
-  document.getElementById("headline").textContent = m.title[lang];
-  document.getElementById("metaRow").innerHTML = lang === "ko"
-    ? `<span><i class="stone-dot b"></i><strong>흑</strong> 신진서 9단 (한국)</span><span><i class="stone-dot w"></i><strong>백</strong> 이원도 9단 (한국)</span><span>${m.date} · ${m.venue.ko}</span><span>${m.rules.ko}</span>`
-    : `<span><i class="stone-dot b"></i><strong>Black</strong> Shin Jinseo 9p (KR)</span><span><i class="stone-dot w"></i><strong>White</strong> Lee Wondo 9p (KR)</span><span>${m.date} · ${m.venue.en}</span><span>${m.rules.en}</span>`;
-  document.getElementById("wrTitle").textContent = lang === "ko" ? "AI 승률 그래프 · 추천수" : "AI Win Rate & Candidate Moves";
-  document.getElementById("cmTitle").textContent = lang === "ko" ? "수별 해설 · 승부처" : "Move Commentary";
-  document.getElementById("jumpTitle").textContent = lang === "ko" ? "주요 승부처 · 급락 지점 점프" : "Key Moves & Win-Rate Drop Jumps";
+  document.title = lang === "ko"
+    ? "신진서 vs 이원도 (223수) · Go Fellow 인터랙티브 복기 해설판"
+    : "Shin Jinseo vs. Lee Wondo (223) · Go Fellow Interactive Review";
+  document.getElementById("eventPill").textContent = m.event[lang];
+  const backLink = document.getElementById("backIssueLink");
+  if (backLink) {
+    backLink.textContent = lang === "ko" ? "← 제3호 본문" : "← Issue #3";
+    backLink.href = lang === "ko"
+      ? "https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-2026-12-26-ko.html"
+      : "https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-2026-12-26-en.html";
+  }
+  document.getElementById("topTitle").textContent = lang === "ko"
+    ? "신진서 vs 이원도 · 223수 흑 불계승"
+    : "Shin Jinseo vs. Lee Wondo · B+Resign (223)";
+  document.getElementById("wrTitle").textContent = lang === "ko" ? "형세 · AI 승률 그래프" : "Balance · AI Win-Rate Graph";
+  document.getElementById("gmWrBtn").textContent = lang === "ko" ? "승률(%)" : "Win %";
+  document.getElementById("gmScoreBtn").textContent = lang === "ko" ? "집차(집)" : "Lead (Pts)";
+  document.getElementById("cmTitle").textContent = lang === "ko" ? "수별 해설 · AI 비교" : "Commentary · AI Comparison";
+  document.getElementById("jumpTitle").textContent = lang === "ko" ? "승부처 타임라인" : "Turning Point Timeline";
   document.getElementById("sgfLink").href = m.sgfUrl;
   document.getElementById("sgfLink").textContent = lang === "ko" ? "원본 SGF 다운로드 →" : "Download Original SGF →";
-  document.getElementById("soundBtn").textContent = soundOn ? (lang==="ko"?"🔊 소리 ON":"🔊 Sound ON") : (lang==="ko"?"🔇 소리 OFF":"🔇 Sound OFF");
-  document.getElementById("numOffBtn").textContent = lang === "ko" ? "번호 끔" : "No Nums";
-  document.getElementById("numRecBtn").textContent = lang === "ko" ? "최근 30수" : "Last 30";
-  document.getElementById("numAllBtn").textContent = lang === "ko" ? "전체 수순" : "All";
-  if (!timer) document.getElementById("playBtn").textContent = lang === "ko" ? "▶ 자동재생" : "▶ Play";
   document.getElementById("srcLabel").textContent = lang === "ko" ? "출처: Igo-Kifu 110142" : "Source: Igo-Kifu 110142";
   document.getElementById("revSponsorText").innerHTML = lang === "ko"
     ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)"
     : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Interactive Review)";
   document.getElementById("revSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Advertise with Go Fellow →";
-  renderBoard();
-  renderJumpChips();
+  document.getElementById("kbdHint").textContent = lang === "ko"
+    ? "단축키: ← / → (±1수) · Shift + ← / → (±5수) · Space (자동재생) · V (이 수의 AI 대안)"
+    : "Shortcuts: ← / → (±1) · Shift + ← / → (±5) · Space (Play) · V (AI Alternative)";
+  renderAll();
 }
 
-document.getElementById("bFirst").onclick = () => goMove(0);
-document.getElementById("bPrev10").onclick = () => goMove(curMove - 10, true);
-document.getElementById("bPrev").onclick = () => goMove(curMove - 1, true);
-document.getElementById("bNext").onclick = () => goMove(curMove + 1, true);
-document.getElementById("bNext10").onclick = () => goMove(curMove + 10, true);
-document.getElementById("bLast").onclick = () => goMove(REVIEW_DATA.moves.length, true);
-document.getElementById("moveSlider").oninput = (e) => goMove(parseInt(e.target.value, 10), false);
-document.getElementById("recToggleBtn").onclick = () => { showRecs = !showRecs; renderBoard(); };
-document.getElementById("pvToggleBtn").onclick = () => { showPV = !showPV; renderBoard(); };
-document.getElementById("soundBtn").onclick = () => { soundOn = !soundOn; applyLang(); };
-document.getElementById("playBtn").onclick = () => {
-  const btn = document.getElementById("playBtn");
-  if (timer) { clearInterval(timer); timer = null; btn.textContent = lang==="ko"?"▶ 자동재생":"▶ Play"; return; }
-  btn.textContent = lang==="ko"?"⏸ 일시정지":"⏸ Pause";
-  timer = setInterval(() => {
-    if (curMove >= REVIEW_DATA.moves.length) { clearInterval(timer); timer = null; btn.textContent = lang==="ko"?"▶ 자동재생":"▶ Play"; return; }
-    goMove(curMove + 1, true);
-  }, 700);
+// Event Bindings
+document.getElementById("bFirst").onclick = () => { stopAutoPlay(); goMove(0); };
+document.getElementById("bPrev5").onclick = () => { stopAutoPlay(); goMove(curMove - 5, true); };
+document.getElementById("bPrev").onclick = () => { stopAutoPlay(); goMove(curMove - 1, true); };
+document.getElementById("bNext").onclick = () => { stopAutoPlay(); goMove(curMove + 1, true); };
+document.getElementById("bNext5").onclick = () => { stopAutoPlay(); goMove(curMove + 5, true); };
+document.getElementById("bLast").onclick = () => { stopAutoPlay(); goMove(TOTAL_MOVES, true); };
+document.getElementById("playBtn").onclick = () => toggleAutoPlay();
+document.getElementById("moveSlider").oninput = (e) => {
+  stopAutoPlay();
+  goMove(parseInt(e.target.value, 10), false);
 };
+document.getElementById("recToggleBtn").onclick = () => {
+  showRecs = !showRecs;
+  hoverCandIdx = -1;
+  showBoardToast("");
+  renderBoardSvgOnly();
+  syncControlsUI();
+};
+document.getElementById("coordToggleBtn").onclick = () => {
+  showCoords = !showCoords;
+  renderBoardSvgOnly();
+  syncControlsUI();
+};
+document.getElementById("soundBtn").onclick = () => {
+  soundOn = !soundOn;
+  syncControlsUI();
+};
+
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".seg button").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); numMode = b.dataset.num; renderBoard();
+  b.classList.add("on");
+  numMode = b.dataset.num;
+  renderBoardSvgOnly();
 });
+
+document.querySelectorAll(".tab-mini button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab-mini button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  graphMode = b.dataset.gm;
+  renderWinrate();
+});
+
 document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".lang-grp button").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); lang = b.dataset.lang; applyLang();
+  b.classList.add("on");
+  lang = b.dataset.lang;
+  applyLang();
 });
+
 window.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") goMove(curMove + 1, true);
-  else if (e.key === "ArrowLeft") goMove(curMove - 1, true);
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    stopAutoPlay();
+    goMove(curMove + (e.shiftKey ? 5 : 1), true);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    stopAutoPlay();
+    goMove(curMove - (e.shiftKey ? 5 : 1), true);
+  } else if (e.key === " " && tag !== "BUTTON") {
+    e.preventDefault();
+    toggleAutoPlay();
+  } else if (e.key === "v" || e.key === "V") {
+    if (curMove > 0) {
+      const altBtn = document.getElementById("altToggleBtn");
+      if (altBtn && !altBtn.disabled) altBtn.click();
+    }
+  }
 });
+
+// Direct board mouseleave safeguard so hover preview clears if cursor exits fast
+document.getElementById("boardSvg").addEventListener("mouseleave", () => {
+  if (hoverCandIdx >= 0) {
+    hoverCandIdx = -1;
+    showBoardToast("");
+    renderBoardSvgOnly();
+  }
+});
+
+// Boot: parse URL query params (?lang=en&move=N)
+const params = new URLSearchParams(window.location.search);
+if (params.get("lang") === "en") {
+  lang = "en";
+  document.querySelectorAll(".lang-grp button").forEach(x => {
+    x.classList.toggle("on", x.dataset.lang === "en");
+  });
+}
+const rawMoveParam = params.get("move");
+if (rawMoveParam !== null && /^\d+$/.test(rawMoveParam.trim())) {
+  const parsedMove = parseInt(rawMoveParam.trim(), 10);
+  if (Number.isFinite(parsedMove)) {
+    curMove = Math.max(0, Math.min(TOTAL_MOVES, parsedMove));
+  }
+}
+
+renderSliderTicks();
 applyLang();
 </script>
 </body>

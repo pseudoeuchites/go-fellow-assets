@@ -22,16 +22,16 @@
 
 ### 오늘의 승부처 (The Turning Point · 116수)
 
-![제2회 신한은행 세계 기선전 4강 116수 실전 vs AI 최선 수순 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png)
+[![제2회 신한은행 세계 기선전 4강 116수 실전 vs AI 최선 수순 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=116)
 
 > **KataGo 분석 (116수 · 실전 백 Q18 vs AI 최선 T17)**
-> 실전 116수 백 Q18에서 흑 승률이 74.6%에서 85.8%(+11.2%p)로 뛰며 집차도 +1.7집에서 +3.4집으로 벌어졌다. KataGo는 우상귀 끝내기 급소인 T17을 최선으로 꼽았다. 이 한 수의 차이로 신진서 9단이 종반 주도권을 굳혔다.
+> 실전 116수 백 Q18에서 흑 승률이 74.6%에서 85.8%(+11.2%p)로 뛰며 집차도 +1.7집에서 +3.4집으로 벌어졌다. KataGo는 우상귀 끝내기 급소인 T17을 최선으로 꼽았다. 이 한 수의 차이로 신진서 9단이 종반 주도권을 굳혔다. [복기판 116수로 바로 이동 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=116)
 
-![핵심 승부처 ② 74수 백 M5 vs AI 최선 E8 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_ko.png)
-*핵심 승부처 ② · 74수 백 M5 vs AI 최선 E8 (흑 승률 82.8% → 92.4%, +9.5%p)*
+[![핵심 승부처 ② 74수 백 M5 vs AI 최선 E8 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=74)
+*핵심 승부처 ② · 74수 백 M5 vs AI 최선 E8 (흑 승률 82.8% → 92.4%, +9.5%p)* · [74수 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=74)
 
-![핵심 승부처 ③ 49수 흑 L4 vs AI 최선 D9 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_ko.png)
-*핵심 승부처 ③ · 49수 흑 L4 vs AI 최선 D9 (흑 승률 76.9% → 67.5%, -9.3%p)*
+[![핵심 승부처 ③ 49수 흑 L4 vs AI 최선 D9 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=49)
+*핵심 승부처 ③ · 49수 흑 L4 vs AI 최선 D9 (흑 승률 76.9% → 67.5%, -9.3%p)* · [49수 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=49)
 
 👉 **[인터랙티브 바둑판 바로가기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[SGF 다운로드](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
@@ -72,7 +72,7 @@
 24일 일본기원 목요 공식전에서 주요 타이틀전 본선 대국이 나란히 열렸다. 제52기 명인전 리그에서는 세키 고타로 9단이 백으로 이다 아쓰시 9단에게 256수 만에 불계승했다. 같은 날 제52기 기성전(碁聖戦) 본선 1회전에서는 야마시타 게이고 9단이 흑으로 유키 사토시 9단을 꺾고 다음 라운드에 올랐다. 일본 바둑계는 이날 대국을 끝으로 연말 휴식기에 들어가 새해 일정을 준비한다. *(출처: [일본기원](https://www.nihonkiin.or.jp/) · [Igo-Kifu](https://igo-kifu.com/))*
 
 **제6회 테이케이그룹배 준영전 — 우에노 아사미 6단·이케모토 료타 4단 결승 3번기 진출**
-23일 열린 제6회 테이케이그룹배 준영전 리그 최종 5회전에서 우에노 아사미 6단과 이케모토 료타 4단이 각각 A·B조 1위를 확정해 결승 3번기에 올랐다. 25세 이하 프로기사가 겨루는 신예 기전으로, 최근 여자 타이틀을 석권해 온 우에노 아사미 6단이 남녀 통합 신예전 우승에 도전한다. 한편 25일 일본기원 도쿄본원에서는 후쿠오카 고타로 본인방·왕좌와 우에노 아사미 여류명인 등이 참여한 구마모토 지진 부흥 지원 자선 바둑 행사가 열렸다. *(출처: [일본기원](http://www.nihonkiin.or.jp/match/teikei_s/006.html))*
+23일 열린 제6회 테이케이그룹배 준영전 리그 최종 5회전에서 우에노 아사미 6단과 이케모토 료타 4단이 각각 A·B조 1위를 확정해 결승 3번기에 올랐다. 25세 이하 프로기사가 겨루는 신예 기전으로, 최근 여자 타이틀을 석권해 온 우에노 아사미 6단이 남녀 통합 신예전 우승에 도전한다. 한편 25일 일본기원 도쿄본원에서는 후쿠오카 고타로 본인방·왕좌와 우에노 아사미 여류명인 등이 참여한 구마모토 지진 부흥 지원 자선 바둑 행사가 열렸다. *(출처: [일본기원](https://www.nihonkiin.or.jp/match/teikei_s/006.html))*
 
 ### 🇨🇳 중국
 
@@ -84,8 +84,8 @@
 **제2회 신한은행 세계 기선전 중국 8강 전원 탈락 여파 — 피셔 속기전 대응 논의**
 제2회 신한은행 세계 기선전에서 딩하오 9단 등 중국 출전 기사들이 22일 8강전을 끝으로 전원 탈락했다. 32강 첫날 3승 1패로 출발했지만 16강과 8강에서 연패했고, 한국이 4강 네 자리를 모두 가져갔다. 중국 바둑계 안에서는 각자 30분에 매수 20초 추가되는 피셔 속기 방식에서 주력 기사들이 후반 시간 압박과 미세 승부에 흔들렸다는 지적이 나온다. 현지 매체들은 내년 국제 속기전 대비 훈련 방식을 손볼 필요가 있다고 짚었다. *(출처: [예후바둑](https://www.foxwq.com/news/mlist/id/17012.html) · 시나바둑)*
 
-**제6기 중국 여자 위기명인전 위즈잉 통산 3회 우승 · 예후 인기쟁패전 왕위안쥔 정상**
-중국 장쑤성 쑤첸에서 열린 제6기 중국 여자 위기명인전이 23일 폐막식과 시상식으로 마무리됐다. 도전자 위즈잉 8단은 21~22일 결승 3번기에서 타이틀 보유자 저우훙위 7단을 1국 백승, 2국 흑승으로 연파해 2-0으로 통산 세 번째 명인 타이틀을 땄다. 온라인에서 열린 2026 예후(FoxWQ) 인기쟁패전 결승 단판에서는 대만의 왕위안쥔 9단이 중국 신예 투샤오위 9단을 꺾었다. 중국 갑조리그 총결승 4라운드는 오는 29일 각 팀 홈구장에서 재개된다. *(출처: [예후바둑](https://www.foxwq.com/news/mlist/id/17012.html) · 시나바둑)*
+**제6회 중국 여자 위기명인전 위즈잉 통산 3회 우승 · 예후 인기쟁패전 왕위안쥔 정상**
+중국 장쑤성 쑤첸에서 열린 제6회 중국 여자 위기명인전이 23일 폐막식과 시상식으로 마무리됐다. 도전자 위즈잉 8단은 21~22일 결승 3번기에서 타이틀 보유자 저우훙위 7단을 1국 백승, 2국 흑승으로 연파해 2-0으로 통산 세 번째 명인 타이틀을 땄다. 온라인에서 열린 2026 예후(FoxWQ) 인기쟁패전 결승 단판에서는 대만의 왕위안쥔 9단이 중국 신예 투샤오위 9단을 꺾었다. 중국 갑조리그 총결승 4라운드는 오는 29일 각 팀 홈구장에서 재개된다. *(출처: [예후바둑](https://www.foxwq.com/) · 시나바둑)*
 
 ### 🌐 세계
 
@@ -101,16 +101,14 @@
 
 ## 03. 어제·최근 주요 대국 결과
 
-| 일자 | 대회명 | 승자 | 패자 | 결과 | 기보 |
-| --- | --- | --- | --- | --- | --- |
-| 12/23 | 제2회 신한은행 세계 기선전 4강 | **신진서 9단 (한·흑)** | 이원도 9단 (한·백) | 223수 흑 불계승 | [복기판 열기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html) |
-| 12/23 | 제2회 신한은행 세계 기선전 4강 | **신민준 9단 (한·백)** | 이원영 9단 (한·흑) | 250수 백 불계승 | [기보보기](https://igo-kifu.com/en/kifu/110141) |
-| 12/25 | 한국바둑리그 3R 2G (주장전) | **김명훈 9단 (화성)** | 신민준 9단 (울산) | 화성 역전승 | — |
-| 12/24 | 한국바둑리그 3R 1G (주장전) | **강동윤 9단 (합천)** | 안성준 9단 (전주) | 합천 2-2 주장승 | — |
-| 12/24 | 제65기 일본 십단전 본선 8강 | **무라카와 다이스케 9단 (흑)** | 쉬자위안 9단 (백) | 273수 흑 반집승 | [기보보기](https://igo-kifu.com/) |
-| 12/24 | 제52기 일본 명인전 리그 | **세키 고타로 9단 (백)** | 이다 아쓰시 9단 (흑) | 256수 백 불계승 | [기보보기](https://igo-kifu.com/) |
-| 12/24 | 제52기 일본 기성전(碁聖戦) 1R | **야마시타 게이고 9단 (흑)** | 유키 사토시 9단 (백) | 흑승 | — |
-| 12/22 | 제6기 중국 여자 위기명인전 결승 2국 | **위즈잉 8단 (흑)** | 저우훙위 7단 (백) | 흑승 (2-0 우승) | — |
+- **12/23** · 제2회 신한은행 세계 기선전 4강 — **신진서 9단 (한·흑)** 승 vs 이원도 9단 (한·백) · 223수 흑 불계승 · [복기판 열기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)
+- **12/23** · 제2회 신한은행 세계 기선전 4강 — **신민준 9단 (한·백)** 승 vs 이원영 9단 (한·흑) · 250수 백 불계승 · [기보보기](https://igo-kifu.com/en/kifu/110141)
+- **12/25** · 한국바둑리그 3R 2G (주장전) — **김명훈 9단 (화성)** 승 vs 신민준 9단 (울산) · 화성 역전승
+- **12/24** · 한국바둑리그 3R 1G (주장전) — **강동윤 9단 (합천)** 승 vs 안성준 9단 (전주) · 합천 2-2 주장승
+- **12/24** · 제65기 일본 십단전 본선 8강 — **무라카와 다이스케 9단 (흑)** 승 vs 쉬자위안 9단 (백) · 273수 흑 반집승 · [기보보기](https://igo-kifu.com/)
+- **12/24** · 제52기 일본 명인전 리그 — **세키 고타로 9단 (백)** 승 vs 이다 아쓰시 9단 (흑) · 256수 백 불계승 · [기보보기](https://igo-kifu.com/)
+- **12/24** · 제52기 일본 기성전(碁聖戦) 1R — **야마시타 게이고 9단 (흑)** 승 vs 유키 사토시 9단 (백) · 흑승
+- **12/22** · 제6회 중국 여자 위기명인전 결승 2국 — **위즈잉 8단 (흑)** 승 vs 저우훙위 7단 (백) · 흑승 (2-0 우승)
 
 ---
 
