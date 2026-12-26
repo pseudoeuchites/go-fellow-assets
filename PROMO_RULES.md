@@ -1,0 +1,52 @@
+# Go Fellow 홍보 자동화 규칙서 (PROMO_RULES.md)
+
+## 1. 기본 원칙
+- **브랜드 표기**: 본문·캡션·자막은 `Go Fellow`로 통일 (`돌벗`은 로고 이미지 외 텍스트 노출 금지).
+- **폴더 원칙 (홍보는 날짜별 전용 폴더)**: 모든 홍보 산출물(영상·이미지·캐러셀 포함)은 호수 폴더 안이 아니라 저장소 최상위의 별도 홍보 폴더 **`promo/YYYY-MM-DD/`**에 날짜별로 보관한다. (`샘플/` 안에는 절대 넣지 않는다.)
+  - 경로: `promo/YYYY-MM-DD/` (예: `promo/2027-01-01/`)
+  - 원본 호수 폴더(`샘플/서브스택/데일리-제N호/`, 실제 발행 호수 폴더 등)는 **읽기 전용 소스**로만 사용하고 수정·이동하지 않는다.
+- **작업 경계**: 원고 원본(`01_facts.md`~`03_review.md`, `issue-*.html`, `substack-*.md`) 수정 금지. `git add .`·자동 푸시·외부 자동 발송 금지.
+- **노출 금지 항목**: `tools/...` 등 내부 경로, 편집 메모, 사활 원본 SGF 파일명·ID, 한국식 급수 병기, 광고성 표현(`Subscribe now!`, `Check out my newsletter!`, 과도한 이모지).
+- **카타고 해설 릴스 금지**: 승률 수치나 AI 해설을 읽는 영상은 만들지 않는다. 복기 승부처는 정지 비교 PNG + 인터랙티브 복기판 딥링크로만 배포한다.
+
+## 2. 공식 채널 및 UTM 규격
+- 기본 URL:
+  - Substack: `https://gofellow.substack.com`
+  - GitHub Pages: `https://pseudoeuchites.github.io/go-fellow-assets/`
+- 영문 보드 링크는 반드시 `?lang=en` 포함 (승부처 직행 시 `&move=N` 추가).
+- 채널별 UTM 꼬리표:
+  - Instagram (`editor.gofellow`): `utm_source=instagram&utm_medium=social`
+  - Threads (`editor.gofellow` — Instagram과 동일 핸들): `utm_source=threads&utm_medium=social`
+  - X (`@EditorGoFellow`): `utm_source=x&utm_medium=social`
+  - Reddit (`u/gofellow`): `utm_source=reddit&utm_medium=community`
+  - OGS (`editorgofellow`): `utm_source=ogs&utm_medium=community`
+  - Discord (`editor.gofellow`): `utm_source=discord&utm_medium=community`
+
+## 3. 옵션 B 매일 릴스 규격 (9:16 세로형 · CPU 전용 `ai-motion-studio`)
+- **공통 규칙**:
+  - 음원은 `assets/sounds/`의 KaTrain 무손실 WAV(`stone1~5.wav`, `capturing.wav`)만 사용.
+  - 렌더링 오류·싱크 밀림 발생 시 수정하느라 시간 쓰지 말고 즉시 중단, 해당 날짜는 정지 PNG(`fallback_static.png`)로 대체 보고.
+- **템플릿 A — `reel_quiz.mp4` (월·화·수·목, 17~20초)**
+  - 대상: 월·수 `오늘의 사활`(검증된 외부 SGF 원본 분기만 사용, 임의 연장 금지) / 화·목 `프로의 다음 한 수(Next Move)`.
+  - 구성: ① 문제 국면 + 상단 1줄 훅(3초, 예: `Black to live — 90% miss this trap` / `Find the pro move`) → ② 5초 카운트다운 → ③ 흔한 함정수 1~2수 착수 + KaTrain 돌소리(5초) → ④ `Play the full interactive board free — link in bio`(4초).
+- **템플릿 B — `reel_comic.mp4` (금·토·일, 16~18초)**
+  - 대상: 금요일은 당일 `issue-NN-comic-4panel-en.jpg`, 토·일은 이번 주(월~목) 영문 4컷 만화 중 베스트 2편을 금요일에 일괄 렌더링(`reel_comic_sat.mp4`, `reel_comic_sun.mp4`).
+  - 구성: 1~4컷을 컷당 3.5초씩 순차 전환 + 마지막 3초 `Free daily Go brief — Go Fellow (link in bio)`.
+
+## 4. `promo/YYYY-MM-DD/` 필수 출력 파일 목록
+앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다.
+1. `READY_TO_POST.md` — 채널별 영문 본문·캡션·해시태그·UTM 링크 통합본 (미국 매거진·커뮤니티 네이티브 톤, 직역 금지)
+2. `reel_today.mp4` — 당일 릴스 (금요일은 `reel_comic_sat.mp4`, `reel_comic_sun.mp4` 추가)
+3. `carousel/` — 금요일 4컷 만화 5장 분할 PNG (`01.png`~`04.png` 각 1컷 + `05_cta.png` 고정 안내 카드)
+4. `card_static.png` — X·Reddit·OGS·폴백용 정지 이미지 (승부처 비교 PNG 또는 사활 문제 PNG)
+5. `check_log.txt` — 자동 1차 검수 결과 (`돌벗` 텍스트 0건, 내부 경로 0건, SGF ID 0건, `?lang=en`·UTM 정상 여부)
+
+## 5. 채널별 톤 & 요일 투입 기준
+- **Instagram (`editor.gofellow`) + Threads (`editor.gofellow`)**: 매일 릴스 1건 (뮤즈가 승인 후 직접 업로드). 짧은 영문 2~3줄 + 해시태그 5개(`#baduk #weiqi #gogame #tsumego #gofellow`). 금요일은 5장 캐러셀 병행 가능.
+- **Substack (`gofellow.substack.com`)**: 평일 풀 본문 발행 + Notes 1건(당일 `HEADLINE`의 `Why it matters` 2줄 또는 4컷 만화).
+- **X (`@EditorGoFellow`)**: 평일 1~2트윗 (2줄 요약 + 정지 PNG 또는 릴스 + UTM 링크).
+- **Reddit (`u/gofellow`, `r/baduk`)**: 화요일(빅매치 승부처 PNG + 복기판 딥링크, 숫자 나열 대신 대국 배경 2줄 + "로그인 없이 브라우저 복기 가능" 담백 톤), 금요일(4컷 만화 원본 JPG + 댓글에 원문 링크 1줄).
+- **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
+- **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.
+- **Gmail (`editor.gofellow@gmail.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
+- **Patreon (`GoFellow`)**: 월 1회 월간지 96쪽 PDF 업로드 (연동된 IG·X 자동 노출).
