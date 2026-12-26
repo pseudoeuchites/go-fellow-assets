@@ -258,6 +258,18 @@
   - 웹툰 샘플: `샘플/샘플웹툰/`
 - GitHub 로컬 연동 메모: `origin` = `https://github.com/pseudoeuchites/go-fellow-assets.git` (`main` 추적, `user.name = pseudoeuchites`, `user.email = pseudo.euchites@gmail.com`). 이미지 포함 푸시 시 `HTTP 400` 방지용으로 로컬 `http.postBuffer = 524288000`, `http.version = HTTP/1.1` 설정 적용됨.
 
+### 7-1. 공식 채널 및 홍보 계정
+
+- **공식 문의 이메일**: `editor.gofellow@gmail.com`
+- **Substack (무료 일간 뉴스레터 본진)**: `https://gofellow.substack.com`
+- **Patreon (월간 PDF 유료 멤버십)**: `GoFellow` (Instagram `editor.gofellow`, X `@EditorGoFellow` 연동 완료)
+- **Reddit**: `u/gofellow`
+- **OGS (`online-go.com` / `forums.online-go.com`)**: `editorgofellow`
+- **Instagram (프로페셔널 · 크리에이터 계정)**: `editor.gofellow`
+- **X (Twitter)**: `@EditorGoFellow`
+- **Discord**: `editor.gofellow`
+- 참고: Patreon 이메일 인증 및 OGS 이메일 인증 링크 클릭 여부는 계정별로 확인 필요.
+
 ---
 
 ## 8. 제작 파이프라인 · 모델 분담 · 토큰 운영 원칙 (2026-12-26 확정)
