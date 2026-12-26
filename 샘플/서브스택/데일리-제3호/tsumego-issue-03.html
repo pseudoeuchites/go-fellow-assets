@@ -33,7 +33,40 @@
     .grid { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(300px, 0.88fr); gap:22px; padding:24px 0 18px; align-items:start; }
     @media (max-width:860px) { .grid { grid-template-columns:1fr; gap:16px; } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 4px 18px rgba(23,22,20,0.05); }
-    .board-frame { border-radius:10px; overflow:hidden; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
+    .board-frame { position:relative; border-radius:10px; overflow:hidden; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
+    .board-toast {
+      position:absolute; top:14px; left:50%; transform:translate(-50%, -6px);
+      pointer-events:none; z-index:20; opacity:0;
+      padding:8px 16px; border-radius:999px;
+      font-size:13px; font-weight:800; color:#FFFFFF; letter-spacing:-0.01em;
+      white-space:nowrap; max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis;
+      box-shadow:0 8px 22px rgba(23,22,20,0.28), 0 2px 6px rgba(23,22,20,0.16);
+      backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+      transition:opacity 0.22s ease, transform 0.22s ease;
+    }
+    .board-toast.show { opacity:1; transform:translate(-50%, 0); }
+    .board-toast.ok { background:rgba(20, 83, 45, 0.93); }
+    .board-toast.fail { background:rgba(153, 27, 27, 0.92); }
+    .board-toast.info { background:rgba(41, 37, 36, 0.92); }
+
+    .free-play-bar {
+      display:none; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      margin-bottom:10px; padding:8px 11px; border-radius:8px;
+      background:#FAF6EE; border:1px solid #DECFA8;
+      font-size:12.5px; color:#3B3124;
+    }
+    .free-play-bar.on { display:flex; }
+    .free-play-status { display:flex; align-items:center; gap:7px; font-weight:700; flex-wrap:wrap; }
+    .free-turn-dot { display:inline-block; width:10px; height:10px; border-radius:50%; border:1px solid #57534E; vertical-align:-1px; }
+    .free-turn-dot.b { background:#1C1B19; border-color:#0A0908; }
+    .free-turn-dot.w { background:#FFFFFF; border-color:#8C8270; }
+    .free-caps { font-size:11.5px; font-weight:600; color:#6B5B45; }
+    .free-play-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .btn.compact { padding:4px 10px; font-size:12px; border-radius:6px; }
+    .btn.playout-ready { border-color:var(--bronze); color:#5C4020; background:#FAF6EE; }
+    .btn.playout-ready:hover:not(:disabled) { border-color:#5C4020; background:#F3EBDC; }
+    .btn.subtle { background:transparent; border-color:var(--border); color:var(--muted); padding:5px 11px; font-size:12px; border-radius:999px; }
+    .btn.subtle:hover:not(:disabled) { color:var(--ink); border-color:var(--ink); background:var(--soft); }
     #tsmBoard { display:block; width:100%; height:auto; cursor:pointer; touch-action:manipulation; user-select:none; }
     .hit { cursor:pointer; }
     .hit:hover { fill:rgba(27,94,90,0.18); }
@@ -61,7 +94,15 @@
     .seq-log { margin-top:12px; padding:9px 11px; border-radius:8px; background:#F8F7F2; border:1px solid var(--border); font-size:12px; color:var(--muted); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; min-height:36px; word-break:break-word; }
 
     .sol-tabs-card { margin-bottom:18px; }
-    .tab-bar { display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px; }
+    .sol-locked {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:18px 14px; gap:6px;
+      border-radius:10px; background:#FAF8F4; border:1px dashed #D6CFC2;
+    }
+    .sol-locked-title { font-size:14.5px; font-weight:800; color:var(--ink); }
+    .sol-locked-sub { font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .tab-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px; }
+    .tab-group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
     .tab-btn { border:1px solid var(--border); background:var(--soft); color:var(--muted); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; }
     .tab-btn.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
     .tab-btn.on.ok-tab { background:var(--ok); border-color:var(--ok); }
@@ -105,7 +146,15 @@
   <main class="wrap">
     <div class="grid">
       <section class="card" style="padding:14px;">
+        <div class="free-play-bar" id="freePlayBar" aria-live="polite">
+          <div class="free-play-status" id="freePlayStatus"></div>
+          <div class="free-play-actions">
+            <button type="button" class="btn compact" id="passBtn">한 수 쉼 (Pass)</button>
+            <button type="button" class="btn compact" id="exitFreeBtn">풀이로 복귀</button>
+          </div>
+        </div>
         <div class="board-frame">
+          <div id="boardToast" class="board-toast" role="status" aria-live="polite"></div>
           <svg id="tsmBoard" viewBox="0 0 596 632" role="img" aria-label="Interactive Tsumego Board"></svg>
         </div>
       </section>
@@ -120,6 +169,7 @@
           <button class="btn primary" id="resetBtn" type="button">처음부터</button>
           <button class="btn" id="undoBtn" type="button">한 수 무르기</button>
           <button class="btn" id="hintBtn" type="button">힌트</button>
+          <button class="btn" id="playOutBtn" type="button" disabled>계속 두어보기</button>
         </div>
 
         <div class="hint-panel" id="hintPanel"></div>
@@ -129,13 +179,21 @@
     </div>
 
     <section class="card sol-tabs-card" aria-label="Solution Variations">
-      <div class="tab-bar">
-        <button type="button" class="tab-btn ok-tab on" data-tab="main" id="tabMain">정답</button>
-        <button type="button" class="tab-btn ok-tab" data-tab="alt" id="tabAlt">다른 응수</button>
-        <button type="button" class="tab-btn fail-tab" data-tab="trap" id="tabTrap">함정수</button>
+      <div class="sol-locked" id="solLockedView">
+        <div class="sol-locked-title" id="solLockedTitle">🔒 정답 · 다른 응수 · 함정수 해설</div>
+        <div class="sol-locked-sub" id="solLockedSub">문제를 맞히면 자동으로 열립니다.</div>
+        <button type="button" class="btn subtle" id="revealSolBtn">정답 바로 보기</button>
+      </div>
+      <div class="tab-bar" id="solTabBar" style="display:none;">
+        <div class="tab-group">
+          <button type="button" class="tab-btn ok-tab on" data-tab="main" id="tabMain">정답</button>
+          <button type="button" class="tab-btn ok-tab" data-tab="alt" id="tabAlt">다른 응수</button>
+          <button type="button" class="tab-btn fail-tab" data-tab="trap" id="tabTrap">함정수</button>
+        </div>
+        <button type="button" class="btn subtle" id="hideSolBtn">정답 숨기기</button>
       </div>
       <div class="sub-pills" id="subPills" style="display:none;"></div>
-      <div class="tab-body">
+      <div class="tab-body" id="solTabBody" style="display:none;">
         <div class="tab-desc" id="tabDesc"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn primary" id="playTabBtn">▶ 한 수씩 재생</button>
@@ -298,6 +356,95 @@ function playStoneAudio(capturedCount) {
   } catch (e) {}
 }
 
+// Restrained acoustic feedback tones (Web Audio API — zero harsh buzzers)
+function playFeedbackTone(type) {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      const r = ctx.resume();
+      if (r && typeof r.catch === "function") r.catch(() => {});
+    }
+    const now = ctx.currentTime;
+    if (type === "ok") {
+      // Delicate 2-note acoustic chime: D5 (587.33Hz) -> A5 (880Hz), 85ms apart, soft 0.38s decay
+      const notes = [
+        { freq: 587.33, offset: 0, peak: 0.10 },
+        { freq: 880.0, offset: 0.085, peak: 0.11 }
+      ];
+      notes.forEach(({ freq, offset, peak }) => {
+        const t0 = now + offset;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, t0);
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, t0);
+
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.18, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
+
+        osc1.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(t0);
+        osc2.start(t0);
+        osc1.stop(t0 + 0.41);
+        osc2.stop(t0 + 0.41);
+      });
+    } else if (type === "fail") {
+      // Calm, low muted wooden double-knock: G3 (196Hz) -> Eb3 (155.56Hz), short 0.18s decay
+      const notes = [
+        { freq: 196.0, offset: 0, peak: 0.10 },
+        { freq: 155.56, offset: 0.10, peak: 0.09 }
+      ];
+      notes.forEach(({ freq, offset, peak }) => {
+        const t0 = now + offset;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, t0);
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq, t0);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(460, t0);
+        filter.Q.setValueAtTime(0.8, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(peak, t0 + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(t0);
+        osc2.start(t0);
+        osc1.stop(t0 + 0.21);
+        osc2.stop(t0 + 0.21);
+      });
+    }
+  } catch (e) {}
+}
+
+function scheduleFeedbackTone(type) {
+  const id = setTimeout(() => playFeedbackTone(type), 140);
+  timers.push(id);
+}
+
 // Verified top-right capturing race puzzle (Black to play and win)
 const INIT_B = ["P16","Q16","R16","O15","O14","O13","R13","P12","Q12"];
 const INIT_W = ["N16","O16","P15","R15","P14","R14","P13","N12","O12"];
@@ -442,10 +589,74 @@ let historyMoves = [];     // [{c:'B'|'W', gtp:'Q15', ring:'ok'|'fail'|null}]
 let statusState = "play";  // 'play' | 'ok' | 'fail' | 'busy'
 let statusMsg = null;
 let busy = false;
+let solutionUnlocked = false;
 let activeTab = "main";    // 'main' | 'alt' | 'trap'
 let activeAltKey = "alt1"; // 'alt1' | 'alt2'
 let activeTrapKey = "trap1"; // 'trap1' | 'trap2' | 'trap3'
 let timers = [];
+let toastTimer = null;
+
+// Free-Play ("Play Out") state
+let freePlayMode = false;
+let savedQuizHistory = [];
+let savedQuizStatus = "play";
+let savedQuizMsg = null;
+let freeMoves = [];        // [{c:'B'|'W', gtp:'Q15'|null, pass?:true, captured:number, prevKey:string, ring:'free'}]
+let freeTurn = "B";
+let freeCaptures = { B: 0, W: 0 };
+
+function hideBoardToast() {
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  const el = document.getElementById("boardToast");
+  if (el) {
+    el.classList.remove("show", "ok", "fail", "info");
+  }
+}
+
+function showBoardToast(kind, text, durationMs = 2400) {
+  const el = document.getElementById("boardToast");
+  if (!el) return;
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  el.textContent = text;
+  el.className = "board-toast " + kind;
+  // Force reflow so rapid consecutive toasts re-animate smoothly
+  void el.offsetWidth;
+  el.classList.add("show");
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+    toastTimer = null;
+  }, durationMs);
+}
+
+function getCombinedMoves() {
+  if (!freePlayMode) return historyMoves;
+  const base = savedQuizHistory.map((m, i) => ({ ...m, num: i + 1 }));
+  const extras = freeMoves
+    .map((m, i) => ({
+      c: m.c,
+      gtp: m.gtp,
+      pass: m.pass,
+      ring: "free",
+      isFree: true,
+      num: base.length + i + 1
+    }))
+    .filter(m => !m.pass && m.gtp);
+  return base.concat(extras);
+}
+
+function boardStateKey(b) {
+  let s = "";
+  for (let y = 0; y < 19; y++) {
+    for (let x = 0; x < 19; x++) s += b[y][x];
+  }
+  return s;
+}
 
 function currentVariationKey() {
   if (activeTab === "main") return "main";
@@ -459,6 +670,34 @@ function clearTimers() {
   busy = false;
   document.getElementById("playTabBtn").style.display = "inline-block";
   document.getElementById("stopTabBtn").style.display = "none";
+}
+
+function enterFreePlay() {
+  if (busy || freePlayMode) return;
+  if (!(statusState === "ok" || statusState === "fail" || solutionUnlocked)) return;
+  clearTimers();
+  hideBoardToast();
+  savedQuizHistory = historyMoves.map(m => ({ ...m }));
+  savedQuizStatus = statusState;
+  savedQuizMsg = statusMsg;
+  freeMoves = [];
+  freeCaptures = { B: 0, W: 0 };
+  freeTurn = historyMoves.length > 0 ? (historyMoves[historyMoves.length - 1].c === "B" ? "W" : "B") : "B";
+  freePlayMode = true;
+  render();
+}
+
+function exitFreePlay(skipRender = false) {
+  if (!freePlayMode) return;
+  clearTimers();
+  hideBoardToast();
+  freePlayMode = false;
+  freeMoves = [];
+  freeCaptures = { B: 0, W: 0 };
+  historyMoves = savedQuizHistory.map(m => ({ ...m }));
+  statusState = savedQuizStatus;
+  statusMsg = savedQuizMsg;
+  if (!skipRender) render();
 }
 
 function gtpToXY(s) {
@@ -505,7 +744,7 @@ function simulateBoard(moves) {
     const col = mv.c === "B" ? 1 : 2;
     const opp = col === 1 ? 2 : 1;
     b[p.y][p.x] = col;
-    mnum[p.y][p.x] = idx + 1;
+    mnum[p.y][p.x] = mv.num || (idx + 1);
     mring[p.y][p.x] = mv.ring || null;
     let cap = 0;
     for (const [nx, ny] of nb(p.x, p.y)) {
@@ -562,7 +801,8 @@ function getSvgDefs() {
 }
 
 function render() {
-  const { b, mnum, mring } = simulateBoard(historyMoves);
+  const displayMoves = getCombinedMoves();
+  const { b, mnum, mring } = simulateBoard(displayMoves);
   const svg = document.getElementById("tsmBoard");
   const W = 596, H = 632;
   const step = 56;
@@ -601,7 +841,9 @@ function render() {
 
   // Stones & interactive click targets
   const r = step * 0.455;
-  const lastMove = historyMoves.length ? historyMoves[historyMoves.length - 1] : null;
+  const lastMove = displayMoves.length ? displayMoves[displayMoves.length - 1] : null;
+  const lastNum = lastMove ? (lastMove.num || displayMoves.length) : 0;
+  const lastIsFree = freePlayMode && freeMoves.length > 0 && !freeMoves[freeMoves.length - 1].pass;
   for (let j = 0; j < N_ROWS; j++) {
     for (let i = 0; i < N_COLS; i++) {
       const bx = MIN_C + i, by = j;
@@ -620,15 +862,18 @@ function render() {
         out += `</g>`;
 
         if (mn > 0) {
-          const isLast = lastMove && mn === historyMoves.length;
+          const isLast = !!(lastMove && mn === lastNum);
+          const isFreeStone = ring === "free";
           const textFill = ring === "ok" ? "#86EFAC" : (ring === "fail" ? "#FCA5A5" : (isLast ? (col === 1 ? "#FFFFFF" : "#111111") : (col === 1 ? "#F9FAFB" : "#171614")));
-          const numColor = col === 2 && ring === "ok" ? "#15803D" : (col === 2 && ring === "fail" ? "#B91C1C" : textFill);
+          const numColor = col === 2 && ring === "ok" ? "#15803D" : (col === 2 && ring === "fail" ? "#B91C1C" : (isFreeStone ? (col === 1 ? "#F5EFE6" : "#1C1917") : textFill));
           out += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="16.5" font-weight="800" fill="${numColor}" font-family="sans-serif">${mn}</text>`;
           if (ring === "ok") {
             out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.0}" fill="none" stroke="#16A34A" stroke-width="3.0"/>`;
           } else if (ring === "fail") {
             out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.0}" fill="none" stroke="#DC2626" stroke-width="3.0"/>`;
-          } else if (isLast) {
+          } else if (isFreeStone && isLast && lastIsFree) {
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 1.8}" fill="none" stroke="#8C6239" stroke-width="2.8"/>`;
+          } else if (isLast && !freePlayMode) {
             out += `<circle cx="${cx}" cy="${cy}" r="${r - 2.0}" fill="none" stroke="${col === 1 ? "#6EE7B7" : "#DC2626"}" stroke-width="2.2"/>`;
           }
         }
@@ -645,6 +890,95 @@ function render() {
   updateUI();
 }
 
+function tryPlayFreeMove(x, y) {
+  const gtp = xyToGtp(x, y);
+  const currentMoves = getCombinedMoves();
+  const prevSim = simulateBoard(currentMoves);
+  const b = prevSim.b.map(row => row.slice());
+  if (b[y][x] !== 0) return;
+
+  const prevKey = boardStateKey(b);
+  const col = freeTurn === "B" ? 1 : 2;
+  const opp = col === 1 ? 2 : 1;
+
+  function nb(px, py) {
+    const r = [];
+    if (px > 0) r.push([px - 1, py]);
+    if (px < 18) r.push([px + 1, py]);
+    if (py > 0) r.push([px, py - 1]);
+    if (py < 18) r.push([px, py + 1]);
+    return r;
+  }
+  function grp(sx, sy) {
+    const c = b[sy][sx], st = [[sx, sy]], vis = new Set([sy * 19 + sx]), g = [[sx, sy]], libs = new Set();
+    while (st.length) {
+      const [cx, cy] = st.pop();
+      for (const [nx, ny] of nb(cx, cy)) {
+        if (b[ny][nx] === 0) libs.add(ny * 19 + nx);
+        else if (b[ny][nx] === c && !vis.has(ny * 19 + nx)) {
+          vis.add(ny * 19 + nx);
+          g.push([nx, ny]);
+          st.push([nx, ny]);
+        }
+      }
+    }
+    return { g, libs: libs.size };
+  }
+
+  b[y][x] = col;
+  let captured = 0;
+  for (const [nx, ny] of nb(x, y)) {
+    if (b[ny][nx] === opp) {
+      const g = grp(nx, ny);
+      if (g.libs === 0) {
+        captured += g.g.length;
+        g.g.forEach(([gx, gy]) => { b[gy][gx] = 0; });
+      }
+    }
+  }
+
+  // Suicide check
+  const selfGroup = grp(x, y);
+  if (selfGroup.libs === 0 && captured === 0) {
+    showBoardToast("info", lang === "ko" ? "자충수입니다" : "Illegal suicide move", 1800);
+    return;
+  }
+
+  // Simple Ko check
+  const nextKey = boardStateKey(b);
+  if (freeMoves.length > 0) {
+    const lastFree = freeMoves[freeMoves.length - 1];
+    if (!lastFree.pass && nextKey === lastFree.prevKey) {
+      showBoardToast("info", lang === "ko" ? "패(동형반복) 금지" : "Ko rule — cannot recapture immediately", 2000);
+      return;
+    }
+  }
+
+  hideBoardToast();
+  freeMoves.push({ c: freeTurn, gtp, pass: false, captured, prevKey, ring: "free" });
+  if (captured > 0) freeCaptures[freeTurn] += captured;
+  playStoneAudio(captured);
+  freeTurn = freeTurn === "B" ? "W" : "B";
+  render();
+}
+
+function passFreeMove() {
+  if (!freePlayMode || busy) return;
+  const curMoves = getCombinedMoves();
+  const prevKey = boardStateKey(simulateBoard(curMoves).b);
+  const who = freeTurn;
+  freeMoves.push({ c: who, gtp: null, pass: true, captured: 0, prevKey, ring: "free" });
+  freeTurn = who === "B" ? "W" : "B";
+  showBoardToast(
+    "info",
+    lang === "ko"
+      ? (who === "B" ? "흑 한 수 쉼 (Pass)" : "백 한 수 쉼 (Pass)")
+      : (who === "B" ? "Black passed" : "White passed"),
+    1600
+  );
+  render();
+}
+
 function playStepSequence(steps, ringColor, finalState, finalMsg) {
   busy = true;
   statusState = "busy";
@@ -659,6 +993,14 @@ function playStepSequence(steps, ringColor, finalState, finalMsg) {
         busy = false;
         statusState = finalState;
         statusMsg = finalMsg;
+        if (finalState === "fail") {
+          scheduleFeedbackTone("fail");
+          showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
+        } else if (finalState === "ok") {
+          solutionUnlocked = true;
+          scheduleFeedbackTone("ok");
+          showBoardToast("ok", lang === "ko" ? "✓ 정답입니다 · 흑 수상전 승리" : "✓ Solved! Black wins the race", 2400);
+        }
       }
       render();
     }, 450 * (i + 1));
@@ -676,7 +1018,13 @@ function pickFallbackWhiteReply(board) {
 }
 
 function onUserMove(x, y) {
-  if (busy || statusState !== "play") return;
+  if (busy) return;
+  if (freePlayMode) {
+    tryPlayFreeMove(x, y);
+    return;
+  }
+  if (statusState !== "play") return;
+  hideBoardToast();
   const gtp = xyToGtp(x, y);
   const pathKey = historyMoves.map(m => m.gtp).join(",");
   const node = CORRECT_REPLIES[pathKey];
@@ -689,10 +1037,13 @@ function onUserMove(x, y) {
 
     if (node.win) {
       statusState = "ok";
+      solutionUnlocked = true;
       statusMsg = {
         ko: `정답입니다! (${historyMoves.length}수) 흑이 우상 수상전을 깔끔하게 승리했습니다.`,
         en: `Solved! (${historyMoves.length} moves) Black wins the top-right capturing race cleanly.`
       };
+      scheduleFeedbackTone("ok");
+      showBoardToast("ok", lang === "ko" ? "✓ 정답입니다 · 흑 수상전 승리" : "✓ Solved! Black wins the race", 2400);
       render();
       return;
     }
@@ -759,6 +1110,8 @@ function onUserMove(x, y) {
         ko: `실패입니다 (${gtp}). 백이 급소 ${wReply}를 차지하며 반격합니다. '한 수 무르기'로 다시 도전해 보세요.`,
         en: `Incorrect (${gtp}). White counters at the vital point ${wReply}. Try Undo and look again.`
       };
+      scheduleFeedbackTone("fail");
+      showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
       render();
     }, 450);
     timers.push(id);
@@ -768,12 +1121,16 @@ function onUserMove(x, y) {
       ko: `${gtp}는 정답 수순이 아닙니다. '한 수 무르기'나 '힌트'를 눌러 다시 시도해 보세요.`,
       en: `${gtp} is not on the winning line. Try Undo or Hint and test again.`
     };
+    scheduleFeedbackTone("fail");
+    showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
     render();
   }
 }
 
 function playTabVariation() {
+  if (freePlayMode) exitFreePlay(true);
   clearTimers();
+  hideBoardToast();
   const key = currentVariationKey();
   const v = VARIATIONS[key];
   historyMoves = [];
@@ -831,7 +1188,13 @@ function renderSubPills() {
   }).join("");
   el.querySelectorAll(".sub-pill").forEach(btn => {
     btn.onclick = () => {
-      clearTimers();
+      if (busy || statusState === "busy") {
+        clearTimers();
+        statusState = "play";
+        statusMsg = null;
+      } else {
+        clearTimers();
+      }
       if (activeTab === "alt") activeAltKey = btn.dataset.sub;
       else activeTrapKey = btn.dataset.sub;
       updateUI();
@@ -861,26 +1224,99 @@ function updateUI() {
     : `<span class="badge"><i class="stone-dot"></i>Black to play</span><span class="badge">Intermediate · 7 moves</span><span class="badge">3 trap lines</span>`;
 
   const box = document.getElementById("statusBox");
-  box.className = "status-box" + (statusState === "ok" ? " ok" : (statusState === "fail" ? " fail" : (statusState === "busy" ? " busy" : "")));
-  box.textContent = statusMsg ? statusMsg[lang] : (lang === "ko"
-    ? "바둑판 위 교차점을 눌러 흑의 첫 수를 두세요. 백이 0.45초 뒤 자동으로 응수합니다."
-    : "Click an empty intersection to play Black's first move. White replies after 0.45s.");
+  if (freePlayMode) {
+    box.className = "status-box busy";
+    box.textContent = lang === "ko"
+      ? "자유 놓아보기 모드입니다. 흑과 백을 번갈아 두어 사활과 수상전 끝을 직접 확인해 보세요. (따냄 · 자충 · 패 규칙 적용)"
+      : "Free Play sandbox active. Alternate Black and White stones to play out the race and captures (captures, suicide & Ko rules enforced).";
+  } else {
+    box.className = "status-box" + (statusState === "ok" ? " ok" : (statusState === "fail" ? " fail" : (statusState === "busy" ? " busy" : "")));
+    box.textContent = statusMsg ? statusMsg[lang] : (lang === "ko"
+      ? "바둑판 위 교차점을 눌러 흑의 첫 수를 두세요. 백이 0.45초 뒤 자동으로 응수합니다."
+      : "Click an empty intersection to play Black's first move. White replies after 0.45s.");
+  }
+
+  // Free-Play bar directly above board
+  const fpBar = document.getElementById("freePlayBar");
+  const fpStatus = document.getElementById("freePlayStatus");
+  const passBtn = document.getElementById("passBtn");
+  const exitFreeBtn = document.getElementById("exitFreeBtn");
+  if (freePlayMode) {
+    fpBar.classList.add("on");
+    const dotCls = freeTurn === "B" ? "free-turn-dot b" : "free-turn-dot w";
+    const turnLabel = lang === "ko"
+      ? (freeTurn === "B" ? "자유 놓아보기 · 흑 차례" : "자유 놓아보기 · 백 차례")
+      : (freeTurn === "B" ? "Free Play · Black to play" : "Free Play · White to play");
+    const hasCaps = freeCaptures.B > 0 || freeCaptures.W > 0;
+    const capHtml = hasCaps
+      ? `<span class="free-caps">· ${lang === "ko" ? `따냄 흑 ${freeCaptures.B} / 백 ${freeCaptures.W}` : `Captures B:${freeCaptures.B} W:${freeCaptures.W}`}</span>`
+      : "";
+    fpStatus.innerHTML = `<i class="${dotCls}"></i><span>${turnLabel}</span>${capHtml}`;
+    passBtn.textContent = lang === "ko" ? "한 수 쉼 (Pass)" : "Pass";
+    exitFreeBtn.textContent = lang === "ko" ? "풀이로 복귀" : "Back to Quiz";
+  } else {
+    fpBar.classList.remove("on");
+  }
 
   document.getElementById("soundBtn").textContent = soundOn
     ? (lang === "ko" ? "🔊 소리 ON" : "🔊 Sound ON")
     : (lang === "ko" ? "🔇 소리 OFF" : "🔇 Sound OFF");
-  document.getElementById("resetBtn").textContent = lang === "ko" ? "처음부터" : "Reset";
-  document.getElementById("undoBtn").textContent = lang === "ko" ? "한 수 무르기" : "Undo";
+
+  const resetBtn = document.getElementById("resetBtn");
+  const undoBtn = document.getElementById("undoBtn");
+  const playOutBtn = document.getElementById("playOutBtn");
+  resetBtn.textContent = lang === "ko" ? "처음부터" : "Reset";
+  undoBtn.textContent = lang === "ko" ? "한 수 무르기" : "Undo";
   document.getElementById("hintBtn").textContent = lang === "ko" ? "힌트" : "Hint";
-  document.getElementById("undoBtn").disabled = busy || historyMoves.length === 0;
+  playOutBtn.textContent = lang === "ko" ? "계속 두어보기" : "Play Out";
+
+  // Fail-state Undo emphasis (outside free play)
+  if (statusState === "fail" && !freePlayMode) {
+    undoBtn.className = "btn primary";
+    resetBtn.className = "btn";
+  } else {
+    resetBtn.className = "btn primary";
+    undoBtn.className = "btn";
+  }
+
+  undoBtn.disabled = busy || (freePlayMode ? freeMoves.length === 0 : historyMoves.length === 0);
+
+  const canPlayOut = !busy && !freePlayMode && (statusState === "ok" || statusState === "fail" || solutionUnlocked);
+  playOutBtn.disabled = !canPlayOut;
+  playOutBtn.className = canPlayOut ? "btn playout-ready" : "btn";
 
   document.getElementById("hintPanel").textContent = lang === "ko"
     ? "바깥쪽을 섣불리 막기 전에, 상대 돌 사이의 약한 급소를 먼저 끊어 숨통을 좁혀 보세요."
     : "Before sealing from the outside, split White's weak center point to win the capturing race.";
 
-  document.getElementById("seqLog").textContent = historyMoves.length
-    ? (lang === "ko" ? "진행 수순: " : "Moves: ") + historyMoves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" ")
-    : (lang === "ko" ? "진행 수순: (아직 착수 없음)" : "Moves: (none yet)");
+  if (freePlayMode) {
+    const baseLen = savedQuizHistory.length;
+    const baseSeq = savedQuizHistory.map((m, i) => `${i + 1}.${m.c}${m.gtp}`);
+    const extraSeq = freeMoves.map((m, i) => `${baseLen + i + 1}.${m.c}${m.pass ? "PASS" : m.gtp}`);
+    const allSeq = baseSeq.concat(extraSeq);
+    document.getElementById("seqLog").textContent = allSeq.length
+      ? (lang === "ko" ? "진행 수순: " : "Moves: ") + allSeq.join(" ")
+      : (lang === "ko" ? "진행 수순: (아직 착수 없음)" : "Moves: (none yet)");
+  } else {
+    document.getElementById("seqLog").textContent = historyMoves.length
+      ? (lang === "ko" ? "진행 수순: " : "Moves: ") + historyMoves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" ")
+      : (lang === "ko" ? "진행 수순: (아직 착수 없음)" : "Moves: (none yet)");
+  }
+
+  // Spoiler-locked bottom solution & variation panel
+  const lockedView = document.getElementById("solLockedView");
+  const tabBar = document.getElementById("solTabBar");
+  const subPills = document.getElementById("subPills");
+  const tabBody = document.getElementById("solTabBody");
+
+  document.getElementById("solLockedTitle").textContent = lang === "ko"
+    ? "🔒 정답 · 다른 응수 · 함정수 해설"
+    : "🔒 Solution, Alt Defenses & Trap Analysis";
+  document.getElementById("solLockedSub").textContent = lang === "ko"
+    ? "문제를 맞히면 자동으로 열립니다."
+    : "Unlocks automatically once you solve the puzzle.";
+  document.getElementById("revealSolBtn").textContent = lang === "ko" ? "정답 바로 보기" : "Reveal Solution";
+  document.getElementById("hideSolBtn").textContent = lang === "ko" ? "정답 숨기기" : "Hide Solution";
 
   document.getElementById("tabMain").textContent = lang === "ko" ? "정답" : "Solution";
   document.getElementById("tabAlt").textContent = lang === "ko" ? "다른 응수" : "Alt Defense";
@@ -888,11 +1324,20 @@ function updateUI() {
   document.getElementById("playTabBtn").textContent = lang === "ko" ? "▶ 한 수씩 재생" : "▶ Play Step-by-Step";
   document.getElementById("stopTabBtn").textContent = lang === "ko" ? "■ 멈춤" : "■ Stop";
 
-  renderSubPills();
-
-  const v = VARIATIONS[currentVariationKey()];
-  const seqStr = v.moves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" → ");
-  document.getElementById("tabDesc").innerHTML = `${v.desc[lang]}<div class="tab-seq">${seqStr}</div>`;
+  if (!solutionUnlocked) {
+    lockedView.style.display = "flex";
+    tabBar.style.display = "none";
+    subPills.style.display = "none";
+    tabBody.style.display = "none";
+  } else {
+    lockedView.style.display = "none";
+    tabBar.style.display = "flex";
+    tabBody.style.display = "flex";
+    renderSubPills();
+    const v = VARIATIONS[currentVariationKey()];
+    const seqStr = v.moves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" → ");
+    document.getElementById("tabDesc").innerHTML = `${v.desc[lang]}<div class="tab-seq">${seqStr}</div>`;
+  }
 
   document.getElementById("tsmSource").innerHTML = lang === "ko"
     ? "문제 유형: 우상 수상전 사활 (정답 7수·다른 응수 2종·함정수 반격 수순 검증 완료)"
@@ -906,13 +1351,29 @@ function updateUI() {
 document.getElementById("soundBtn").onclick = () => { soundOn = !soundOn; updateUI(); };
 document.getElementById("resetBtn").onclick = () => {
   clearTimers();
+  hideBoardToast();
+  if (freePlayMode) {
+    freePlayMode = false;
+    freeMoves = [];
+    freeCaptures = { B: 0, W: 0 };
+  }
   historyMoves = [];
   statusState = "play";
   statusMsg = null;
   render();
 };
 document.getElementById("undoBtn").onclick = () => {
-  if (busy || !historyMoves.length) return;
+  if (busy) return;
+  hideBoardToast();
+  if (freePlayMode) {
+    if (!freeMoves.length) return;
+    const popped = freeMoves.pop();
+    freeTurn = popped.c;
+    if (popped.captured > 0) freeCaptures[popped.c] = Math.max(0, freeCaptures[popped.c] - popped.captured);
+    render();
+    return;
+  }
+  if (!historyMoves.length) return;
   clearTimers();
   if (statusState === "fail") {
     // Roll back every move belonging to the failed branch, preserving prior valid/ok line moves (including White replies with ring: null)
@@ -931,9 +1392,31 @@ document.getElementById("hintBtn").onclick = () => {
   const hp = document.getElementById("hintPanel");
   hp.style.display = hp.style.display === "block" ? "none" : "block";
 };
+document.getElementById("playOutBtn").onclick = enterFreePlay;
+document.getElementById("passBtn").onclick = passFreeMove;
+document.getElementById("exitFreeBtn").onclick = () => exitFreePlay(false);
+document.getElementById("revealSolBtn").onclick = () => {
+  solutionUnlocked = true;
+  updateUI();
+};
+document.getElementById("hideSolBtn").onclick = () => {
+  if (busy || statusState === "busy") {
+    clearTimers();
+    statusState = "play";
+    statusMsg = null;
+  }
+  solutionUnlocked = false;
+  updateUI();
+};
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => {
-    clearTimers();
+    if (busy || statusState === "busy") {
+      clearTimers();
+      statusState = "play";
+      statusMsg = null;
+    } else {
+      clearTimers();
+    }
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("on"));
     btn.classList.add("on");
     activeTab = btn.dataset.tab;
@@ -941,7 +1424,12 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   };
 });
 document.getElementById("playTabBtn").onclick = playTabVariation;
-document.getElementById("stopTabBtn").onclick = () => { clearTimers(); statusState = "play"; updateUI(); };
+document.getElementById("stopTabBtn").onclick = () => {
+  clearTimers();
+  statusState = "play";
+  statusMsg = null;
+  updateUI();
+};
 document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".lang-grp button").forEach(x => x.classList.remove("on"));
   b.classList.add("on");
