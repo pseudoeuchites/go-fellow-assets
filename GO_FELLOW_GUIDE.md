@@ -1,7 +1,7 @@
 # Go Fellow · 돌벗 — 프로젝트 정리본 (Antigravity 작업용 브리프)
 
-> 이 문서는 AI 코딩·라이팅 에이전트(Antigravity)가 `Go Fellow · 돌벗` 프로젝트의 현황을 바로 파악하고, 아래 "앤티그래비티에게 바로 시킬 작업 목록"을 즉시 수행할 수 있도록 확정된 내용만 모은 정리본이다.
-> 작성 기준일: 2026-12-05 (확정 사항 기준) · 업데이트: 2026-12-26 (제3호 확정 영구 규칙: 4:1 수묵 타이틀롤·섹션명·아이콘·주요 대국 Tier·BesoGo+LizziePlayer+Colab KataGo 복기판·인터랙티브 사활판·뉴스 원소스 기준 반영) · 업데이트: 2026-12-27 (EchoGo 자연어 해설 스택·`kgteach` 라이선스 정정·맞춤 AI 기보 분석 PDF 상품·`Buy Me a Coffee` 후원 배너·4컷 콘티 사전 승인 규칙 반영) · 업데이트: 2026-12-28 (`EchoGo` 메인 제외 → `KataGo` 2-pass + 자체 Python 룰 엔진 + `SabakiHQ/boardmatcher`·`easygo` 8대칭 태그 + `Gemini Neon (사고수준 High)` 직접 영·한 집필 + `moku` 자동 검증 가드, 스토리텔링 훅(B)+실측 팩트·AI 대조(A) 3단 하이브리드 문체·적용 범위 3곳 확정) · 업데이트: 2026-12-28 (최신 AI 신정석 DB `yusaaki/JosekiExtraction` + 자체 `ai_joseki_names.json` 정석 이름 태깅 + 초반 30수 정석/탈선 감지 규칙 추가). 표시가 없는 항목은 모두 사용자·팀이 확정한 내용이다.
+> 이 문서는 AI 코딩·라이팅 에이전트(Antigravity)가 `Go Fellow · 돌벗` 프로젝트의 현황을 바로 파악하고, 아래 5장 현행 작업 기준과 8장 제작 파이프라인을 즉시 수행할 수 있도록 확정된 내용만 모은 정리본이다.
+> 작성 기준일: 2026-12-05 (확정 사항 기준) · 업데이트: 2026-12-26 (제3호 확정 영구 규칙: 4:1 수묵 타이틀롤·섹션명·아이콘·주요 대국 Tier·BesoGo+LizziePlayer+Colab KataGo 복기판·인터랙티브 사활판·뉴스 원소스 기준 반영) · 업데이트: 2026-12-27 (EchoGo 자연어 해설 스택·`kgteach` 라이선스 정정·맞춤 AI 기보 분석 PDF 상품·`Buy Me a Coffee` 후원 배너·4컷 콘티 사전 승인 규칙 반영) · 업데이트: 2026-12-28 (`EchoGo` 메인 제외 → `KataGo` 2-pass + 자체 Python 룰 엔진 + `SabakiHQ/boardmatcher`·`easygo` 8대칭 태그 + `Gemini Neon (사고수준 High)` 직접 영·한 집필 + `moku` 자동 검증 가드, 스토리텔링 훅(B)+실측 팩트·AI 대조(A) 3단 하이브리드 문체·적용 범위 3곳 확정) · 업데이트: 2026-12-28 (최신 AI 신정석 DB `yusaaki/JosekiExtraction` + 자체 `ai_joseki_names.json` 정석 이름 태깅 + 초반 30수 정석/탈선 감지 규칙 추가) · 업데이트: 2026-12-28 (최종 확정 규칙 일괄 반영: `3.5단계` 복기 해설 파이프라인·배너 2슬롯 상한제·`Buy Me a Coffee` 라이브 URL `https://www.buymeacoffee.com/editorgofellow`·`$10` PDF 운영 규칙(`Kaggle`/`Modal`, `48–72h delivery · $10 Launch Price`, 주간 수량 제한 없음)·`editor.gofellow@gmail.com` 통일·`links.html` 링크 허브·`remotion` 제외 ffmpeg 릴스 스택·핵심 구축 대상 명시). 표시가 없는 항목은 모두 사용자·팀이 확정한 내용이다.
 
 ---
 
@@ -13,27 +13,31 @@
   - **무료 일간지**: **한글 블로그 무료 / 영문 직접 영업 스폰서 배너 광고 모델**
     - 구글 애드센스 자동 광고가 아니라, **미국권 바둑 관련 업체 직접 영업**으로 받은 **배너 이미지 + 클릭 링크**(`utm_source=gofellow` 등 클릭 추적 꼬리표 활용)를 게재한다.
     - **Substack (`https://gofellow.substack.com`)**: 영문판 **풀 본문 발행** + 구독자·회원관리 본진(요약본 별도 제작 금지). 에이전트가 **에디터 복붙용 클린 본문 패키지(단순 인라인 HTML/MD — 파이프 표 깨짐 방지를 위해 결과·일정은 구조화 불릿 리스트 사용, 영문 보드 링크는 `?lang=en`·승부처는 `?move=N` 딥링크 포함)**를 동시 생성하고 **사용자가 최종 `Publish` 버튼만 클릭**한다. *(GitHub Pages 자체 웹진으로 구독자·회원관리를 직접 떠안는 구조는 배제.)*
-    - 일간지 본문에도 **`Buy Me a Coffee` 후원 배너 슬롯** + **맞춤 AI 기보 분석 PDF 1줄 주문 전환 배너 슬롯**을 기본 포함한다.
-    - **GitHub Pages (`https://pseudoeuchites.github.io/go-fellow-assets/`)**: Substack 안에 못 넣는 **이미지 · 인터랙티브 복기판 · 인터랙티브 사활판 호스팅 전용**. 모든 상대경로를 GitHub Pages 절대경로로 교체하며, 모든 복기판·사활판 하단(사활판은 정답 도달 영역 포함)에 **Substack 1줄 무료 구독 전환 바** + **`Buy Me a Coffee` 후원 배너 슬롯** + **맞춤 AI 기보 분석 PDF 1줄 주문 전환 배너 슬롯**을 기본 배치한다.
+    - **배너 상한 2슬롯제 (2026-12-28 확정)**: 구독자용 일간지 본문은 구독 바를 빼고 **상/중단 스폰서 배너 1곳 + 하단 통합 1카드**(메인: **`$10` 맞춤 기보 분석 PDF** / 보조 텍스트 1줄: **`Buy Me a Coffee`** `https://www.buymeacoffee.com/editorgofellow`)만 배치한다.
+    - **GitHub Pages (`https://pseudoeuchites.github.io/go-fellow-assets/`)**: Substack 안에 못 넣는 **이미지 · 인터랙티브 복기판 · 인터랙티브 사활판 호스팅 전용**. 모든 상대경로를 GitHub Pages 절대경로로 교체한다. **복기판·사활판(외부 비구독자 유입용)은 2슬롯 상한**: 하단 **Substack 1줄 무료 구독 바 + 스폰서 1곳**까지만 배치(사활판은 정답 도달 영역 포함)하고, 복기판 우측 해설 하단에 **`$10` PDF 맥락 링크 1줄**(*"Want this KataGo + plain-English PDF for your own game? $10 →"*)을 둔다. **`Buy Me a Coffee`는 보드에서 제거**해 품격을 유지한다.
+    - **고정 바이오 링크 허브 `links.html` (2026-12-28 확정·구축 대상)**: GitHub Pages 고정 1페이지 — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지로 통일한다.
     - **배너 슬롯 & 번들 영업**: Substack 일간지 배너 + GitHub Pages 복기판/사활판 배너 + 월간 종이잡지 전면 지면 광고를 묶은 통합 스폰서 패키지 영업을 지원한다.
   - **월간 종합 매거진 (96쪽, `8.5"×11"` 대판)**:
     - **Amazon KDP**: 종이책(POD, 스탠다드 컬러 $17.99 우선 검토) + **일반 Kindle 전자책**($5.99, **KDP Select / KU 독점 가입 절대 금지** — Patreon 디지털 PDF 병행 판매 보장을 위해 필수)
-    - **Patreon (`patreon.com/gofellow`)**: 유료 **월간 디지털 PDF 구독** 병행 (한국 정산 가능, 페이지 개설·최종 가격은 사용자가 결정)
+    - **Patreon (`https://www.patreon.com/gofellow`, `GoFellow`)**: 유료 **월간 디지털 PDF 구독** 병행 — **개설·연동 완료**(Instagram `editor.gofellow`·X `@EditorGoFellow` 연동, 이메일 인증 완료 2026-12-28 확인). 한국 정산 가능, 최종 가격은 사용자가 결정
     - **저작권 분리 (필수)**: 아마존·패트리온 유료 월간지에는 **언론사 보도사진 전면 제외** (자체 생성 기보·승부처 비교도·사활·만화만 사용)
   - **맞춤 AI 기보 분석 PDF (신규 3번째 수익원, 2026-12-27 확정)**: 독자의 실제 기보를 KataGo·자연어 해설 스택으로 분석한 개인 맞춤 소장용 기보집 PDF 상품.
-    - **상품·가격**: **단품 1판 $10 고정** — 월 4회 묶음·구독 번들은 초반 관리 부담 때문에 보류하고, 단품 판매 후 추후 재검토
+    - **상품·가격**: **단품 1판 `$10` 고정** — 표기 문구 **`48–72h delivery · $10 Launch Price`**, **주간 수량 제한 없음**(`Weekly cap` 두지 않음) — 월 4회 묶음·구독 번들은 초반 관리 부담 때문에 보류하고, 단품 판매 후 추후 재검토
+    - **판매 창구·접수 (2026-12-28 확정)**: **`Buy Me a Coffee` 라이브 개설 완료 — `https://www.buymeacoffee.com/editorgofellow`** (`Stripe Express` 한국 정산 연결 완료; Shop 상품으로 `$10 Custom AI Game Review PDF` 등록 예정). SGF 접수·문의: **`editor.gofellow@gmail.com`**
+    - **GPU 분리 전략 (2026-12-28 확정)**: 한국(`KR`)은 `Colab 유료 제품` 미지원국(2026-12-28 확인) → **일간지 대국은 기존 무료 `Colab T4`**, **`$10` 맞춤 PDF 주문은 `Kaggle`(매주 `30시간` 무료 `T4×2`) 또는 `Modal`(매달 `$30` 무료 크레딧, 주문 증가 시 종량제 전환)** 사용
+    - **오픈 전 필수**: **실제 아마추어 기보 공개 샘플 PDF 1부(12쪽)** 제작 — 이 샘플을 만들며 맞춤 PDF(12쪽)·월간 96쪽 Print PDF 자동 조판 템플릿을 완성한다
     - **분량·단위**: **30수 단위**로 끊어 보통 **300수 기준 10쪽 이상**(표지·총평 포함 약 **12~14쪽** 소장용 기보집 PDF), 변화도·참고도 PNG + **좌표 없는 자연어 해설** + 맞춤 표지
     - **구간별 해설 구성**:
       - **초반(포석·정석 구간)**: 1~30수 귀 모양을 `JosekiExtraction` 10×10 8대칭 매칭으로 정석/탈선 지점·AI 출현율·승률 통계를 먼저 감지한 뒤 정석 변화 위주로 설명하고 **변화도(참고도)** 수록 (상세 워크플로우는 8-3 참고)
       - **중·종반**: **승률 변동 기준**으로 승부처를 짚어 주고 **참고 변화도** 수록
     - **2단계 하이브리드 KataGo 분석 깊이**:
       - **1차 전체 스캔**: **200~400 visits**(`AI Sensei` Basic~Dan급)로 전체 승률 흐름 및 주요 승부처·실수 빠르게 선별
-      - **2차 정밀 재분석**: 핵심 승부처 **15~20국면**만 **2,000~4,000 visits**(`AI Sensei` Pro급)로 깊게 재분석해 사활·변화도 확정
+      - **2차 정밀 재분석**: 핵심 승부처 **15~20국면**만 **1,000~2,000 visits**로 깊게 재분석해 사활·변화도 확정 (기본값, 필요 시 상향 가능)
       - 이후: **`KataGo` 2-pass + 자체 Python 룰 엔진 + `Gemini Neon (사고수준 High)` 직접 영·한 집필 + `moku` 검증 가드** + 에디터 육안 검수(판당 3~5분) — `EchoGo` 제외, 상세 스택·3단 문체는 8-3 참고
     - **품질 게이트**: 발송 전 **에디터(사용자) 3~5분 육안 검수 필수** (오류율 6~7% 방지)
     - **포지셔닝**: `AI Sensei`는 Dan($11.95/월)·Pro($27.95/월)에도 자연어 해설이 없으므로, *숫자 나열이 아닌 좌표 없는 자연어 해설 + 변화도 + 소장용 PDF*로 차별화
-    - **유입**: 무료 일간지 본문 및 복기판/사활판 하단에 **1줄 주문 전환 배너 슬롯** 기본 포함
-  - **무료 일간지 후원·펀딩 배너 (`Buy Me a Coffee`, 2026-12-27)**: **`Buy Me a Coffee`** 후원 배너 슬롯을 무료 일간지 본문 및 복기판/사활판 하단에 기본 포함한다(맞춤 AI 기보 분석 PDF 주문 전환 배너와 함께 배치). South Korea `Stripe Express` 정산 공식 지원 — 현재 계정 **미개설** → 개설 후 URL 연결.
+    - **유입**: 일간지 본문 하단 **통합 1카드**(메인) + 복기판 우측 해설 하단 **`$10` PDF 맥락 링크 1줄** — 배너 상한 2슬롯 규칙 안에서만 노출
+  - **무료 일간지 후원 (`Buy Me a Coffee`, 2026-12-28 라이브)**: **`https://www.buymeacoffee.com/editorgofellow`** — 계정 **라이브 개설 완료**, `Stripe Express` 한국 정산 연결 완료(2026-12-28). **2슬롯 상한 배치**: 일간지 본문 하단 통합 1카드의 **보조 텍스트 1줄**로만 노출하고, **복기판·사활판에서는 제거**한다.
 - **목표**: 영미권 독자(주 타깃: **미국 40대 남성 바둑 팬층**)를 겨냥한 **무료 바둑 데일리 뉴스레터 + 인터랙티브 웹 복기/사활판 + 월간 종합 매거진**
 - **폴더 원칙**: **한 호 = 한 폴더**로 본문·이미지·복기판·만화 자산을 함께 관리한다(`샘플/서브스택/데일리-제N호/`, 월간 매거진 `샘플/월간-제N호/`).
 - **폐기된 것들 (다시 제안하지 말 것)**:
@@ -82,7 +86,7 @@
     - **AI 참고도(PV) 시점 & 단계 재생**: 현재 수(`curMove`)에서 **`이 수의 AI 대안`** 버튼 클릭 시 반드시 **`curMove - 1` 국면 기준 AI 최선 수순**을 정확히 표시하고, 3D 흑·백 돌(`opacity 0.85`, 청록/민트 금지)로 **한 수씩(`◀/▶`) 또는 전체 재생** 지원.
     - **해설 & 레이아웃**: 슬림 1줄 헤더 + 바둑판 상단 **실시간 차례·사석 현황 바** + 정돈된 2단 조작 바(승부처 눈금 슬라이더) + 전 수순 자동 **`실전 vs AI 최선` 2칸 비교 카드** + 스캔 가능한 **승부처 타임라인 리스트**. PC 1화면 집중형·모바일(`overflow-x: hidden`, 40~44px 터치 타깃) 완전 대응.
   - 분석 파이프라인(가짜 승률 절대 금지): 일간·월간 공통 Google Colab 무료 GPU KataGo 분석 노트북(`tools/katago_colab_analyze.ipynb`) + JSON 자동 주입 스크립트(`tools/inject_katago_review.py`). 분석 미주입 예외 시 **독자 화면에 `tools/...` 등 개발자 내부 경로·작업 지시문을 절대 노출하지 않는다**(승률 섹션 숨김 또는 독자용 한 줄 안내만 허용).
-  - **자연어 해설 엔진 스택 (2026-12-28 확정 — `EchoGo` 제외)**: `KataGo` 2-pass + `KaTrain` `ScoreLoss` → 자체 Python 룰 엔진(활로·단수·따냄·연결·패·합법성 검증) + `SabakiHQ/boardmatcher`·`cbelsole/easygo` 8대칭 기형·정석 태그(+ 최신 AI 신정석 DB `yusaaki/JosekiExtraction`·자체 `ai_joseki_names.json` 정석 이름 태깅·초반 30수 정석/탈선 감지) → **`Gemini Neon (사고수준 High)` 직접 영·한 집필**(중국어→영어 2단 번역 없음) → `moku` 방식 환각 자동 차단 가드. 문체는 스토리텔링 훅(B) + 실측 팩트·AI 대조(A) 3단 하이브리드. 상세 스택·적용 범위·문체 규칙은 8-3 참고.
+  - **자연어 해설 엔진 스택 (2026-12-28 확정 — `EchoGo` 제외)**: `KataGo` 2-pass + `KaTrain` `ScoreLoss` → 자체 Python 룰 엔진(활로·단수·따냄·연결·패·합법성 검증) + `SabakiHQ/boardmatcher`·`cbelsole/easygo` 8대칭 기형·정석 태그(+ 최신 AI 신정석 DB `yusaaki/JosekiExtraction`·자체 `ai_joseki_names.json` 정석 이름 태깅·초반 30수 정석/탈선 감지) → **`Gemini Neon (사고수준 High)` 직접 영·한 집필**(중국어→영어 2단 번역 없음) → `moku` 방식 환각 자동 차단 가드. 문체는 스토리텔링 훅(B) + 실측 팩트·AI 대조(A) 3단 하이브리드. 상세 스택·적용 범위·문체 규칙은 8-3 참고(핵심 엔진 4종·노트북 2-pass 업그레이드는 2026-12-28 기준 **미구축** → 8-5 구축 대상).
 - **오늘의 사활 / 프로의 다음 한 수 & 턴제 인터랙티브 보드**:
   - 요일 변주: **월·수·금 = 오늘의 사활**(함정수와 변화도가 살아 있는 진짜 생사 사활 **5수 이상**, Go Game Guru 420문제 제외) / **화·목 = 프로의 다음 한 수(`Next Move`)**(전날 프로 대국 KataGo 분석에서 추출한 실전 맥점·행마 1수 맞추기)
   - **사활 원본·판정 영구 규칙 (절대 금지 사항)**:
@@ -199,40 +203,18 @@
 
 ---
 
-## 5. 앤티그래비티(Antigravity)에게 바로 시킬 작업 목록
+## 5. 앤티그래비티(Antigravity) 현행 작업 기준
 
-아래 작업을 순서대로 처리한다. 모든 한글·영문 쌍은 **1:1 대응**을 유지한다.
+> 2026-12-05 제1호 시점의 작업 목록(고정 5칸 레이아웃, `issue-01`·`patreon-01` 본문 전면 리라이트, `바둑의 역사` 격주 연재, 이주의 기보 3판, 바둑 판타지 소설 격주 연재 등)은 **폐기된 구버전**이다. 현행 기준은 아래와 같다.
 
-### 작업 1 — `issue-01` 본문 전면 리라이트
-- `issue-01` 한글 검수본과 영문 발행본 본문을 **영미권 웹진·신문기사체 톤**으로 전면 리라이트한다.
-- 한글 검수본 + 영문 발행본이 **1:1 대응**(구조·내용 동일)하도록 맞춘다.
-- 수식어·번역투 제거, 사실 위주 간결한 문장.
-- 고정 5칸 레이아웃과 5개 항목명, '한 판 따라가기' 단일 연속 표(1~262수), SGF 링크·바둑판 PNG 첨부를 유지한다.
-- 불필요한 한국식 급수 병기를 제거한다.
-- 사진·문제 자료에 출처 한 줄을 표기한다.
-
-### 작업 2 — `patreon-01` 본문 전면 리라이트
-- `patreon-01` 한글·영문 본문을 영미권 웹진 톤으로 전면 리라이트한다(한글 검수본 + 영문 발행본 1:1 대응).
-- 바둑TV 승리자 인터뷰 요약은 자막/오디오 확인 가능한 내용만 쓰고, 확인 불가 부분은 지어내지 말고 한계를 명시한다.
-- 외부 대화형 복기판 HTML 링크 + 그 주 전용 비밀번호 안내를 유지한다.
-- `바둑의 역사` 격주 연재, 바둑 판타지 소설 격주 연재, 이주의 기보 3판, 이주의 기사·만화 컷 구성을 반영한다.
-
-### 작업 3 — 편집자 내부 메모·중복 문구 제거
-- 두 호의 모든 원고에서 편집자용 내부 코멘트/메모(예: 인용 지침성 문구)와 중복 문구를 찾아 전부 제거한다.
-- 독자가 읽는 본문에는 발행용 문장만 남긴다.
-
-### 작업 4 — 패트리온 1호 복기판 4종 기준 충족 점검
-대상: `patreon-01/index.html`, `review-01-park-iji.html`, `review-02-fukuoka-ichiriki.html`, `review-03-ocheongwon.html`
-- [ ] 복기판마다 **수 해설 20개 이상**인지 확인
-- [ ] **승률 흐름**이 표시되는지 확인
-- [ ] **참고도(변화도)**가 포함되어 있는지 확인
-- [ ] **`182수 백 T4` 좌표**가 맞는지 확인
-- 부족한 항목은 보강하고, 점검 결과를 표로 정리한다.
-
-### 작업 5 — Substack 제1호 발행용 최종 파일 패키지 정리
-- Substack 제1호(영문 발행본)에 바로 붙여넣을 수 있는 최종 파일 패키지를 정리한다.
-- 포함: 최종 영문 본문(HTML/마크다운), 대응 한글 검수본, 사용 이미지 목록과 공개 URL, SGF 다운로드 링크, 사활 문제 링크, 출처 표기.
-- 이미지가 GitHub Pages 공개 URL을 쓰는지, 깨진 `cid:` 참조가 남지 않았는지 확인한다.
+- **레이아웃**: **고정 6칸**(2-1)과 확정 영구 양식을 따른다. 구버전 `5칸`·`한 판 따라가기 단일 연속 표`·`5개 항목명`은 폐기.
+- **발행 모델**: **주간지 계획 공식 폐기**(2026-12-26) → **무료 일간지(Substack) + 월간 종합 매거진(96쪽, Amazon KDP 종이책·일반 Kindle + Patreon 월간 PDF)** 투트랙. 구버전 `패트리온 주간 분석`·`3단 티어`·`격주 연재`는 폐기.
+- **호수 제작**: 8-1 파이프라인(1 수집 → 2 초안(+4컷 글 콘티) → 3 검수 → ★ Stop Gate → **3.5단계 복기 해설** → 4 주입·조립 → 5 최종 확인)을 따른다. 4컷 콘티는 `02_draft` 단계에서 함께 만들어 Stop Gate 1회로 통합한다.
+- **핵심 구축 대상**: 8-5 참고 — 2026-12-28 기준 **미구축**이며 창간 전/순차 구축 대상이다. 없는 코드를 있는 것처럼 보고하지 않는다.
+- **동결 산출물**: 제3호 산출물(`2d0707d`/`1b007d0` HTML·복기판)은 **수정 금지**. 제3호 제작·수정 기록은 [AGENTS.md](AGENTS.md) 및 8장 참고.
+- **연락처·스폰서·푸터 이메일**: 공개 문서 전체 **`editor.gofellow@gmail.com`**으로 통일(구 개인 메일 사용 금지).
+- **홍보·수익화 규칙**: 2슬롯 배너 상한제·`links.html`·`remotion` 제외 ffmpeg 릴스·`r/baduk` 댓글 규칙·`$10` PDF 운영 규칙은 1장·7-1·8-3 및 [PROMO_RULES.md](PROMO_RULES.md) 참고.
+- **발행 전 확인**: 6장 체크리스트를 적용한다.
 
 ---
 
@@ -255,8 +237,13 @@
 - [ ] 유료 월간지(96쪽): 심층 복기 4선(6p×4, 1국은 중·고급 눈높이) + KataGo 정밀 분석 + AI 정석사전 + 사활12/다음한수8 + 직접 서면 인터뷰 or 자체 프로필
 - [ ] 유료 월간지 저작권·유통: 언론사 보도사진 전면 제외, Amazon KDP 일반 Kindle(KDP Select/KU 독점 금지) + 종이책 POD + Patreon 월간 PDF 병행, QR 인터랙티브 보드 연동
 - [ ] 불필요한 한국식 급수 병기 없음
-- [ ] 무료 일간지 본문·복기판·사활판 하단에 `Buy Me a Coffee` 후원 배너 + 맞춤 AI 기보 분석 PDF 1줄 주문 전환 배너 슬롯이 배치됐다
-- [ ] 맞춤 AI 기보 분석 PDF는 **단품 1판 $10 고정**·**30수 단위(300수 기준 10쪽 이상)** 구성, 초반 정석 변화도 + 중·종반 승률 변동 승부처·참고 변화도, 2단계 KataGo 분석(1차 전체 200~400 visits → 핵심 15~20국면 2,000~4,000 visits) 기준을 지켰다
+- [ ] **배너 2슬롯 상한제**: 일간지 본문(구독 바 없음)은 스폰서 배너 1곳 + 하단 통합 1카드(`$10` 맞춤 PDF 메인 / `Buy Me a Coffee` 보조 텍스트 1줄 `https://www.buymeacoffee.com/editorgofellow`), 복기판·사활판은 하단 무료 구독 바 + 스폰서 1곳 + 복기판 우측 해설 하단 `$10` PDF 맥락 링크 1줄(`Want this KataGo + plain-English PDF for your own game? $10 →`)이며 **보드에 `Buy Me a Coffee`가 없다**
+- [ ] **`$10` PDF 운영 규칙**: `48–72h delivery · $10 Launch Price`(주간 수량 제한 없음), 판매 창구 `https://www.buymeacoffee.com/editorgofellow`, SGF 접수 `editor.gofellow@gmail.com`, GPU는 `Kaggle`/`Modal`(일간지 대국만 무료 `Colab T4`)이며 공개 샘플 PDF 1부(12쪽)가 있다
+- [ ] 홍보물·문의·스폰서·푸터 이메일이 **`editor.gofellow@gmail.com`**으로 통일됐다
+- [ ] 릴스는 **일간 자동(`promo/`) 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지)**, 명국·월간지 특집 릴스만 별도 수동 기획 예외다
+- [ ] `r/baduk` 게시는 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**를 지킨다
+- [ ] `link in bio`는 고정 허브 `links.html`(① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원)로 연결된다
+- [ ] 맞춤 AI 기보 분석 PDF는 **단품 1판 $10 고정**·**30수 단위(300수 기준 10쪽 이상)** 구성, 초반 정석 변화도 + 중·종반 승률 변동 승부처·참고 변화도, 2단계 KataGo 분석(1차 전체 200~400 visits → 핵심 15~20국면 **1,000~2,000 visits**, 기본값·필요 시 상향 가능) 기준을 지켰다
 - [ ] 4컷 컬러 만화(`바둑 만화경`)는 **글 콘티**(컷별 상황·인물·표정·한/영 대사 + **인물 외형 특징: 연령대·헤어·안경·인상 등**)를 먼저 사용자 승인받은 뒤에만 `image-generator`로 생성했다(실제 기사 등장 시 해당 선수를 닮게)
 - [ ] 자연어 해설은 `KataGo` 2-pass + 자체 Python 룰 엔진 + `SabakiHQ/boardmatcher`·`easygo` 8대칭 태그로 계산한 실측 팩트를 **`Gemini Neon (사고수준 High)`가 직접 영·한 집필**(중국어→영어 2단 번역·`EchoGo` 제외)했고, `moku` 방식 자동 검증 가드(엔진/계산기가 주지 않은 좌표·숫자·흑백 혼동·합법성 불일치 자동 폐기 및 최대 2회 재생성)를 통과했으며, 맞춤 AI 기보 분석 PDF는 발송 전 에디터 3~5분 육안 검수를 거쳤다
 - [ ] 해설 문체는 스토리텔링 훅(B)+실측 팩트·AI 대조(A) 3단 하이브리드(`RapaceGo` 구조 — ① 역설 훅 첫 문장 ② 실측 팩트·이유(좌표 남발 금지) ③ `KataGo` 최선 대안·집수 차이·다음 국면 전환)를 지켰고, 팩트 없는 스토리텔링·딱딱한 수치 나열 단독 서술이 없다
@@ -271,7 +258,9 @@
 ## 7. 참고 링크·경로
 
 - Substack: `https://gofellow.substack.com`
-- Patreon: `patreon.com/gofellow` (미개설, 개설 시점 미정)
+- Patreon: `https://www.patreon.com/gofellow` (`GoFellow` — 개설·연동 완료, 2026-12-28 기준)
+- Buy Me a Coffee: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료 2026-12-28)
+- 고정 바이오 링크 허브: `https://pseudoeuchites.github.io/go-fellow-assets/links.html` (구축 대상 — 오늘의 무료 일간지·복기판·사활판·`$10` 맞춤 PDF 주문·`Buy Me a Coffee` 후원)
 - 자산 저장소: `https://github.com/pseudoeuchites/go-fellow-assets`
 - GitHub Pages: `https://pseudoeuchites.github.io/go-fellow-assets/`
 - 저장소 내 자산 폴더: `issue-01/`, `patreon-01/`, `webtoon/`
@@ -279,7 +268,7 @@
   - 데일리 샘플: `샘플/서브스택/데일리-제1호/`, `샘플/서브스택/데일리-제2호/`
   - 유료 샘플: `샘플/패트론/patreon-01/`
   - 웹툰 샘플: `샘플/샘플웹툰/`
-- GitHub 로컬 연동 메모: `origin` = `https://github.com/pseudoeuchites/go-fellow-assets.git` (`main` 추적, `user.name = pseudoeuchites`, `user.email = pseudo.euchites@gmail.com`). 이미지 포함 푸시 시 `HTTP 400` 방지용으로 로컬 `http.postBuffer = 524288000`, `http.version = HTTP/1.1` 설정 적용됨.
+- GitHub 로컬 연동 메모: `origin` = `https://github.com/pseudoeuchites/go-fellow-assets.git` (`main` 추적, `user.name = pseudoeuchites`, `user.email = editor.gofellow@gmail.com` — 공개 저장소 연락처·커밋 주소는 공식 주소 `editor.gofellow@gmail.com`으로 통일). 이미지 포함 푸시 시 `HTTP 400` 방지용으로 로컬 `http.postBuffer = 524288000`, `http.version = HTTP/1.1` 설정 적용됨.
 
 ### 7-1. 공식 채널 및 홍보 계정
 
@@ -291,7 +280,11 @@
 - **Instagram (프로페셔널 · 크리에이터 계정)**: `editor.gofellow`
 - **X (Twitter)**: `@EditorGoFellow`
 - **Discord**: `editor.gofellow`
-- 참고: Patreon 이메일 인증 및 OGS 이메일 인증 링크 클릭 여부는 계정별로 확인 필요.
+- **Buy Me a Coffee (후원·`$10` 맞춤 PDF 판매 창구)**: `https://www.buymeacoffee.com/editorgofellow` (라이브, `Stripe Express` 한국 정산 연결 완료)
+- 참고: Patreon·OGS·Discord 인증 메일 3건 모두 읽음(인증 완료) 확인(2026-12-28).
+- **홍보 전담**: 초안·업로드 준비는 **`마케팅팀장`(메타 뮤즈 맥 앱: IG·Threads·Gmail 직접 연동 + Mac Chrome 로그인)**이 전담하며 `promo/YYYY-MM-DD/` 폴더만 작성한다. Reddit·OGS·X 새 계정은 초반 며칠 마지막 게시 버튼만 사용자가 누른다.
+- **8개 채널 체제 유지**(3채널 축소 금지) — Substack · Patreon · Reddit · OGS · Instagram · Threads · X · Discord (+ Gmail 발송).
+- **`r/baduk` 제재 방어**: 스팸 밴 방지를 위해 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**.
 
 ---
 
@@ -301,17 +294,25 @@
 
 호수당 **새 대화창 1개**(`Gemini Helium`으로 시작 권장)를 열어 *"제N호 만들어 줘"*라고 지시하면, 에이전트는 아래 분담 규칙을 강제 실행한다. 일괄 푸시 지시가 있더라도 **3단계 검수 통과 직후 반드시 1회 멈추고** 클로드 퇴고·Colab KataGo 분석 입력을 받는다.
 
+- **Stop Gate 전(클로드 퇴고)**: **뉴스·개황 본문만** 담당한다(복기 해설 미작업 → 클로드 퇴고와 중복 0).
+- **Stop Gate 직후 `3.5단계` 신설(2026-12-28)**: `KataGo` 팩트 추출(+ 룰 엔진 + 신정석 매칭) → `Gemini Neon (사고수준 High)` 3단 하이브리드 복기 해설 집필 + `moku` 검증.
+- **4단계**: 검증 통과한 해설을 **`Gemini Helium`이 HTML·복기판에 주입·조립만** 담당한다.
+- **병목 해결 (2026-12-28)**: ① 일간지 복기 `Gemini Neon (High)` 호출은 **1턴에 핵심 3~5장면 묶음 작성**으로 제한해 쿼터를 절약한다. ② 4컷 만화 글 콘티는 **`02_draft` 초안 단계에서 함께 생성**해 `Stop Gate` 1회로 통합한다.
+
 | 순서 | 바통 파일명 | 담당 모델 (강제 분리) | 통과 조건 (Gate) |
 | --- | --- | --- | --- |
 | **1. 수집** | `01_facts.md` | **`Gemini Helium` (`Low`/`Medium`)** | 1차 출처 URL·날짜·수치 포함, Tier 1→2 기준. 미확인은 `"미확인"` |
-| **2. 초안** | `02_draft_ko.md` / `02_draft_en.md` | **`Gemini Helium` (`Medium`)** | 고정 6칸 + 확정 영구 양식 준수, 한·영 1:1 대응, 창작 금지 |
+| **2. 초안** | `02_draft_ko.md` / `02_draft_en.md` (+ `바둑 만화경` 4컷 글 콘티) | **`Gemini Helium` (`Medium`)** | 고정 6칸 + 확정 영구 양식 준수, 한·영 1:1 대응, 창작 금지. 4컷 글 콘티(컷별 상황·인물·표정·한/영 대사·인물 외형 특징)도 이 단계에서 함께 생성 |
 | **3. 검수** | `03_review.md` | **`Gemini Neon (High)`** *(작성자와 분리)* | 팩트·없는 수/승률·출처·편집 메모·한/영 대조. `PASS`/`FAIL` 판정 |
-| **★ 멈춤** | **Stop Gate (필수 1회)** | **사용자 개입 지점** | 에이전트가 **① 클로드용 순수 본문 + ② Colab용 SGF + ③ `바둑 만화경` 4컷 글 콘티(컷별 상황·인물·표정·한/영 대사·인물 외형 특징)** 전달 후 대기 → 사용자가 **클로드 퇴고본 + `katago_analysis.json` + 콘티 승인** 반환. **콘티 승인 전 `image-generator` 실행 금지** |
-| **4. 주입·조립** | `issue-NN-ko/en.html`, `substack-NN.md`, 복기판·사활판 | **`Gemini Helium` (`Low`/`Medium`)** | `inject_katago_review.py` 주입 + 상세 AI 해설 반영, `cid:` 없음, 공개 URL·배너·만화·총보 점검 |
+| **★ 멈춤** | **Stop Gate (필수 1회)** | **사용자 개입 지점** | 에이전트가 **① 클로드용 순수 본문(뉴스·개황 본문만 — 복기 해설 미작업 → 중복 0) + ② Colab용 SGF + ③ `02_draft`에서 미리 만든 `바둑 만화경` 4컷 글 콘티(컷별 상황·인물·표정·한/영 대사·인물 외형 특징)** 전달 후 대기 → 사용자가 **클로드 퇴고본 + `katago_analysis.json` + 콘티 승인** 반환. **콘티 승인 전 `image-generator` 실행 금지** |
+| **3.5. 복기 해설 (Stop Gate 직후 신설)** | 복기 해설 초안(팩트 JSON + 해설) | **`KataGo` 팩트 추출(+ 룰 엔진 + 신정석 매칭) → `Gemini Neon (사고수준 High)`** | 3단 하이브리드 복기 해설 집필 + `moku` 검증. **일간지 복기는 1턴에 핵심 3~5장면 묶음 작성으로 제한해 쿼터 절약** |
+| **4. 주입·조립** | `issue-NN-ko/en.html`, `substack-NN.md`, 복기판·사활판 | **`Gemini Helium` (`Low`/`Medium`)** | **검증 통과한 해설을 HTML·복기판에 주입·조립만** 담당. `inject_katago_review.py` 주입, `cid:` 없음, 공개 URL·배너·만화·총보 점검 |
 | **5. 최종 확인·보고** | 채팅 최종 요약 1건 | 메인 에이전트 | **단계별 실제 사용 모델 명시** + PC/모바일 확인 결과 + `미확인` 항목 보고 (승인 시 푸시) |
 
 - **역할 분담 강제**: 메인 창 모델이 `Neon`이어도 수집·초안·HTML 조립은 반드시 `Gemini Helium` 서브에이전트에 위임하고, 최종 보고에 각 단계 실제 사용 모델을 표기한다.
-- **Claude 퇴고 규칙 (일간·월간 모두 적용)**: `Claude`는 자동 호출 불가이므로 Stop Gate에서 **HTML·표·출처 URL·수순표를 뺀 순수 본문만** 추출해 전달한다. 사용자는 새 창 1턴 단발로 퇴고해 돌려준다.
+- **Claude 퇴고 규칙 (일간·월간 모두 적용)**: `Claude`는 자동 호출 불가이므로 Stop Gate에서 **HTML·표·출처 URL·수순표를 뺀 순수 본문만** 추출해 전달한다 — **뉴스·개황 본문만** 담당하며 복기 해설은 3.5단계에서 새로 집필하므로 겹치는 부분이 없다. 사용자는 새 창 1턴 단발로 퇴고해 돌려준다.
+- **3.5단계 상세(2026-12-28 신설)**: Stop Gate에서 돌아온 클로드 퇴고본 + `katago_analysis.json` + 콘티 승인을 받은 뒤, `KataGo` 팩트 추출(+ 룰 엔진 + 신정석 매칭) → `Gemini Neon (사고수준 High)` 3단 하이브리드 복기 해설 집필 → `moku` 검증을 수행한다. 일간지 복기는 **1턴에 핵심 3~5장면 묶음**으로 요청한다.
+- **병목 해결(2026-12-28)**: 4컷 만화 글 콘티는 `02_draft` 초안 단계에서 함께 생성해 Stop Gate 1회로 통합한다(`02_draft` ↔ Stop Gate 사이 추가 왕복 없음).
 - **4컷 컬러 만화(`바둑 만화경`) 글 콘티 사전 검수 필수·실패 처리**: `image-generator`로 그림을 생성하기 **전에** 반드시 **글로 된 4컷 콘티**(컷별 상황·인물·표정·한/영 대사 + **등장인물 외형 특징: 연령대·헤어·안경·인상 등**)를 먼저 사용자에게 보여 주고 **승인을 받은 뒤에만** 이미지 생성을 실행한다. 실제 기사·선수가 등장하면 생성 캐릭터는 **그 선수를 닮아야 한다**(연령대·헤어스타일·안경·체형·알아볼 수 있는 특징 — 무관한 얼굴 금지, 스타일화 일러스트/캐리커처). 초상·저작권 안전을 위해 외형은 **텍스트로만** 깔끔히 기술하고 유료 월간지에는 언론사 보도사진을 넣지 않는다. 승인 후 `image-generator`로 **빈 말풍선 그림 1장 생성 → 한·영 대사 코드 후처리** → WebP/JPG 500KB 이하 압축한다. **`image-generator`가 503 용량 초과 등으로 실패하면 임의로 SVG/코드 그림으로 대체하지 말고 즉시 멈춰서 사용자에게 보고한다.**
 - **자동 반려**: `03_review.md`가 `FAIL`이면 Stop Gate로 넘어가지 않고 최대 2회 자동 수정·재검수한다. 확인되지 않은 수순·승률·인터뷰는 지어내지 않고 `"미확인"`으로 남긴다.
 - **웹 제미나이**: 파일·도구 연결이 없어 1회성 보조용으로만 사용한다.
@@ -324,23 +325,24 @@
 
 ### 8-3. 설치된 로컬 스킬 & 인터랙티브 복기 해설판 스택
 
-- 설치된 스킬(`.agents/skills/`): `ui-ux-pro-max`(웹 UI), `ai-motion-studio`(CPU 전용 core: HyperFrames/Remotion/FFmpeg), `sepia`(탈 AI 문체).
+- 설치된 스킬(`.agents/skills/`): `ui-ux-pro-max`(웹 UI), `ai-motion-studio`(CPU 전용, FFmpeg 계열), `sepia`(탈 AI 문체).
+- **홍보 릴스 생성 스택 (2026-12-28 확정)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`, 구축 대상) + 기존 `KaTrain` WAV 돌소리** 사용(2019 인텔 아이맥 최적화). **창간 전 1회 실전 렌더 테스트 필수.**
 - 인터랙티브 복기 해설판 기준 스택(별도 요청 전 설치 금지, 상세 기준은 [AGENTS.md](AGENTS.md) 참고):
   - 독자용 웹 복기판: **`yewang/besogo`**(기보 뷰어) + **`yzyray/LizziePlayer`**(승률 그래프) + **`deebloo/go-board`**(돌 효과음) + 검증된 해설/변화도 (GitHub Pages 호환)
   - 분석 엔진(필요 시): `SGF → KataGo` 2-pass + `KaTrain`(MIT) `ScoreLoss` 실수 자동 선별 (압축 JSON 추출, 정밀 분석만 **Google Colab 무료 GPU** 활용, `KaiQin04/kgteach` MCP/검증 참고)
   - **자연어 해설 엔진 스택 (2026-12-28 확정 — `EchoGo` 메인 제외)**:
-    - **1단계 (수치·변화도 심판):** `KataGo` 2-pass(`tools/katago_colab_analyze.ipynb`) + `KaTrain`(MIT) `ScoreLoss` 실수 자동 선별
-    - **2단계 (결정론적 팩트 계산기):** 자체 Python 룰 엔진(활로·단수·따냄·연결·패·합법성 검증 — `LoGos-7B`조차 단수 변화 정확도 14.6%뿐이므로 LLM 앞단 필수) + `SabakiHQ/boardmatcher`(MIT)·`cbelsole/easygo`(MIT) 8대칭 기형·정석 태그 (`Kogo` 정석사전 영어 해설 원문은 상업 사용 금지, 수순 태그만 허용)
+    - **1단계 (수치·변화도 심판):** `KataGo` 2-pass(`tools/katago_colab_analyze.ipynb` — 2-pass + `includeOwnership: True` 업그레이드는 2026-12-28 기준 **미구축**, 8-5 참고) + `KaTrain`(MIT) `ScoreLoss` 실수 자동 선별
+    - **2단계 (결정론적 팩트 계산기):** 자체 Python 룰 엔진(`tools/go_rules_facts.py` — 2026-12-28 기준 **미구축**, 8-5 참고; 활로·단수·따냄·연결·패·합법성 검증 — `LoGos-7B`조차 단수 변화 정확도 14.6%뿐이므로 LLM 앞단 필수) + `SabakiHQ/boardmatcher`(MIT)·`cbelsole/easygo`(MIT) 8대칭 기형·정석 태그 (`Kogo` 정석사전 영어 해설 원문은 상업 사용 금지, 수순 태그만 허용)
     - **최신 AI 신정석 DB & 정석 이름 태깅 (2단계 보강, 2026-12-28):**
       - **최신 AI 신정석 통계 DB:** `yusaaki/JosekiExtraction`(MIT) — `katago_training_joseki.sgf` 6,000+ / `katago_rating_joseki.sgf` 5,000+ 코너 정석 트리(10×10 코너 범위, `<45수`, 출현율 `≥1%`·`≥10회` 가지만 유지, 각 노드 `count`/`b_win`/`w_win`·`tenuki`(손 빼기) 포함; `katagoarchive.org` 최신 날짜로 재추출 가능)
-      - **정석 이름 태깅:** 자체 `ai_joseki_names.json`(현대 실전 빈출 정석 50~150개, 8대칭+흑백 반전 매칭, 한·영 명칭) + `SabakiHQ/boardmatcher`(MIT) 보조
+      - **정석 이름 태깅:** 자체 `ai_joseki_names.json`(파일 미구축 — 8-5 구축 대상; 현대 신정석 시드 30개부터 시작해 최대 50~150개, 8대칭+흑백 반전 매칭, 한·영 명칭) + `tools/joseki_match.py`(미구축) + `SabakiHQ/boardmatcher`(MIT) 보조
       - **이름 없는 드문 AI 신정석 처리:** 고유 이름을 억지로 만들지 말고 *"AI 실전에 자주 나오는 삼삼 침입 변화"* 등 **모양·의도 중심의 평이한 설명**으로 풀기
       - **내부 누락 체크 참고:** `pasky/pachi`(`josekifix.sgf`, `fusekifix.sgf`, GPL-2.0)는 외부 배포가 아닌 **내부 점검용 참고 목록**으로만 사용
       - **제외/복사 금지:** `OGS Joseki Explorer`(공식 덤프 없음·상업 재배포 라이선스 없음), `JosekiSage`(CC BY-NC-SA 4.0 비상업), `Josekipedia`·`Sensei's Library`·`Kogo(2014)` 해설 원문 복사 금지
     - **초반 30수 정석 해설 워크플로우 (`$10` 맞춤 AI 기보 분석 PDF & 일간·월간 복기 공통):** 초반 1~30수 귀 모양을 `JosekiExtraction` 10×10 8대칭 매칭 → ① 어디까지 정석이고 몇 번째 수에서 벗어났는지 감지 + AI 출현율·승률 통계 병기 → ② `ai_joseki_names.json`/`Sabaki` 태그 부여 → ③ 탈선·선택 갈림길은 실제 전체 판 문맥 기반 `KataGo` 정밀 분석(PV·집수 차이)을 최종 심판으로 삼아 변화도 PNG + `Gemini Neon (High)` 하이브리드 3단 해설 작성
     - **3단계 (자연어 직접 집필 — 모델 강제):** 중국어→영어 2단 번역 없이 **`Gemini Neon (사고수준 High)`**가 계산된 팩트 JSON + 보드 정보를 바탕으로 **영·한 자연어 해설을 직접 작성** (수집·HTML 조립·파일 저장은 기존처럼 **`Gemini Helium`** 유지, 앤티 한도 절약 필요 시 계산된 팩트 텍스트를 웹 **`Gemini Hydrogen`**에 1회 복붙해 대체 가능)
-    - **4단계 (환각 자동 차단 가드):** `misty-step/moku` 방식 자동 검증 가드(엔진/계산기가 주지 않은 좌표·숫자 언급, 흑백 혼동, 합법성 불일치 자동 폐기 및 최대 2회 재생성)
-    - **적용 범위(3곳 공통):** ① 일간지 결정적 대국 복기판 — 핵심 전환점 **3~6곳**, `KataGo` 빠른 2-pass ② 월간지 심층 복기 4선 — 핵심 **15~25국면**, `KataGo` **`1,000+ visits`**, `ownership` + Human SL ③ **`$10` 맞춤 AI 기보 분석 PDF** — 30수 단위 10쪽+, 초반 정석 변화도 + 중·종반 승률 변동 승부처·참고 변화도, 1차 200~400 → 핵심 15~20국면 2,000~4,000 visits, 발송 전 에디터 3~5분 육안 검수
+    - **4단계 (환각 자동 차단 가드):** `misty-step/moku` 방식 자동 검증 가드(`tools/verify_commentary.py` — 2026-12-28 기준 **미구축**, 8-5 참고; 엔진/계산기가 주지 않은 좌표·숫자 언급, 흑백 혼동, 합법성 불일치 자동 폐기 및 최대 2회 재생성)
+    - **적용 범위(3곳 공통):** ① 일간지 결정적 대국 복기판 — 핵심 전환점 **3~5장면**(1턴 묶음 작성), `KataGo` 빠른 2-pass ② 월간지 심층 복기 4선 — 핵심 **15~25국면**, `KataGo` **`1,000+ visits`**, `ownership` + Human SL ③ **`$10` 맞춤 AI 기보 분석 PDF** — 30수 단위 10쪽+, 초반 정석 변화도 + 중·종반 승률 변동 승부처·참고 변화도, 1차 200~400 → 핵심 15~20국면 **`1,000~2,000 visits`**(기본, 필요 시 상향 가능), 발송 전 에디터 3~5분 육안 검수
     - **확정 해설 문체 — 스토리텔링 훅(B) + 실측 팩트·AI 대조(A) 하이브리드(`RapaceGo` 3단 구조):** *"팩트가 하나도 없는 스토리텔링만은 금지(재미만 있음)"*, *"딱딱한 팩트·수치 나열만도 금지(재미없음)"*
       1. **첫 문장 (역설 훅·생동감):** 장면의 핵심 아이러니·긴장감을 한 문장으로 먼저 잡기 (예: *"단수를 잡는 수처럼 보이지만, 오히려 제 발등을 찍은 역습의 출발점이었습니다."*)
       2. **중간 (실측 팩트 + 이유):** 수순·최소 좌표·돌 개수/활로/단수·승률/집차 변화 등 **검증된 핵심 팩트**로 *"왜 이 수가 문제/묘수인가"*를 명확히 설명 (좌표 남발 금지, 핵심 위치만 괄호/최소 표기)
@@ -348,9 +350,21 @@
     - **`EchoGo` 처리:** 실제 Colab 무료 T4 테스트에서 JSON 되풀이 딱딱한 로봇 요약체·보드 미표시 `B位` 착각·8GB 다운로드 부담 확인 → **메인 해설 파이프라인에서 공식 제외**(과거 테스트 기록/교훈으로만 간략 명시)
     - **보강 아키텍처:** **`KaiQin04/kgteach`** (stdio MCP·수순 합법성 검증·Human SL 기풍 비교·지식카드 훅 — MCP/검증 참고용 유지), **`wimi321/GoAgent`** 참고 (바둑판 스크린샷 + 지식카드 + 해설 밀도 조절 `minimal`/`branch`/`detailed`/`caution`), **`nebulaeyes1456/GoCoachAI`** 참고 (국소 사활 판정 — 무조건 삶 / 패 / 빅 / 죽음 / 손 빼기 `tenuki`)
     - **데이터셋 라이선스 메모:** `LoGos`(CC BY-NC 4.0)·`PAGE`(CC BY-NC-SA 4.0)·`Go Game Guru`(Other)는 비상업/주의로 배제, `kgteach`(`MITNC-1.0`, Anthropic 외 제3자 상업 사용 가능)는 MCP/검증 참고용 유지. `Kogo` 정석사전 영어 해설 원문은 상업 사용 금지(수순 태그만 허용). `yusaaki/JosekiExtraction`·`SabakiHQ/boardmatcher`는 MIT(출처 표기). `pasky/pachi`(`josekifix.sgf`·`fusekifix.sgf`, GPL-2.0)는 외부 배포 없이 내부 누락 점검 참고용으로만 사용. `OGS Joseki Explorer`(공식 덤프 없음·상업 재배포 라이선스 없음)·`JosekiSage`(CC BY-NC-SA 4.0 비상업)는 제외, `Josekipedia`·`Sensei's Library`·`Kogo(2014)` 해설 원문은 복사 금지.
-    - 명국·월간지 해설 릴스 원칙: AI 자동 생성에만 의존하지 않고, 유명 장면·승부처는 **핵심 1~2장면 위주로 이야기 훅을 다듬는 하이브리드 편집**
+    - **릴스 규칙 통일 (2026-12-28 확정 — `PROMO_RULES.md`·`AGENTS.md`와 3문서 일치)**: **일간 자동 릴스(`promo/`)는 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지), 명국·월간지 특집 릴스만 별도 수동 기획 예외** — 명국·월간지 특집 릴스는 AI 자동 생성에만 의존하지 않고 유명 장면·승부처의 **핵심 1~2장면 위주로 이야기 훅을 다듬는 하이브리드 편집**
   - 사활 보조: `yanshuran/opentsumego` (Go Game Guru 420문제 제외, `kgteach`는 `MITNC-1.0`('No Claude' — Anthropic 외 제3자의 상업 사용 가능, Creative Commons NonCommercial 아님) 참고)
 
 ### 8-4. 실행 안전 원칙
 
-- 요청 없는 선실행, 기존 파일 덮어쓰기, 이메일 발송(Gmail 플러그인 연결: `pseudo.euchites@gmail.com`), GitHub 푸시는 **사용자가 명시적으로 요청한 경우에만 실행**한다.
+- 요청 없는 선실행, 기존 파일 덮어쓰기, 이메일 발송(Gmail 플러그인 연결: `editor.gofellow@gmail.com`), GitHub 푸시는 **사용자가 명시적으로 요청한 경우에만 실행**한다.
+
+### 8-5. 핵심 구축 대상 (창간 전/순차 구축 대상 — 2026-12-28 기준 미구축)
+
+아래 도구·템플릿은 2026-12-28 확정된 설계이며 **아직 저장소에 구현·존재하지 않는다**(`tools/`에는 현재 `inject_katago_review.py`, `katago_colab_analyze.ipynb`만 있음). 없는 코드를 만들어 있는 것처럼 보고하지 않는다.
+
+- `tools/go_rules_facts.py` — 자체 Python 바둑 룰 엔진(활로·단수·따냄·패 팩트 JSON)
+- `tools/joseki_match.py` + `ai_joseki_names.json` — `yusaaki/JosekiExtraction` 10×10 8대칭 매칭 + 현대 신정석 시드 30개
+- `tools/verify_commentary.py` — `moku` 방식 환각 자동 차단
+- `tools/katago_colab_analyze.ipynb` 업그레이드 — 2-pass + `includeOwnership: True` (현재 파일은 1-pass·`includeOwnership: False` 상태)
+- `tools/build_promo_reel.py` — `ffmpeg` 기반 9:16 홍보 릴스 생성 스크립트(`remotion` 제외)
+- `links.html` — GitHub Pages 고정 바이오 링크 허브
+- 맞춤 PDF(12쪽) / 월간 96쪽 Print PDF 자동 조판 템플릿 — 공개 샘플 PDF 1부(12쪽) 제작하며 완성
