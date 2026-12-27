@@ -14,7 +14,7 @@
     - **상품·가격**: **단품 1판 $10 고정** — 월 4회 묶음·구독 번들은 초반 관리 부담 때문에 보류하고, 단품 판매 후 추후 재검토
     - **분량·단위**: **30수 단위**로 끊어 보통 **300수 기준 10쪽 이상**(표지·총평 포함 약 **12~14쪽** 소장용 기보집 PDF), 변화도·참고도 PNG + **좌표 없는 자연어 해설** + 맞춤 표지
     - **구간별 해설 구성**:
-      - **초반(포석·정석 구간)**: 정석 변화 위주로 설명하고 **변화도(참고도)** 수록
+      - **초반(포석·정석 구간)**: 1~30수 귀 모양을 `JosekiExtraction` 10×10 8대칭 매칭으로 정석/탈선 지점·AI 출현율·승률 통계를 먼저 감지한 뒤 정석 변화 위주로 설명하고 **변화도(참고도)** 수록 (상세 규칙은 아래 「초반 30수 정석 해설 워크플로우」 참고)
       - **중·종반**: **승률 변동 기준**으로 승부처를 짚어 주고 **참고 변화도** 수록
     - **2단계 하이브리드 KataGo 분석 깊이**:
       - **1차 전체 스캔**: **200~400 visits**(`AI Sensei` Basic~Dan급)로 전체 승률 흐름 및 주요 승부처·실수 빠르게 선별
@@ -57,6 +57,13 @@
     - **자연어 해설 엔진 스택 (2026-12-28 확정 — `EchoGo` 메인 제외)**:
       - **1단계 (수치·변화도 심판):** `KataGo` 2-pass(`tools/katago_colab_analyze.ipynb`) + `KaTrain`(MIT) `ScoreLoss` 실수 자동 선별
       - **2단계 (결정론적 팩트 계산기):** 자체 Python 룰 엔진(활로·단수·따냄·연결·패·합법성 검증 — `LoGos-7B`조차 단수 변화 정확도 14.6%뿐이므로 LLM 앞단 필수) + `SabakiHQ/boardmatcher`(MIT)·`cbelsole/easygo`(MIT) 8대칭 기형·정석 태그 (`Kogo` 정석사전 영어 해설 원문은 상업 사용 금지, 수순 태그만 허용)
+      - **최신 AI 신정석 DB & 정석 이름 태깅 (2단계 보강, 2026-12-28):**
+        - **최신 AI 신정석 통계 DB:** `yusaaki/JosekiExtraction`(MIT) — `katago_training_joseki.sgf` 6,000+ / `katago_rating_joseki.sgf` 5,000+ 코너 정석 트리(10×10 코너 범위, `<45수`, 출현율 `≥1%`·`≥10회` 가지만 유지, 각 노드 `count`/`b_win`/`w_win`·`tenuki`(손 빼기) 포함; `katagoarchive.org` 최신 날짜로 재추출 가능)
+        - **정석 이름 태깅:** 자체 `ai_joseki_names.json`(현대 실전 빈출 정석 50~150개, 8대칭+흑백 반전 매칭, 한·영 명칭) + `SabakiHQ/boardmatcher`(MIT) 보조
+        - **이름 없는 드문 AI 신정석 처리:** 고유 이름을 억지로 만들지 말고 *"AI 실전에 자주 나오는 삼삼 침입 변화"* 등 **모양·의도 중심의 평이한 설명**으로 풀기
+        - **내부 누락 체크 참고:** `pasky/pachi`(`josekifix.sgf`, `fusekifix.sgf`, GPL-2.0)는 외부 배포가 아닌 **내부 점검용 참고 목록**으로만 사용
+        - **제외/복사 금지:** `OGS Joseki Explorer`(공식 덤프 없음·상업 재배포 라이선스 없음), `JosekiSage`(CC BY-NC-SA 4.0 비상업), `Josekipedia`·`Sensei's Library`·`Kogo(2014)` 해설 원문 복사 금지
+      - **초반 30수 정석 해설 워크플로우 (`$10` 맞춤 AI 기보 분석 PDF & 일간·월간 복기 공통):** 초반 1~30수 귀 모양을 `JosekiExtraction` 10×10 8대칭 매칭 → ① 어디까지 정석이고 몇 번째 수에서 벗어났는지 감지 + AI 출현율·승률 통계 병기 → ② `ai_joseki_names.json`/`Sabaki` 태그 부여 → ③ 탈선·선택 갈림길은 실제 전체 판 문맥 기반 `KataGo` 정밀 분석(PV·집수 차이)을 최종 심판으로 삼아 변화도 PNG + `Gemini Neon (High)` 하이브리드 3단 해설 작성
       - **3단계 (자연어 직접 집필 — 모델 강제):** 중국어→영어 2단 번역 없이 **`Gemini Neon (사고수준 High)`**가 계산된 팩트 JSON + 보드 정보를 바탕으로 **영·한 자연어 해설을 직접 작성** (수집·HTML 조립·파일 저장은 기존처럼 **`Gemini Helium`** 유지, 앤티 한도 절약 필요 시 계산된 팩트 텍스트를 웹 **`Gemini Hydrogen`**에 1회 복붙해 대체 가능)
       - **4단계 (환각 자동 차단 가드):** `misty-step/moku` 방식 자동 검증 가드(엔진/계산기가 주지 않은 좌표·숫자 언급, 흑백 혼동, 합법성 불일치 자동 폐기 및 최대 2회 재생성)
       - **적용 범위(3곳 공통):** ① 일간지 결정적 대국 복기판 — 핵심 전환점 **3~6곳**, `KataGo` 빠른 2-pass ② 월간지 심층 복기 4선 — 핵심 **15~25국면**, `KataGo` **`1,000+ visits`**, `ownership` + Human SL ③ **`$10` 맞춤 AI 기보 분석 PDF** — 30수 단위 10쪽+, 초반 정석 변화도 + 중·종반 승률 변동 승부처·참고 변화도, 1차 200~400 → 핵심 15~20국면 2,000~4,000 visits, 발송 전 에디터 3~5분 육안 검수
@@ -76,7 +83,7 @@
       - 출처 파일명·ID는 **독자 화면에 절대 노출하지 말고 `01_facts.md`에만 내부 기록**할 것.
     - 메일 본문엔 고급 비자나무·3D 돌 정적 문제 이미지 + **좌표 없는 한 줄 힌트**만 수록(**본문 정답지 제거**), 클릭 시 GitHub Pages 인터랙티브 보드로 이동해 직접 풀이
     - 사활판 UX: **동시 착수 금지**(흑 착수 + 소리 + 링 → 약 0.45초 텀 → 백 자동 응수 + 소리 + 사석 제거), 정답 초록 링·오답 빨간 링, 오답(함정수)에도 **자동 롤백 금지**(백 반격 수순 유지 + `한 수 무르기` 주색 강조), 정답(`✓`)·실패(`✕`) 확정 시 **바둑판 상단 2.4초 자동 소멸 플로팅 토스트** + 절제된 어쿠스틱 피드백음(부저음 금지), 하단 `정답 / 다른 응수 / 함정수` 패널은 **초기 스포일러 잠금**(정답 도달 시 자동 열림 + `정답 바로 보기` 보조 버튼), 정답·실패·열람 후 우측 **`계속 두어보기(자유 놓아보기)`** 모드(흑·백 번갈아 착수·`한 수 쉼(Pass)`·실제 따냄/자충/패 룰·`풀이로 복귀`) 지원
-- 라이선스 메모: `kgteach`의 `MITNC-1.0`은 Creative Commons NonCommercial이 아니라 **'No Claude'** — Anthropic 외 제3자의 **상업 사용 가능** 라이선스다("비상업" 표기 정정, 2026-12-27) → MCP/검증 참고용 유지. `KaTrain`·`SabakiHQ/boardmatcher`·`cbelsole/easygo`는 MIT. `Kogo` 정석사전 영어 해설 원문은 상업 사용 금지(수순 태그만 허용). 데이터셋 `LoGos`(CC BY-NC 4.0)·`PAGE`(CC BY-NC-SA 4.0)·`Go Game Guru`(Other)는 비상업/주의로 배제, Go Game Guru 420문제 제외. `EchoGo`(`echogo_4b`, Apache 2.0)는 Colab T4 실측 후 메인 해설 파이프라인에서 공식 제외.
+- 라이선스 메모: `kgteach`의 `MITNC-1.0`은 Creative Commons NonCommercial이 아니라 **'No Claude'** — Anthropic 외 제3자의 **상업 사용 가능** 라이선스다("비상업" 표기 정정, 2026-12-27) → MCP/검증 참고용 유지. `KaTrain`·`SabakiHQ/boardmatcher`·`cbelsole/easygo`·`yusaaki/JosekiExtraction`은 MIT(출처 표기). `pasky/pachi`(`josekifix.sgf`·`fusekifix.sgf`)는 GPL-2.0으로 외부 배포 없이 내부 누락 점검 참고용으로만 사용. `OGS Joseki Explorer`(공식 덤프 없음·상업 재배포 라이선스 없음)·`JosekiSage`(CC BY-NC-SA 4.0 비상업)는 제외, `Josekipedia`·`Sensei's Library`·`Kogo(2014)` 해설 원문은 복사 금지. `Kogo` 정석사전 영어 해설 원문은 상업 사용 금지(수순 태그만 허용). 데이터셋 `LoGos`(CC BY-NC 4.0)·`PAGE`(CC BY-NC-SA 4.0)·`Go Game Guru`(Other)는 비상업/주의로 배제, Go Game Guru 420문제 제외. `EchoGo`(`echogo_4b`, Apache 2.0)는 Colab T4 실측 후 메인 해설 파이프라인에서 공식 제외.
 - 실행·경계: 요청 없는 선실행·기존 파일 덮어쓰기·이메일 발송·GitHub 푸시 금지, 다른 저장소(`botanical-note` 등)·결제·외부 게시는 요청 전 건드리지 않기
 - 디자인·영상: 웹 UI는 `ui-ux-pro-max`, 영상은 `ai-motion-studio`(core: HyperFrames/Remotion/FFmpeg)만 사용
 - GitHub Pages 호환 유지, 수정 후 Chrome DevTools/헤드리스 브라우저로 PC·모바일 화면 깨짐·콘솔 에러 확인
