@@ -1,0 +1,37 @@
+[
+  {
+    "move": 41,
+    "title_ko": "초반 승부처 · 우상귀를 비껴간 41수",
+    "title_en": "Early Turning Point · Looking Away from the Upper Right",
+    "ko": "급한 귀를 남겨 둔 채 한 발 물러선 41수(R13)가 오히려 초반 균형을 무너뜨렸습니다. 직전 백 40수 이후 흑의 승률은 29.7%(-1.7집)였지만, 흑 41수가 우변으로 비껴가면서 승률은 22.2%(-2.6집)로 7.4%p 떨어졌습니다. KataGo의 1순위 대안은 우상귀에 직접 붙이는 S17(흑 승률 29.9%, -1.6집)이었습니다. AI 추천수 S17로 백의 근거를 먼저 흔들고 이어 R18 단수까지 노렸다면, 실전보다 약 1.0집 나은 형세로 중반을 맞을 수 있었습니다.",
+    "en": "Stepping calmly to R13 on Move 41 looked safe, yet it quietly handed White the early initiative. Entering Move 41, Black stood at 29.7% (-1.7 points), but after Black leaned away on the right side, the winrate slid 7.4 percentage points to 22.2% (-2.6 points). KataGo’s top alternative was the direct second-line hane at S17 (29.9%, -1.6 points). Testing the upper-right corner first—threatening a follow-up atari at R18—kept Black roughly 1.0 point closer heading into the middle game."
+  },
+  {
+    "move": 57,
+    "title_ko": "좌상 침투의 시점 · 서두른 흑 57수",
+    "title_en": "Timing on the Top · Black Jumps In Early",
+    "ko": "좌상귀를 엿본 57수(E17)는 날카로운 승부수처럼 보였지만, 정작 시기가 한 박자 일렀습니다. 이 수로 흑 승률은 24.1%(-2.3집)에서 18.3%(-3.3집)로 5.8%p 내려앉았고 약 1.0집의 손실이 남았습니다. KataGo가 고른 최선은 상변 백의 틈을 먼저 압박하는 G16(흑 승률 24.6%, -2.2집)이었습니다. AI 추천수 G16으로 바깥 세력을 먼저 다지고 나서 상변 전개를 엮어 갔다면 흑의 발걸음이 한결 가벼웠을 것입니다.",
+    "en": "Black’s peep at E17 on Move 57 looked aggressive, but it struck the upper left one beat too soon. Black’s winrate slipped 5.8 percentage points from 24.1% (-2.3 points) to 18.3% (-3.3 points), giving up nearly 1.0 point of shape and timing. KataGo preferred leaning out from G16 first (24.6%, -2.2 points). Building pressure around J15 and K15 before probing the corner left Black with a far more flexible position."
+  },
+  {
+    "move": 72,
+    "title_ko": "중앙 전투의 틈 · 백 72수의 반짝 완착",
+    "title_en": "A Rare Slip · White Loosens the Center Net",
+    "ko": "잘 풀어가던 백이 중앙을 젖힌 72수(G13)에서 잠깐 속도를 늦추며 추격의 실마리를 내줬습니다. 직전까지 흑 승률은 9.0%(-8.8집)로 크게 밀렸으나, 백 72수 이후 흑 승률은 16.5%(-6.6집)로 7.4%p 반등했고 백은 약 2.2집을 손해 봤습니다. KataGo의 최선은 중앙을 곧게 뻗어 봉쇄하는 H13(흑 승률 8.7%, -9.0집)이었습니다. AI 대안 H13으로 흑의 탈출로를 먼저 죄었다면 2.4집 가까이 더 넉넉한 리드를 유지할 수 있었습니다.",
+    "en": "In complete command, White’s hane at G13 on Move 72 unexpectedly handed Black a brief lifeline. Before the move, Black trailed badly at 9.0% (-8.8 points), but White’s choice lifted Black 7.4 points to 16.5% (-6.6 points), costing White 2.2 points. KataGo favored the crisp central extension at H13 (Black 8.7%, -9.0 points). Tightening the net straight through H13 first would have preserved nearly 2.4 extra points of cushion."
+  },
+  {
+    "move": 106,
+    "title_ko": "실리 욕심의 역설 · 백 106수(Q2)",
+    "title_en": "The Cost of Greed · White Takes the Second Line",
+    "ko": "하변을 챙긴 106수(Q2)는 확실한 집처럼 보였지만, 큰 중앙 요처를 비워 둔 값비싼 3.2집짜리 실착이었습니다. 직전 흑 승률은 3.3%(-9.6집)에 불과했으나, 백 106수 직후 9.2%(-6.4집)로 5.8%p 뛰며 격차가 눈에 띄게 줄었습니다. KataGo의 1순위 대안은 중앙에 손을 돌려 J10을 선점하는 수(흑 승률 3.2%, -9.9집)였습니다. AI 참고도처럼 J10으로 먼저 주도권을 잡고 이어 E13에서 흑 1점을 따내는 선수 맛까지 남겼다면, 실전보다 훨씬 단단하게 승부를 닫을 수 있었습니다.",
+    "en": "Securing the lower right with Q2 on Move 106 looked like easy cash, yet it cost White 3.2 points by leaving the center untouched. Black’s winrate jumped 5.8 percentage points from 3.3% (-9.6 points) to 9.2% (-6.4 points). KataGo’s top choice was to tenuki to the center at J10 (Black 3.2%, -9.9 points). Fighting around J10 while holding the forcing capture threat at E13 in reserve would have kept the lead completely locked down."
+  },
+  {
+    "move": 135,
+    "title_ko": "최대 승부처 · 단수가 오히려 패착이 된 135수",
+    "title_en": "Biggest Swing · The Atari That Backfired",
+    "ko": "백 두 점을 단수 치며 몰아붙인 135수(O9)가 오히려 마지막 역전 기회를 닫은 최대 승부처였습니다. 이 수로 백 2점(O7·O8)을 단수에 걸었지만, 정작 흑 승률은 14.7%(-9.2집)에서 2.4%(-9.7집)로 12.3%p나 곤두박질쳤습니다. KataGo가 짚은 최선책은 좌상귀로 손을 돌려 D18을 젖히는 수(흑 승률 16.6%, -7.6집)였습니다. AI 대안 D18로 상변·좌상귀에서 2집 이상 이득을 보며 추격했다면 승부가 아직 끝나지 않았을 것입니다.",
+    "en": "Putting two White stones in atari at O9 on Move 135 looked forceful, yet it was the very move that slammed the door on Black’s comeback. Even though it left White’s pair (O7 and O8) in atari, Black’s winrate plunged 12.3 percentage points from 14.7% (-9.2 points) to just 2.4% (-9.7 points). KataGo’s best move was to leave the center alone and strike the upper-left edge at D18 (16.6%, -7.6 points). Testing White at D18 first offered roughly 2.1 points more fighting potential before returning to P9."
+  }
+]

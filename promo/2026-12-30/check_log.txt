@@ -1,0 +1,38 @@
+Go Fellow Promo QA Check Log — Issue 04 (2026-12-30 Wed)
+============================================================
+OVERALL STATUS: PASS
+
+[Copy & Links Checks]
+  [PASS] no_korean_brand_dolbeot: count=0
+  [PASS] no_internal_tools_path: count=0
+  [PASS] no_gogameguru: count=0
+  [PASS] no_ggg_intermediate: count=0
+  [PASS] no_tsumego_raw: count=0
+  [PASS] links_json_synced: root matches promo/2026-12-30/links.json
+  [PASS] en_board_lang_param: reviewUrl & tsumegoUrl have ?lang=en
+  [PASS] utm_instagram: utm_source=instagram&utm_medium=social
+  [PASS] utm_threads: utm_source=threads&utm_medium=social
+  [PASS] utm_x: utm_source=x&utm_medium=social
+  [PASS] utm_reddit: utm_source=reddit&utm_medium=community
+  [PASS] utm_ogs: utm_source=ogs&utm_medium=community
+  [PASS] utm_discord: utm_source=discord&utm_medium=community
+  [PASS] bmc_url_present: https://www.buymeacoffee.com/editorgofellow
+  [PASS] email_present: editor.gofellow@gmail.com
+  [PASS] badge_final_sample: Issue 04 · Final Sample
+  [PASS] pdf_price_copy: 24–48h delivery · $10 Launch Price
+  [PASS] no_board_coords_in_copy: hits=[] (prose only, URLs stripped)
+
+[Media & Audio Checks — reel_today.mp4]
+  [PASS] file: promo/2026-12-30/reel_today.mp4 (2,042,872 bytes)
+  [PASS] video: h264 / yuv420p / 1080x1920 / 30fps
+  [PASS] audio: aac / 44100Hz (edge-tts en-US-AndrewNeural --rate=-4% + KaTrain MIT WAV)
+  [PASS] duration: 42.10s (within 28.0-44.0s automated window)
+  [PASS] volumedetect: mean_volume=-24.0 dB, max_volume=-1.9 dB (no clipping)
+  [PASS] check_frames: check_trap.png (16.5s) & check_sol.png (34.2s) visually inspected
+
+[Static Asset Checks]
+  [PASS] card_static.png copied from tsumego_issue_04_problem.png
+
+[Boundary Checks]
+  [PASS] No files inside 샘플/ modified
+  [PASS] No git commit / push executed
