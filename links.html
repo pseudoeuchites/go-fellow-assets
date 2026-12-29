@@ -8,18 +8,20 @@
   <meta name="description" content="5-minute daily global Go briefing, KataGo interactive game review, turn-based tsumego board, and $10 custom AI game review PDF.">
   <style>
     :root {
-      --paper: #F9FAF6;
-      --bg: #EFEFE9;
-      --card: #FFFFFF;
-      --soft: #F6F6F2;
-      --tint: #ECECE6;
+      --paper: #F2ECE0;
+      --bg: #F2ECE0;
+      --card: #FBF8F1;
+      --soft: #EAE2D2;
+      --tint: #EAE2D2;
       --ink: #171614;
-      --muted: #55534E;
-      --subtle: #78756F;
-      --border: #E0DED6;
+      --muted: #4A4945;
+      --subtle: #76746E;
+      --border: #D5CEBE;
       --accent: #171614;
-      --accent-dark: #2C2A27;
-      --bronze: #171614;
+      --accent-dark: #2E2C29;
+      --seal: #A83226;
+      --seal-tint: #F7EBE8;
+      --seal-border: #DFB9B3;
       --serif: Georgia, 'Times New Roman', 'Nanum Myeongjo', serif;
       --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', sans-serif;
     }
@@ -50,6 +52,8 @@
       width: 100%;
       height: auto;
       background: var(--paper);
+      mix-blend-mode: multiply;
+      filter: brightness(1.04) contrast(1.05);
     }
     .hero-meta {
       padding: 10px 24px 0;
@@ -99,16 +103,16 @@
     .link-card.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #FFFFFF;
+      color: #FAF7F0;
     }
     .link-card.primary:hover {
       background: var(--accent-dark);
       border-color: var(--accent-dark);
     }
-    .link-card.primary .meta { color: rgba(255, 255, 255, 0.85); }
-    .link-card.primary .arrow { color: #FFFFFF; }
+    .link-card.primary .meta { color: rgba(250, 247, 240, 0.85); }
+    .link-card.primary .arrow { color: #FAF7F0; }
     .link-card.featured {
-      background: #FFFFFF;
+      background: var(--card);
       border: 1.5px solid var(--ink);
     }
     .link-card.featured .label-kicker { color: var(--ink); }

@@ -6,28 +6,28 @@
   <title>신진서 vs 이원도 (223수) · Go Fellow 인터랙티브 복기 해설판</title>
   <style>
     :root {
-      --paper: #F7F5EF;
-      --card: #FFFFFF;
-      --soft: #F2EFE7;
-      --soft-2: #EAE5D9;
+      --paper: #F2ECE0;
+      --card: #FBF8F1;
+      --soft: #EAE2D2;
+      --soft-2: #DFD8C8;
       --ink: #171614;
-      --ink-2: #2D2A26;
-      --muted: #625C52;
-      --border: #E2DDD1;
-      --border-strong: #C9C1B1;
+      --ink-2: #4A4945;
+      --muted: #76746E;
+      --border: #D5CEBE;
+      --border-strong: #C2B9A6;
       --accent: #171614;
-      --gold: #B4915C;
-      --gold-soft: #FBF6EC;
-      --gold-ring: #D8B66D;
-      --crimson: #B42318;
-      --crimson-bg: #FEF3F2;
-      --crimson-bd: #FECDCA;
-      --amber: #B54708;
-      --amber-bg: #FFFAEB;
-      --amber-bd: #FEDF89;
-      --solid: #1E3A2F;
-      --solid-bg: #EEF4F0;
-      --solid-bd: #C6D9CD;
+      --gold: #4A4945;
+      --gold-soft: #EAE2D2;
+      --gold-ring: #D5CEBE;
+      --crimson: #A83226;
+      --crimson-bg: #F7EBE8;
+      --crimson-bd: #DFB9B3;
+      --amber: #8D281E;
+      --amber-bg: #F7EBE8;
+      --amber-bd: #DFB9B3;
+      --solid: #171614;
+      --solid-bg: #EAE2D2;
+      --solid-bd: #D5CEBE;
       --serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
       --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
@@ -43,7 +43,7 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: #7C5A2C; text-decoration: none; }
+    a { color: #171614; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .wrap {
@@ -57,7 +57,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(251, 248, 241, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -87,7 +87,7 @@
       text-decoration: none;
     }
     .brand-mark:hover {
-      color: #7C5A2C;
+      color: #4A4945;
       text-decoration: none;
     }
     .back-issue-link {
@@ -116,8 +116,8 @@
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--gold-soft);
-      border: 1px solid #E6D3B1;
-      color: #6B4D21;
+      border: 1px solid var(--border);
+      color: var(--ink);
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
@@ -237,9 +237,9 @@
       text-align: right;
     }
     .player-badge.active {
-      background: #FFFFFF;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(180, 145, 92, 0.18);
+      background: var(--card);
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(23, 22, 20, 0.10);
     }
     .p-stone {
       width: 14px;
@@ -346,9 +346,9 @@
       transform: translateX(-50%);
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(23, 22, 20, 0.88);
-      color: #FAFAF7;
-      border: 1px solid rgba(216, 182, 109, 0.65);
+      background: rgba(23, 22, 20, 0.90);
+      color: #FAF7F0;
+      border: 1px solid rgba(213, 206, 190, 0.65);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -412,8 +412,8 @@
     }
     .btn.gold-on {
       background: var(--gold-soft);
-      border-color: var(--gold);
-      color: #5E431B;
+      border-color: var(--ink);
+      color: var(--ink);
     }
     .btn.play-btn {
       margin-left: auto;
@@ -588,7 +588,7 @@
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #7C5A2C;
+      color: var(--muted);
       margin: 0;
     }
     .tab-mini {
@@ -771,7 +771,7 @@
     }
     .cmp-box.best {
       background: var(--gold-soft);
-      border-color: #E3CCA4;
+      border-color: var(--border-strong);
     }
     .cmp-kicker {
       font-size: 10.5px;
@@ -781,7 +781,7 @@
       color: var(--muted);
       margin-bottom: 2px;
     }
-    .cmp-box.best .cmp-kicker { color: #7C5A2C; }
+    .cmp-box.best .cmp-kicker { color: var(--ink); }
     .cmp-move {
       font-size: 14px;
       font-weight: 800;
@@ -826,8 +826,8 @@
       margin-bottom: 10px;
       padding: 9px 10px;
       border-radius: 8px;
-      background: #F6F1E6;
-      border: 1px solid #D8B66D;
+      background: var(--soft);
+      border: 1px solid var(--border-strong);
     }
     .pv-strip.show { display: flex; }
     .pv-strip-top {
@@ -992,9 +992,9 @@
     .sub-bar {
       margin: 4px 0 10px;
       padding: 12px 16px;
-      border: 1px solid #CFE0DD;
+      border: 1px solid #D5CEBE;
       border-radius: 10px;
-      background: #EEF5F4;
+      background: #EAE2D2;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1017,8 +1017,8 @@
       min-height: 38px;
       padding: 0 18px;
       border-radius: 999px;
-      background: #1B5E5A;
-      color: #FFFFFF;
+      background: #171614;
+      color: #FAF7F0;
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
@@ -1027,7 +1027,7 @@
       transition: background 0.15s ease;
     }
     .sub-bar-cta:hover {
-      background: #134441;
+      background: #2E2C29;
       text-decoration: none;
     }
     .sponsor {
@@ -1708,7 +1708,7 @@ function renderBoardSvgOnly() {
       let fill, stroke, sw, textFill;
       if (nextTurn === "B") {
         fill = isTop ? "rgba(18, 17, 15, 0.82)" : "rgba(18, 17, 15, 0.44)";
-        stroke = isTop ? "#D8B66D" : "rgba(255,255,255,0.45)";
+        stroke = isTop ? "#D5CEBE" : "rgba(255,255,255,0.45)";
         sw = isTop ? 1.5 : 1;
         textFill = isTop ? "#FAFAF7" : "#FFFFFF";
       } else {
@@ -1908,18 +1908,18 @@ function renderWinrate() {
             <rect x="${ml}" y="${midY}" width="${pw}" height="${ph / 2}"/>
           </clipPath>
         </defs>
-        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FFFFFF" stroke="#E5DFD2" stroke-width="1"/>
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FBF8F1" stroke="#D5CEBE" stroke-width="1"/>
         <path d="${areaPath}" fill="rgba(23, 22, 20, 0.16)" clip-path="url(#clipBlackHalf)"/>
-        <path d="${areaPath}" fill="rgba(180, 145, 92, 0.20)" clip-path="url(#clipWhiteHalf)"/>
+        <path d="${areaPath}" fill="rgba(234, 226, 210, 0.65)" clip-path="url(#clipWhiteHalf)"/>
         <line x1="${ml}" y1="${midY}" x2="${ml + pw}" y2="${midY}" stroke="#A8A090" stroke-width="1" stroke-dasharray="4 3"/>
         <polyline fill="none" stroke="#171614" stroke-width="2.1" stroke-linejoin="round" points="${linePts}"/>
-        <line id="wrHoverLine" x1="0" y1="${mt}" x2="0" y2="${mt + ph}" stroke="#8C6239" stroke-width="1.1" stroke-dasharray="3 2" visibility="hidden"/>
-        <line x1="${curX.toFixed(1)}" y1="${mt}" x2="${curX.toFixed(1)}" y2="${mt + ph}" stroke="#B42318" stroke-width="1.5"/>
-        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="4.0" fill="#171614" stroke="#FFFFFF" stroke-width="1.5"/>
+        <line id="wrHoverLine" x1="0" y1="${mt}" x2="0" y2="${mt + ph}" stroke="#76746E" stroke-width="1.1" stroke-dasharray="3 2" visibility="hidden"/>
+        <line x1="${curX.toFixed(1)}" y1="${mt}" x2="${curX.toFixed(1)}" y2="${mt + ph}" stroke="#A83226" stroke-width="1.5"/>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="4.0" fill="#171614" stroke="#FBF8F1" stroke-width="1.5"/>
         ${tpDotsSvg}
         <text x="${ml - 6}" y="${mt + 8}" text-anchor="end" font-size="9.5" font-weight="800" fill="#171614">${yTopLabel}</text>
-        <text x="${ml - 6}" y="${midY + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#7A7366">${yMidLabel}</text>
-        <text x="${ml - 6}" y="${mt + ph - 1}" text-anchor="end" font-size="9.5" font-weight="800" fill="#7C5A2C">${yBotLabel}</text>
+        <text x="${ml - 6}" y="${midY + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#76746E">${yMidLabel}</text>
+        <text x="${ml - 6}" y="${mt + ph - 1}" text-anchor="end" font-size="9.5" font-weight="800" fill="#4A4945">${yBotLabel}</text>
         ${tickSvg}
       </svg>
     </div>

@@ -30,19 +30,21 @@
   - OGS (`editorgofellow`): `utm_source=ogs&utm_medium=community`
   - Discord (`editor.gofellow`): `utm_source=discord&utm_medium=community`
 
-## 3. 옵션 B 매일 릴스 규격 (9:16 세로형 · `ffmpeg`+Python, `remotion` 제외)
-- **생성 스택 (2026-12-28 확정)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`, 구축 대상) + 기존 `KaTrain` WAV 돌소리** 사용(2019 인텔 아이맥 최적화). **창간 전 1회 실전 렌더 테스트 필수.**
+## 3. 옵션 B 매일 릴스 규격 (9:16 세로형 · `v3.1` 한지 수묵, `ffmpeg`+Python, `remotion` 제외)
+- **생성 스택 (`v3.1` 확정, 2026-12-29)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`) + 기존 `KaTrain` WAV 돌소리 + `edge-tts` 영문 보이스오버** 사용(2019 인텔 아이맥 최적화).
+- **비주얼 톤 (`v3.1` Warm Hanji Sumi-e)**: 배경 `#F2ECE0` · 카드 `#FBF8F1` · 먹선 `#171614` · 차콜 `#4A4945` · 회색 `#76746E` · 헤어라인 `#D5CEBE` · 단일 인주색 `#A83226`(함정/오답 배지 전용). 마스트헤드 `mix-blend-mode: multiply; filter: brightness(1.04) contrast(1.05);` 적용. **하단 워터마크 금지**, 하단 중앙 Hero 자막(`lower-third`).
 - **규칙**: 일간 자동 릴스(`promo/`)는 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지), 명국·월간지 특집 릴스만 별도 수동 기획 예외.
 - **공통 규칙**:
-  - 음원은 `assets/sounds/`의 KaTrain 무손실 WAV(`stone1~5.wav`, `capturing.wav`)만 사용.
-  - **좌표 낭독 금지 (2026-12-28 유지)**: 30초 릴스 영상은 `Q18`, `S15` 같은 좌표를 읽지 않고 원리·이야기로만 푼다. (정적 PDF·월간지는 `AGENTS.md`의 표기 3단 우선순위대로 좌표 허용.)
+  - 음원은 `assets/sounds/`의 KaTrain 무손실 WAV(`stone1~5.wav`, `capturing.wav`) + `edge-tts` 영문 보이스오버 사용.
+  - **좌표 낭독 금지 (2026-12-28 유지)**: 릴스 영상은 `Q18`, `S15` 같은 좌표를 읽지 않고 원리·이야기로만 푼다. (정적 PDF·월간지는 `AGENTS.md`의 표기 3단 우선순위대로 좌표 허용.)
+  - **사활 라이선스 분리 (2026-12-29 확정)**: 무료 일간지·릴스 사활은 비상업(NC) 표시 구분 없이 사용 가능(`Go Game Guru 420` 등 해설 포함 SGF 활용 가능). 유료 월간 매거진(Amazon KDP·Patreon)은 기존대로 상업 안전(MIT·퍼블릭 도메인·CC BY)만 엄격히 분리 사용.
   - 렌더링 오류·싱크 밀림 발생 시 수정하느라 시간 쓰지 말고 즉시 중단, 해당 날짜는 정지 PNG(`fallback_static.png`)로 대체 보고.
-- **템플릿 A — `reel_quiz.mp4` (월·화·수·목, 17~20초)**
+- **템플릿 A — `reel_quiz.mp4` (`v3.1` 완결 해설 아크, 월·화·수·목, 30–40초)**
   - 대상: 월·수 `오늘의 사활`(검증된 외부 SGF 원본 분기만 사용, 임의 연장 금지) / 화·목 `프로의 다음 한 수(Next Move)`(보드와 동일한 `A/B/C/D/E` 5지 선다 보기 — 상세 기준은 `AGENTS.md`).
-  - 구성: ① 문제 국면 + 상단 1줄 훅(3초, 예: `Black to live — 90% miss this trap` / `Find the pro move`) → ② 5초 카운트다운 → ③ 흔한 함정수 1~2수 착수 + KaTrain 돌소리(5초) → ④ `Play the full interactive board free — link in bio`(4초).
-- **템플릿 B — `reel_comic.mp4` (금·토·일, 16~18초)**
+  - 구성: ① 문제 국면 + 카운트다운 → ② 흔한 함정수 착수(인주색 `#A83226` 배지) → ③ 클린 리셋 → ④ 정답 수순 전체 재생(먹색 `#171614` 배지 + 2초 정지) → ⑤ 한지 클로징 CTA(`Play the full interactive board free — link in bio`).
+- **템플릿 B — `reel_comic.mp4` (금·토·일, 16–18초)**
   - 대상: 금요일은 당일 `issue-NN-comic-4panel-en.jpg`, 토·일은 이번 주(월~목) 영문 4컷 만화 중 베스트 2편을 금요일에 일괄 렌더링(`reel_comic_sat.mp4`, `reel_comic_sun.mp4`).
-  - 구성: 1~4컷을 컷당 3.5초씩 순차 전환 + 마지막 3초 `Free daily Go brief — Go Fellow (link in bio)`.
+  - 구성: 1~4컷을 컷당 3.5초씩 순차 전환(2× 슈퍼샘플 켄 번즈, `#F2ECE0` 한지 배경·먹선 프레임) + 마지막 3.7초 `Free daily Go brief — Go Fellow (link in bio)`. 5장 캐러셀 PNG 동시 생성.
 
 ## 4. `promo/YYYY-MM-DD/` 필수 출력 파일 목록
 앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 로컬/저장소 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다.
