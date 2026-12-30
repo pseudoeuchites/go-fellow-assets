@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Go Fellow — Daily Go, Baduk &amp; Weiqi Journal, Game Reviews &amp; Tsumego</title>
+  <meta name="description" content="Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews, daily tsumego, and a $10 personal Go review book.">
+  <style>
+    :root {
+      --paper: #F2ECE0;
+      --bg: #F2ECE0;
+      --card: #FBF8F1;
+      --soft: #EAE2D2;
+      --tint: #EAE2D2;
+      --ink: #171614;
+      --muted: #4A4945;
+      --subtle: #76746E;
+      --border: #D5CEBE;
+      --accent: #171614;
+      --accent-dark: #2E2C29;
+      --seal: #A83226;
+      --seal-dark: #8D281E;
+      --seal-tint: #F7EBE8;
+      --seal-border: #DFB9B3;
+      --serif: Georgia, 'Times New Roman', 'Nanum Myeongjo', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    .hub {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 34px rgba(23, 22, 20, 0.06);
+    }
+    .hero {
+      position: relative;
+      padding: 0 0 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper);
+    }
+    .lang-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(251, 248, 241, 0.92);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(23, 22, 20, 0.06);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #FAF7F0;
+    }
+    .lang-sep {
+      font-size: 10px;
+      color: var(--border);
+      user-select: none;
+      line-height: 1;
+    }
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--paper);
+      mix-blend-mode: multiply;
+      filter: brightness(1.04) contrast(1.05);
+    }
+    .hero-meta {
+      padding: 10px 24px 0;
+    }
+    .tagline {
+      margin: 0 auto;
+      max-width: 340px;
+      font-size: 13.5px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .issue-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .links {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-1px);
+      border-color: #B8B0A0;
+      box-shadow: 0 4px 12px rgba(23, 22, 20, 0.06);
+    }
+    .link-card.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAF7F0;
+    }
+    .link-card.primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    .link-card.primary .meta { color: rgba(250, 247, 240, 0.84); }
+    .link-card.primary .arrow { color: #FAF7F0; }
+    .link-card.primary .label-kicker { color: rgba(250, 247, 240, 0.72); }
+
+    .link-card.featured {
+      background: var(--card);
+      border: 1px solid var(--seal-border);
+      border-left: 4px solid var(--seal);
+    }
+    .link-card.featured:hover {
+      border-color: var(--seal);
+      box-shadow: 0 4px 14px rgba(168, 50, 38, 0.09);
+    }
+    .link-card.featured .label-kicker { color: var(--seal); }
+    .link-card.featured .arrow { color: var(--seal); }
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .kicker-row .label-kicker { margin-bottom: 0; }
+    .sample-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--seal-tint);
+      border: 1px solid var(--seal-border);
+      color: var(--seal);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .link-card.subtle {
+      background: var(--soft);
+    }
+
+    .link-body { min-width: 0; flex: 1; }
+    .label-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 2px;
+    }
+    .title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+    .meta {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .arrow {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 4px 18px 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .socials a:hover { color: var(--ink); text-decoration: underline; }
+
+    footer {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+    footer a { color: var(--ink); font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 420px) {
+      .wrap { padding: 14px 10px 32px; }
+      .hero-meta { padding: 10px 16px 0; }
+      .links { padding: 14px 14px 18px; gap: 10px; }
+      .link-card { padding: 12px 13px; }
+      .meta { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="hub">
+      <header class="hero">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" id="btnKo" data-lang="ko">KO</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn active" id="btnEn" data-lang="en">EN</button>
+        </div>
+        <img class="hero-banner" src="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg" alt="Go Fellow" width="1360" height="340">
+        <div class="hero-meta">
+          <p class="tagline" id="tagline">Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews and daily tsumego are waiting for you.</p>
+          <div class="issue-pill" id="issuePill">Issue 04 · Final Sample</div>
+        </div>
+      </header>
+
+      <nav class="links" aria-label="Go Fellow Links">
+        <a class="link-card primary" id="linkSubscribe" href="https://gofellow.substack.com/subscribe?utm_source=bio_hub&amp;utm_medium=social" target="_blank" rel="noopener">
+          <div class="link-body">
+            <span class="label-kicker" id="kickerSubscribe">FREE DAILY NEWSLETTER</span>
+            <span class="title" id="titleSubscribe">Subscribe Free on Substack</span>
+            <span class="meta" id="metaSubscribe">5 minutes every weekday — global Go in your inbox</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="link-card" id="linkDaily" href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html?utm_source=bio_hub&amp;utm_medium=social" target="_blank" rel="noopener">
+          <div class="link-body">
+            <span class="label-kicker" id="kickerDaily">01 · Today's Issue</span>
+            <span class="title" id="titleDaily">Today's Free Daily Brief</span>
+            <span class="meta" id="dailyMeta">Tuo Jiaxi vs. Wang Xinghao (Jia League R4) &amp; Global Briefing</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="link-card" id="linkReview" href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&amp;utm_source=bio_hub&amp;utm_medium=social" target="_blank" rel="noopener">
+          <div class="link-body">
+            <span class="label-kicker" id="kickerReview">02 · Interactive Board</span>
+            <span class="title" id="titleReview">Today's Game Review</span>
+            <span class="meta" id="reviewMeta">Tuo Jiaxi vs. Wang Xinghao · 216 moves</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="link-card" id="linkTsumego" href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en&amp;utm_source=bio_hub&amp;utm_medium=social" target="_blank" rel="noopener">
+          <div class="link-body">
+            <span class="label-kicker" id="kickerTsumego">03 · Playable Puzzle</span>
+            <span class="title" id="titleTsumego">Today's Tsumego Board</span>
+            <span class="meta" id="tsumegoMeta">Left-side life &amp; death · 7-move main line</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="link-card featured" id="linkPdf" href="https://thegofellow.com/custom-review.html?lang=en&amp;utm_source=bio_hub&amp;utm_medium=social" target="_blank" rel="noopener">
+          <div class="link-body">
+            <div class="kicker-row">
+              <span class="label-kicker" id="kickerPdf">04 · Personal Review Book</span>
+              <span class="sample-badge" id="badgePdf">12-Page Flipbook Sample</span>
+            </div>
+            <span class="title" id="titlePdf">Personal Go Review Book (12-Page Sample)</span>
+            <span class="meta" id="pdfMeta">Flip all 12 sample pages · Delivered within 48h ($10)</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="link-card subtle" id="linkBmc" href="https://www.buymeacoffee.com/editorgofellow?utm_source=bio_hub&amp;utm_medium=social" target="_blank" rel="noopener">
+          <div class="link-body">
+            <span class="label-kicker" id="kickerBmc">05 · Support Independent Go Writing</span>
+            <span class="title" id="titleBmc">Buy Me a Coffee</span>
+            <span class="meta" id="metaBmc">Keep the daily Go brief free for everyone</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
+      <div class="socials" aria-label="Social Channels">
+        <a href="https://www.instagram.com/editor.gofellow/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.net/@editor.gofellow" target="_blank" rel="noopener">Threads</a>
+        <a href="https://x.com/EditorGoFellow" target="_blank" rel="noopener">X</a>
+        <a href="https://www.patreon.com/gofellow" target="_blank" rel="noopener">Patreon</a>
+        <a href="https://forums.online-go.com/u/editor.gofellow" target="_blank" rel="noopener">OGS</a>
+      </div>
+
+      <footer id="footerNote">
+        Go Fellow · Independent Go · Baduk · Weiqi Journal<br>
+        Contact &amp; SGF submissions: <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var BASE_DATA = {
+        issueLabel: "Issue 04 · Final Sample",
+        issueLabelKo: "제4호 · 마지막 샘플호",
+        subscribeUrl: "https://gofellow.substack.com/subscribe?utm_source=bio_hub&utm_medium=social",
+        dailyTitle: "Tuo Jiaxi vs. Wang Xinghao (Jia League R4) & Global Briefing",
+        dailyTitleKo: "퉈자시 vs 왕싱하오 (갑조리그 4R) & 세계 바둑 브리핑",
+        dailyUrl: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html",
+        dailyUrlKo: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html",
+        reviewUrl: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en",
+        reviewUrlKo: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html",
+        reviewMeta: "Tuo Jiaxi vs. Wang Xinghao · 216 moves",
+        reviewMetaKo: "퉈자시 vs 왕싱하오 · 216수",
+        tsumegoUrl: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en",
+        tsumegoUrlKo: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html",
+        tsumegoMeta: "Left-side life & death · 7-move main line",
+        tsumegoMetaKo: "좌변 사활 · 정답 7수",
+        pdfUrl: "https://thegofellow.com/custom-review.html?lang=en",
+        pdfUrlKo: "https://thegofellow.com/custom-review.html",
+        pdfMeta: "Flip all 12 sample pages · Delivered within 48h ($10)",
+        pdfMetaKo: "12쪽 샘플 가로 넘기기 · 최대 48시간 이내 발송 ($10)",
+        bmcUrl: "https://www.buymeacoffee.com/editorgofellow"
+      };
+
+      var COPY = {
+        en: {
+          tagline: "Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews and daily tsumego are waiting for you.",
+          kickerSubscribe: "FREE DAILY NEWSLETTER",
+          titleSubscribe: "Subscribe Free on Substack",
+          metaSubscribe: "5 minutes every weekday — global Go in your inbox",
+          kickerDaily: "01 · Today's Issue",
+          titleDaily: "Today's Free Daily Brief",
+          kickerReview: "02 · Interactive Board",
+          titleReview: "Today's Game Review",
+          kickerTsumego: "03 · Playable Puzzle",
+          titleTsumego: "Today's Tsumego Board",
+          kickerPdf: "04 · Personal Review Book",
+          badgePdf: "12-Page Flipbook Sample",
+          titlePdf: "Personal Go Review Book (12-Page Sample)",
+          kickerBmc: "05 · Support Independent Go Writing",
+          titleBmc: "Buy Me a Coffee",
+          metaBmc: "Keep the daily Go brief free for everyone",
+          footer: 'Go Fellow · Independent Go · Baduk · Weiqi Journal<br>Contact &amp; SGF submissions: <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>'
+        },
+        ko: {
+          tagline: "세계 바둑 소식을 5분 남짓한 시간으로 만나보세요. 대국 해설과 사활 풀이도 당신을 기다립니다.",
+          kickerSubscribe: "무료 일간 바둑 저널",
+          titleSubscribe: "무료 이메일 구독 신청",
+          metaSubscribe: "매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요",
+          kickerDaily: "01 · 오늘의 일간지",
+          titleDaily: "오늘의 무료 일간지 보기",
+          kickerReview: "02 · 인터랙티브 보드",
+          titleReview: "오늘의 인터랙티브 복기판",
+          kickerTsumego: "03 · 풀어보는 사활",
+          titleTsumego: "오늘의 사활판 (지난 사활 포함)",
+          kickerPdf: "04 · 맞춤 기보 해설집",
+          badgePdf: "12쪽 샘플 넘겨보기",
+          titlePdf: "나만의 12쪽 기보 해설집 (샘플 보기)",
+          kickerBmc: "05 · 독립 바둑 저널 후원",
+          titleBmc: "Buy Me a Coffee",
+          metaBmc: "무료 일간지 지속 발행을 커피 한 잔으로 응원하기",
+          footer: 'Go Fellow · Independent Go · Baduk · Weiqi Journal<br>문의 및 SGF 접수: <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>'
+        }
+      };
+
+      var state = Object.assign({}, BASE_DATA);
+      var params = new URLSearchParams(window.location.search);
+      var curLang = params.get("lang") === "ko" ? "ko" : "en";
+
+      function addUtm(url) {
+        if (!url) return url;
+        if (url.indexOf("utm_source=") !== -1) return url;
+        var sep = url.indexOf("?") === -1 ? "?" : "&";
+        return url + sep + "utm_source=bio_hub&utm_medium=social";
+      }
+
+      function render(lang) {
+        curLang = lang === "ko" ? "ko" : "en";
+        var isKo = curLang === "ko";
+        var c = COPY[curLang];
+        document.documentElement.lang = curLang;
+
+        document.getElementById("btnKo").classList.toggle("active", isKo);
+        document.getElementById("btnEn").classList.toggle("active", !isKo);
+
+        document.getElementById("tagline").textContent = c.tagline;
+        document.getElementById("issuePill").textContent = isKo ? (state.issueLabelKo || state.issueLabel) : state.issueLabel;
+
+        document.getElementById("kickerSubscribe").textContent = c.kickerSubscribe;
+        document.getElementById("titleSubscribe").textContent = c.titleSubscribe;
+        document.getElementById("metaSubscribe").textContent = c.metaSubscribe;
+        document.getElementById("linkSubscribe").href = addUtm(state.subscribeUrl);
+
+        document.getElementById("kickerDaily").textContent = c.kickerDaily;
+        document.getElementById("titleDaily").textContent = c.titleDaily;
+        document.getElementById("dailyMeta").textContent = isKo ? (state.dailyTitleKo || state.dailyTitle) : state.dailyTitle;
+        document.getElementById("linkDaily").href = addUtm(isKo ? (state.dailyUrlKo || state.dailyUrl) : state.dailyUrl);
+
+        document.getElementById("kickerReview").textContent = c.kickerReview;
+        document.getElementById("titleReview").textContent = c.titleReview;
+        document.getElementById("reviewMeta").textContent = isKo ? (state.reviewMetaKo || state.reviewMeta) : state.reviewMeta;
+        document.getElementById("linkReview").href = addUtm(isKo ? (state.reviewUrlKo || state.reviewUrl) : state.reviewUrl);
+
+        document.getElementById("kickerTsumego").textContent = c.kickerTsumego;
+        document.getElementById("titleTsumego").textContent = c.titleTsumego;
+        document.getElementById("tsumegoMeta").textContent = isKo ? (state.tsumegoMetaKo || state.tsumegoMeta) : state.tsumegoMeta;
+        document.getElementById("linkTsumego").href = addUtm(isKo ? (state.tsumegoUrlKo || state.tsumegoUrl) : state.tsumegoUrl);
+
+        document.getElementById("kickerPdf").textContent = c.kickerPdf;
+        document.getElementById("badgePdf").textContent = c.badgePdf;
+        document.getElementById("titlePdf").textContent = c.titlePdf;
+        document.getElementById("pdfMeta").textContent = isKo ? (state.pdfMetaKo || state.pdfMeta) : state.pdfMeta;
+        document.getElementById("linkPdf").href = addUtm(isKo ? (state.pdfUrlKo || state.pdfUrl) : state.pdfUrl);
+
+        document.getElementById("kickerBmc").textContent = c.kickerBmc;
+        document.getElementById("titleBmc").textContent = c.titleBmc;
+        document.getElementById("metaBmc").textContent = c.metaBmc;
+        document.getElementById("linkBmc").href = addUtm(state.bmcUrl);
+
+        document.getElementById("footerNote").innerHTML = c.footer;
+      }
+
+      function setLang(lang) {
+        render(lang);
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set("lang", lang);
+          window.history.replaceState({}, "", u.toString());
+        } catch (e) {}
+      }
+
+      document.getElementById("btnKo").addEventListener("click", function () { setLang("ko"); });
+      document.getElementById("btnEn").addEventListener("click", function () { setLang("en"); });
+
+      render(curLang);
+
+      fetch("links.json", { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          state = Object.assign({}, state, data);
+          render(curLang);
+        })
+        .catch(function () {
+          // Keep static fallback links cleanly intact
+        });
+    })();
+  </script>
+</body>
+</html>
