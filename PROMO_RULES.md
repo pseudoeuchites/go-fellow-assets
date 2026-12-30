@@ -17,8 +17,8 @@
 ## 2. 공식 채널 및 UTM 규격
 - 기본 URL:
   - Substack: `https://gofellow.substack.com`
-  - GitHub Pages: `https://pseudoeuchites.github.io/go-fellow-assets/`
-  - **고정 바이오 링크 허브 (`links.html`, 구축 대상)**: `https://pseudoeuchites.github.io/go-fellow-assets/links.html` — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지 하나로 통일한다.
+  - GitHub Pages: `https://thegofellow.com/`
+  - **고정 바이오 링크 허브 (`links.html`, 구축 대상)**: `https://thegofellow.com/links.html` — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지 하나로 통일한다.
   - **`$10` 맞춤 AI 기보 분석 PDF 판매 창구**: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료) — 표기 문구 **`24–48h delivery · $10 Launch Price`**(주간·일일 수량 제한 없이 무제한 접수, 기존 결제 주문은 `24–48h` 내 반드시 발송, 폭주 시에만 신규 주문 버튼만 `Pause` 또는 `$15+` 인상), SGF 접수 `editor.gofellow@gmail.com`, Shop 상품 설명 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`**
   - **`$10` 맞춤 PDF 주문 실행 주체 (중요 — 유저 명시 정정)**: **기본은 에디터(사용자)가 직접 실행**하고, **뮤즈는 에디터가 시킬 때만** Mac Chrome 브라우저로 `Kaggle`/`Modal` 노트북 업로드·실행·JSON 다운로드를 보조한다. 최종 PDF 확인·발송도 에디터가 한다.
 - 영문 보드 링크는 반드시 `?lang=en` 포함 (승부처 직행 시 `&move=N` 추가).
@@ -26,7 +26,7 @@
   - Instagram (`editor.gofellow`): `utm_source=instagram&utm_medium=social`
   - Threads (`editor.gofellow` — Instagram과 동일 핸들): `utm_source=threads&utm_medium=social`
   - X (`@EditorGoFellow`): `utm_source=x&utm_medium=social`
-  - Reddit (`u/gofellow`): `utm_source=reddit&utm_medium=community`
+  - Reddit (`u/Editor_GoFellow`): `utm_source=reddit&utm_medium=community`
   - OGS (`editorgofellow`): `utm_source=ogs&utm_medium=community`
   - Discord (`editor.gofellow`): `utm_source=discord&utm_medium=community`
 
@@ -60,7 +60,7 @@
 - **Instagram (`editor.gofellow`) + Threads (`editor.gofellow`)**: 매일 릴스 1건 (`마케팅팀장` 뮤즈가 승인 후 직접 업로드). 짧은 영문 2~3줄 + 해시태그 5개(`#baduk #weiqi #gogame #tsumego #gofellow`). 금요일은 5장 캐러셀 병행 가능.
 - **Substack (`gofellow.substack.com`)**: 평일 풀 본문 발행 + Notes 1건(당일 `HEADLINE`의 `Why it matters` 2줄 또는 4컷 만화).
 - **X (`@EditorGoFellow`)**: 평일 1~2트윗 (2줄 요약 + 정지 PNG 또는 릴스 + UTM 링크).
-- **Reddit (`u/gofellow`, `r/baduk`)**: 화요일(빅매치 승부처 PNG + 복기판 딥링크, 숫자 나열 대신 대국 배경 2줄 + "로그인 없이 브라우저 복기 가능" 담백 톤), 금요일(4컷 만화 원본 JPG + 댓글에 원문 링크 1줄).
+- **Reddit (`u/Editor_GoFellow`, `r/baduk`)**: 화요일(빅매치 승부처 PNG + 복기판 딥링크, 숫자 나열 대신 대국 배경 2줄 + "로그인 없이 브라우저 복기 가능" 담백 톤), 금요일(4컷 만화 원본 JPG + 댓글에 원문 링크 1줄).
   - **`r/baduk` 제재 방어 원칙 (2026-12-28 확정)**: 스팸 밴 방지를 위해 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**.
 - **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
 - **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.

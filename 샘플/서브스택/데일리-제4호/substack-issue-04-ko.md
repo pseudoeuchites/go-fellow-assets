@@ -1,4 +1,4 @@
-![Go Fellow](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
+![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
 **Go Fellow · 제4호 · 2026년 12월 30일 수요일**
 
@@ -15,25 +15,25 @@
 
 나머지 세 판도 화둥사범대 동문팀이 가져갔다. 왕숴 8단이 천위눙 8단을, 정자이샹 8단이 롄샤오 9단을, 리웨이칭 9단이 장타오 8단을 꺾었다.
 
-![퉈자시 vs 왕싱하오 216수 총보](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/board_tuo_wang_216_ko.png)
+![퉈자시 vs 왕싱하오 216수 총보](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/board_tuo_wang_216_ko.png)
 *퉈자시 9단(흑) vs 왕싱하오 9단(백) · 216수 끝 백 불계승 (중국 규칙 · 덤 7.5집)*
 
 ### 최대 승부처 · 단수가 오히려 패착이 된 135수
 
-[![135수 실전 흑 O9 vs KataGo 최선 D18 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_135_compare_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=135)
+[![135수 실전 흑 O9 vs KataGo 최선 D18 비교도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_135_compare_ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=135)
 
 > **KataGo 분석 (135수 · 실전 흑 O9 vs AI 최선 D18)**
 > 백 두 점을 단수 치며 몰아붙인 135수(O9)가 오히려 마지막 역전 기회를 닫은 최대 승부처였습니다. 이 수로 백 2점(O7·O8)을 단수에 걸었지만, 정작 흑 승률은 14.7%(-9.2집)에서 2.4%(-9.7집)로 12.3%p나 곤두박질쳤습니다. KataGo가 짚은 최선책은 좌상귀로 손을 돌려 D18을 젖히는 수(흑 승률 16.6%, -7.6집)였습니다. AI 대안 D18로 상변·좌상귀에서 2집 이상 이득을 보며 추격했다면 승부가 아직 끝나지 않았을 것입니다.
 > - 흑 승률: 14.7% → 2.4% (-12.3%p) · 집차 -9.2 → -9.7집
-> - [복기판 135수로 바로 이동 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=135)
+> - [복기판 135수로 바로 이동 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=135)
 
-[![41수 실전 흑 R13 vs AI 최선 S17 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_41_compare_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=41)
-*핵심 ② · 41수 흑 R13 vs AI S17 (흑 승률 29.7% → 22.2%, -7.4%p)* · [41수 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=41)
+[![41수 실전 흑 R13 vs AI 최선 S17 비교도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_41_compare_ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=41)
+*핵심 ② · 41수 흑 R13 vs AI S17 (흑 승률 29.7% → 22.2%, -7.4%p)* · [41수 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=41)
 
-[![72수 실전 백 G13 vs AI 최선 H13 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_72_compare_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=72)
-*핵심 ③ · 72수 백 G13 vs AI H13 (흑 승률 9.0% → 16.5%, +7.4%p)* · [72수 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=72)
+[![72수 실전 백 G13 vs AI 최선 H13 비교도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_72_compare_ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=72)
+*핵심 ③ · 72수 백 G13 vs AI H13 (흑 승률 9.0% → 16.5%, +7.4%p)* · [72수 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?move=72)
 
-**[인터랙티브 바둑판 바로가기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html)** | **[SGF 다운로드](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/2026-12-29_jialeague_tuojiaxi_wangxinghao.sgf)**
+**[인터랙티브 바둑판 바로가기](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html)** | **[SGF 다운로드](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/2026-12-29_jialeague_tuojiaxi_wangxinghao.sgf)**
 
 *출처: KifuDepot · 163 스포츠 · 예후바둑 · KataGo v1.19.0 (b18c384nbt, 2-pass 300/1,000 visits)*
 
@@ -80,7 +80,7 @@
 
 **우한 '둥후 십국(东湖十局)' 개막 — 고전 '당호십국' 오마주, 1월 1일까지 10국**
 
-![우한 '둥후 십국(东湖十局)' 현장 — 딩하오 9단(좌) vs 판팅위 9단(우)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/photo_donghu_ten_games.jpg)
+![우한 '둥후 십국(东湖十局)' 현장 — 딩하오 9단(좌) vs 판팅위 9단(우)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/photo_donghu_ten_games.jpg)
 *우한 '둥후 십국' 현장 — 갑조리그 4라운드 주장전 딩하오 9단(좌) vs 판팅위 9단(우) (사진: 지무뉴스 · Jimu News)*
 
 - 300여 년 전 중국 바둑사의 명승부 '당호십국(当湖十局)'을 기리는 '둥후 십국'이 후베이성 우한 둥후 호수 위 요트 특설 대국장에서 시작됐다. 일정은 12월 28일부터 2027년 1월 1일까지다. 10국은 갑조리그 4라운드 산둥 인펑-쑤보얼 항저우전 4국과 현역 세계챔피언 4인(구쯔하오·랴오위안허·판팅위·쉬하오훙)의 초청전 6국으로 이뤄진다. 첫날 갑조리그 4국에서는 산둥 인펑이 2-2 주장전 승리를 거뒀고, 아시안게임 금메달리스트 쉬하오훙 9단은 리친청 9단에게 대역전승했다. *(출처: 시나바둑 · 후베이데일리 · 163 스포츠 · 지무뉴스)*
@@ -130,15 +130,15 @@
 - **수요일 사활 · 흑선 · 중급 · 정답 7수**
 - **힌트:** 바깥에서 서둘러 끊거나 밀지 말고, 좌변 급소를 먼저 짚어 백의 연결을 막으세요. 귀에 남은 뒷맛도 살려야 합니다.
 
-[![오늘의 사활 문제도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego_issue_04_problem.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html)
+[![오늘의 사활 문제도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego_issue_04_problem.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html)
 
-👉 **[인터랙티브 사활판에서 직접 풀기 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html)**
+👉 **[인터랙티브 사활판에서 직접 풀기 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html)**
 
 ---
 
 ## 06. 바둑 만화경
 
-![바둑 만화경 — 둥후 요트 대국과 동네 기원](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-comic-4panel-ko.jpg)
+![바둑 만화경 — 둥후 요트 대국과 동네 기원](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-comic-4panel-ko.jpg)
 *〈둥후 요트 대국과 동네 기원〉 (Go Fellow 제작)*
 
 ---

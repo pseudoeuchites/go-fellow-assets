@@ -1,4 +1,4 @@
-![Go Fellow](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
+![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
 **Go Fellow · Issue 03 · Saturday, December 26, 2026**
 
@@ -14,13 +14,13 @@ Korea's top-ranked player Shin Jinseo 9p defeated Lee Wondo 9p by resignation as
 
 The final marks the first major world championship clash between Shin Jinseo and Shin Minjun—classmates who turned pro together through Korea's inaugural 2012 gifted-youth entrance tournament. Their lone previous international title final came in the single-game 2023 Kuksu Mountains Cup, which Shin Minjun won. The best-of-three final, carrying a 400 million won top prize, runs January 27–29, 2027, at Shinhan Bank headquarters in Seoul.
 
-![Shin Jinseo vs Lee Wondo 223-Move Full Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_en.png)
+![Shin Jinseo vs Lee Wondo 223-Move Full Board](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_en.png)
 *Shin Jinseo 9p (Black) vs. Lee Wondo 9p (White) · Black wins by resignation in 223 moves (Move 223 at L8 in red)*
 
 > **The Turning Point**
 > `[Local crop of actual move vs. AI best + 3-line breakdown to be added after Colab KataGo JSON injection]`
 
-👉 **[Open Interactive Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[Download SGF](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
+👉 **[Open Interactive Board](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[Download SGF](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
 *Sources: Korea Baduk Association · Cyberoro · SGF [Igo-Kifu (110142)](https://igo-kifu.com/en/kifu/110142)*
 
@@ -90,7 +90,7 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 | Date | Tournament | Winner | Opponent | Result | Record |
 | --- | --- | --- | --- | --- | --- |
-| 12/23 | 2nd World Kiseon SF | **Shin Jinseo 9p (KR·B)** | Lee Wondo 9p (KR·W) | B+Resign (223) | [Review Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html) |
+| 12/23 | 2nd World Kiseon SF | **Shin Jinseo 9p (KR·B)** | Lee Wondo 9p (KR·W) | B+Resign (223) | [Review Board](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html) |
 | 12/23 | 2nd World Kiseon SF | **Shin Minjun 9p (KR·W)** | Lee Wonyoung 9p (KR·B) | W+Resign (250) | [SGF / Game](https://igo-kifu.com/en/kifu/110141) |
 | 12/25 | Korean Baduk League R3G2 (Captain) | **Kim Myounghoon 9p (Hwaseong)** | Shin Minjun 9p (Ulsan) | Hwaseong Rally | — |
 | 12/24 | Korean Baduk League R3G1 (Captain) | **Kang Dongyun 9p (Hapcheon)** | An Sungjoon 9p (Jeonju) | Hapcheon 2–2 (Capt.) | — |
@@ -115,9 +115,9 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 **Classic Corner Life & Death (L+1 Shape) · Black to Play · Intermediate · 7 Moves (5 Trap Lines)**
 
-[![Today's Tsumego · Classic L+1 Corner Problem](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
+[![Today's Tsumego · Classic L+1 Corner Problem](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-en.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
 
-👉 **[Solve on Turn-Based Interactive Board (Solution, Variations & Trap Moves)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
+👉 **[Solve on Turn-Based Interactive Board (Solution, Variations & Trap Moves)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
 
 > **Hint:** Narrow the corner space on the very first move to deny White room for two eyes. Poking directly on the first line invites a ko instead.
 
@@ -127,7 +127,7 @@ One of Europe's largest year-end over-the-board tournaments, the 52nd London Ope
 
 ## 06. Go Kaleidoscope
 
-![Go Kaleidoscope Issue 03](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-en.jpg)
+![Go Kaleidoscope Issue 03](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-en.jpg)
 *2026 Korea Baduk Awards highlights & January's "Twin Shins" World Kiseon final (Go Fellow)*
 
 ---

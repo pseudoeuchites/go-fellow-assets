@@ -1,4 +1,4 @@
-![Go Fellow](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
+![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
 **Go Fellow · 제3호 · 2026년 12월 26일 토요일**
 
@@ -10,30 +10,30 @@
 
 ### 신진서 9단, 이원도 9단 꺾고 세계 기선전 결승행 — 223수 끝 흑 불계승
 
-![제2회 신한은행 세계 기선전 4강전 이원도 9단 vs 신진서 9단 대국 사진](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/photo_kiseon_sf_shin_lee.jpg)
+![제2회 신한은행 세계 기선전 4강전 이원도 9단 vs 신진서 9단 대국 사진](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/photo_kiseon_sf_shin_lee.jpg)
 *23일 용인 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 4강전. 왼쪽 이원도 9단(백), 오른쪽 신진서 9단(흑). (사진: 사이버오로)*
 
 한국 랭킹 1위 신진서 9단이 23일 경기도 용인시 신한은행 블루캠퍼스에서 열린 제2회 신한은행 세계 기선전 본선 4강전에서 이원도 9단에게 223수 만에 흑 불계승했다. 같은 날 다른 4강전에서는 신민준 9단이 이원영 9단에게 250수 만에 백 불계승했다. 4강 네 자리를 모두 한국 기사가 차지했고, 결승 3번기는 신진서·신민준 9단이 맞붙는다.
 
 두 기사는 2012년 제1회 영재입단대회 입단 동기다. 메이저 세계대회 결승에서 만나는 것은 이번이 처음이다. 2023년 국수산맥배 단판 결승에서 한 번 맞붙었고, 그때는 신민준 9단이 이겼다. 우승상금 4억 원이 걸린 결승 3번기는 2027년 1월 27일부터 29일까지 서울 신한은행 본점에서 열린다.
 
-![신진서 vs 이원도 223수 총보](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_ko.png)
+![신진서 vs 이원도 223수 총보](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_ko.png)
 *신진서 9단(흑) vs 이원도 9단(백) · 223수 끝 흑 불계승 (돌 위 숫자: 마지막 착수 수순 · 223수 L8 붉은 표시)*
 
 ### 오늘의 승부처 (The Turning Point · 116수)
 
-[![제2회 신한은행 세계 기선전 4강 116수 실전 vs AI 최선 수순 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=116)
+[![제2회 신한은행 세계 기선전 4강 116수 실전 vs AI 최선 수순 비교도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_116_ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=116)
 
 > **KataGo 분석 (116수 · 실전 백 Q18 vs AI 최선 T17)**
-> 실전 116수 백 Q18에서 흑 승률이 74.6%에서 85.8%(+11.2%p)로 뛰며 집차도 +1.7집에서 +3.4집으로 벌어졌다. KataGo는 우상귀 끝내기 급소인 T17을 최선으로 꼽았다. 이 한 수의 차이로 신진서 9단이 종반 주도권을 굳혔다. [복기판 116수로 바로 이동 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=116)
+> 실전 116수 백 Q18에서 흑 승률이 74.6%에서 85.8%(+11.2%p)로 뛰며 집차도 +1.7집에서 +3.4집으로 벌어졌다. KataGo는 우상귀 끝내기 급소인 T17을 최선으로 꼽았다. 이 한 수의 차이로 신진서 9단이 종반 주도권을 굳혔다. [복기판 116수로 바로 이동 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=116)
 
-[![핵심 승부처 ② 74수 백 M5 vs AI 최선 E8 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=74)
-*핵심 승부처 ② · 74수 백 M5 vs AI 최선 E8 (흑 승률 82.8% → 92.4%, +9.5%p)* · [74수 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=74)
+[![핵심 승부처 ② 74수 백 M5 vs AI 최선 E8 비교도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_74_ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=74)
+*핵심 승부처 ② · 74수 백 M5 vs AI 최선 E8 (흑 승률 82.8% → 92.4%, +9.5%p)* · [74수 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=74)
 
-[![핵심 승부처 ③ 49수 흑 L4 vs AI 최선 D9 비교도](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=49)
-*핵심 승부처 ③ · 49수 흑 L4 vs AI 최선 D9 (흑 승률 76.9% → 67.5%, -9.3%p)* · [49수 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=49)
+[![핵심 승부처 ③ 49수 흑 L4 vs AI 최선 D9 비교도](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/turning_point_49_ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=49)
+*핵심 승부처 ③ · 49수 흑 L4 vs AI 최선 D9 (흑 승률 76.9% → 67.5%, -9.3%p)* · [49수 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html?move=49)
 
-👉 **[인터랙티브 바둑판 바로가기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[SGF 다운로드](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
+👉 **[인터랙티브 바둑판 바로가기](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[SGF 다운로드](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
 *출처: [한국기원](https://www.baduk.or.kr/) · [사이버오로](https://www.cyberoro.com/) · 기보 [Igo-Kifu (110142)](https://igo-kifu.com/en/kifu/110142)*
 
@@ -101,7 +101,7 @@
 
 ## 03. 어제·최근 주요 대국 결과
 
-- **12/23** · 제2회 신한은행 세계 기선전 4강 — **신진서 9단 (한·흑)** 승 vs 이원도 9단 (한·백) · 223수 흑 불계승 · [복기판 열기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)
+- **12/23** · 제2회 신한은행 세계 기선전 4강 — **신진서 9단 (한·흑)** 승 vs 이원도 9단 (한·백) · 223수 흑 불계승 · [복기판 열기](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)
 - **12/23** · 제2회 신한은행 세계 기선전 4강 — **신민준 9단 (한·백)** 승 vs 이원영 9단 (한·흑) · 250수 백 불계승 · [기보보기](https://igo-kifu.com/en/kifu/110141)
 - **12/25** · 한국바둑리그 3R 2G (주장전) — **김명훈 9단 (화성)** 승 vs 신민준 9단 (울산) · 화성 역전승
 - **12/24** · 한국바둑리그 3R 1G (주장전) — **강동윤 9단 (합천)** 승 vs 안성준 9단 (전주) · 합천 2-2 주장승
@@ -126,9 +126,9 @@
 
 **우상 수상전 · 흑선 백사 · 중급 · 정답 7수**
 
-[![오늘의 사활 · 우상 수상전](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
+[![오늘의 사활 · 우상 수상전](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
 
-👉 **[턴제 인터랙티브 사활판에서 직접 풀기 (정답·다른 응수·함정수 확인)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
+👉 **[턴제 인터랙티브 사활판에서 직접 풀기 (정답·다른 응수·함정수 확인)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
 
 > **힌트:** 바깥쪽에서 무작정 조이면 반격에 걸립니다. 중앙의 급소를 먼저 찔러 백의 수를 줄여 보세요.
 
@@ -138,7 +138,7 @@
 
 ## 06. 바둑 만화경
 
-![바둑 만화경 제3호](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-ko.jpg)
+![바둑 만화경 제3호](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-ko.jpg)
 *2026 바둑대상 수상 풍경과 1월 세계 기선전 '양신' 결승 (Go Fellow 제작)*
 
 ---

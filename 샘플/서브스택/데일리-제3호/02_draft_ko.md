@@ -1,4 +1,4 @@
-![Go Fellow](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
+![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
 **Go Fellow · 제3호 · 2026년 12월 26일 토요일**
 
@@ -14,13 +14,13 @@
 
 이번 결승은 2012년 제1회 영재입단대회 동기인 신진서 9단과 신민준 9단이 메이저 세계대회 결승 무대에서 처음으로 만나는 승부다. 두 기사는 2023년 국수산맥배 단판 결승에서 맞붙은 적이 있으며 당시에는 신민준 9단이 이겼다. 우승상금 4억 원이 걸린 결승 3번기는 2027년 1월 27일부터 29일까지 서울 신한은행 본점에서 치러진다.
 
-![신진서 vs 이원도 223수 총보](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_ko.png)
+![신진서 vs 이원도 223수 총보](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/board_kiseon_sf_shin_lee_ko.png)
 *신진서 9단(흑) vs 이원도 9단(백) · 223수 끝 흑 불계승 (돌 위 숫자: 마지막 착수 수순 · 223수 L8 붉은 표시)*
 
 > **오늘의 승부처 (The Turning Point)**
 > `[Colab KataGo 분석 JSON 주입 후 실전 vs AI 최선 부분 확대도 + 3줄 해설 반영 예정]`
 
-👉 **[인터랙티브 바둑판 바로가기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[SGF 다운로드](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
+👉 **[인터랙티브 바둑판 바로가기](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html)** | **[SGF 다운로드](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/2026-12-23_kiseon_sf_shin_lee.sgf)**
 
 *출처: 한국기원 · 사이버오로 · 기보 [Igo-Kifu (110142)](https://igo-kifu.com/en/kifu/110142)*
 
@@ -90,7 +90,7 @@
 
 | 일자 | 대회명 | 승자 | 패자 | 결과 | 기보 |
 | --- | --- | --- | --- | --- | --- |
-| 12/23 | 제2회 신한은행 세계 기선전 4강 | **신진서 9단 (한·흑)** | 이원도 9단 (한·백) | 223수 흑 불계승 | [복기판 열기](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html) |
+| 12/23 | 제2회 신한은행 세계 기선전 4강 | **신진서 9단 (한·흑)** | 이원도 9단 (한·백) | 223수 흑 불계승 | [복기판 열기](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/review-kiseon-sf-shin-lee.html) |
 | 12/23 | 제2회 신한은행 세계 기선전 4강 | **신민준 9단 (한·백)** | 이원영 9단 (한·흑) | 250수 백 불계승 | [기보보기](https://igo-kifu.com/en/kifu/110141) |
 | 12/25 | 한국바둑리그 3R 2G (주장전) | **김명훈 9단 (화성)** | 신민준 9단 (울산) | 화성 역전승 | — |
 | 12/24 | 한국바둑리그 3R 1G (주장전) | **강동윤 9단 (합천)** | 안성준 9단 (전주) | 합천 2-2 주장승 | — |
@@ -115,9 +115,9 @@
 
 **고전 귀 사활 (L+1형) · 흑선 · 중급 · 정답 7수 (함정수 5종 포함)**
 
-[![오늘의 사활 · 고전 귀 L+1형](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
+[![오늘의 사활 · 고전 귀 L+1형](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03-problem-ko.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)
 
-👉 **[턴제 인터랙티브 사활판에서 직접 풀기 (정답·다른 응수·함정수 확인)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
+👉 **[턴제 인터랙티브 사활판에서 직접 풀기 (정답·다른 응수·함정수 확인)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html)**
 
 > **힌트:** 첫 수로 귀의 모양을 좁혀 백이 두 집 낼 자리를 없애 보세요. 1선 안쪽을 먼저 치중하면 패를 허용할 수 있습니다.
 
@@ -127,7 +127,7 @@
 
 ## 06. 바둑 만화경
 
-![바둑 만화경 제3호](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-ko.jpg)
+![바둑 만화경 제3호](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/issue-03-comic-4panel-ko.jpg)
 *2026 바둑대상 수상 풍경과 1월 세계 기선전 '양신' 결승 (Go Fellow 제작)*
 
 ---

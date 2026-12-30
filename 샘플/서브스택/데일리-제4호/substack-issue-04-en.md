@@ -1,4 +1,4 @@
-![Go Fellow](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
+![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
 **Go Fellow · Issue 4 · Wednesday, December 30, 2026**
 
@@ -15,25 +15,25 @@ East China Normal University Alumni, the championship-group leaders, beat second
 
 The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p, Zheng Zaixiang 8p beat Lian Xiao 9p, and Li Weiqing 9p beat Jiang Tao 8p.
 
-![Tuo Jiaxi vs Wang Xinghao 216-move game record](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/board_tuo_wang_216_en.png)
+![Tuo Jiaxi vs Wang Xinghao 216-move game record](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/board_tuo_wang_216_en.png)
 *Tuo Jiaxi 9p (B) vs. Wang Xinghao 9p (W) · W+Resign (216 moves, Chinese rules, 7.5 komi)*
 
 ### Top Turning Point · Biggest Swing · The Atari That Backfired
 
-[![Move 135 Actual Black O9 vs KataGo Best D18](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_135_compare_en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=135)
+[![Move 135 Actual Black O9 vs KataGo Best D18](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_135_compare_en.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=135)
 
 > **KataGo Analysis (Move 135 · Actual B O9 vs. AI Best D18)**
 > Putting two White stones in atari at O9 on Move 135 looked forceful, yet it was the very move that slammed the door on Black’s comeback. Even though it left White’s pair (O7 and O8) in atari, Black’s winrate plunged 12.3 percentage points from 14.7% (-9.2 points) to just 2.4% (-9.7 points). KataGo’s best move was to leave the center alone and strike the upper-left edge at D18 (16.6%, -7.6 points). Testing White at D18 first offered roughly 2.1 points more fighting potential before returning to P9.
 > - Black WR: 14.7% → 2.4% (-12.3 pts) · Lead -9.2 → -9.7
-> - [Jump to Move 135 on the review board →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=135)
+> - [Jump to Move 135 on the review board →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=135)
 
-[![Move 41 Actual Black R13 vs AI Best S17](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_41_compare_en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=41)
-*Key ② · Move 41 B R13 vs. AI S17 (Black WR 29.7% → 22.2%, -7.4 pts)* · [Move 41 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=41)
+[![Move 41 Actual Black R13 vs AI Best S17](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_41_compare_en.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=41)
+*Key ② · Move 41 B R13 vs. AI S17 (Black WR 29.7% → 22.2%, -7.4 pts)* · [Move 41 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=41)
 
-[![Move 72 Actual White G13 vs AI Best H13](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_72_compare_en.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=72)
-*Key ③ · Move 72 W G13 vs. AI H13 (Black WR 9.0% → 16.5%, +7.4 pts)* · [Move 72 →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=72)
+[![Move 72 Actual White G13 vs AI Best H13](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tp_72_compare_en.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=72)
+*Key ③ · Move 72 W G13 vs. AI H13 (Black WR 9.0% → 16.5%, +7.4 pts)* · [Move 72 →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en&move=72)
 
-**[Open Interactive Review Board](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en)** | **[Download SGF](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/2026-12-29_jialeague_tuojiaxi_wangxinghao.sgf)**
+**[Open Interactive Review Board](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en)** | **[Download SGF](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/2026-12-29_jialeague_tuojiaxi_wangxinghao.sgf)**
 
 *Sources: KifuDepot, 163 Sports, FoxWQ · Analysis: KataGo v1.19.0 (b18c384nbt, 2-pass 300/1,000 visits)*
 
@@ -80,7 +80,7 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 
 **Wuhan's "Donghu Ten Games" Opens on East Lake, a Tribute to a 1739 Classic**
 
-![Wuhan's Donghu Ten Games — Ding Hao 9p (left) vs Fan Tingyu 9p (right)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/photo_donghu_ten_games.jpg)
+![Wuhan's Donghu Ten Games — Ding Hao 9p (left) vs Fan Tingyu 9p (right)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/photo_donghu_ten_games.jpg)
 *Wuhan's "Donghu Ten Games" — Jia League R4 captain's board: Ding Hao 9p (left) vs. Fan Tingyu 9p (right) (Photo: Jimu News / 极目新闻)*
 
 - The "Donghu Ten Games," named in tribute to the historic Danghu Ten Games played more than three centuries ago, opened at a yacht-based playing venue on East Lake in Wuhan and runs December 28 through January 1, 2027. The ten games are the four league boards of the Jia League Finals match between Shandong Yinpeng and Supor Hangzhou, plus six exhibition games among active world champions Gu Zihao, Liao Yuanhe, Fan Tingyu and Xu Haohong. Shandong's 2–2 captain's-board win opened the series. Asian Games gold medalist Xu Haohong 9p came from well behind to beat Li Qincheng 9p. *(Sources: Sina Go, Hubei Daily, 163 Sports, Jimu News)*
@@ -130,15 +130,15 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 - **Wednesday Life & Death · Black to play · Intermediate · 7-move main line**
 - **Hint:** Don't rush to cut or push from the outside. Take the vital point on the left side first to stop White from connecting, and keep the aji in the corner alive.
 
-[![Today's Tsumego Problem](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego_issue_04_problem.png)](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en)
+[![Today's Tsumego Problem](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego_issue_04_problem.png)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en)
 
-👉 **[Solve on the Interactive Tsumego Board →](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en)**
+👉 **[Solve on the Interactive Tsumego Board →](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en)**
 
 ---
 
 ## 06. Go Kaleidoscope
 
-![Go Kaleidoscope — Yacht Matches on East Lake vs. the Neighborhood Go Club](https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-comic-4panel-en.jpg)
+![Go Kaleidoscope — Yacht Matches on East Lake vs. the Neighborhood Go Club](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-comic-4panel-en.jpg)
 *Yacht Matches on East Lake vs. the Neighborhood Go Club (Original by Go Fellow)*
 
 ---

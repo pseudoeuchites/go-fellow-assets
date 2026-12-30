@@ -14,7 +14,7 @@
     - 구글 애드센스 자동 광고가 아니라, **미국권 바둑 관련 업체 직접 영업**으로 받은 **배너 이미지 + 클릭 링크**(`utm_source=gofellow` 등 클릭 추적 꼬리표 활용)를 게재한다.
     - **Substack (`https://gofellow.substack.com`)**: 영문판 **풀 본문 발행** + 구독자·회원관리 본진(요약본 별도 제작 금지). 에이전트가 **에디터 복붙용 클린 본문 패키지(단순 인라인 HTML/MD — 파이프 표 깨짐 방지를 위해 결과·일정은 구조화 불릿 리스트 사용, 영문 보드 링크는 `?lang=en`·승부처는 `?move=N` 딥링크 포함)**를 동시 생성하고 **사용자가 최종 `Publish` 버튼만 클릭**한다. *(GitHub Pages 자체 웹진으로 구독자·회원관리를 직접 떠안는 구조는 배제.)*
     - **배너 상한 2슬롯제 (2026-12-28 확정)**: 구독자용 일간지 본문은 구독 바를 빼고 **상/중단 스폰서 배너 1곳 + 하단 통합 1카드**(메인: **`$10` 맞춤 기보 분석 PDF** / 보조 텍스트 1줄: **`Buy Me a Coffee`** `https://www.buymeacoffee.com/editorgofellow`)만 배치한다.
-    - **GitHub Pages (`https://pseudoeuchites.github.io/go-fellow-assets/`)**: Substack 안에 못 넣는 **이미지 · 인터랙티브 복기판 · 인터랙티브 사활판 호스팅 전용**. 모든 상대경로를 GitHub Pages 절대경로로 교체한다. **복기판·사활판(외부 비구독자 유입용)은 2슬롯 상한**: 하단 **Substack 1줄 무료 구독 바 + 스폰서 1곳**까지만 배치(사활판은 정답 도달 영역 포함)하고, 복기판 우측 해설 하단에 **`$10` PDF 맥락 링크 1줄**(*"Want this KataGo + plain-English PDF for your own game? $10 →"*)을 둔다. **`Buy Me a Coffee`는 보드에서 제거**해 품격을 유지한다.
+    - **GitHub Pages (`https://thegofellow.com/`)**: Substack 안에 못 넣는 **이미지 · 인터랙티브 복기판 · 인터랙티브 사활판 호스팅 전용**. 모든 상대경로를 GitHub Pages 절대경로로 교체한다. **복기판·사활판(외부 비구독자 유입용)은 2슬롯 상한**: 하단 **Substack 1줄 무료 구독 바 + 스폰서 1곳**까지만 배치(사활판은 정답 도달 영역 포함)하고, 복기판 우측 해설 하단에 **`$10` PDF 맥락 링크 1줄**(*"Want this KataGo + plain-English PDF for your own game? $10 →"*)을 둔다. **`Buy Me a Coffee`는 보드에서 제거**해 품격을 유지한다.
     - **고정 바이오 링크 허브 `links.html` (2026-12-28 확정·구축 대상)**: GitHub Pages 고정 1페이지 — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지로 통일한다.
     - **배너 슬롯 & 번들 영업**: Substack 일간지 배너 + GitHub Pages 복기판/사활판 배너 + 월간 종이잡지 전면 지면 광고를 묶은 통합 스폰서 패키지 영업을 지원한다.
   - **월간 종합 매거진 (분량 미확정 · 제작 후 결정, `8.5"×11"` 대판)**:
@@ -24,7 +24,7 @@
   - **맞춤 AI 기보 분석 PDF (신규 3번째 수익원, 2026-12-27 확정)**: 독자의 실제 기보를 KataGo·자연어 해설 스택으로 분석한 개인 맞춤 소장용 기보집 PDF 상품.
     - **상품·가격 (2026-12-28 최종)**: **단품 1판 `$10` 고정** — 표기 문구 **`24–48h delivery · $10 Launch Price`**, **주간·일일 수량 제한 없이 무제한 접수**(`Weekly cap` 두지 않음) — **기존 결제 주문은 약속한 `24–48h` 내 반드시 발송**하고, 추후 주문 폭주 시에만 **신규 주문 버튼만 `Pause`하거나 가격 인상(`$15+`)** — 월 4회 묶음·구독 번들은 초반 관리 부담 때문에 보류하고, 단품 판매 후 추후 재검토
     - **판매 창구·접수 (2026-12-28 확정)**: **`Buy Me a Coffee` 라이브 개설 완료 — `https://www.buymeacoffee.com/editorgofellow`** (`Stripe Express` 한국 정산 연결 완료; Shop 상품으로 `$10 Custom AI Game Review PDF` 등록 예정). SGF 접수·문의: **`editor.gofellow@gmail.com`**, Shop 상품 설명 접수 규격 명시: **`19×19 SGF · even or handicap up to 9 stones`**
-    - **GPU 분리 전략 (2026-12-28 확정)**: 한국(`KR`)은 `Colab 유료 제품` 미지원국(2026-12-28 확인) → **일간지 대국은 기존 무료 `Colab T4`**, **`$10` 맞춤 PDF 주문은 `Kaggle`(매주 `30시간` 무료 `T4×2`) 또는 `Modal`(매달 `$30` 무료 크레딧, 주문 증가 시 종량제 전환)** 사용
+    - **GPU 기본 백엔드 (2026-12-30 확정 — Modal 전환)**: **`editor-gofellow` 워크스페이스 결제 인증·월 `$30` 무료 크레딧·사용 한도 잠금 완료** → **일간지 대국 및 `$10` 맞춤 PDF 주문 KataGo 분석의 기본 백엔드는 Modal T4 GPU(`.venv-modal/bin/modal run tools/modal_katago.py`, `2-pass + includeOwnership: True`, `min_containers=0`·`single_use_containers=True` 즉시 종료)**다. 반드시 **월 `$30` 무료 크레딧 범위 안에서만 실행**하고 완료 후 유휴 컨테이너 0개를 확인한다. (Google Colab·Kaggle 노트북은 보조/백업 경로로 유지.)
     - **오픈 전 필수**: **실제 아마추어 기보 공개 샘플 PDF 1부(12쪽)** 제작 — 이 샘플을 만들며 맞춤 PDF(12쪽)·월간 Print PDF 자동 조판 템플릿(분량 유동)을 완성한다
     - **분량·단위**: **30수 단위**로 끊어 보통 **300수 기준 10쪽 이상**(표지·총평 포함 약 **12~14쪽** 소장용 기보집 PDF), 변화도·참고도 PNG + **정적 PDF 3단 표기 우선순위(수순 번호 → 도면 기호 → 좌표)를 따른 자연어 해설** + 맞춤 표지
     - **정적 PDF·월간지 표기 3단 우선순위 (2026-12-28 확정 — 좌표 무조건 금지 폐기)**: ① **1순위**: 돌 위에 찍힌 **수순 번호**(`116`, `117` 등)로 설명 가능하면 수순 번호 사용 ② **2순위**: 수순 번호가 없는 자리(후보수·요처)는 도면 위 **기호**(`▲`, `A`, `B`) 사용 ③ **3순위**: 말로 참고도·변화도 수순을 풀거나 기호가 많아 난잡해질 때는 **좌표**(`Q18`, `S15` 등) 사용 (※ 도면에 없는 가짜 기호 `'B位'`만 금지 / 30초 릴스 영상만 좌표 낭독 금지 유지)
@@ -155,7 +155,7 @@
 ## 4. 현재 자산 위치 — `pseudoeuchites/go-fellow-assets` GitHub 저장소
 
 - 저장소: `pseudoeuchites/go-fellow-assets` (공개 저장소, GitHub Pages 활성화)
-- GitHub Pages 기본 URL: `https://pseudoeuchites.github.io/go-fellow-assets/`
+- GitHub Pages 기본 URL: `https://thegofellow.com/`
 - 저장소 루트 구성: `README.md`, `issue-01/`, `patreon-01/`, `webtoon/`
 
 ### 4-1. `issue-01/` — 제1호 한·영 자료 및 총보 PNG 12장
@@ -181,7 +181,7 @@
   - `board_park_iji_move262_en.png` (주장전 262수 총보 — 영문판)
   - `board_park_iji_move262.png` (주장전 262수 총보 — 한글판)
   - `D-xuanxuan-0130-problem.png` (오늘의 사활 문제)
-- 공개 URL 형식: `https://pseudoeuchites.github.io/go-fellow-assets/issue-01/<파일명>`
+- 공개 URL 형식: `https://thegofellow.com/issue-01/<파일명>`
 - 제1호 관련 확인된 메일·문서 산출물(워크스페이스 `downloads/`):
   - `go-fellow-issue-01-ko.md`, `go-fellow-issue-01-en.md`
   - `go-fellow-issue-01-ko-standalone.html`, `go-fellow-issue-01-en-standalone.html` (이미지 공개 URL 치환한 독립형 HTML)
@@ -196,7 +196,7 @@
 - **이미지 8종 + 4컷 만화 4파일(영문 2편·한글 2편) = `patreon-01/images/` 12개 파일**:
   - 4컷 만화: `comic-1-en.jpg`, `comic-1-ko.jpg`, `comic-2-en.jpg`, `comic-2-ko.jpg`
   - 이미지 8종: `league-opening.jpg`, `league-venue.jpg`, `manga-fukuoka-portrait.jpg`, `manga-history-origin.jpg`, `manga-league-board.jpg`, `manga-oza-scene.jpg`, `yt-league-1r1g.jpg`, `yt-oh-yujin.jpg`
-- 공개 URL 형식: `https://pseudoeuchites.github.io/go-fellow-assets/patreon-01/<파일명>`
+- 공개 URL 형식: `https://thegofellow.com/patreon-01/<파일명>`
 - 패트리온 1호 원고·검수 자료(워크스페이스 `downloads/`):
   - `patreon-01-ko-reviewed.md`, `patreon-01-en-reviewed.md`, `patreon-01-review-notes.md`
   - 4컷 만화 원본: `patron-01-comic-1-en.png`, `patron-01-comic-1-ko.png`, `patron-01-comic-2-en.png`, `patron-01-comic-2-ko.png`
@@ -204,7 +204,7 @@
 ### 4-3. `webtoon/` — `바둑의 역사` 웹툰 10장(40컷)
 - 전체 **10장(40컷)**으로 완결. (9번 장 2컷 문구가 약간 다른 것은 샘플 단계라 넘어간 사항.)
 - 저장소 `webtoon/` 폴더에는 뒤쪽 장 이미지 `panel-7.png` ~ `panel-10.png`가 호스팅되어 있다. 앞쪽 `panel-1.webp` ~ `panel-6.webp`는 아직 저장소에 올라가 있지 않으므로(2026-12-05 확인 기준) 워크스페이스 로컬 `downloads/webtoon/`에 있다. 웹툰 전체를 쓰려면 `panel-1`~`panel-6`을 같은 `webtoon/` 폴더에 올려야 한다.
-- 공개 URL 형식: `https://pseudoeuchites.github.io/go-fellow-assets/webtoon/<파일명>`
+- 공개 URL 형식: `https://thegofellow.com/webtoon/<파일명>`
 
 ---
 
@@ -259,7 +259,7 @@
 - [ ] 정석 DB 라이선스: `JosekiExtraction`·`boardmatcher`(MIT) 출처 표기, `pachi`(`josekifix.sgf`·`fusekifix.sgf`)는 내부 점검 참고용만(외부 배포 금지), `OGS Joseki Explorer`·`JosekiSage`·`Josekipedia`·`Sensei's Library`·`Kogo(2014)` 해설 원문은 미사용·미복사
 - [ ] 사진·문제 자료에 출처 한 줄 표기
 - [ ] 인터뷰 영상 자막/오디오 확인, 확인 불가 내용은 지어내지 않고 한계 명시
-- [ ] 이미지 URL이 `https://pseudoeuchites.github.io/go-fellow-assets/...` 공개 URL로 정상 작동
+- [ ] 이미지 URL이 `https://thegofellow.com/...` 공개 URL로 정상 작동
 
 ---
 
@@ -268,9 +268,9 @@
 - Substack: `https://gofellow.substack.com`
 - Patreon: `https://www.patreon.com/gofellow` (`GoFellow` — 개설·연동 완료, 2026-12-28 기준)
 - Buy Me a Coffee: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료 2026-12-28)
-- 고정 바이오 링크 허브: `https://pseudoeuchites.github.io/go-fellow-assets/links.html` (구축 대상 — 오늘의 무료 일간지·복기판·사활판·`$10` 맞춤 PDF 주문·`Buy Me a Coffee` 후원)
+- 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (구축 대상 — 오늘의 무료 일간지·복기판·사활판·`$10` 맞춤 PDF 주문·`Buy Me a Coffee` 후원)
 - 자산 저장소: `https://github.com/pseudoeuchites/go-fellow-assets`
-- GitHub Pages: `https://pseudoeuchites.github.io/go-fellow-assets/`
+- GitHub Pages: `https://thegofellow.com/`
 - 저장소 내 자산 폴더: `issue-01/`, `patreon-01/`, `webtoon/`
 - 로컬 작업 폴더 구조:
   - 데일리 샘플: `샘플/서브스택/데일리-제1호/`, `샘플/서브스택/데일리-제2호/`
@@ -283,7 +283,7 @@
 - **공식 문의 이메일**: `editor.gofellow@gmail.com`
 - **Substack (무료 일간 뉴스레터 본진)**: `https://gofellow.substack.com`
 - **Patreon (월간 PDF 유료 멤버십)**: `GoFellow` (Instagram `editor.gofellow`, X `@EditorGoFellow` 연동 완료)
-- **Reddit**: `u/gofellow`
+- **Reddit**: `u/Editor_GoFellow`
 - **OGS (`online-go.com` / `forums.online-go.com`)**: `editorgofellow`
 - **Instagram (프로페셔널 · 크리에이터 계정)**: `editor.gofellow`
 - **X (Twitter)**: `@EditorGoFellow`

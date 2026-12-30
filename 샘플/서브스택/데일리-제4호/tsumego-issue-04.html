@@ -137,7 +137,7 @@
     <div class="wrap top-in">
       <div class="brand">
         <a class="brand-link" href="https://gofellow.substack.com" target="_blank" rel="noopener">Go Fellow</a>
-        <a class="back-issue-link" id="backIssueLink" href="https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html">← 제4호 본문</a>
+        <a class="back-issue-link" id="backIssueLink" href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html">← 제4호 본문</a>
         <span class="pill" id="tagText">인터랙티브 사활판 · 제4호</span>
       </div>
       <div class="top-actions">
@@ -229,7 +229,7 @@
   </footer>
 
 <script>
-const SOUND_BASE = "https://pseudoeuchites.github.io/go-fellow-assets/assets/sounds/";
+const SOUND_BASE = "https://thegofellow.com/assets/sounds/";
 // KaTrain (MIT) Studio WAV Audio Engine — Web Audio API primary + preloaded HTMLAudioElement fallback
 const STONE_SOUND_FILES = ["stone1.wav", "stone2.wav", "stone3.wav", "stone4.wav", "stone5.wav"];
 const CAPTURE_SOUND_FILES = ["capturing.wav"];
@@ -1369,8 +1369,8 @@ function updateUI() {
   if (backLink) {
     backLink.textContent = lang === "ko" ? "← 제4호 본문" : "← Issue #4";
     backLink.href = lang === "ko"
-      ? "https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html"
-      : "https://pseudoeuchites.github.io/go-fellow-assets/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html";
+      ? "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html"
+      : "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html";
   }
   document.getElementById("kicker").textContent = "TSUMEGO · ISSUE 04";
   document.getElementById("title").textContent = lang === "ko"
