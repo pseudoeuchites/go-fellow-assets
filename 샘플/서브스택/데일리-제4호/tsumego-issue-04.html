@@ -1169,6 +1169,7 @@ function playStepSequence(steps, ringColor, finalState, finalMsg) {
   busy = true;
   statusState = "busy";
   updateUI();
+  const stepMs = finalState === "fail" ? 950 : 550;
   steps.forEach((entry, i) => {
     const [color, gtp] = entry.split(":");
     const id = setTimeout(() => {
@@ -1189,7 +1190,7 @@ function playStepSequence(steps, ringColor, finalState, finalMsg) {
         }
       }
       render();
-    }, 450 * (i + 1));
+    }, stepMs * (i + 1));
     timers.push(id);
   });
 }
@@ -1273,7 +1274,7 @@ function onUserMove(x, y) {
     return;
   }
 
-  // First-move known trap refutations with step-by-step playback (450ms per move)
+  // First-move known trap refutations with step-by-step playback (950ms per move)
   if (historyMoves.length === 0 && TRAP_SEQUENCES[gtp]) {
     const trap = TRAP_SEQUENCES[gtp];
     historyMoves.push({ c: "B", gtp, ring: "fail" });
@@ -1315,7 +1316,7 @@ function onUserMove(x, y) {
       scheduleFeedbackTone("fail");
       showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
       render();
-    }, 450);
+    }, 800);
     timers.push(id);
   } else {
     statusState = "fail";
@@ -1368,7 +1369,7 @@ function playTabVariation() {
         document.getElementById("stopTabBtn").style.display = "none";
       }
       render();
-    }, 650 * (idx + 1));
+    }, (v.kind === "fail" ? 950 : 700) * (idx + 1));
     timers.push(id);
   });
 }
