@@ -120,7 +120,13 @@ def run_ffmpeg(args: Sequence[str]) -> None:
     run_cmd([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", *args], "ffmpeg")
 
 
-def render_html_to_png(html_content: str, out_png: Path, tmp_dir: Path, size: Tuple[int, int] = (W, H)) -> Path:
+def render_html_to_png(
+    html_content: str,
+    out_png: Path,
+    tmp_dir: Path,
+    size: Tuple[int, int] = (W, H),
+    user_data_dir: Optional[str] = None,
+) -> Path:
     if not os.path.exists(CHROME):
         raise FileNotFoundError(f"Google Chrome not found at {CHROME}")
     html_path = tmp_dir / f"{out_png.stem}.html"
@@ -133,10 +139,14 @@ def render_html_to_png(html_content: str, out_png: Path, tmp_dir: Path, size: Tu
         "--no-sandbox",
         "--hide-scrollbars",
         "--force-device-scale-factor=1",
+    ]
+    if user_data_dir:
+        cmd.append(f"--user-data-dir={user_data_dir}")
+    cmd.extend([
         f"--window-size={w},{h}",
         f"--screenshot={out_png}",
         html_path.resolve().as_uri(),
-    ]
+    ])
     run_cmd(cmd, f"chrome({out_png.name})")
     if not out_png.exists() or out_png.stat().st_size < 1024:
         raise RuntimeError(f"Chrome screenshot failed or empty: {out_png}")
@@ -918,13 +928,20 @@ def build_v3_closing_cta_html(
     return base_page_shell(masthead_uri, inner)
 
 
-def synthesize_tts_clip(text: str, out_mp3: Path, voice: str = DEFAULT_TTS_VOICE, rate: str = DEFAULT_TTS_RATE) -> float:
+def synthesize_tts_clip(
+    text: str,
+    out_mp3: Path,
+    voice: str = DEFAULT_TTS_VOICE,
+    rate: str = DEFAULT_TTS_RATE,
+    pitch: str = "+0Hz",
+) -> float:
     """Synthesize a speech clip via edge-tts and return its exact duration in seconds."""
     assert_no_coords("voiceover", text)
     cmd = [
         sys.executable, "-m", "edge_tts",
         "--voice", voice,
         f"--rate={rate}",
+        f"--pitch={pitch}",
         "--text", text,
         "--write-media", str(out_mp3),
     ]
@@ -1497,7 +1514,428 @@ def build_carousel_cta_html(masthead_uri: str) -> str:
 </html>"""
 
 
+def build_comic_news_intro_html(
+    masthead_uri: str,
+    photo_uri: str,
+    kicker: str,
+    headline: str,
+    subhead: str,
+    source: str,
+    subtitle: str,
+) -> str:
+    """Slide 0: Real Go Fellow news intro card establishing context before the 4-panel comic."""
+    inner = f"""
+    <div style="
+      position:absolute; left:72px; top:436px; width:936px;
+      background:{C_CARD};
+      border:1.5px solid {C_INK};
+      box-shadow:0 20px 46px rgba(58,50,41,0.16), 0 4px 12px rgba(23,22,20,0.08);
+      padding:36px 38px 34px 38px;
+    ">
+      <div style="
+        display:flex; align-items:center; gap:12px; margin-bottom:20px;
+      ">
+        <div style="width:6px; height:24px; background:{C_VERMILION}; flex-shrink:0;"></div>
+        <div style="
+          font-family:'GFSans', Arial, sans-serif; font-weight:700; font-size:21px;
+          letter-spacing:0.16em; color:{C_VERMILION}; text-transform:uppercase;
+        ">{html.escape(kicker)}</div>
+      </div>
+      <div style="
+        width:100%; height:510px; overflow:hidden;
+        border:1.5px solid {C_HAIRLINE}; border-radius:6px;
+        margin-bottom:26px; background:#EAE2D2;
+      ">
+        <img src="{photo_uri}" style="
+          display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+        ">
+      </div>
+      <div style="
+        font-family:'GFSerif', Georgia, serif; font-weight:700; font-size:44px;
+        line-height:1.18; letter-spacing:-0.015em; color:{C_INK};
+        margin-bottom:16px;
+      ">{html.escape(headline)}</div>
+      <div style="
+        font-family:'GFSerif', Georgia, serif; font-size:25px; line-height:1.42;
+        color:{C_CHARCOAL}; margin-bottom:18px;
+      ">{html.escape(subhead)}</div>
+      <div style="
+        font-family:'GFSans', Arial, sans-serif; font-size:18px; letter-spacing:0.04em;
+        color:{C_STONE_GRAY}; border-top:1px solid {C_HAIRLINE}; padding-top:14px;
+      ">{html.escape(source)}</div>
+    </div>
+    <div style="
+      position:absolute; left:72px; top:1440px; width:936px; min-height:132px;
+      background:{C_INK}; color:{C_BADGE_TEXT};
+      border-radius:14px;
+      box-shadow:0 14px 32px rgba(23,22,20,0.22);
+      padding:24px 36px;
+      display:flex; align-items:center; justify-content:center; text-align:center;
+      font-family:'GFSerif', Georgia, serif; font-weight:700; font-size:34px;
+      line-height:1.28; letter-spacing:-0.01em;
+    ">{html.escape(subtitle)}</div>
+    """
+    return base_page_shell(masthead_uri, inner)
+
+
+def build_voiced_comic_frame_html(
+    masthead_uri: str,
+    panel_idx: int,
+    speaker: str,
+    subtitle: str,
+    total_panels: int = 4,
+) -> str:
+    """Slides 1-4: Voiced comic panel frame with speaker pill, progress bar, and safe-zone subtitle card."""
+    bars = []
+    for i in range(1, total_panels + 1):
+        bg = C_INK if i == panel_idx else C_TRACK
+        bars.append(f'<div style="width:68px; height:7px; background:{bg}; border-radius:2px;"></div>')
+
+    spk_upper = speaker.strip().upper()
+    is_master = spk_upper == "MASTER"
+    pill_bg = C_VERMILION if is_master else C_INK
+
+    inner = f"""
+    <div style="
+      position:absolute; left:72px; top:418px; width:936px;
+      display:flex; align-items:center; justify-content:space-between;
+    ">
+      <div style="
+        font-family:'GFSans', Arial, sans-serif; font-weight:700; font-size:19px;
+        letter-spacing:0.18em; color:{C_STONE_GRAY}; text-transform:uppercase;
+      ">GO KALEIDOSCOPE</div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="display:flex; align-items:center; gap:8px;">{''.join(bars)}</div>
+        <div style="
+          font-family:'GFSans', Arial, sans-serif; font-weight:700; font-size:19px;
+          letter-spacing:0.14em; color:{C_CHARCOAL};
+        ">0{panel_idx} / 0{total_panels}</div>
+      </div>
+    </div>
+    <div style="
+      position:absolute; left:110px; top:472px; width:860px; height:860px;
+      border:2.5px solid {C_INK};
+      box-shadow:0 20px 44px {C_SHADOW}, 0 4px 12px rgba(23,22,20,0.08);
+      background:{C_CARD};
+    "></div>
+    <div style="
+      position:absolute; left:72px; top:1376px; width:936px; min-height:178px;
+      background:{C_CARD};
+      border:1.5px solid {C_INK};
+      border-radius:14px;
+      box-shadow:0 16px 36px rgba(58,50,41,0.16), 0 4px 10px rgba(23,22,20,0.07);
+      padding:26px 34px 28px 34px;
+      display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:14px;
+    ">
+      <div style="
+        display:inline-flex; align-items:center; justify-content:center;
+        background:{pill_bg}; color:{C_BADGE_TEXT};
+        font-family:'GFSans', Arial, sans-serif; font-weight:700; font-size:19px;
+        letter-spacing:0.16em; text-transform:uppercase;
+        padding:6px 18px; border-radius:999px;
+      ">{html.escape(spk_upper)}</div>
+      <div style="
+        font-family:'GFSerif', Georgia, serif; font-weight:700; font-size:35px;
+        line-height:1.26; letter-spacing:-0.01em; color:{C_INK};
+        width:100%;
+      ">{html.escape(subtitle)}</div>
+    </div>
+    """
+    return base_page_shell(masthead_uri, inner)
+
+
+def render_voiced_comic(args: argparse.Namespace) -> None:
+    """Voiced 4-panel Go comic reel with real News Intro Card, expressive character voices, and stone SFX."""
+    comic_path = Path(args.image).resolve()
+    if not comic_path.exists():
+        raise FileNotFoundError(f"Comic image not found: {comic_path}")
+    cfg_path = Path(args.dialogue_json).resolve()
+    if not cfg_path.exists():
+        raise FileNotFoundError(f"Dialogue JSON not found: {cfg_path}")
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+
+    masthead_uri = load_data_uri(Path(args.masthead))
+    out_path = Path(args.out).resolve()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    chrome_profile = getattr(args, "chrome_profile", None) or "/tmp/chrome_qa_profile_c"
+
+    news = cfg["news_intro"]
+    panels_cfg = cfg["panels"]
+    cta_cfg = cfg["cta"]
+    if len(panels_cfg) != 4:
+        raise ValueError(f"Expected 4 panels in {cfg_path}, got {len(panels_cfg)}")
+
+    photo_path = Path(news["photo"])
+    if not photo_path.is_absolute():
+        photo_path = (ROOT / photo_path).resolve()
+    photo_uri = load_data_uri(photo_path)
+
+    # Zero-coordinate check across all narration / on-screen copy
+    assert_no_coords("news_intro.vo", news["vo"])
+    assert_no_coords("news_intro.subtitle", news["subtitle"])
+    for idx, p in enumerate(panels_cfg, start=1):
+        assert_no_coords(f"panel{idx}.vo", p["vo"])
+        assert_no_coords(f"panel{idx}.subtitle", p.get("subtitle", p["vo"]))
+    assert_no_coords("cta.vo", cta_cfg["vo"])
+
+    # Exact millimeter-clean crop inside the 2x2 ink borders (zero border bleed!)
+    # Overrideable via optional cfg["panel_crops"] = [[x,y,w,h], ...] in normalized ratios
+    default_crops = [
+        (0.040, 0.039, 0.444, 0.445),  # P1 top-left
+        (0.514, 0.039, 0.444, 0.445),  # P2 top-right
+        (0.040, 0.515, 0.444, 0.445),  # P3 bottom-left
+        (0.514, 0.515, 0.444, 0.445),  # P4 bottom-right
+    ]
+    crops = cfg.get("panel_crops") or default_crops
+
+    tts_cache_dir = Path(args.tts_cache_dir).resolve() if getattr(args, "tts_cache_dir", "") else None
+    if tts_cache_dir:
+        tts_cache_dir.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="gf_vcomic_") as td:
+        tmp = Path(td)
+
+        def get_tts(key: str, text: str, voice: str, rate: str, pitch: str) -> Tuple[Path, float]:
+            if tts_cache_dir:
+                mp3 = tts_cache_dir / f"{key}.mp3"
+                if mp3.exists() and mp3.stat().st_size >= 512:
+                    return mp3, get_media_duration(mp3)
+            else:
+                mp3 = tmp / f"{key}.mp3"
+            dur = synthesize_tts_clip(text, mp3, voice=voice, rate=rate, pitch=pitch)
+            return mp3, dur
+
+        # 1. Load/synthesize all 6 expressive TTS voiceover clips
+        vo_intro_path, vo_intro_dur = get_tts(
+            "00_intro", news["vo"], news.get("voice", DEFAULT_TTS_VOICE),
+            news.get("rate", "+4%"), news.get("pitch", "+0Hz"),
+        )
+        vo_panel_paths: List[Path] = []
+        vo_panel_durs: List[float] = []
+        for idx, p in enumerate(panels_cfg, start=1):
+            mp3, dur = get_tts(
+                f"0{idx}_panel{idx}", p["vo"], p.get("voice", DEFAULT_TTS_VOICE),
+                p.get("rate", "+0%"), p.get("pitch", "+0Hz"),
+            )
+            vo_panel_paths.append(mp3)
+            vo_panel_durs.append(dur)
+        vo_cta_path, vo_cta_dur = get_tts(
+            "05_cta", cta_cfg["vo"], cta_cfg.get("voice", DEFAULT_TTS_VOICE),
+            cta_cfg.get("rate", "+4%"), cta_cfg.get("pitch", "+0Hz"),
+        )
+
+        # 2. Compute exact beat durations & smooth transition timeline
+        xfade_dur = 0.25
+        d_intro = max(3.2, vo_intro_dur + 0.75)
+        d_panels: List[float] = []
+        for idx, (p, vd) in enumerate(zip(panels_cfg, vo_panel_durs), start=1):
+            sfx_kind = p.get("sfx", "none")
+            if sfx_kind == "spill":
+                d_panels.append(max(3.2, vd + 0.95))
+            elif sfx_kind == "snap_after":
+                d_panels.append(max(3.2, vd + 1.15))
+            else:
+                d_panels.append(max(3.0, vd + 0.75))
+        d_cta = max(3.5, vo_cta_dur + 0.75)
+
+        seg_durs = [d_intro, *d_panels, d_cta]
+        seg_starts: List[float] = [0.0]
+        for i in range(1, len(seg_durs)):
+            seg_starts.append(seg_starts[i - 1] + seg_durs[i - 1] - xfade_dur)
+        total_dur = seg_starts[-1] + seg_durs[-1]
+
+        # 3. Render Slide 0 (Real News Intro Card)
+        intro_png = render_html_to_png(
+            build_comic_news_intro_html(
+                masthead_uri=masthead_uri,
+                photo_uri=photo_uri,
+                kicker=normalize_punct(news["kicker"]),
+                headline=normalize_punct(news["headline"]),
+                subhead=normalize_punct(news["subhead"]),
+                source=normalize_punct(news["source"]),
+                subtitle=normalize_punct(news["subtitle"]),
+            ),
+            tmp / "00_intro.png", tmp, user_data_dir=chrome_profile,
+        )
+        seg_intro = tmp / "seg_00_intro.mp4"
+        run_ffmpeg([
+            "-loop", "1", "-framerate", str(FPS), "-t", f"{d_intro:.3f}", "-i", str(intro_png),
+            "-vf", "format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-an", str(seg_intro),
+        ])
+
+        # 4. Render Slides 1-4 (Cleanly cropped 2x2 comic panels with smooth Ken Burns zoom 1.00 -> 1.045)
+        panel_segs: List[Path] = []
+        panel_crops: List[Path] = []
+        for idx, (p, (ox, oy, cw, ch)) in enumerate(zip(panels_cfg, crops), start=1):
+            crop_png = tmp / f"crop_{idx}.png"
+            run_ffmpeg([
+                "-i", str(comic_path),
+                "-vf", f"crop=iw*{cw}:ih*{ch}:iw*{ox}:ih*{oy},scale=1720:1720:flags=lanczos",
+                str(crop_png),
+            ])
+            panel_crops.append(crop_png)
+
+            frame_png = render_html_to_png(
+                build_voiced_comic_frame_html(
+                    masthead_uri=masthead_uri,
+                    panel_idx=idx,
+                    speaker=p.get("speaker", "DISCIPLE"),
+                    subtitle=normalize_punct(p.get("subtitle", p["vo"])),
+                    total_panels=4,
+                ),
+                tmp / f"0{idx}_frame.png", tmp, user_data_dir=chrome_profile,
+            )
+
+            dur = d_panels[idx - 1]
+            n_frames = int(round(dur * FPS))
+            prog = f"on/{max(1, n_frames - 1)}"
+            if idx == 3:
+                # Subtle lively shake/zoom on stone spill panel
+                z_expr = f"1.00+0.045*{prog}"
+                x_expr = "iw/2-(iw/zoom/2)"
+                y_expr = f"ih/2-(ih/zoom/2)+0.012*ih*{prog}"
+            else:
+                z_expr = f"1.00+0.045*{prog}"
+                x_expr = "iw/2-(iw/zoom/2)"
+                y_expr = "ih/2-(ih/zoom/2)"
+
+            seg_mp4 = tmp / f"seg_0{idx}_p{idx}.mp4"
+            vf = (
+                f"[1:v]zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={n_frames}:s=860x860:fps={FPS}[zp];"
+                f"[0:v][zp]overlay=x=110:y=472:shortest=1,format=yuv420p[vout]"
+            )
+            run_ffmpeg([
+                "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(frame_png),
+                "-i", str(crop_png),
+                "-filter_complex", vf,
+                "-map", "[vout]", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                str(seg_mp4),
+            ])
+            panel_segs.append(seg_mp4)
+
+        # 5. Render Slide 5 (Ending CTA — clean v3.1 Hanji Sumi-e, zero bottom watermark)
+        hl_words = normalize_punct(cta_cfg["headline"]).split()
+        if len(hl_words) >= 4:
+            split_at = len(hl_words) // 2 + (1 if len(hl_words) % 2 else 0)
+            hl1 = " ".join(hl_words[:split_at])
+            hl2 = " ".join(hl_words[split_at:])
+        else:
+            hl1 = normalize_punct(cta_cfg["headline"])
+            hl2 = ""
+        cta_png = render_html_to_png(
+            build_cta_html(
+                masthead_uri=masthead_uri,
+                kicker=normalize_punct(cta_cfg.get("kicker", "DAILY JOURNAL")),
+                headline_line1=hl1,
+                headline_line2=hl2,
+                subcopy=normalize_punct(cta_cfg["subcopy"]),
+                button_text=normalize_punct(cta_cfg.get("button", "Read Free  →  Link in Bio")),
+                footer_text=normalize_punct(cta_cfg.get("footer", "thegofellow.com  ·  gofellow.substack.com")),
+            ),
+            tmp / "05_cta.png", tmp, user_data_dir=chrome_profile,
+        )
+        seg_cta = tmp / "seg_05_cta.mp4"
+        run_ffmpeg([
+            "-loop", "1", "-framerate", str(FPS), "-t", f"{d_cta:.3f}", "-i", str(cta_png),
+            "-vf", "format=yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-an", str(seg_cta),
+        ])
+
+        # 6. Build video xfade chain across all 6 segments
+        all_segs = [seg_intro, *panel_segs, seg_cta]
+        v_inputs: List[str] = []
+        for s in all_segs:
+            v_inputs.extend(["-i", str(s)])
+
+        v_filters: List[str] = [f"[{i}:v]settb=AVTB,fps={FPS}[vp{i}]" for i in range(len(all_segs))]
+        cur_lbl = "vp0"
+        transitions = ["fade", "smoothleft", "smoothleft", "smoothleft", "fade"]
+        for i in range(1, len(all_segs)):
+            off = seg_starts[i]
+            nxt = f"vx{i}"
+            tr = transitions[i - 1]
+            v_filters.append(
+                f"[{cur_lbl}][vp{i}]xfade=transition={tr}:duration={xfade_dur:.3f}:offset={off:.3f}[{nxt}]"
+            )
+            cur_lbl = nxt
+        v_filters.append(f"[{cur_lbl}]trim=0:{total_dur:.3f},setpts=PTS-STARTPTS,format=yuv420p[vout]")
+
+        # 7. Build balanced VO + KaTrain stone-scatter SFX timeline
+        vo_events: List[Tuple[Path, float, float]] = [
+            (vo_intro_path, seg_starts[0] + 0.16, 1.05),
+        ]
+        sfx_events: List[Tuple[str, float, float]] = [
+            ("stone1.wav", seg_starts[0] + 0.08, 0.42),
+        ]
+        for idx, (p, vp, vd) in enumerate(zip(panels_cfg, vo_panel_paths, vo_panel_durs), start=1):
+            t0 = seg_starts[idx]
+            vo_start = t0 + 0.22
+            vo_events.append((vp, vo_start, 1.08))
+            sfx_kind = p.get("sfx", "none")
+            if sfx_kind == "pop":
+                sfx_events.append(("stone1.wav", t0 + 0.06, 0.48))
+            elif sfx_kind == "spill":
+                # Authentic multi-stone bowl spill cascade!
+                spill_base = t0 + 0.08
+                cascade = [
+                    ("stone1.wav", 0.00, 0.72),
+                    ("stone3.wav", 0.09, 0.65),
+                    ("stone5.wav", 0.17, 0.58),
+                    ("stone2.wav", 0.27, 0.48),
+                    ("stone4.wav", 0.38, 0.38),
+                    ("stone1.wav", 0.51, 0.28),
+                ]
+                for wav, dt, vol in cascade:
+                    sfx_events.append((wav, spill_base + dt, vol))
+            elif sfx_kind == "snap_after":
+                # Crisp Go stone snap right after the punchline lands
+                sfx_events.append(("stone2.wav", vo_start + vd + 0.16, 0.78))
+
+        vo_events.append((vo_cta_path, seg_starts[5] + 0.20, 1.05))
+        sfx_events.append(("stone3.wav", seg_starts[5] + 0.08, 0.42))
+
+        a_inputs, a_filter, _ = build_mixed_audio_args(sfx_events, vo_events, total_dur)
+        n_v = len(all_segs)
+        shifted_a_filter = re.sub(r"\[(\d+):a\]", lambda m: f"[{int(m.group(1)) + n_v}:a]", a_filter)
+
+        run_ffmpeg([
+            *v_inputs, *a_inputs,
+            "-filter_complex", ";".join(v_filters) + ";" + shifted_a_filter,
+            "-map", "[vout]", "-map", "[aout]",
+            "-t", f"{total_dur:.3f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+            "-movflags", "+faststart",
+            str(out_path),
+        ])
+
+    stats = verify_mp4(out_path, min_dur=18.0, max_dur=45.0)
+    print(json.dumps({
+        "status": "ok",
+        "template": "comic_voiced",
+        "voices": {
+            "news_intro": news.get("voice"),
+            "panel1": panels_cfg[0].get("voice"),
+            "panel2": panels_cfg[1].get("voice"),
+            "panel3": panels_cfg[2].get("voice"),
+            "panel4": panels_cfg[3].get("voice"),
+            "cta": cta_cfg.get("voice"),
+        },
+        "seg_starts": [round(s, 2) for s in seg_starts],
+        "seg_durs": [round(d, 2) for d in seg_durs],
+        "vo_durs": [round(x, 2) for x in [vo_intro_dur, *vo_panel_durs, vo_cta_dur]],
+        "total_dur_s": round(total_dur, 2),
+        **stats,
+    }, indent=2))
+
+
 def render_comic(args: argparse.Namespace) -> None:
+    if getattr(args, "dialogue_json", ""):
+        return render_voiced_comic(args)
     comic_path = Path(args.image).resolve()
     if not comic_path.exists():
         raise FileNotFoundError(f"Comic image not found: {comic_path}")
@@ -1716,9 +2154,12 @@ def build_parser() -> argparse.ArgumentParser:
     pq.add_argument("--out", required=True, help="Output MP4 path")
     pq.set_defaults(func=render_quiz)
 
-    pc = sub.add_parser("comic", help="Template B: 4-panel comic Ken Burns reel (17.0s) + carousel")
+    pc = sub.add_parser("comic", help="Template B: 4-panel comic Ken Burns reel (17.0s) + carousel or voiced news+comic reel")
     pc.add_argument("--image", default=str(DEFAULT_COMIC_EN), help="2x2 4-panel comic image path")
     pc.add_argument("--masthead", default=str(DEFAULT_MASTHEAD), help="4:1 sumi-e masthead banner JPEG")
+    pc.add_argument("--dialogue-json", default="", help="Optional dialogue JSON for voiced News Intro + 4-panel comic reel")
+    pc.add_argument("--tts-cache-dir", default="", help="Optional directory containing pre-synthesized TTS MP3 clips")
+    pc.add_argument("--chrome-profile", default="/tmp/chrome_qa_profile_c", help="Headless Chrome user-data-dir")
     pc.add_argument("--carousel-dir", default="", help="Optional directory to export 01.png..05_cta.png")
     pc.add_argument("--out", required=True, help="Output MP4 path")
     pc.set_defaults(func=render_comic)

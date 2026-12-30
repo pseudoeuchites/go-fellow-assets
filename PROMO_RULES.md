@@ -1,6 +1,6 @@
 # Go Fellow 홍보 자동화 규칙서 (PROMO_RULES.md)
 
-> 최종 갱신: 2026-12-28 — 릴스 스택/규칙 통일(`remotion` 제외), `links.html` 고정 바이오 허브, `$10` 맞춤 PDF 2쪽 티저, 8개 채널 유지, `r/baduk` 제재 방어 원칙 반영. **최종 확정: `24–48h delivery · $10 Launch Price` 무제한 접수, `promo/YYYY-MM-DD/` 전체 생성은 앤티그래비티·`마케팅팀장`(메타 뮤즈)은 읽기 전용, `$10` PDF 주문 실행은 에디터 우선·뮤즈는 지시 시에만 보조.**
+> 최종 갱신: 2026-12-28 — 릴스 스택/규칙 통일(`remotion` 제외), `links.html` 고정 바이오 허브, `$10` 맞춤 PDF 2쪽 티저, 8개 채널 유지, `r/baduk` 제재 방어 원칙 반영. **최종 확정: `0–48h delivery · $10 Launch Price` 무제한 접수, `promo/YYYY-MM-DD/` 전체 생성은 앤티그래비티·`마케팅팀장`(메타 뮤즈)은 읽기 전용, `$10` PDF 주문 실행은 에디터 우선·뮤즈는 지시 시에만 보조.**
 
 ## 1. 기본 원칙
 - **브랜드 표기**: 본문·캡션·자막은 `Go Fellow`로 통일 (`돌벗`은 로고 이미지 외 텍스트 노출 금지).
@@ -11,15 +11,16 @@
 - **8개 채널 체제 유지 (2026-12-28 확정)**: 3채널로 축소하지 않고 **8개 채널 그대로 유지**한다 — Substack · Patreon · Reddit · OGS · Instagram · Threads · X · Discord (+ Gmail 발송).
 - **작업 경계**: 원고 원본(`01_facts.md`~`03_review.md`, `issue-*.html`, `substack-*.md`) 수정 금지. `git add .`·자동 푸시·외부 자동 발송 금지.
 - **노출 금지 항목**: `tools/...` 등 내부 경로, 편집 메모, 사활 원본 SGF 파일명·ID, 한국식 급수 병기, 광고성 표현(`Subscribe now!`, `Check out my newsletter!`, 과도한 이모지).
-- **공식 문의·스폰서·푸터 이메일**: **`editor.gofellow@gmail.com`** (구 개인 메일 사용 금지).
+- **공식 문의·스폰서·푸터 이메일**: **`editor@thegofellow.com`** (내부적으로 `editor.gofellow@gmail.com` 수신함으로 전달; 구 개인 메일 사용 금지).
 - **릴스 규칙 통일 (2026-12-28 확정 — `AGENTS.md`·`GO_FELLOW_GUIDE.md`·본 문서 3문서 일치)**: **일간 자동 릴스(`promo/`)는 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지), 명국·월간지 특집 릴스만 별도 수동 기획 예외**. 승률 수치나 AI 해설을 읽는 자동 릴스는 만들지 않는다. 복기 승부처는 정지 비교 PNG + 인터랙티브 복기판 딥링크로만 배포한다.
+- **일간지 사진 1장+ 의무 → 4컷 만화 → 성우 릴스 연계 (2026-12-31 확정)**: 매 호 일간지에는 1차 출처 현장 보도사진을 **최소 1장 이상** 수록(`Photo: 원출처` 1줄 크레딧 필수)하고, 그 사진과 연결된 화제 뉴스를 **`바둑 만화경` 4컷 만화 소재**로 삼아 **[뉴스 사진 오프닝 카드 → 4컷 만화 캐릭터별 성우 연기(`build_promo_reel.py comic --dialogue-json`) → CTA]** 릴스로 연계한다. **안전장치 2원칙**: ① 언론사 보도사진은 무료 일간지·무료 SNS 릴스에만 사용하고 유료 월간지(Amazon KDP·Patreon)에는 전면 제외(자체 생성 4컷 만화만 수록) ② 휴무일·비수기 등 당일 보도사진이 없는 날은 AI 실사 사진 날조 금지 → 48~72시간 내 1차 출처 사진 우선 탐색, 정 없을 때만 자체 기보·고정 캐릭터 기원 일상 에피소드로 폴백.
 
 ## 2. 공식 채널 및 UTM 규격
 - 기본 URL:
   - Substack: `https://gofellow.substack.com`
   - GitHub Pages: `https://thegofellow.com/`
   - **고정 바이오 링크 허브 (`links.html`, 구축 대상)**: `https://thegofellow.com/links.html` — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지 하나로 통일한다.
-  - **`$10` 맞춤 AI 기보 분석 PDF 판매 창구**: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료) — 표기 문구 **`24–48h delivery · $10 Launch Price`**(주간·일일 수량 제한 없이 무제한 접수, 기존 결제 주문은 `24–48h` 내 반드시 발송, 폭주 시에만 신규 주문 버튼만 `Pause` 또는 `$15+` 인상), SGF 접수 `editor.gofellow@gmail.com`, Shop 상품 설명 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`**
+  - **`$10` 맞춤 AI 기보 분석 PDF 판매 창구**: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료) — 표기 문구 **`0–48h delivery · $10 Launch Price`**(주간·일일 수량 제한 없이 무제한 접수, 기존 결제 주문은 `0–48h` 내 반드시 발송, 폭주 시에만 신규 주문 버튼만 `Pause` 또는 `$15+` 인상), SGF 접수 `editor@thegofellow.com`, Shop 상품 설명 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`** + 메일 발송 시 3항목 기재 안내(① Color/ID ② Rank (optional) ③ Buyer name · 보낸 메일로 PDF 회신, 다른 주소로 받으려면 수령 이메일 함께 기재)
   - **`$10` 맞춤 PDF 주문 실행 주체 (중요 — 유저 명시 정정)**: **기본은 에디터(사용자)가 직접 실행**하고, **뮤즈는 에디터가 시킬 때만** Mac Chrome 브라우저로 `Kaggle`/`Modal` 노트북 업로드·실행·JSON 다운로드를 보조한다. 최종 PDF 확인·발송도 에디터가 한다.
 - 영문 보드 링크는 반드시 `?lang=en` 포함 (승부처 직행 시 `&move=N` 추가).
 - 채널별 UTM 꼬리표:
@@ -52,8 +53,8 @@
 2. `reel_today.mp4` — 당일 릴스 (금요일은 `reel_comic_sat.mp4`, `reel_comic_sun.mp4` 추가)
 3. `carousel/` — 금요일 4컷 만화 5장 분할 PNG (`01.png`~`04.png` 각 1컷 + `05_cta.png` 고정 안내 카드)
 4. `card_static.png` — X·Reddit·OGS·폴백용 정지 이미지 (승부처 비교 PNG 또는 사활 문제 PNG)
-5. `pdf_teaser_2p.png` — **`$10` 맞춤 AI 기보 분석 PDF 샘플 2쪽 티저** (공개 샘플 PDF 1부(12쪽)에서 발췌, 카피: `24–48h delivery · $10 Launch Price`)
-6. `check_log.txt` — 자동 1차 검수 결과 (`돌벗` 텍스트 0건, 내부 경로 0건, SGF ID 0건, `?lang=en`·UTM 정상 여부, `$10` PDF 표기 `24–48h delivery · $10 Launch Price`·BMC URL `https://www.buymeacoffee.com/editorgofellow` 정상 여부)
+5. `pdf_teaser_2p.png` — **`$10` 맞춤 AI 기보 분석 PDF 샘플 2쪽 티저** (공개 샘플 PDF 1부(12쪽)에서 발췌, 카피: `0–48h delivery · $10 Launch Price`)
+6. `check_log.txt` — 자동 1차 검수 결과 (`돌벗` 텍스트 0건, 내부 경로 0건, SGF ID 0건, `?lang=en`·UTM 정상 여부, `$10` PDF 표기 `0–48h delivery · $10 Launch Price`·BMC URL `https://www.buymeacoffee.com/editorgofellow` 정상 여부)
 7. `links.json` — 매일 자동 갱신(오늘의 무료 일간지·오늘의 복기판·오늘의 사활판·`$10` 맞춤 PDF 주문·`Buy Me a Coffee` 링크). **`links.html`은 고정 템플릿**이며 매일 `links.json`만 자동 갱신한다.
 
 ## 5. 채널별 톤 & 요일 투입 기준
@@ -64,5 +65,5 @@
   - **`r/baduk` 제재 방어 원칙 (2026-12-28 확정)**: 스팸 밴 방지를 위해 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**.
 - **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
 - **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.
-- **Gmail (`editor.gofellow@gmail.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
+- **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
 - **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출).

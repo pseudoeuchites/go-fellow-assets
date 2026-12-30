@@ -1,38 +1,45 @@
 Go Fellow Promo QA Check Log — Issue 04 (2026-12-30 Wed)
-============================================================
+================================================================
 OVERALL STATUS: PASS
 
-[Copy & Links Checks]
-  [PASS] no_korean_brand_dolbeot: count=0
-  [PASS] no_internal_tools_path: count=0
-  [PASS] no_gogameguru: count=0
-  [PASS] no_ggg_intermediate: count=0
-  [PASS] no_tsumego_raw: count=0
-  [PASS] links_json_synced: root matches promo/2026-12-30/links.json
-  [PASS] en_board_lang_param: reviewUrl & tsumegoUrl have ?lang=en
-  [PASS] utm_instagram: utm_source=instagram&utm_medium=social
-  [PASS] utm_threads: utm_source=threads&utm_medium=social
-  [PASS] utm_x: utm_source=x&utm_medium=social
-  [PASS] utm_reddit: utm_source=reddit&utm_medium=community
-  [PASS] utm_ogs: utm_source=ogs&utm_medium=community
-  [PASS] utm_discord: utm_source=discord&utm_medium=community
-  [PASS] bmc_url_present: https://www.buymeacoffee.com/editorgofellow
-  [PASS] email_present: editor.gofellow@gmail.com
-  [PASS] badge_final_sample: Issue 04 · Final Sample
-  [PASS] pdf_price_copy: 24–48h delivery · $10 Launch Price
-  [PASS] no_board_coords_in_copy: hits=[] (prose only, URLs stripped)
+[JSON Sync & Validity Checks]
+  [PASS] links_json_valid: keys=21
+  [PASS] promo_links_json_valid: keys=21
+  [PASS] links_json_exact_match: root matches promo/2026-12-30/links.json
+  [PASS] links_json_pdf_url: https://thegofellow.com/custom-review.html?lang=en
+  [PASS] links_json_0_48h: Flip all 12 sample pages · $10 Launch Price (0–48h)
+  [PASS] tsumego_archive_json_valid: type=dict, size=2
 
-[Media & Audio Checks — reel_today.mp4]
-  [PASS] file: promo/2026-12-30/reel_today.mp4 (2,042,872 bytes)
-  [PASS] video: h264 / yuv420p / 1080x1920 / 30fps
-  [PASS] audio: aac / 44100Hz (edge-tts en-US-AndrewNeural --rate=-4% + KaTrain MIT WAV)
-  [PASS] duration: 42.10s (within 28.0-44.0s automated window)
-  [PASS] volumedetect: mean_volume=-24.0 dB, max_volume=-1.9 dB (no clipping)
-  [PASS] check_frames: check_trap.png (16.5s) & check_sol.png (34.2s) visually inspected
+[READY_TO_POST.md Copy & Hygiene Checks]
+  [PASS] rtp_has_0_48h_delivery: count=2
+  [PASS] rtp_has_custom_review_html: count=3
+  [PASS] rtp_has_reel_today: count=4
+  [PASS] rtp_has_reel_comic: count=3
+  [PASS] rtp_has_editor_email: count=4
+  [PASS] rtp_zero_24_48h: count=0
+  [PASS] rtp_zero_github_io: count=0
+  [PASS] rtp_zero_old_email: count=0
+  [PASS] rtp_zero_dolbeot: count=0
+  [PASS] rtp_zero_tools_path: count=0
+  [PASS] rtp_bonus_ig_caption_no_urls: no raw URLs inside IG Reels caption body
 
-[Static Asset Checks]
-  [PASS] card_static.png copied from tsumego_issue_04_problem.png
+[Target HTML Substack CTA & Email Hygiene Checks]
+  [PASS] html_links.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_custom-review.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_issue-04-2026-12-30-ko.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_issue-04-2026-12-30-en.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_tsumego-issue-04.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_tsumego-issue-03.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_review-jialeague-tuo-wang.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+  [PASS] html_review-tygem-custom.html: substack_cta=True, zero_old_email=True, zero_dolbeot=True
+
+[Static & Media Asset Presence]
+  [PASS] asset_reel_today.mp4: 2,042,872 bytes
+  [PASS] asset_reel_comic.mp4: 5,590,391 bytes (29.13s · AriaNeural + BrianNeural + AndrewNeural)
+  [PASS] asset_card_static.png: 235,837 bytes
+  [PASS] asset_comic_dialogue_en.json: 2,273 bytes
+  [PASS] asset_links.json: 2,023 bytes
+  [PASS] asset_READY_TO_POST.md: 9,358 bytes
 
 [Boundary Checks]
-  [PASS] No files inside 샘플/ modified
-  [PASS] No git commit / push executed
+  [PASS] no_git_commit_or_push: skipped as instructed

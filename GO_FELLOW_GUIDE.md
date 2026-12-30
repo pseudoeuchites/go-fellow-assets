@@ -1,7 +1,7 @@
 # Go Fellow · 돌벗 — 프로젝트 정리본 (Antigravity 작업용 브리프)
 
 > 이 문서는 AI 코딩·라이팅 에이전트(Antigravity)가 `Go Fellow · 돌벗` 프로젝트의 현황을 바로 파악하고, 아래 5장 현행 작업 기준과 8장 제작 파이프라인을 즉시 수행할 수 있도록 확정된 내용만 모은 정리본이다.
-> 작성 기준일: 2026-12-05 (확정 사항 기준) · 업데이트: 2026-12-26 (제3호 확정 영구 규칙: 4:1 수묵 타이틀롤·섹션명·아이콘·주요 대국 Tier·BesoGo+LizziePlayer+Colab KataGo 복기판·인터랙티브 사활판·뉴스 원소스 기준 반영) · 업데이트: 2026-12-27 (EchoGo 자연어 해설 스택·`kgteach` 라이선스 정정·맞춤 AI 기보 분석 PDF 상품·`Buy Me a Coffee` 후원 배너·4컷 콘티 사전 승인 규칙 반영) · 업데이트: 2026-12-28 (`EchoGo` 메인 제외 → `KataGo` 2-pass + 자체 Python 룰 엔진 + `SabakiHQ/boardmatcher`·`easygo` 8대칭 태그 + `Gemini Neon (사고수준 High)` 직접 영·한 집필 + `moku` 자동 검증 가드, 스토리텔링 훅(B)+실측 팩트·AI 대조(A) 3단 하이브리드 문체·적용 범위 3곳 확정) · 업데이트: 2026-12-28 (최신 AI 신정석 DB `yusaaki/JosekiExtraction` + 자체 `ai_joseki_names.json` 정석 이름 태깅 + 초반 30수 정석/탈선 감지 규칙 추가) · 업데이트: 2026-12-28 (최종 확정 규칙 일괄 반영: `3.5단계` 복기 해설 파이프라인·배너 2슬롯 상한제·`Buy Me a Coffee` 라이브 URL `https://www.buymeacoffee.com/editorgofellow`·`$10` PDF 운영 규칙(`Kaggle`/`Modal`, `24–48h delivery · $10 Launch Price`, 주간·일일 수량 제한 없이 무제한 접수)·`editor.gofellow@gmail.com` 통일·`links.html` 링크 허브·`remotion` 제외 ffmpeg 릴스 스택·핵심 구축 대상 명시) · 업데이트: 2026-12-28 (최종 규칙 확정: 정적 PDF·월간지 3단 표기 우선순위, 아마추어 초반 정석 탈선 폴백, 화·목 `Next Move` 5지 선다 객관식, 정식 SGF 파서·접수 규격 `19×19 SGF · even or handicap up to 9 stones`, `바둑 만화경` 고정 화풍 프리셋·콘티 검수, 뮤즈 읽기 전용·에디터 우선 PDF 실행, `24–48h delivery` 무제한 접수). 표시가 없는 항목은 모두 사용자·팀이 확정한 내용이다.
+> 작성 기준일: 2026-12-05 (확정 사항 기준) · 업데이트: 2026-12-26 (제3호 확정 영구 규칙: 4:1 수묵 타이틀롤·섹션명·아이콘·주요 대국 Tier·BesoGo+LizziePlayer+Colab KataGo 복기판·인터랙티브 사활판·뉴스 원소스 기준 반영) · 업데이트: 2026-12-27 (EchoGo 자연어 해설 스택·`kgteach` 라이선스 정정·맞춤 AI 기보 분석 PDF 상품·`Buy Me a Coffee` 후원 배너·4컷 콘티 사전 승인 규칙 반영) · 업데이트: 2026-12-28 (`EchoGo` 메인 제외 → `KataGo` 2-pass + 자체 Python 룰 엔진 + `SabakiHQ/boardmatcher`·`easygo` 8대칭 태그 + `Gemini Neon (사고수준 High)` 직접 영·한 집필 + `moku` 자동 검증 가드, 스토리텔링 훅(B)+실측 팩트·AI 대조(A) 3단 하이브리드 문체·적용 범위 3곳 확정) · 업데이트: 2026-12-28 (최신 AI 신정석 DB `yusaaki/JosekiExtraction` + 자체 `ai_joseki_names.json` 정석 이름 태깅 + 초반 30수 정석/탈선 감지 규칙 추가) · 업데이트: 2026-12-28 (최종 확정 규칙 일괄 반영: `3.5단계` 복기 해설 파이프라인·배너 2슬롯 상한제·`Buy Me a Coffee` 라이브 URL `https://www.buymeacoffee.com/editorgofellow`·`$10` PDF 운영 규칙(`Kaggle`/`Modal`, `0–48h delivery · $10 Launch Price`, 주간·일일 수량 제한 없이 무제한 접수)·`editor@thegofellow.com` 통일·`links.html` 링크 허브·`remotion` 제외 ffmpeg 릴스 스택·핵심 구축 대상 명시) · 업데이트: 2026-12-28 (최종 규칙 확정: 정적 PDF·월간지 3단 표기 우선순위, 아마추어 초반 정석 탈선 폴백, 화·목 `Next Move` 5지 선다 객관식, 정식 SGF 파서·접수 규격 `19×19 SGF · even or handicap up to 9 stones`, `바둑 만화경` 고정 화풍 프리셋·콘티 검수, 뮤즈 읽기 전용·에디터 우선 PDF 실행, `0–48h delivery` 무제한 접수). 표시가 없는 항목은 모두 사용자·팀이 확정한 내용이다.
 
 ---
 
@@ -22,8 +22,8 @@
     - **Patreon (`https://www.patreon.com/gofellow`, `GoFellow`)**: 유료 **월간 디지털 PDF 구독** 병행 — **개설·연동 완료**(Instagram `editor.gofellow`·X `@EditorGoFellow` 연동, 이메일 인증 완료 2026-12-28 확인). 한국 정산 가능, 최종 가격은 사용자가 결정
     - **저작권 분리 (필수)**: 아마존·패트리온 유료 월간지에는 **언론사 보도사진 전면 제외** (자체 생성 기보·승부처 비교도·사활·만화만 사용)
   - **맞춤 AI 기보 분석 PDF (신규 3번째 수익원, 2026-12-27 확정)**: 독자의 실제 기보를 KataGo·자연어 해설 스택으로 분석한 개인 맞춤 소장용 기보집 PDF 상품.
-    - **상품·가격 (2026-12-28 최종)**: **단품 1판 `$10` 고정** — 표기 문구 **`24–48h delivery · $10 Launch Price`**, **주간·일일 수량 제한 없이 무제한 접수**(`Weekly cap` 두지 않음) — **기존 결제 주문은 약속한 `24–48h` 내 반드시 발송**하고, 추후 주문 폭주 시에만 **신규 주문 버튼만 `Pause`하거나 가격 인상(`$15+`)** — 월 4회 묶음·구독 번들은 초반 관리 부담 때문에 보류하고, 단품 판매 후 추후 재검토
-    - **판매 창구·접수 (2026-12-28 확정)**: **`Buy Me a Coffee` 라이브 개설 완료 — `https://www.buymeacoffee.com/editorgofellow`** (`Stripe Express` 한국 정산 연결 완료; Shop 상품으로 `$10 Custom AI Game Review PDF` 등록 예정). SGF 접수·문의: **`editor.gofellow@gmail.com`**, Shop 상품 설명 접수 규격 명시: **`19×19 SGF · even or handicap up to 9 stones`**
+    - **상품·가격 (2026-12-28 최종)**: **단품 1판 `$10` 고정** — 표기 문구 **`0–48h delivery · $10 Launch Price`**, **주간·일일 수량 제한 없이 무제한 접수**(`Weekly cap` 두지 않음) — **기존 결제 주문은 약속한 `0–48h` 내 반드시 발송**하고, 추후 주문 폭주 시에만 **신규 주문 버튼만 `Pause`하거나 가격 인상(`$15+`)** — 월 4회 묶음·구독 번들은 초반 관리 부담 때문에 보류하고, 단품 판매 후 추후 재검토
+    - **판매 창구·접수 (2026-12-28 확정)**: **`Buy Me a Coffee` 라이브 개설 완료 — `https://www.buymeacoffee.com/editorgofellow`** (`Stripe Express` 한국 정산 연결 완료; Shop 상품으로 `$10 Custom AI Game Review PDF` 등록 예정). SGF 접수·문의: **`editor@thegofellow.com`**(내부적으로 `editor.gofellow@gmail.com`으로 전달), Shop 상품 설명 접수 규격 명시: **`19×19 SGF · even or handicap up to 9 stones`** + **메일 발송 시 3항목 기재 안내(① Color/ID ② Rank (optional) ③ Buyer name · 보낸 메일로 PDF 회신, 다른 주소로 받으려면 수령 이메일 함께 기재)**
     - **GPU 기본 백엔드 (2026-12-30 확정 — Modal 전환)**: **`editor-gofellow` 워크스페이스 결제 인증·월 `$30` 무료 크레딧·사용 한도 잠금 완료** → **일간지 대국 및 `$10` 맞춤 PDF 주문 KataGo 분석의 기본 백엔드는 Modal T4 GPU(`.venv-modal/bin/modal run tools/modal_katago.py`, `2-pass + includeOwnership: True`, `min_containers=0`·`single_use_containers=True` 즉시 종료)**다. 반드시 **월 `$30` 무료 크레딧 범위 안에서만 실행**하고 완료 후 유휴 컨테이너 0개를 확인한다. (Google Colab·Kaggle 노트북은 보조/백업 경로로 유지.)
     - **오픈 전 필수**: **실제 아마추어 기보 공개 샘플 PDF 1부(12쪽)** 제작 — 이 샘플을 만들며 맞춤 PDF(12쪽)·월간 Print PDF 자동 조판 템플릿(분량 유동)을 완성한다
     - **분량·단위**: **30수 단위**로 끊어 보통 **300수 기준 10쪽 이상**(표지·총평 포함 약 **12~14쪽** 소장용 기보집 PDF), 변화도·참고도 PNG + **정적 PDF 3단 표기 우선순위(수순 번호 → 도면 기호 → 좌표)를 따른 자연어 해설** + 맞춤 표지
@@ -62,6 +62,8 @@
 4. **오늘의 주요 대국 일정**
 5. **오늘의 사활 / 프로의 다음 한 수** — **월·수·금: 오늘의 사활**(생사 사활 5수+) / **화·목: 프로의 다음 한 수(`Next Move`)**(전날 프로 대국 KataGo 검증 실전 맥점·행마 1수 맞추기; 보드에 **`A/B/C/D/E` 5지 선다 객관식 보기**), 좌표 없는 한 줄 힌트 + GitHub Pages 턴제 인터랙티브 보드 링크 (**본문 정답지 없음**)
 6. **바둑 만화경** — 한·영 4컷 컬러 만화 각 1장 (500KB 이하 WebP/JPG 압축; **고정 화풍 프리셋** + 비인물 날 **고정 캐릭터**)
+- **일간지 사진 1장+ 의무 → 4컷 만화 → 성우 릴스 연계 (2026-12-31 확정)**: 매 호 일간지에는 1차 출처 현장 보도사진을 **최소 1장 이상** 수록(`Photo: 원출처` 1줄 크레딧 필수)하고, 그 사진과 연결된 화제 뉴스를 **`바둑 만화경` 4컷 만화 소재**로 삼아 **[뉴스 사진 오프닝 카드 → 4컷 만화 캐릭터별 성우 연기(`build_promo_reel.py comic --dialogue-json`) → CTA]** 릴스로 연계한다. **안전장치 2원칙**: ① 언론사 보도사진은 무료 일간지·무료 SNS 릴스에만 사용하고 유료 월간지(Amazon KDP·Patreon)에는 전면 제외(자체 생성 4컷 만화만 수록) ② 휴무일·비수기 등 당일 보도사진이 없는 날은 AI 실사 사진 날조 금지 → 48~72시간 내 1차 출처 사진 우선 탐색, 정 없을 때만 자체 기보·고정 캐릭터 기원 일상 에피소드로 폴백.
+- **독자용 마케팅·카드 문구 원칙 (2026-12-31 확정)**: 독자 화면·카드·결제 안내문에서는 로봇·엔지니어링 용어(`자연어 해설`, `소장용 PDF`, `2단계 정밀 분석`, `2-pass`, `plain-English`) 대신 자연스러운 편집 문구(`친절한 해설`, `나만의 기보 해설집`, `최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장`, `SGF 파일 접수 후 최대 48시간 이내 발송됩니다`, `내 기보 해설 만들기 →`)를 사용한다.
 - **+ Substack 독자 투표(Poll)**: 매 호 Substack 복붙 패키지 맨 아래에 3지선다 1클릭 독자 투표 1줄(난이도 체감·빅매치 승부 예측 등)을 기본 포함한다.
 
 **+ 확정 영구 양식 (2026-12-26 반영):**
@@ -217,7 +219,7 @@
 - **호수 제작**: 8-1 파이프라인(1 수집 → 2 초안(+4컷 글 콘티) → 3 검수 → ★ Stop Gate → **3.5단계 복기 해설** → 4 주입·조립 → 5 최종 확인)을 따른다. 4컷 콘티는 `02_draft` 단계에서 함께 만들어 Stop Gate 1회로 통합한다.
 - **핵심 구축 대상**: 8-5 참고 — 2026-12-28 기준 **미구축**이며 창간 전/순차 구축 대상이다. 없는 코드를 있는 것처럼 보고하지 않는다.
 - **동결 산출물**: 제3호 산출물(`2d0707d`/`1b007d0` HTML·복기판)은 **수정 금지**. 제3호 제작·수정 기록은 [AGENTS.md](AGENTS.md) 및 8장 참고.
-- **연락처·스폰서·푸터 이메일**: 공개 문서 전체 **`editor.gofellow@gmail.com`**으로 통일(구 개인 메일 사용 금지).
+- **연락처·스폰서·푸터 이메일**: 공개 문서 전체 **`editor@thegofellow.com`**으로 통일(내부적으로 `editor.gofellow@gmail.com` 수신함으로 전달; 구 개인 메일 사용 금지).
 - **홍보·수익화 규칙**: 2슬롯 배너 상한제·`links.html`·`remotion` 제외 ffmpeg 릴스·`r/baduk` 댓글 규칙·`$10` PDF 운영 규칙은 1장·7-1·8-3 및 [PROMO_RULES.md](PROMO_RULES.md) 참고.
 - **발행 전 확인**: 6장 체크리스트를 적용한다.
 
@@ -245,8 +247,8 @@
 - [ ] 유료 월간지 저작권·유통: 언론사 보도사진 전면 제외, Amazon KDP 일반 Kindle(KDP Select/KU 독점 금지) + 종이책 POD + Patreon 월간 PDF 병행, QR 인터랙티브 보드 연동
 - [ ] 불필요한 한국식 급수 병기 없음
 - [ ] **배너 2슬롯 상한제**: 일간지 본문(구독 바 없음)은 스폰서 배너 1곳 + 하단 통합 1카드(`$10` 맞춤 PDF 메인 / `Buy Me a Coffee` 보조 텍스트 1줄 `https://www.buymeacoffee.com/editorgofellow`), 복기판·사활판은 하단 무료 구독 바 + 스폰서 1곳 + 복기판 우측 해설 하단 `$10` PDF 맥락 링크 1줄(`Want this KataGo + plain-English PDF for your own game? $10 →`)이며 **보드에 `Buy Me a Coffee`가 없다**
-- [ ] **`$10` PDF 운영 규칙**: `24–48h delivery · $10 Launch Price`(주간·일일 수량 제한 없이 무제한 접수, 기존 결제 주문은 `24–48h` 내 반드시 발송, 폭주 시에만 신규 주문 버튼만 `Pause` 또는 `$15+` 인상), 판매 창구 `https://www.buymeacoffee.com/editorgofellow`, SGF 접수 `editor.gofellow@gmail.com`, Shop 접수 규격 `19×19 SGF · even or handicap up to 9 stones`, GPU는 `Kaggle`/`Modal`(일간지 대국만 무료 `Colab T4`)이며 공개 샘플 PDF 1부(12쪽)가 있다
-- [ ] 홍보물·문의·스폰서·푸터 이메일이 **`editor.gofellow@gmail.com`**으로 통일됐다
+- [ ] **`$10` PDF 운영 규칙**: `0–48h delivery · $10 Launch Price`(주간·일일 수량 제한 없이 무제한 접수, 기존 결제 주문은 `0–48h` 내 반드시 발송, 폭주 시에만 신규 주문 버튼만 `Pause` 또는 `$15+` 인상), 판매 창구 `https://www.buymeacoffee.com/editorgofellow`, SGF 접수 `editor@thegofellow.com`, Shop 접수 규격 `19×19 SGF · even or handicap up to 9 stones`(+ 메일 3항목 기재: ① Color/ID ② Rank (optional) ③ Buyer name · 보낸 메일로 PDF 회신, 다른 주소로 받으려면 수령 이메일 함께 기재), GPU는 `Modal`(기본)/`Kaggle`·`Colab T4`(보조)이며 공개 샘플 PDF 1부(12쪽)가 있다
+- [ ] 홍보물·문의·스폰서·푸터 이메일이 **`editor@thegofellow.com`**으로 통일됐다
 - [ ] 릴스는 **일간 자동(`promo/`) 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지)**, 명국·월간지 특집 릴스만 별도 수동 기획 예외다
 - [ ] `r/baduk` 게시는 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**를 지킨다
 - [ ] `link in bio`는 고정 허브 `links.html`(① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원)로 연결된다
@@ -268,7 +270,9 @@
 - Substack: `https://gofellow.substack.com`
 - Patreon: `https://www.patreon.com/gofellow` (`GoFellow` — 개설·연동 완료, 2026-12-28 기준)
 - Buy Me a Coffee: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료 2026-12-28)
-- 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (구축 대상 — 오늘의 무료 일간지·복기판·사활판·`$10` 맞춤 PDF 주문·`Buy Me a Coffee` 후원)
+- 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (배포 완료 — 오늘의 무료 일간지·복기판·사활판·`$10` 나만의 12쪽 기보 해설집·`Buy Me a Coffee` 후원)
+- 나만의 12쪽 기보 해설집 샘플·결제 랜딩 페이지: `https://thegofellow.com/custom-review.html` (배포 완료 — 12쪽 플립북 샘플 및 결제 안내)
+- 지난 사활 동적 아카이브: `https://thegofellow.com/tsumego-archive.json` (배포 완료)
 - 자산 저장소: `https://github.com/pseudoeuchites/go-fellow-assets`
 - GitHub Pages: `https://thegofellow.com/`
 - 저장소 내 자산 폴더: `issue-01/`, `patreon-01/`, `webtoon/`
@@ -276,11 +280,11 @@
   - 데일리 샘플: `샘플/서브스택/데일리-제1호/`, `샘플/서브스택/데일리-제2호/`
   - 유료 샘플: `샘플/패트론/patreon-01/`
   - 웹툰 샘플: `샘플/샘플웹툰/`
-- GitHub 로컬 연동 메모: `origin` = `https://github.com/pseudoeuchites/go-fellow-assets.git` (`main` 추적, `user.name = pseudoeuchites`, `user.email = editor.gofellow@gmail.com` — 공개 저장소 연락처·커밋 주소는 공식 주소 `editor.gofellow@gmail.com`으로 통일). 이미지 포함 푸시 시 `HTTP 400` 방지용으로 로컬 `http.postBuffer = 524288000`, `http.version = HTTP/1.1` 설정 적용됨.
+- GitHub 로컬 연동 메모: `origin` = `https://github.com/pseudoeuchites/go-fellow-assets.git` (`main` 추적, `user.name = pseudoeuchites`, `user.email = editor@thegofellow.com` — 공개 저장소 연락처·커밋 주소는 공식 주소 `editor@thegofellow.com`으로 통일; 내부 Gmail 로그인은 `editor.gofellow@gmail.com`). 이미지 포함 푸시 시 `HTTP 400` 방지용으로 로컬 `http.postBuffer = 524288000`, `http.version = HTTP/1.1` 설정 적용됨.
 
 ### 7-1. 공식 채널 및 홍보 계정
 
-- **공식 문의 이메일**: `editor.gofellow@gmail.com`
+- **공식 문의 이메일**: 수신·외부 표기용 `editor@thegofellow.com` (`editor.gofellow@gmail.com` 무료 포워딩 완료; 발신 연결 `Send mail as` 및 신규 도메인 `FRESH15` 스팸 해제는 **2027-01-14 이후 진행 예정**이므로 당분간 발신 주소는 `editor.gofellow@gmail.com` 유지)
 - **Substack (무료 일간 뉴스레터 본진)**: `https://gofellow.substack.com`
 - **Patreon (월간 PDF 유료 멤버십)**: `GoFellow` (Instagram `editor.gofellow`, X `@EditorGoFellow` 연동 완료)
 - **Reddit**: `u/Editor_GoFellow`

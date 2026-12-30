@@ -1,0 +1,67 @@
+{
+  "news_intro": {
+    "photo": "샘플/서브스택/데일리-제4호/photo_donghu_ten_games.jpg",
+    "kicker": "GLOBAL GO BRIEFING · CHINA",
+    "headline": "Pro Go Matches Played on a Yacht on China's East Lake",
+    "subhead": "Wuhan’s ‘Donghu Ten Games’ brings active world champions onto the water for 10 feature games.",
+    "source": "Go Fellow Daily · Issue 04 · Photo: Jimu News",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "vo": "Yes—pro Go players actually played a match on a yacht in China.",
+    "subtitle": "Pro Go players actually played on a yacht in China."
+  },
+  "panels": [
+    {
+      "panel": 1,
+      "speaker": "DISCIPLE",
+      "voice": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+6Hz",
+      "vo": "Master! In China they're playing on a yacht on a lake!",
+      "subtitle": "Master! In China they're playing on a yacht on a lake!",
+      "sfx": "pop"
+    },
+    {
+      "panel": 2,
+      "speaker": "DISCIPLE",
+      "voice": "en-US-AriaNeural",
+      "rate": "-2%",
+      "pitch": "+2Hz",
+      "vo": "With that view, I'd play a quarter-point game too.",
+      "subtitle": "With that view, I'd play a quarter-point game too.",
+      "sfx": "none"
+    },
+    {
+      "panel": 3,
+      "speaker": "DISCIPLE",
+      "voice": "en-US-AriaNeural",
+      "rate": "+14%",
+      "pitch": "+10Hz",
+      "vo": "Whoa—my stones! There aren't even waves!",
+      "subtitle": "Whoa—my stones! There aren't even waves!",
+      "sfx": "spill"
+    },
+    {
+      "panel": 4,
+      "speaker": "MASTER",
+      "voice": "en-US-BrianNeural",
+      "rate": "-4%",
+      "pitch": "-4Hz",
+      "vo": "Let's close the stone bowl before we get seasick.",
+      "subtitle": "Let's close the stone bowl before we get seasick.",
+      "sfx": "snap_after"
+    }
+  ],
+  "cta": {
+    "voice": "en-US-AndrewNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "vo": "Daily Go news, interactive reviews, and comics. Read Go Fellow free—link in bio.",
+    "kicker": "DAILY JOURNAL",
+    "headline": "Read the Full Story Free",
+    "subcopy": "Daily pro game reviews, playable tsumego & Go comics.",
+    "button": "Read Free  →  Link in Bio",
+    "footer": "thegofellow.com  ·  gofellow.substack.com"
+  }
+}

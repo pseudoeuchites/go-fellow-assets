@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Go Fellow · Personal Go, Baduk &amp; Weiqi Game Review Book (PDF)</title>
+  <meta name="description" content="Flip through a complete 12-page personal Go, Baduk &amp; Weiqi review book sample (up to 2,000-visit KataGo analysis, interactive board with variations, PDF to keep) and build yours for $10.">
+  <style>
+    :root {
+      --bg: #F2ECE0;
+      --paper: #F2ECE0;
+      --card: #FBF8F1;
+      --soft: #EAE2D2;
+      --track: #DFD8C8;
+      --ink: #171614;
+      --ink-2: #4A4945;
+      --muted: #76746E;
+      --border: #D5CEBE;
+      --border-strong: #C2B9A6;
+      --seal: #A83226;
+      --seal-hover: #8D281E;
+      --seal-bg: #F7EBE8;
+      --seal-border: #DFB9B3;
+      --serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-width: 0;
+    }
+
+    /* ── Slim 1-Row Header ─────────────────────────────── */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 248, 241, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-in {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .back-home:hover {
+      border-color: var(--ink);
+      background: var(--track);
+    }
+    .header-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lang-grp {
+      display: inline-flex;
+      align-items: stretch;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .lang-grp button {
+      border: 0;
+      background: transparent;
+      height: 100%;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-grp button.on {
+      background: var(--ink);
+      color: #FAF7F0;
+    }
+    .top-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-height: 30px;
+      background: var(--ink);
+      color: #FAF7F0;
+      border-radius: 999px;
+      font-weight: 800;
+      padding: 0 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+    .top-sub-btn:hover { background: #2E2C29; }
+
+    /* ── Mobile-Only Top Notice Strip ──────────────────── */
+    .mobile-pc-notice {
+      display: none;
+      background: #EAE2D2;
+      border-bottom: 1px solid #D5CEBE;
+      color: #4A4945;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 12px;
+    }
+
+    @media (max-width: 720px) {
+      .mobile-pc-notice { display: block; }
+      .header-tag { display: none; }
+      .top-right { gap: 4px; }
+      .back-home { height: 28px; min-height: 28px; padding: 0 10px; font-size: 11.5px; }
+      .lang-grp { height: 28px; }
+      .lang-grp button { padding: 0 9px; font-size: 11px; }
+      .top-sub-btn { height: 28px; min-height: 28px; padding: 0 10px; font-size: 11px; }
+      .wrap { padding: 0 12px; }
+    }
+
+    /* ── Compact Masthead & Hero ───────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 18px 0 16px;
+    }
+    .masthead-wrap {
+      max-width: 340px;
+      margin: 0 auto 8px;
+    }
+    .masthead-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      filter: brightness(1.04) contrast(1.05);
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(22px, 3.2vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .hero-sub {
+      margin: 7px auto 0;
+      max-width: 640px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      word-break: keep-all;
+    }
+
+    /* ── Horizontal Page-Flip Book Viewer ──────────────── */
+    .book-section {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 10px 30px rgba(23, 22, 20, 0.05);
+    }
+    .book-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .page-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .view-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .view-toggle button.on {
+      background: var(--ink);
+      color: #FAF7F0;
+    }
+    .book-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    @media (max-width: 820px) {
+      .view-toggle { display: none; }
+      .book-hint { display: none; }
+    }
+
+    .book-stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 0 12px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .nav-arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(23, 22, 20, 0.08);
+      transition: background 0.14s, border-color 0.14s, transform 0.12s;
+    }
+    .nav-arrow:hover:not(:disabled) {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAF7F0;
+      transform: scale(1.04);
+    }
+    .nav-arrow:disabled {
+      opacity: 0.30;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    @media (max-width: 640px) {
+      .book-stage-wrap { gap: 4px; }
+      .nav-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+        background: rgba(251, 248, 241, 0.90);
+      }
+      .nav-arrow.prev { left: 2px; }
+      .nav-arrow.next { right: 2px; }
+      .nav-arrow:hover:not(:disabled) { transform: translateY(-50%) scale(1.04); }
+    }
+
+    .book-viewport {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .book-spread {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+    }
+    .book-spread.flip-next {
+      animation: flipNext 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .book-spread.flip-prev {
+      animation: flipPrev 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    @keyframes flipNext {
+      0% { opacity: 0.35; transform: translateX(24px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes flipPrev {
+      0% { opacity: 0.35; transform: translateX(-24px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .page-slot {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(23, 22, 20, 0.12), 0 2px 6px rgba(23, 22, 20, 0.06);
+      cursor: zoom-in;
+      line-height: 0;
+      transition: box-shadow 0.18s ease;
+    }
+    .page-slot:hover {
+      box-shadow: 0 16px 36px rgba(23, 22, 20, 0.16), 0 3px 8px rgba(23, 22, 20, 0.08);
+    }
+    .book-spread.mode-single .page-slot {
+      width: 100%;
+      max-width: 600px;
+      min-width: 0;
+    }
+    .book-spread.mode-double .page-slot {
+      flex: 0 1 470px;
+      width: 50%;
+      max-width: 470px;
+      min-width: 0;
+    }
+    .book-spread.mode-double.has-two .page-slot:first-child {
+      border-radius: 6px 0 0 6px;
+      border-right: 1px solid #C8BFA9;
+      box-shadow: -6px 12px 28px rgba(23, 22, 20, 0.11), inset -12px 0 18px -12px rgba(23, 22, 20, 0.16);
+    }
+    .book-spread.mode-double.has-two .page-slot:last-child {
+      border-radius: 0 6px 6px 0;
+      border-left: 0;
+      box-shadow: 6px 12px 28px rgba(23, 22, 20, 0.11), inset 12px 0 18px -12px rgba(23, 22, 20, 0.16);
+    }
+    .page-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #FBF8F1;
+    }
+    .page-zoom-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(23, 22, 20, 0.72);
+      color: #FAF7F0;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .page-slot:hover .page-zoom-pill { opacity: 1; }
+
+    .page-fallback {
+      aspect-ratio: 8.5 / 11;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px;
+      text-align: center;
+      background: var(--soft);
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .page-fallback strong {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    /* ── 12-Pill Chapter Jump Strip ────────────────────── */
+    .chapter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .chap-pill {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .chap-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .chap-pill.on {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FAF7F0;
+    }
+
+    .book-sub-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .sub-link:hover {
+      background: var(--soft);
+      border-color: var(--ink);
+    }
+
+    /* ── Checkout & 3-Step Order Card ──────────────────── */
+    .order-card {
+      margin: 22px 0 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--seal);
+      border-radius: 14px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 10px 28px rgba(23, 22, 20, 0.05);
+    }
+    .order-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .order-copy {
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+    .order-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--seal);
+      margin-bottom: 5px;
+    }
+    .order-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.28;
+      word-break: keep-all;
+    }
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .spec-pill.price {
+      background: var(--seal-bg);
+      border-color: var(--seal-border);
+      color: var(--seal);
+    }
+    .order-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: var(--seal);
+      color: #FAF7F0;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(168, 50, 38, 0.24);
+      transition: background 0.14s, transform 0.12s;
+    }
+    .cta-primary:hover {
+      background: var(--seal-hover);
+      transform: translateY(-1px);
+    }
+    .cta-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      .order-card { padding: 18px 16px; }
+      .order-cta-wrap { align-items: stretch; width: 100%; }
+      .cta-primary { width: 100%; }
+      .cta-note { text-align: center; }
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 760px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--seal);
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+    .step-desc a {
+      color: var(--seal);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* ── Lightbox Zoom Modal ───────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23, 22, 20, 0.88);
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 96vw;
+      max-height: 94vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      background: #FFFFFF;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 247, 240, 0.35);
+      background: rgba(23, 22, 20, 0.72);
+      color: #FAF7F0;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 247, 240, 0.35);
+      background: rgba(23, 22, 20, 0.72);
+      color: #FAF7F0;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-nav.prev { left: 16px; }
+    .lb-nav.next { right: 16px; }
+    .lb-nav:disabled { opacity: 0.25; cursor: not-allowed; }
+    .lb-caption {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(23, 22, 20, 0.78);
+      color: #FAF7F0;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ── Colophon Footer ───────────────────────────────── */
+    footer.colophon {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer.colophon a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    footer.colophon a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="top-left">
+        <a class="back-home" id="backHome" href="links.html">← Go Fellow</a>
+        <span class="header-tag" id="headerTag">나만의 기보 해설집 · 12쪽 샘플</span>
+      </div>
+      <div class="top-right">
+        <div class="lang-grp" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" class="on">KO</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com" target="_blank" rel="noopener">무료 구독 →</a>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-pc-notice" id="mobilePcNotice">PC로 보시면 보다 편하게 보실 수 있습니다.</div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="masthead-wrap">
+        <img class="masthead-img" src="샘플/서브스택/데일리-제3호/masthead_banner_4x1.jpg" alt="Go Fellow" width="1360" height="340">
+      </div>
+      <h1 class="hero-title" id="heroTitle">보다 자세하고 친절한 나만의 기보 해설집</h1>
+      <p class="hero-sub" id="heroSub">실제 2단 대국(274수) 12쪽 전체 샘플을 책장처럼 옆으로 넘겨 보세요.</p>
+    </section>
+
+    <section class="book-section" aria-label="Sample Book Viewer">
+      <div class="book-toolbar">
+        <div class="page-indicator">
+          <span id="pageCountText">Page 1 / 12</span>
+          <span class="page-badge" id="pageTitleBadge">표지</span>
+        </div>
+        <div class="view-toggle" role="group" aria-label="View Mode">
+          <button type="button" data-view="single" id="viewSingleBtn" class="on">단면 보기 (1쪽)</button>
+          <button type="button" data-view="double" id="viewDoubleBtn">양면 펼침 (2쪽)</button>
+        </div>
+        <span class="book-hint" id="bookHint">← / → 키보드 이동 · 클릭하면 크게 보기</span>
+      </div>
+
+      <div class="book-stage-wrap" id="bookStage">
+        <button class="nav-arrow prev" id="prevBtn" type="button" aria-label="Previous page">◀</button>
+        <div class="book-viewport">
+          <div class="book-spread mode-single" id="bookSpread"></div>
+        </div>
+        <button class="nav-arrow next" id="nextBtn" type="button" aria-label="Next page">▶</button>
+      </div>
+
+      <div class="chapter-strip" id="chapterStrip" role="navigation" aria-label="Jump to page"></div>
+
+      <div class="book-sub-links">
+        <a class="sub-link" id="openBoardLink" href="샘플/맞춤PDF-샘플/review-tygem-custom.html" target="_blank" rel="noopener">이 샘플의 인터랙티브 복기판 열기 →</a>
+        <a class="sub-link" id="downloadPdfLink" href="샘플/맞춤PDF-샘플/GoFellow_Custom_Review_dazibana_vs_buru_v2.pdf" target="_blank" rel="noopener">샘플 PDF 원본 내려받기</a>
+      </div>
+    </section>
+
+    <section class="order-card" id="orderCard" aria-label="Order Custom Review PDF">
+      <div class="order-top">
+        <div class="order-copy">
+          <div class="order-kicker" id="orderKicker">PERSONAL GAME REVIEW BOOK</div>
+          <h2 class="order-title" id="orderTitle">내 대국을 친절하게 분석한 나만의 기보 해설집을 만나보세요</h2>
+          <div class="spec-pills">
+            <span class="spec-pill price">$10 Launch Price</span>
+            <span class="spec-pill" id="specDelivery">최대 48시간 이내 발송</span>
+            <span class="spec-pill">19×19 SGF · even or handicap up to 9 stones</span>
+            <span class="spec-pill" id="specKatago">최대 2,000 visits 심층 분석</span>
+            <span class="spec-pill" id="specInteractive">참고도 내장 인터랙티브 복기판</span>
+          </div>
+        </div>
+        <div class="order-cta-wrap">
+          <a class="cta-primary" id="orderCtaBtn" href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">지금 $10로 신청하기 →</a>
+          <span class="cta-note" id="orderCtaNote">Buy Me a Coffee 안전 결제 · 수량 제한 없음</span>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">Step 1</span>
+          <div class="step-title" id="s1Title">Buy Me a Coffee에서 $10 결제</div>
+          <div class="step-desc" id="s1Desc">위 버튼으로 단품 주문($10 Launch Price)을 결제해 주세요.</div>
+        </div>
+        <div class="step-box">
+          <span class="step-num">Step 2</span>
+          <div class="step-title" id="s2Title">SGF 파일 이메일 발송</div>
+          <div class="step-desc" id="s2Desc"><a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 SGF 첨부 발송 (① 흑/백 본인 아이디 ② 기력(선택) ③ 결제자 성함 · 보낸 메일로 PDF 회신, 다른 주소로 받으시려면 수령 이메일 함께 기재)</div>
+        </div>
+        <div class="step-box">
+          <span class="step-num">Step 3</span>
+          <div class="step-title" id="s3Title">최대 48시간 이내 발송</div>
+          <div class="step-desc" id="s3Desc">SGF 파일 접수 후 최대 48시간 이내 발송됩니다. <strong>12쪽 나만의 기보 해설집(PDF) + 참고도 내장 인터랙티브 복기판</strong>을 이메일로 받아보세요.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      Go Fellow · Independent Go · Baduk · Weiqi Journal · <a href="https://thegofellow.com">https://thegofellow.com</a> · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed Page">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous page">◀</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lbImg" src="" alt="Zoomed sample page">
+    </div>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="Next page">▶</button>
+    <div class="lb-caption" id="lbCaption">Page 1 / 12</div>
+  </div>
+
+  <script>
+    (function () {
+      const PAGES = [
+        { num: 1,  ko: "표지", en: "Cover" },
+        { num: 2,  ko: "총평", en: "Summary" },
+        { num: 3,  ko: "1보", en: "Ch.1" },
+        { num: 4,  ko: "2보", en: "Ch.2" },
+        { num: 5,  ko: "3보", en: "Ch.3" },
+        { num: 6,  ko: "4보", en: "Ch.4" },
+        { num: 7,  ko: "5보", en: "Ch.5" },
+        { num: 8,  ko: "6보", en: "Ch.6" },
+        { num: 9,  ko: "7보", en: "Ch.7" },
+        { num: 10, ko: "8보", en: "Ch.8" },
+        { num: 11, ko: "9보", en: "Ch.9" },
+        { num: 12, ko: "총보", en: "Full" }
+      ];
+
+      // Magazine spread indices: [1], [2,3], [4,5], [6,7], [8,9], [10,11], [12]
+      const SPREADS = [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12]];
+
+      let lang = "ko";
+      let viewMode = "single"; // "single" | "double"
+      let curPage = 1;         // 1..12
+      let lbPage = 1;
+      let animDir = "";        // "" | "next" | "prev"
+
+      function pageSrc(n) {
+        return encodeURI(`샘플/맞춤PDF-샘플/pages/page-${String(n).padStart(2, "0")}.jpg`);
+      }
+
+      function isDoubleActive() {
+        return viewMode === "double" && window.innerWidth > 820;
+      }
+
+      function findSpreadIdx(p) {
+        for (let i = 0; i < SPREADS.length; i++) {
+          if (SPREADS[i].includes(p)) return i;
+        }
+        return 0;
+      }
+
+      function buildPageSlot(n) {
+        const meta = PAGES[n - 1];
+        const slot = document.createElement("div");
+        slot.className = "page-slot";
+        slot.setAttribute("role", "button");
+        slot.setAttribute("tabindex", "0");
+        slot.setAttribute("aria-label", `Page ${n} ${meta[lang]}`);
+
+        const img = document.createElement("img");
+        img.src = pageSrc(n);
+        img.alt = `Go Fellow Custom Review Sample - Page ${n} (${meta[lang]})`;
+        img.loading = "eager";
+        img.decoding = "sync";
+        img.draggable = false;
+
+        img.onerror = function () {
+          slot.innerHTML = "";
+          const fb = document.createElement("div");
+          fb.className = "page-fallback";
+          fb.innerHTML = lang === "ko"
+            ? `<strong>${n}쪽 · ${meta.ko}</strong><span>페이지 이미지를 준비 중입니다.<br>아래 버튼으로 PDF 원본을 바로 확인하실 수 있습니다.</span>`
+            : `<strong>Page ${n} · ${meta.en}</strong><span>Page image is being prepared.<br>Use the PDF download button below to view immediately.</span>`;
+          slot.appendChild(fb);
+          slot.style.cursor = "default";
+        };
+
+        const zoom = document.createElement("span");
+        zoom.className = "page-zoom-pill";
+        zoom.textContent = lang === "ko" ? "클릭하여 확대" : "Click to zoom";
+
+        slot.appendChild(img);
+        slot.appendChild(zoom);
+
+        function openZoom() {
+          if (slot.querySelector(".page-fallback")) return;
+          openLightbox(n);
+        }
+        slot.addEventListener("click", openZoom);
+        slot.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openZoom();
+          }
+        });
+        return slot;
+      }
+
+      function renderChapters() {
+        const strip = document.getElementById("chapterStrip");
+        strip.innerHTML = "";
+        const activePages = isDoubleActive() ? SPREADS[findSpreadIdx(curPage)] : [curPage];
+        PAGES.forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chap-pill" + (activePages.includes(p.num) ? " on" : "");
+          btn.textContent = `${p.num}. ${p[lang]}`;
+          btn.addEventListener("click", () => {
+            animDir = p.num > curPage ? "next" : (p.num < curPage ? "prev" : "");
+            curPage = p.num;
+            renderBook();
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderBook() {
+        const spread = document.getElementById("bookSpread");
+        spread.className = "book-spread";
+        const dbl = isDoubleActive();
+        const activePages = dbl ? SPREADS[findSpreadIdx(curPage)] : [curPage];
+        spread.classList.add(dbl ? "mode-double" : "mode-single");
+        if (activePages.length === 2) spread.classList.add("has-two");
+
+        spread.innerHTML = "";
+        activePages.forEach(n => spread.appendChild(buildPageSlot(n)));
+
+        if (animDir === "next") {
+          void spread.offsetWidth;
+          spread.classList.add("flip-next");
+        } else if (animDir === "prev") {
+          void spread.offsetWidth;
+          spread.classList.add("flip-prev");
+        }
+        animDir = "";
+
+        // Indicator text
+        const countEl = document.getElementById("pageCountText");
+        const badgeEl = document.getElementById("pageTitleBadge");
+        if (activePages.length === 2) {
+          countEl.textContent = `Page ${activePages[0]}–${activePages[1]} / 12`;
+          badgeEl.textContent = `${PAGES[activePages[0] - 1][lang]} · ${PAGES[activePages[1] - 1][lang]}`;
+        } else {
+          countEl.textContent = `Page ${activePages[0]} / 12`;
+          badgeEl.textContent = PAGES[activePages[0] - 1][lang];
+        }
+
+        // Prev / Next disabled states
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        if (dbl) {
+          const sIdx = findSpreadIdx(curPage);
+          prevBtn.disabled = sIdx <= 0;
+          nextBtn.disabled = sIdx >= SPREADS.length - 1;
+        } else {
+          prevBtn.disabled = curPage <= 1;
+          nextBtn.disabled = curPage >= PAGES.length;
+        }
+
+        document.getElementById("viewSingleBtn").classList.toggle("on", viewMode === "single");
+        document.getElementById("viewDoubleBtn").classList.toggle("on", viewMode === "double");
+
+        renderChapters();
+      }
+
+      function stepPrev() {
+        if (isDoubleActive()) {
+          const sIdx = findSpreadIdx(curPage);
+          if (sIdx <= 0) return;
+          curPage = SPREADS[sIdx - 1][0];
+        } else {
+          if (curPage <= 1) return;
+          curPage -= 1;
+        }
+        animDir = "prev";
+        renderBook();
+      }
+
+      function stepNext() {
+        if (isDoubleActive()) {
+          const sIdx = findSpreadIdx(curPage);
+          if (sIdx >= SPREADS.length - 1) return;
+          curPage = SPREADS[sIdx + 1][0];
+        } else {
+          if (curPage >= PAGES.length) return;
+          curPage += 1;
+        }
+        animDir = "next";
+        renderBook();
+      }
+
+      // Lightbox controls
+      function openLightbox(n) {
+        lbPage = n;
+        const lb = document.getElementById("lightbox");
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+        syncLightbox();
+      }
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function syncLightbox() {
+        const meta = PAGES[lbPage - 1];
+        document.getElementById("lbImg").src = pageSrc(lbPage);
+        document.getElementById("lbCaption").textContent = `Page ${lbPage} / 12 · ${meta[lang]}`;
+        document.getElementById("lbPrev").disabled = lbPage <= 1;
+        document.getElementById("lbNext").disabled = lbPage >= PAGES.length;
+      }
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.title = lang === "ko"
+          ? "Go Fellow · 나만의 12쪽 기보 해설집"
+          : "Go Fellow · Personal Go, Baduk & Weiqi Game Review Book (PDF)";
+        document.getElementById("headerTag").textContent = lang === "ko"
+          ? "나만의 기보 해설집 · 12쪽 샘플"
+          : "Personal Go Review Book · 12-Page Sample";
+        document.getElementById("topSubBtn").textContent = lang === "ko" ? "무료 구독 →" : "Free Subscribe →";
+        document.getElementById("mobilePcNotice").textContent = lang === "ko"
+          ? "PC로 보시면 보다 편하게 보실 수 있습니다."
+          : "For the best viewing experience, view this page on desktop.";
+        document.getElementById("heroTitle").textContent = lang === "ko"
+          ? "보다 자세하고 친절한 나만의 기보 해설집"
+          : "Your Personal 12-Page Go Review Book";
+        document.getElementById("heroSub").textContent = lang === "ko"
+          ? "실제 2단 대국(274수) 12쪽 전체 샘플을 책장처럼 옆으로 넘겨 보세요."
+          : "Flip through a complete 12-page real amateur game review below.";
+        document.getElementById("viewSingleBtn").textContent = lang === "ko" ? "단면 보기 (1쪽)" : "Single Page";
+        document.getElementById("viewDoubleBtn").textContent = lang === "ko" ? "양면 펼침 (2쪽)" : "2-Page Spread";
+        document.getElementById("bookHint").textContent = lang === "ko"
+          ? "← / → 키보드 이동 · 클릭하면 크게 보기"
+          : "Use ← / → keys · Click any page to zoom";
+        document.getElementById("openBoardLink").textContent = lang === "ko"
+          ? "이 샘플의 인터랙티브 복기판 열기 →"
+          : "Open Interactive Review Board →";
+        document.getElementById("openBoardLink").href = lang === "ko"
+          ? "샘플/맞춤PDF-샘플/review-tygem-custom.html"
+          : "샘플/맞춤PDF-샘플/review-tygem-custom.html?lang=en";
+        document.getElementById("downloadPdfLink").textContent = lang === "ko"
+          ? "샘플 PDF 원본 내려받기"
+          : "Download Sample PDF";
+        document.getElementById("orderTitle").textContent = lang === "ko"
+          ? "내 대국을 친절하게 분석한 나만의 기보 해설집을 만나보세요"
+          : "Discover a Personal, Easy-to-Follow Review Book for Your Own Game";
+        document.getElementById("specDelivery").textContent = lang === "ko"
+          ? "최대 48시간 이내 발송"
+          : "Delivered within 48h";
+        document.getElementById("specKatago").textContent = lang === "ko"
+          ? "최대 2,000 visits 심층 분석"
+          : "Up to 2,000-visit deep analysis";
+        document.getElementById("specInteractive").textContent = lang === "ko"
+          ? "참고도 내장 인터랙티브 복기판"
+          : "Interactive board with variations";
+        document.getElementById("orderCtaBtn").textContent = lang === "ko"
+          ? "지금 $10로 신청하기 →"
+          : "Order Now · $10 →";
+        document.getElementById("orderCtaNote").textContent = lang === "ko"
+          ? "Buy Me a Coffee 안전 결제 · 수량 제한 없음"
+          : "Checkout via Buy Me a Coffee · No weekly cap";
+        document.getElementById("s1Title").textContent = lang === "ko"
+          ? "Buy Me a Coffee에서 $10 결제"
+          : "Pay $10 on Buy Me a Coffee";
+        document.getElementById("s1Desc").textContent = lang === "ko"
+          ? "위 버튼으로 단품 주문($10 Launch Price)을 결제해 주세요."
+          : "Place your single-game order using the $10 Launch Price button above.";
+        document.getElementById("s2Title").textContent = lang === "ko"
+          ? "SGF 파일 이메일 발송"
+          : "Email Your SGF File";
+        document.getElementById("s2Desc").innerHTML = lang === "ko"
+          ? `<a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 SGF 첨부 발송 (① 흑/백 본인 아이디 ② 기력(선택) ③ 결제자 성함 · 보낸 메일로 PDF 회신, 다른 주소로 받으시려면 수령 이메일 함께 기재)`
+          : `Email your SGF to <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a> with: ① Color &amp; ID ② Rank (optional) ③ Buyer name (we reply to your sender email — include another delivery email if preferred).`;
+        document.getElementById("s3Title").textContent = lang === "ko"
+          ? "최대 48시간 이내 발송"
+          : "Delivered Within 48 Hours";
+        document.getElementById("s3Desc").innerHTML = lang === "ko"
+          ? `SGF 파일 접수 후 최대 48시간 이내 발송됩니다. <strong>12쪽 나만의 기보 해설집(PDF) + 참고도 내장 인터랙티브 복기판</strong>을 이메일로 받아보세요.`
+          : `Delivered within 48 hours after we receive your SGF. Your <strong>12-page personal review book (PDF) + interactive board with variations</strong> arrives by email.`;
+
+        renderBook();
+        if (document.getElementById("lightbox").classList.contains("open")) {
+          syncLightbox();
+        }
+      }
+
+      // Bindings
+      document.getElementById("prevBtn").addEventListener("click", stepPrev);
+      document.getElementById("nextBtn").addEventListener("click", stepNext);
+      document.getElementById("viewSingleBtn").addEventListener("click", () => {
+        viewMode = "single";
+        renderBook();
+      });
+      document.getElementById("viewDoubleBtn").addEventListener("click", () => {
+        viewMode = "double";
+        renderBook();
+      });
+      document.querySelectorAll(".lang-grp button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".lang-grp button").forEach(x => x.classList.remove("on"));
+          btn.classList.add("on");
+          lang = btn.dataset.lang;
+          applyLang();
+        });
+      });
+
+      // Touch swipe support on the book stage
+      let touchStartX = 0;
+      const stage = document.getElementById("bookStage");
+      stage.addEventListener("touchstart", (e) => {
+        if (e.changedTouches && e.changedTouches.length) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0) stepNext();
+          else stepPrev();
+        }
+      }, { passive: true });
+
+      // Lightbox events
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+      document.getElementById("lbPrev").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (lbPage > 1) { lbPage -= 1; curPage = lbPage; syncLightbox(); renderBook(); }
+      });
+      document.getElementById("lbNext").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (lbPage < PAGES.length) { lbPage += 1; curPage = lbPage; syncLightbox(); renderBook(); }
+      });
+
+      // Keyboard navigation
+      window.addEventListener("keydown", (e) => {
+        const lbOpen = document.getElementById("lightbox").classList.contains("open");
+        if (e.key === "Escape" && lbOpen) {
+          closeLightbox();
+          return;
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (lbOpen) {
+            if (lbPage > 1) { lbPage -= 1; curPage = lbPage; syncLightbox(); renderBook(); }
+          } else {
+            stepPrev();
+          }
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          if (lbOpen) {
+            if (lbPage < PAGES.length) { lbPage += 1; curPage = lbPage; syncLightbox(); renderBook(); }
+          } else {
+            stepNext();
+          }
+        }
+      });
+
+      window.addEventListener("resize", () => renderBook());
+
+      // Boot: parse ?lang=en&page=N&view=double
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "en") {
+        lang = "en";
+        document.querySelectorAll(".lang-grp button").forEach(x => {
+          x.classList.toggle("on", x.dataset.lang === "en");
+        });
+      }
+      const rawPage = params.get("page");
+      if (rawPage && /^\d+$/.test(rawPage.trim())) {
+        curPage = Math.max(1, Math.min(PAGES.length, parseInt(rawPage.trim(), 10)));
+      }
+      if (params.get("view") === "double") {
+        viewMode = "double";
+      }
+      applyLang();
+    })();
+  </script>
+</body>
+</html>

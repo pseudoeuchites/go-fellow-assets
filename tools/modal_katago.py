@@ -45,6 +45,7 @@ KATAGO_MODEL_URL = (
 )
 
 app = modal.App("gofellow-katago")
+katago_cache_vol = modal.Volume.from_name("gofellow-katago-cache", create_if_missing=True)
 
 katago_image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -266,6 +267,7 @@ def _run_katago_batch(
 @app.function(
     image=katago_image,
     gpu="T4",
+    volumes={"/root/.katago": katago_cache_vol},
     min_containers=0,
     scaledown_window=2,
     single_use_containers=True,
@@ -427,6 +429,10 @@ def analyze_game_gpu(
     }
     if include_ownership:
         result["ownership"] = ownership_map
+    try:
+        katago_cache_vol.commit()
+    except Exception:
+        pass
     return result
 
 

@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0",
+  "source_sgf": "샘플/맞춤PDF-샘플/tygem.sgf",
+  "max_move": 30,
+  "board_size": 19,
+  "game_meta": {
+    "PB": "dazibana",
+    "PW": "N_00fwhg",
+    "DT": "2026-12-30-18-51-09",
+    "RE": "W+R",
+    "KM": "6.5"
+  },
+  "sources_used": {
+    "ai_joseki_names": true,
+    "joseki_extraction_tree": "katago_training_joseki.sgf",
+    "boardmatcher_library": true
+  },
+  "corners": {
+    "UR": {
+      "corner": "UR",
+      "moves_in_corner": [
+        {
+          "move_num": 3,
+          "color": "B",
+          "gtp": "Q16",
+          "sgf": "pd",
+          "dx": 3,
+          "dy": 3
+        },
+        {
+          "move_num": 4,
+          "color": "W",
+          "gtp": "R17",
+          "sgf": "qc",
+          "dx": 2,
+          "dy": 2
+        },
+        {
+          "move_num": 5,
+          "color": "B",
+          "gtp": "Q17",
+          "sgf": "pc",
+          "dx": 3,
+          "dy": 2
+        },
+        {
+          "move_num": 6,
+          "color": "W",
+          "gtp": "R16",
+          "sgf": "qd",
+          "dx": 2,
+          "dy": 3
+        },
+        {
+          "move_num": 7,
+          "color": "B",
+          "gtp": "Q15",
+          "sgf": "pe",
+          "dx": 3,
+          "dy": 4
+        },
+        {
+          "move_num": 8,
+          "color": "W",
+          "gtp": "S14",
+          "sgf": "rf",
+          "dx": 1,
+          "dy": 5
+        },
+        {
+          "move_num": 10,
+          "color": "W",
+          "gtp": "R18",
+          "sgf": "qb",
+          "dx": 2,
+          "dy": 1
+        },
+        {
+          "move_num": 11,
+          "color": "B",
+          "gtp": "Q18",
+          "sgf": "pb",
+          "dx": 3,
+          "dy": 1
+        },
+        {
+          "move_num": 30,
+          "color": "W",
+          "gtp": "N16",
+          "sgf": "md",
+          "dx": 6,
+          "dy": 3
+        }
+      ],
+      "matched_joseki_ko": "화점 삼삼 침입 (기본형)",
+      "matched_joseki_en": "Star-Point 3-3 Invasion (Basic)",
+      "matched_joseki_id": "J01",
+      "matched_depth": 6,
+      "curated_depth": 4,
+      "joseki_extraction_depth": 6,
+      "deviation_move": 10,
+      "intent_ko": "백이 귀의 실리를 확보하고 흑은 외세 두꺼움을 얻는 현대 AI 대표 정석.",
+      "intent_en": "Classic AI trade: invader takes corner territory while the star-point side gains outside thickness.",
+      "deviation_note_ko": "흑이 막는 방향을 바꾸면 전판 배석과 연결된 별도 변화로 갈린다.",
+      "deviation_note_en": "Blocking from the opposite side shifts which flank receives the thickness.",
+      "ai_frequency_stats": {
+        "count": 11127,
+        "b_win": 5158,
+        "w_win": 5181,
+        "winrate_mover_first_pct": 46.4,
+        "winrate_opponent_pct": 46.6,
+        "color_inverted": false,
+        "top_next_branches": [
+          {
+            "move": "tenuki",
+            "color_norm": "B",
+            "count": 6888,
+            "winrate_black_pct": 46.9,
+            "winrate_white_pct": 46.1
+          },
+          {
+            "move": "rel(3,9)",
+            "color_norm": "B",
+            "count": 725,
+            "winrate_black_pct": 44.8,
+            "winrate_white_pct": 48.3
+          },
+          {
+            "move": "rel(5,2)",
+            "color_norm": "B",
+            "count": 649,
+            "winrate_black_pct": 46.5,
+            "winrate_white_pct": 47.0
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "star_point",
+        "corner_3_3_invasion",
+        "hane_or_shoulder",
+        "attachment",
+        "second_line",
+        "knight_approach"
+      ]
+    },
+    "UL": {
+      "corner": "UL",
+      "moves_in_corner": [
+        {
+          "move_num": 2,
+          "color": "W",
+          "gtp": "D16",
+          "sgf": "dd",
+          "dx": 3,
+          "dy": 3
+        },
+        {
+          "move_num": 9,
+          "color": "B",
+          "gtp": "F17",
+          "sgf": "fc",
+          "dx": 5,
+          "dy": 2
+        },
+        {
+          "move_num": 12,
+          "color": "W",
+          "gtp": "H16",
+          "sgf": "hd",
+          "dx": 7,
+          "dy": 3
+        },
+        {
+          "move_num": 13,
+          "color": "B",
+          "gtp": "C17",
+          "sgf": "cc",
+          "dx": 2,
+          "dy": 2
+        },
+        {
+          "move_num": 14,
+          "color": "W",
+          "gtp": "D17",
+          "sgf": "dc",
+          "dx": 3,
+          "dy": 2
+        },
+        {
+          "move_num": 15,
+          "color": "B",
+          "gtp": "C16",
+          "sgf": "cd",
+          "dx": 2,
+          "dy": 3
+        },
+        {
+          "move_num": 16,
+          "color": "W",
+          "gtp": "D15",
+          "sgf": "de",
+          "dx": 3,
+          "dy": 4
+        },
+        {
+          "move_num": 17,
+          "color": "B",
+          "gtp": "B14",
+          "sgf": "bf",
+          "dx": 1,
+          "dy": 5
+        },
+        {
+          "move_num": 18,
+          "color": "W",
+          "gtp": "C13",
+          "sgf": "cg",
+          "dx": 2,
+          "dy": 6
+        },
+        {
+          "move_num": 19,
+          "color": "B",
+          "gtp": "D18",
+          "sgf": "db",
+          "dx": 3,
+          "dy": 1
+        },
+        {
+          "move_num": 20,
+          "color": "W",
+          "gtp": "E18",
+          "sgf": "eb",
+          "dx": 4,
+          "dy": 1
+        },
+        {
+          "move_num": 21,
+          "color": "B",
+          "gtp": "C18",
+          "sgf": "cb",
+          "dx": 2,
+          "dy": 1
+        },
+        {
+          "move_num": 22,
+          "color": "W",
+          "gtp": "F18",
+          "sgf": "fb",
+          "dx": 5,
+          "dy": 1
+        },
+        {
+          "move_num": 23,
+          "color": "B",
+          "gtp": "C14",
+          "sgf": "cf",
+          "dx": 2,
+          "dy": 5
+        },
+        {
+          "move_num": 24,
+          "color": "W",
+          "gtp": "D14",
+          "sgf": "df",
+          "dx": 3,
+          "dy": 5
+        }
+      ],
+      "matched_joseki_ko": "중국식 포석 변형 (귀-변 연결)",
+      "matched_joseki_en": "Chinese Opening Corner Link",
+      "matched_joseki_id": "J50",
+      "matched_depth": 7,
+      "curated_depth": 3,
+      "joseki_extraction_depth": 7,
+      "deviation_move": 17,
+      "intent_ko": "귀와 변을 넓게 연결해 세력권을 형성하는 고전·AI 절충형.",
+      "intent_en": "Links corner and side harmoniously to build a broad moyo.",
+      "deviation_note_ko": "상대 침입을 감수하고 유연한 공격으로 전환할 준비.",
+      "deviation_note_en": "Expect an invasion and plan to profit by attacking, not surrounding.",
+      "ai_frequency_stats": {
+        "count": 98,
+        "b_win": 54,
+        "w_win": 39,
+        "winrate_mover_first_pct": 55.1,
+        "winrate_opponent_pct": 39.8,
+        "color_inverted": true,
+        "top_next_branches": [
+          {
+            "move": "rel(1,3)",
+            "color_norm": "W",
+            "count": 90,
+            "winrate_black_pct": 52.2,
+            "winrate_white_pct": 42.2
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "star_point",
+        "knight_approach",
+        "corner_3_3_invasion",
+        "attachment",
+        "hane_or_shoulder",
+        "second_line",
+        "empty_triangle"
+      ]
+    },
+    "LR": {
+      "corner": "LR",
+      "moves_in_corner": [
+        {
+          "move_num": 1,
+          "color": "B",
+          "gtp": "R4",
+          "sgf": "qp",
+          "dx": 2,
+          "dy": 3
+        },
+        {
+          "move_num": 26,
+          "color": "W",
+          "gtp": "P3",
+          "sgf": "oq",
+          "dx": 4,
+          "dy": 2
+        },
+        {
+          "move_num": 27,
+          "color": "B",
+          "gtp": "Q5",
+          "sgf": "po",
+          "dx": 3,
+          "dy": 4
+        },
+        {
+          "move_num": 28,
+          "color": "W",
+          "gtp": "M3",
+          "sgf": "lq",
+          "dx": 7,
+          "dy": 2
+        }
+      ],
+      "matched_joseki_ko": "소목 낮은 걸침 · 마늘모 받음",
+      "matched_joseki_en": "3-4 Point Low Approach · Diagonal Response",
+      "matched_joseki_id": "J19",
+      "matched_depth": 4,
+      "curated_depth": 3,
+      "joseki_extraction_depth": 4,
+      "deviation_move": null,
+      "intent_ko": "중앙 세력을 보강하며 상대의 움직임을 제한.",
+      "intent_en": "Reinforces central influence while limiting the approacher's options.",
+      "deviation_note_ko": "삼삼으로 파고드는 변화에 대비해야 한다.",
+      "deviation_note_en": "Stay ready for the corner slide or 3-3 probe.",
+      "ai_frequency_stats": {
+        "count": 2416,
+        "b_win": 1093,
+        "w_win": 1156,
+        "winrate_mover_first_pct": 45.2,
+        "winrate_opponent_pct": 47.8,
+        "color_inverted": false,
+        "top_next_branches": [
+          {
+            "move": "tenuki",
+            "color_norm": "B",
+            "count": 1308,
+            "winrate_black_pct": 45.0,
+            "winrate_white_pct": 48.5
+          },
+          {
+            "move": "rel(9,2)",
+            "color_norm": "B",
+            "count": 192,
+            "winrate_black_pct": 45.8,
+            "winrate_white_pct": 46.4
+          },
+          {
+            "move": "rel(5,3)",
+            "color_norm": "B",
+            "count": 181,
+            "winrate_black_pct": 47.5,
+            "winrate_white_pct": 45.3
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "komoku_3_4",
+        "knight_approach"
+      ]
+    },
+    "LL": {
+      "corner": "LL",
+      "moves_in_corner": [
+        {
+          "move_num": 25,
+          "color": "B",
+          "gtp": "D3",
+          "sgf": "dq",
+          "dx": 3,
+          "dy": 2
+        }
+      ],
+      "matched_joseki_ko": "소목 날일자 굳힘 (실리형)",
+      "matched_joseki_en": "3-4 Point Knight Enclosure",
+      "matched_joseki_id": "J27",
+      "matched_depth": 1,
+      "curated_depth": 1,
+      "joseki_extraction_depth": 1,
+      "deviation_move": null,
+      "intent_ko": "가장 단단히 귀의 실리를 지키는 포석 수.",
+      "intent_en": "Tight, concrete corner enclosure maximizing local points.",
+      "deviation_note_ko": "중앙 방향 속도는 약간 느리다.",
+      "deviation_note_en": "Trades a touch of central speed for iron-clad territory.",
+      "ai_frequency_stats": {
+        "count": 68447,
+        "b_win": 31842,
+        "w_win": 32243,
+        "winrate_mover_first_pct": 46.5,
+        "winrate_opponent_pct": 47.1,
+        "color_inverted": false,
+        "top_next_branches": [
+          {
+            "move": "tenuki",
+            "color_norm": "W",
+            "count": 28397,
+            "winrate_black_pct": 46.3,
+            "winrate_white_pct": 47.3
+          },
+          {
+            "move": "rel(4,2)",
+            "color_norm": "W",
+            "count": 22571,
+            "winrate_black_pct": 46.3,
+            "winrate_white_pct": 47.0
+          },
+          {
+            "move": "rel(4,3)",
+            "color_norm": "W",
+            "count": 9304,
+            "winrate_black_pct": 46.1,
+            "winrate_white_pct": 47.5
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "komoku_3_4"
+      ]
+    }
+  }
+}

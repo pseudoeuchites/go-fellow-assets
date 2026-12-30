@@ -2,7 +2,7 @@
 
 **Go Fellow · 제4호 · 2026년 12월 30일 수요일**
 
-세계 바둑 소식을 5분 남짓한 분량으로 추려 월요일부터 금요일까지 무료로 보내 드립니다. 이번 호는 마지막 샘플호입니다. 정적 총보와 인터랙티브 복기 해설판, 사활판은 모두 웹에서 무료로 볼 수 있습니다.
+세계 바둑 소식을 5분 남짓한 시간으로 만나보세요. 대국 해설과 사활 풀이도 당신을 기다립니다.
 
 ---
 
@@ -39,7 +39,7 @@
 
 ---
 
-> **SPONSOR** · 직접 제휴 스폰서 배너 슬롯 (미국권 바둑 업체 이미지+링크) — [제휴 문의](mailto:editor.gofellow@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
+> **SPONSOR** · 직접 제휴 스폰서 배너 슬롯 (미국권 바둑 업체 이미지+링크) — [제휴 문의](mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
 
 ---
 
@@ -143,11 +143,13 @@
 
 ---
 
-> **CUSTOM AI GAME REVIEW PDF**
-> **내 대국을 KataGo + 자연어 해설 소장용 PDF로 받아보세요**
-> 2단계 정밀 분석(200–400 / 1,000–2,000 visits), 변화도 PNG, 30수 단위 약 12~14쪽 소장용 기보집. **24–48h delivery · $10 Launch Price** (19×19 SGF · 호선~9점 접바둑)
-> **[$10 맞춤 기보 분석 PDF 주문하기 →](https://www.buymeacoffee.com/editorgofellow)**
-> *무료 일간지가 도움이 되셨나요? [Buy Me a Coffee로 커피 한 잔 응원하기 →](https://www.buymeacoffee.com/editorgofellow)*
+> **CUSTOM GAME ANALYSIS PDF**
+> **내 대국을 친절하게 분석한 나만의 기보 해설집을 만나보세요**
+> 30수마다 짚어 주는 KataGo 분석과 친절한 해설로 국면의 흐름을 읽어낼 수 있습니다.
+> **최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장**
+> SGF 파일 접수 후 최대 48시간 이내 발송됩니다. (19×19 호선~9점 접바둑)
+> **[내 기보 해설 만들기 →](https://thegofellow.com/custom-review.html)**
+> *Go Fellow가 도움이 되셨나요? [Buy Me a Coffee로 응원해 주세요 →](https://www.buymeacoffee.com/editorgofellow)*
 
 ---
 
@@ -158,4 +160,4 @@
 - 유럽 연말 대표 대회 제52회 런던 오픈(OGS 생중계)
 
 ---
-*Go Fellow · 제4호 (2026-12-30) · 문의 및 제휴: editor.gofellow@gmail.com*
+*Go Fellow · 제4호 (2026-12-30) · 문의 및 제휴: editor@thegofellow.com*

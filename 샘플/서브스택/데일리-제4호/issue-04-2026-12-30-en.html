@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Go Fellow · Issue 4 · Wednesday, December 30, 2026</title>
+  <title>Go Fellow · Issue 4 · Go, Baduk &amp; Weiqi Daily · December 30, 2026</title>
   <style>
     :root {
       --paper: #F2ECE0;
@@ -269,18 +269,90 @@
     }
     .footer strong { color: var(--ink); }
 
+    .sticky-topbar {
+      position: sticky; top: 0; z-index: 50; width: 100%;
+      background: rgba(251, 248, 241, 0.96);
+      border-bottom: 1px solid #D5CEBE;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .sticky-topbar-inner {
+      max-width: 720px; height: 48px; margin: 0 auto; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-brand {
+      font-family: var(--font-serif); font-size: 16px; font-weight: 700;
+      color: var(--ink); letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .topbar-brand:hover { text-decoration: none; }
+    .topbar-sep { color: var(--border); font-size: 12px; user-select: none; }
+    .topbar-link {
+      font-size: 12.25px; font-weight: 600; color: var(--ink-muted); white-space: nowrap;
+    }
+    .topbar-link:hover { color: var(--ink); text-decoration: underline; }
+    .topbar-lang {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--paper);
+      font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap;
+    }
+    .topbar-lang:hover { background: var(--surface-tint); text-decoration: none; }
+    .topbar-sub-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 14px; border-radius: 999px;
+      background: #171614; color: #FAF7F0;
+      font-size: 12.25px; font-weight: 800; letter-spacing: 0.01em;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .topbar-sub-btn:hover { background: #2E2C29; color: #FAF7F0; text-decoration: none; }
+
+    .sub-footer-bar {
+      margin: 26px 32px 0; padding: 18px 22px; border-radius: 11px;
+      background: #171614; color: #FAF7F0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .sub-footer-text strong {
+      display: block; font-family: var(--font-serif); font-size: 17px;
+      font-weight: 700; color: #FAF7F0; margin-bottom: 3px; word-break: keep-all;
+    }
+    .sub-footer-text span {
+      display: block; font-size: 12.75px; color: rgba(250, 247, 240, 0.82); word-break: keep-all;
+    }
+    .sub-footer-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 999px;
+      background: #FBF8F1; color: #171614;
+      font-size: 13.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+    .sub-footer-btn:hover { background: #EAE2D2; text-decoration: none; }
+
     @media (max-width: 620px) {
+      .sticky-topbar-inner { padding: 0 12px; gap: 8px; }
+      .topbar-brand { font-size: 15px; }
+      .topbar-link { font-size: 11.75px; }
+      .topbar-sub-btn { padding: 0 11px; font-size: 11.75px; }
       .page-shell { margin: 0 auto 24px; padding: 0; }
       .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
       .masthead-meta { padding: 8px 18px 0; }
       .section { padding: 26px 18px 0; }
-      .sponsor-slot, .unified-cta-card, .poll-box { margin: 22px 18px 0; }
+      .sponsor-slot, .unified-cta-card, .poll-box, .sub-footer-bar { margin: 22px 18px 0; }
+      .sub-footer-bar { padding: 16px 18px; }
       .tp-secondary-grid { grid-template-columns: 1fr; }
       .footer { padding: 20px 18px 28px; }
     }
     </style>
 </head>
 <body>
+  <nav class="sticky-topbar" aria-label="Go Fellow Top Navigation">
+    <div class="sticky-topbar-inner">
+      <div class="topbar-left">
+        <a href="https://thegofellow.com/links.html?lang=en" class="topbar-brand">Go Fellow</a>
+        <span class="topbar-sep" aria-hidden="true">|</span>
+        <a href="https://thegofellow.com/links.html?lang=en" class="topbar-link">All Links</a>
+        <a href="issue-04-2026-12-30-ko.html" class="topbar-lang" lang="ko">KO</a>
+      </div>
+      <a href="https://gofellow.substack.com/subscribe?utm_source=daily_web&amp;utm_medium=header" target="_blank" rel="noopener" class="topbar-sub-btn">Free Subscribe →</a>
+    </div>
+  </nav>
   <div class="page-shell">
     <article class="issue-card">
       <header class="masthead">
@@ -288,7 +360,7 @@
         <div class="masthead-meta">
           <div class="issue-pill">Issue 4 · Wednesday, December 30, 2026</div>
           <p class="masthead-intro">
-            A five-minute global Go briefing, free every Monday through Friday. This is our final sample edition. Static game records, interactive AI review boards and playable tsumego are all free on the web.
+            Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews and daily tsumego are waiting for you.
           </p>
         </div>
       </header>
@@ -353,7 +425,7 @@
         <div class="board-banner">
           <div class="board-banner-text">
             <strong>Open Interactive Review Board</strong>
-            <span>All 216 moves · KataGo 2-pass win-rate graph · AI alternative PVs &amp; 5 key turning-point notes</span>
+            <span>All 216 moves · KataGo win-rate graph · AI alternative PVs &amp; 5 key turning-point notes</span>
           </div>
           <div class="board-banner-actions">
             <a href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html?lang=en" target="_blank" rel="noopener" class="btn-primary">Open Interactive Board →</a>
@@ -366,7 +438,7 @@
       <!-- Slot 1 of 2: Sponsor Banner -->
       <aside class="sponsor-slot" aria-label="Sponsor Banner">
         <div><strong>SPONSOR</strong> · Direct Go sponsor banner slot (image + link)</div>
-        <a href="mailto:editor.gofellow@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">Advertise with Go Fellow →</a>
+        <a href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">Advertise with Go Fellow →</a>
       </aside>
 
       <!-- BRIEFING · 02 -->
@@ -544,12 +616,12 @@
       </section>
 
       <!-- Slot 2 of 2: Unified Bottom Card -->
-      <aside class="unified-cta-card" aria-label="Custom AI Game Review PDF">
-        <div class="unified-kicker">CUSTOM AI GAME REVIEW PDF</div>
-        <h3 class="unified-title">Turn your own game into a KataGo + plain-English keepsake PDF</h3>
-        <p class="unified-desc">2-pass analysis (200–400 / 1,000–2,000 visits), variation PNGs, and a 12–14 page printable game book. <strong>24–48h delivery · $10 Launch Price</strong> (19×19 SGF · even or handicap up to 9 stones)</p>
-        <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener" class="unified-btn">Order $10 Custom AI Game Review PDF →</a>
-        <p class="unified-sub">Enjoying the free daily? <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Support us on Buy Me a Coffee →</a></p>
+      <aside class="unified-cta-card" aria-label="Custom Game Analysis PDF">
+        <div class="unified-kicker">CUSTOM GAME ANALYSIS PDF</div>
+        <h3 class="unified-title">Discover a Personal, Easy-to-Follow Review Book for Your Own Game</h3>
+        <p class="unified-desc">Read the flow of your game with 30-move KataGo chapters and clear, friendly commentary.<br><strong>Up to 2,000-visit deep analysis, interactive board with variations, yours to keep as a PDF.</strong><br>Delivered within 48 hours of receiving your SGF. (19×19 · even or up to 9-stone handicap)</p>
+        <a href="https://thegofellow.com/custom-review.html?lang=en" target="_blank" rel="noopener" class="unified-btn">Build My Game Review →</a>
+        <p class="unified-sub">Enjoying Go Fellow? <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Support us on Buy Me a Coffee →</a></p>
       </aside>
 
       <!-- Substack 1-Click Poll -->
@@ -563,9 +635,18 @@
         </div>
       </aside>
 
+      <!-- Web Free Email Subscribe Bar -->
+      <aside class="sub-footer-bar" aria-label="Free Email Subscribe">
+        <div class="sub-footer-text">
+          <strong>5 Minutes Every Weekday — Global Go in Your Inbox</strong>
+          <span>Major tournament news, pro game commentary, and a fresh playable tsumego every day.</span>
+        </div>
+        <a href="https://gofellow.substack.com/subscribe?utm_source=daily_web&amp;utm_medium=footer" target="_blank" rel="noopener" class="sub-footer-btn">Subscribe Free →</a>
+      </aside>
+
       <footer class="footer">
-        <strong>Go Fellow</strong> · Issue 4 (Wednesday, December 30, 2026 · Final Sample Edition)<br>
-        Contact, SGF submissions &amp; sponsorships: <a href="mailto:editor.gofellow@gmail.com">editor.gofellow@gmail.com</a><br>
+        <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Issue 4 (Wednesday, December 30, 2026 · Final Sample Edition)<br>
+        Contact, SGF submissions &amp; sponsorships: <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a><br>
         Copyright &copy; Go Fellow. All rights reserved.
       </footer>
     </article>

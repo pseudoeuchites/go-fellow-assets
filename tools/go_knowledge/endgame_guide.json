@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "source": "Go Fellow Original Endgame Priority & Value Framework",
+  "priority_tiers": [
+    {
+      "tier": 1,
+      "id": "double_sente",
+      "ko": "양선수 (Double Sente)",
+      "en": "Double Sente",
+      "rule_ko": "내가 먼저 두면 선수가 되고, 상대가 먼저 둬도 선수가 되는 최우선 자리. 크기와 무관하게 무조건 먼저 챙긴다.",
+      "rule_en": "Sente for whichever player strikes first. Always play double-sente points before anything else, regardless of raw point size.",
+      "coaching_ko": "양선수 자리는 '집의 크기 × 2배 + 주도권' 가치가 있어 놓치면 곧바로 집차가 뒤집힌다.",
+      "coaching_en": "Missing a double-sente boundary hands over both the points and the initiative at once."
+    },
+    {
+      "tier": 2,
+      "id": "sente",
+      "ko": "선수 (Sente)",
+      "en": "Sente",
+      "rule_ko": "내가 두면 상대가 받아야 하는 자리. 큰 후수를 두기 전에 선수 교환을 챙겨 두되, 팻감을 아낄지 먼저 저울질한다.",
+      "rule_en": "Forces a local answer so you retain the initiative. Claim sente endgames before gote, unless saving them as ko threats matters more.",
+      "coaching_ko": "불필요한 선수를 중반에 미리 써 버리면 훗날 패가 났을 때 팻감이 사라진다.",
+      "coaching_en": "Avoid cashing in sente forcing moves prematurely if a potential ko still lingers."
+    },
+    {
+      "tier": 3,
+      "id": "reverse_sente",
+      "ko": "역선수 (Reverse Sente)",
+      "en": "Reverse Sente",
+      "rule_ko": "내가 두면 후수지만 상대가 두면 선수가 되는 자리. 사실상 '상대 선수를 지우는' 효과가 있어 같은 집수의 일반 후수보다 두 배 가까이 크다.",
+      "rule_en": "Gote for you, sente for your opponent. Preventing your opponent's sente makes reverse-sente roughly twice as valuable as plain gote of the same swing.",
+      "coaching_ko": "같은 6집 끝내기라도 역선수라면 실제 체감 가치는 두 배 가까이 뛰는 것이 핵심이다.",
+      "coaching_en": "Treat a 6-point reverse-sente move as far larger than a 6-point mutual gote move."
+    },
+    {
+      "tier": 4,
+      "id": "large_gote",
+      "ko": "큰 후수 (Large Gote)",
+      "en": "Large Gote",
+      "rule_ko": "누가 두어도 후수인 자리. 양선수·선수·역선수를 정리한 뒤 순수 집 크기가 가장 큰 곳부터 순서대로 둔다.",
+      "rule_en": "Gote for both sides. Play purely in descending order of point swing once double sente and sente are settled.",
+      "coaching_ko": "반집 승부에서는 2집 후수 하나를 먼저 챙긴 쪽이 마지막 1집 끝내기에서 웃는다.",
+      "coaching_en": "In a half-point game, securing the last 2-point gote secures the win."
+    }
+  ],
+  "classic_values": [
+    {
+      "id": "monkey_jump",
+      "ko": "원숭이 뛰기 (1선·2선 깊숙한 침입)",
+      "en": "Monkey Jump (deep 1st/2nd-line reduction)",
+      "approx_swing_points": "8–9 pts",
+      "type": "sente_or_reverse_sente",
+      "note_ko": "상대 변 실리를 깊숙이 파고드는 대표 끝내기. 막는 방향이 어긋나면 귀·변 연결이 찢어진다.",
+      "note_en": "Erodes roughly 8–9 points against an unguarded 2nd-line boundary; answering inaccurately breaks the connection."
+    },
+    {
+      "id": "second_line_hane_connect",
+      "ko": "2선 젖혀 이음",
+      "en": "Second-Line Hane & Connect",
+      "approx_swing_points": "4–6 pts",
+      "type": "sente_or_reverse_sente",
+      "note_ko": "기회만 되면 먼저 젖혀 두어야 할 대표적인 선수 끝내기.",
+      "note_en": "A staple sente boundary move; letting the opponent hane first reverses the swing."
+    },
+    {
+      "id": "first_line_hane_connect",
+      "ko": "1선 젖혀 이음",
+      "en": "First-Line Hane & Connect",
+      "approx_swing_points": "2–3 pts",
+      "type": "reverse_sente_or_gote",
+      "note_ko": "작아 보이지만 반집~1집반 승부를 가르는 결정적 경계 정리.",
+      "note_en": "Small on paper, yet frequently decides half-point and 1.5-point games."
+    },
+    {
+      "id": "first_line_clamp",
+      "ko": "1선 끼움 (맥)",
+      "en": "First-Line Clamp Tesuji",
+      "approx_swing_points": "3–5 pts",
+      "type": "sente_tesuji",
+      "note_ko": "단순한 젖힘보다 1~2집 더 깎거나 연결 약점을 파고드는 끝내기 맥.",
+      "note_en": "A sharp boundary tesuji squeezing out an extra 1–2 points or exploiting a liberty shortage."
+    },
+    {
+      "id": "double_hane_boundary",
+      "ko": "경계 이단 젖힘",
+      "en": "Boundary Double Hane",
+      "approx_swing_points": "5–8 pts",
+      "type": "sente",
+      "note_ko": "끊음을 감수하고 두 집 이상을 더 압박하는 공격형 끝내기.",
+      "note_en": "Aggressive endgame hane trading cutting-point risk for a strong extra push."
+    },
+    {
+      "id": "dame_ko_check",
+      "ko": "공배·자충 확인",
+      "en": "Dame & Self-Atari Check",
+      "approx_swing_points": "1–2 pts (or capture)",
+      "type": "closing",
+      "note_ko": "마지막 공배를 메우기 전 단수·자충이 생기지 않는지 반드시 점검.",
+      "note_en": "Before filling final neutral points, confirm no sudden self-atari or capture appears."
+    }
+  ],
+  "coaching_templates": {
+    "opening_to_endgame_ko": "중반 큰 싸움이 정리된 뒤에는 '양선수 → 선수 → 역선수 → 큰 후수' 순으로 경계를 좁히는 것이 정석입니다.",
+    "opening_to_endgame_en": "Once the main middlegame fights settle, narrow the board in order: double sente, sente, reverse sente, then large gote.",
+    "missed_sente_ko": "실전 {played}보다 {best} 선수 끝내기를 먼저 챙겼다면 {loss}집가량 이득을 보며 다음 큰 자리로 이어갈 수 있었습니다.",
+    "missed_sente_en": "Claiming the sente endgame at {best} before {played} would have gained roughly {loss} points while keeping the initiative.",
+    "close_finish_ko": "반집을 다투는 미세한 끝내기에서는 1선 젖혀 이음 하나가 승패를 바꿉니다.",
+    "close_finish_en": "In a half-point endgame, a single first-line hane and connect decides the result."
+  }
+}

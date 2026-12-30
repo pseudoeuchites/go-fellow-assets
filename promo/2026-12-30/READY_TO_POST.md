@@ -3,8 +3,8 @@
 > **Primary Theme:** Wednesday Tsumego (Left-Side Life & Death · Black to play · 7-move main line)
 > **Featured Game:** Tuo Jiaxi 9p (Black) vs. Wang Xinghao 9p (White) — 2026 Chinese Jia League Finals, Round 4, Captain's Board (W+R, 216 moves)
 > **Bio Link Hub:** `https://thegofellow.com/links.html`
-> **Custom AI Game Review PDF ($10):** `https://www.buymeacoffee.com/editorgofellow` (`24–48h delivery · $10 Launch Price` · SGF to `editor.gofellow@gmail.com`)
-> **Assets in this folder:** `reel_today.mp4` (9:16 v3.1 Tsumego Reel) · `card_static.png` (Problem card) · `links.json` · `check_log.txt`
+> **Personal Go Review Book ($10):** `https://thegofellow.com/custom-review.html?lang=en` (`12-page flipbook sample + $10 checkout` · `delivered within 48h · $10 Launch Price` · SGF to `editor@thegofellow.com` — include ① Color/ID ② Rank (optional) ③ Buyer name & delivery email if different)
+> **Assets in this folder:** `reel_today.mp4` (9:16 v3.1 Tsumego Reel) · `reel_comic.mp4` (9:16 Voiced 4-Panel Comic Reel — Donghu Yacht News Intro & multi-character voiceover) · `card_static.png` (Problem card) · `links.json` · `check_log.txt`
 
 ---
 
@@ -91,7 +91,7 @@
 
 ---
 
-## 8. Gmail (`editor.gofellow@gmail.com`) — Outreach Template
+## 8. Gmail (`editor@thegofellow.com`) — Outreach Template
 - **Subject:** `Go Fellow (free daily Go journal) — launching Jan 1`
 - **Body:**
   Hi [Name],
@@ -100,13 +100,14 @@
 
   Here is our final sample edition (Issue 04), featuring Tuo Jiaxi 9p vs. Wang Xinghao 9p from the Chinese Jia League Finals and today's left-side life-and-death puzzle:
   - Daily brief: https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html
-  - Interactive tsumego: https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en
+  - Interactive tsumego (with past puzzles archive): https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html?lang=en
+  - Personal Go Review Book (flip all 12 sample pages free): https://thegofellow.com/custom-review.html?lang=en
 
   If you think your club members or readers would enjoy a daily five-minute brief, we'd love to share it or swap a mention on Substack.
 
   Best,
   Go Fellow Editor
-  editor.gofellow@gmail.com
+  editor@thegofellow.com
 
 ---
 
@@ -116,4 +117,22 @@
 
   Coming in the monthly digital PDF edition for members: our deepest game studies, curated life-and-death workbooks, and original Go history essays (all built with original diagrams and game records).
 
-  Looking for a personal game study in the meantime? Our Custom AI Game Review PDF is open at https://www.buymeacoffee.com/editorgofellow (`24–48h delivery · $10 Launch Price` · 19×19 SGF · even or handicap up to 9 stones via `editor.gofellow@gmail.com`).
+  Looking for a personal game study in the meantime? Flip through our full 12-page easy-to-follow review book sample and order at https://thegofellow.com/custom-review.html?lang=en (`delivered within 48h · $10 Launch Price` · 19×19 SGF · even or handicap up to 9 stones via `editor@thegofellow.com` — include ① Color/ID ② Rank (optional) ③ Buyer name & delivery email if different). You can also browse past puzzles right inside the interactive tsumego board.
+
+---
+
+## 10. Bonus Reel Slot — Instagram Reels / Threads / X (`reel_comic.mp4`)
+- **Asset:** `reel_comic.mp4` (9:16 vertical, Donghu Yacht News Intro + multi-character voiced 4-panel comic)
+- **Title:** *Yacht Matches on East Lake vs. the Neighborhood Go Club*
+- **Instagram Reels Caption (zero links in caption; bio link points to `https://thegofellow.com/links.html`):**
+  World champions are playing on a yacht on East Lake in Wuhan — honoring a 300-year-old Go classic.
+  Meanwhile, at the neighborhood Go club… the only wave is spilling the iced coffee next to the bowl of stones.
+  Read today's Issue 04 final sample, browse past tsumego puzzles, and flip all 12 sample pages of our $10 Personal Go Review Book via the link in bio.
+
+  #baduk #weiqi #gogame #gocomic #gofellow
+- **Threads / X Short Post:**
+  Yacht matches on East Lake vs. the neighborhood Go club. ⛵☕
+  Our Issue 04 Go Kaleidoscope 4-panel comic is now a voiced vertical reel!
+  Today's brief, interactive review & past tsumego puzzles: https://thegofellow.com/links.html
+
+  #baduk #weiqi #gogame #gocomic #gofellow

@@ -2,7 +2,7 @@
 
 **Go Fellow · Issue 4 · Wednesday, December 30, 2026**
 
-A five-minute global Go briefing, free every Monday through Friday. This is our final sample edition. Static game records, interactive AI review boards and playable tsumego are all free on the web.
+Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews and daily tsumego are waiting for you.
 
 ---
 
@@ -39,7 +39,7 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 
 ---
 
-> **SPONSOR** · Direct Go sponsor banner slot (image + link) — [Advertise with Go Fellow](mailto:editor.gofellow@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
+> **SPONSOR** · Direct Go sponsor banner slot (image + link) — [Advertise with Go Fellow](mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
 
 ---
 
@@ -143,11 +143,13 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 
 ---
 
-> **CUSTOM AI GAME REVIEW PDF**
-> **Turn your own game into a KataGo + plain-English keepsake PDF**
-> 2-pass analysis (200–400 / 1,000–2,000 visits), variation PNGs, and a 12–14 page printable game book. **24–48h delivery · $10 Launch Price** (19×19 SGF · even or handicap up to 9 stones)
-> **[Order $10 Custom AI Game Review PDF →](https://www.buymeacoffee.com/editorgofellow)**
-> *Enjoying the free daily? [Support us on Buy Me a Coffee →](https://www.buymeacoffee.com/editorgofellow)*
+> **CUSTOM GAME ANALYSIS PDF**
+> **Discover a Personal, Easy-to-Follow Review Book for Your Own Game**
+> Read the flow of your game with 30-move KataGo chapters and clear, friendly commentary.
+> **Up to 2,000-visit deep analysis, interactive board with variations, yours to keep as a PDF.**
+> Delivered within 48 hours of receiving your SGF. (19×19 · even or up to 9-stone handicap)
+> **[Build My Game Review →](https://thegofellow.com/custom-review.html?lang=en)**
+> *Enjoying Go Fellow? [Support us on Buy Me a Coffee →](https://www.buymeacoffee.com/editorgofellow)*
 
 ---
 
@@ -158,4 +160,4 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 - The 52nd London Open Go Congress, live on OGS
 
 ---
-*Go Fellow · Issue 4 (2026-12-30) · Contact & sponsorships: editor.gofellow@gmail.com*
+*Go Fellow · Independent Go · Baduk · Weiqi Journal · Issue 4 (2026-12-30) · Contact & sponsorships: editor@thegofellow.com*

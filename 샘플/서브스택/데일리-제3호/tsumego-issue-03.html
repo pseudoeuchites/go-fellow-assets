@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오늘의 사활 · 우상 수상전 (흑선 백사) · Go Fellow 인터랙티브 사활판</title>
+  <title>오늘의 사활 · 우상 수상전 (흑선 백사) · Go Fellow Interactive Go, Baduk &amp; Weiqi Tsumego</title>
+  <meta name="description" content="Playable Go, Baduk &amp; Weiqi life-and-death tsumego puzzle (Black to play) from Go Fellow Issue 03.">
   <style>
     :root {
       --paper: #F2ECE0; --card: #FBF8F1; --soft: #EAE2D2; --ink: #171614;
@@ -22,18 +23,30 @@
     .brand { font-weight:800; font-size:15px; display:flex; align-items:center; gap:9px; color:var(--ink); flex-wrap:wrap; }
     .brand-link { color:var(--ink); text-decoration:none; }
     .brand-link:hover { color:var(--accent); text-decoration:none; }
-    .back-issue-link { display:inline-flex; align-items:center; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--soft); border:1px solid var(--border); border-radius:999px; padding:2px 9px; white-space:nowrap; text-decoration:none; }
+    .back-issue-link { display:inline-flex; align-items:center; justify-content:center; height:30px; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--soft); border:1px solid var(--border); border-radius:999px; padding:0 11px; white-space:nowrap; text-decoration:none; }
     .back-issue-link:hover { color:var(--ink); border-color:var(--ink); text-decoration:none; }
     .pill { font-size:11.5px; font-weight:700; color:var(--ink); background:var(--soft); border:1px solid var(--border); padding:2px 9px; border-radius:999px; }
-    .top-actions { display:flex; align-items:center; gap:8px; }
-    .lang-grp { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; background:var(--soft); }
-    .lang-grp button { border:0; background:transparent; padding:5px 12px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
+    .top-actions { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .lang-grp { display:inline-flex; align-items:stretch; height:30px; border:1px solid var(--border); border-radius:999px; overflow:hidden; background:var(--soft); }
+    .lang-grp button { border:0; background:transparent; height:100%; padding:0 11px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
     .lang-grp button.on { background:var(--ink); color:#FFF; }
+    .top-sub-btn { display:inline-flex; align-items:center; justify-content:center; height:30px; padding:0 12px; border-radius:999px; background:#171614; color:#FAF7F0; font-size:12px; font-weight:800; white-space:nowrap; text-decoration:none; transition:background 0.15s ease; }
+    .top-sub-btn:hover { background:#2E2C29; color:#FAF7F0; text-decoration:none; }
+    .mobile-pc-notice { display:none; background:#EAE2D2; border-bottom:1px solid #D5CEBE; color:#4A4945; font-size:12px; font-weight:600; text-align:center; padding:7px 14px; line-height:1.4; }
+    @media (max-width:720px) {
+      .mobile-pc-notice { display:block; }
+      .back-issue-link, .btn.sound, .lang-grp, .top-sub-btn { height:28px; min-height:28px; font-size:11.5px; }
+      .btn.sound { padding:0 9px; }
+      .lang-grp button { padding:0 9px; font-size:11.5px; }
+      .top-sub-btn { padding:0 10px; }
+      .top-actions { gap:6px; }
+    }
 
     .grid { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(300px, 0.88fr); gap:22px; padding:24px 0 18px; align-items:start; }
-    @media (max-width:860px) { .grid { grid-template-columns:1fr; gap:16px; } }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 4px 18px rgba(23,22,20,0.05); }
-    .board-frame { position:relative; border-radius:10px; overflow:hidden; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
+    .grid > * { min-width:0; }
+    @media (max-width:860px) { .grid { grid-template-columns:minmax(0, 1fr); gap:16px; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 4px 18px rgba(23,22,20,0.05); min-width:0; max-width:100%; }
+    .board-frame { position:relative; border-radius:10px; overflow:hidden; max-width:100%; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
     .board-toast {
       position:absolute; top:14px; left:50%; transform:translate(-50%, -6px);
       pointer-events:none; z-index:20; opacity:0;
@@ -88,7 +101,7 @@
     .btn:disabled { opacity:0.42; cursor:not-allowed; }
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#FFF; }
     .btn.primary:hover:not(:disabled) { background:var(--accent-dark); }
-    .btn.sound { padding:5px 11px; font-size:12px; border-radius:999px; }
+    .btn.sound { height:30px; padding:0 11px; font-size:12px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
 
     .hint-panel { margin-top:12px; padding:11px 13px; border-radius:8px; background:#F2ECE0; border-left:3px solid var(--ink); font-size:13.5px; color:var(--ink); display:none; word-break:keep-all; }
     .seq-log { margin-top:12px; padding:9px 11px; border-radius:8px; background:#F2ECE0; border:1px solid var(--border); font-size:12px; color:var(--muted); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; min-height:36px; word-break:break-word; }
@@ -119,15 +132,33 @@
     .source-line { margin-top:14px; padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); word-break:keep-all; }
     @media (max-width:640px) {
       .wrap { padding:0 12px; }
-      .btn, .tab-btn, .sub-pill { min-height:40px; display:inline-flex; align-items:center; justify-content:center; }
+      .btn:not(.sound):not(.compact), .tab-btn, .sub-pill { min-height:40px; display:inline-flex; align-items:center; justify-content:center; }
     }
-    .sub-bar { margin:6px 0 10px; padding:12px 16px; border:1px solid var(--border); border-radius:10px; background:var(--soft); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-    .sub-bar-text { font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.45; word-break:keep-all; flex:1 1 240px; min-width:0; }
-    .sub-bar-cta { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 18px; border-radius:999px; background:var(--accent); color:#FAF7F0; font-size:13px; font-weight:800; white-space:nowrap; flex-shrink:0; text-decoration:none; transition:background 0.15s ease; }
-    .sub-bar-cta:hover { background:var(--accent-dark); text-decoration:none; }
-    .solved-sub-bar { display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--soft); }
-    .solved-sub-bar .sub-bar-text { font-size:12.5px; flex:1 1 180px; }
-    .solved-sub-bar .sub-bar-cta { min-height:34px; padding:0 14px; font-size:12px; }
+    .archive-card { margin-bottom:18px; }
+    .archive-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .archive-title { font-family:var(--serif); font-size:17px; font-weight:800; color:var(--ink); margin:0; }
+    .archive-count { font-size:11.5px; font-weight:700; color:var(--muted); background:var(--soft); border:1px solid var(--border); border-radius:999px; padding:2px 10px; white-space:nowrap; }
+    .archive-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    @media (max-width:680px) { .archive-grid { grid-template-columns:1fr; } }
+    .archive-item { display:flex; flex-direction:column; gap:5px; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#FAF7F0; color:var(--ink); text-decoration:none; transition:border-color 0.14s ease, background 0.14s ease, transform 0.12s ease; }
+    a.archive-item:hover { border-color:var(--ink); background:var(--soft); text-decoration:none; transform:translateY(-1px); }
+    .archive-item.is-current { border:1.5px solid var(--ink); background:var(--soft); cursor:default; }
+    .archive-item-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .archive-badges { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .archive-issue-pill { font-size:11px; font-weight:800; color:var(--ink); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:1px 8px; }
+    .archive-current-badge { font-size:10.5px; font-weight:800; color:#FAF7F0; background:var(--ink); border-radius:999px; padding:1px 8px; }
+    .archive-date { font-size:11.5px; color:#76746E; font-weight:600; font-variant-numeric:tabular-nums; }
+    .archive-item-title { font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.38; word-break:keep-all; }
+    .archive-item-meta { font-size:12px; color:#4A4945; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .archive-item-go { font-size:11.5px; font-weight:800; color:var(--ink); white-space:nowrap; }
+    .sub-bar { margin:6px 0 10px; padding:14px 18px; border:1px solid #171614; border-radius:10px; background:#171614; color:#FAF7F0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .sub-bar-text { font-size:13.5px; font-weight:700; color:#FAF7F0; line-height:1.45; word-break:keep-all; flex:1 1 240px; min-width:0; }
+    .sub-bar-cta { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 18px; border-radius:999px; background:#FBF8F1; color:#171614; font-size:13px; font-weight:800; white-space:nowrap; flex-shrink:0; text-decoration:none; transition:background 0.15s ease; }
+    .sub-bar-cta:hover { background:#EAE2D2; color:#171614; text-decoration:none; }
+    .solved-sub-bar { display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:10px 12px; border:1px solid #171614; border-radius:8px; background:#171614; color:#FAF7F0; }
+    .solved-sub-bar .sub-bar-text { font-size:12.5px; flex:1 1 180px; color:#FAF7F0; }
+    .solved-sub-bar .sub-bar-cta { min-height:34px; padding:0 14px; font-size:12px; background:#FBF8F1; color:#171614; }
+    .solved-sub-bar .sub-bar-cta:hover { background:#EAE2D2; color:#171614; }
     .sponsor { margin:6px 0 28px; padding:12px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--muted); }
     footer { border-top:1px solid var(--border); padding:16px 0 26px; text-align:center; font-size:12px; color:var(--muted); }
   </style>
@@ -146,9 +177,11 @@
           <button type="button" data-lang="ko" class="on">KO</button>
           <button type="button" data-lang="en">EN</button>
         </div>
+        <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=header" target="_blank" rel="noopener">무료 구독 →</a>
       </div>
     </div>
   </header>
+  <div class="mobile-pc-notice" id="mobilePcNotice">PC로 보시면 보다 편하게 보실 수 있습니다.</div>
 
   <main class="wrap">
     <div class="grid">
@@ -172,8 +205,8 @@
         <div class="meta-badges" id="metaBadges"></div>
         <div class="status-box" id="statusBox" aria-live="polite"></div>
         <aside class="solved-sub-bar" id="solvedSubBar" aria-label="Subscribe to Go Fellow">
-          <div class="sub-bar-text" id="solvedSubText">내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요</div>
-          <a class="sub-bar-cta" id="solvedSubCta" href="https://gofellow.substack.com" target="_blank" rel="noopener">구독하기 →</a>
+          <div class="sub-bar-text" id="solvedSubText">매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+          <a class="sub-bar-cta" id="solvedSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=solved" target="_blank" rel="noopener">무료 구독 신청 →</a>
         </aside>
 
         <div class="btn-row">
@@ -213,19 +246,27 @@
       </div>
     </section>
 
+    <section class="card archive-card" id="pastArchiveSection" aria-label="Past Tsumego Archive">
+      <div class="archive-head">
+        <h2 class="archive-title" id="archiveTitle">지난 사활 더 풀기</h2>
+        <span class="archive-count" id="archiveCount">2문제</span>
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
     <aside class="sub-bar" aria-label="Subscribe to Go Fellow">
-      <div class="sub-bar-text" id="tsmSubText">내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요</div>
-      <a class="sub-bar-cta" id="tsmSubCta" href="https://gofellow.substack.com" target="_blank" rel="noopener">구독하기 →</a>
+      <div class="sub-bar-text" id="tsmSubText">매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+      <a class="sub-bar-cta" id="tsmSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=footer" target="_blank" rel="noopener">무료 구독 신청 →</a>
     </aside>
 
     <aside class="sponsor" aria-label="Sponsor Banner">
       <div id="tsmSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯</div>
-      <a id="tsmSponsorCta" href="mailto:pseudo.euchites@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+      <a id="tsmSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
     </aside>
   </main>
 
   <footer>
-    <strong>Go Fellow</strong> · Interactive Tsumego Board · <a href="mailto:pseudo.euchites@gmail.com">pseudo.euchites@gmail.com</a>
+    <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Interactive Tsumego Board · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>
   </footer>
 
 <script>
@@ -1359,17 +1400,26 @@ function updateUI() {
     ? "문제 유형: 우상 수상전 사활 (정답 7수·다른 응수 2종·함정수 반격 수순 검증 완료)"
     : "Problem: Top-Right Capturing Race (7-move main line, 2 alt defenses & trap refutations verified)";
   const subTextCopy = lang === "ko"
-    ? "내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요"
-    : "Get tomorrow's pro game & tsumego free in your inbox";
-  const subCtaCopy = lang === "ko" ? "구독하기 →" : "Subscribe →";
+    ? "매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요"
+    : "5 minutes every weekday — global Go in your inbox";
+  const subCtaCopy = lang === "ko" ? "무료 구독 신청 →" : "Subscribe Free →";
   document.getElementById("tsmSubText").textContent = subTextCopy;
   document.getElementById("tsmSubCta").textContent = subCtaCopy;
+  const topSubBtn = document.getElementById("topSubBtn");
+  if (topSubBtn) topSubBtn.textContent = lang === "ko" ? "무료 구독 →" : "Free Subscribe →";
+  const mobilePcNotice = document.getElementById("mobilePcNotice");
+  if (mobilePcNotice) {
+    mobilePcNotice.textContent = lang === "ko"
+      ? "PC로 보시면 보다 편하게 보실 수 있습니다."
+      : "For the best viewing experience, view this board on desktop.";
+  }
   const solvedSubBar = document.getElementById("solvedSubBar");
   if (solvedSubBar) {
     solvedSubBar.style.display = (!freePlayMode && statusState === "ok") ? "flex" : "none";
   }
   document.getElementById("solvedSubText").textContent = subTextCopy;
   document.getElementById("solvedSubCta").textContent = subCtaCopy;
+  if (typeof renderArchive === "function") renderArchive();
   document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
     ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯"
     : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Tsumego)";
@@ -1465,6 +1515,96 @@ document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
   updateUI();
 });
 
+// Past Tsumego Dynamic Archive
+const CURRENT_PUZZLE_ID = "issue-03";
+const FALLBACK_ARCHIVE = [
+  {
+    id: "issue-04",
+    issueNum: 4,
+    date: "2026-12-30",
+    titleKo: "좌하귀 수읽기 · 7수 정해",
+    titleEn: "Lower-Left Vital Point · 7-Move Main Line",
+    metaKo: "흑선 · 중급 · 7수",
+    metaEn: "Black to play · Intermediate · 7 moves",
+    url: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html",
+    relUrl: "샘플/서브스택/데일리-제4호/tsumego-issue-04.html"
+  },
+  {
+    id: "issue-03",
+    issueNum: 3,
+    date: "2026-12-25",
+    titleKo: "우상 수상전 · 흑선 백사",
+    titleEn: "Top-Right Capturing Race · Black to Kill",
+    metaKo: "흑선 · 중급 · 7수",
+    metaEn: "Black to play · Intermediate · 7 moves",
+    url: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html",
+    relUrl: "샘플/서브스택/데일리-제3호/tsumego-issue-03.html"
+  }
+];
+let archiveItems = FALLBACK_ARCHIVE.slice();
+
+function resolveArchiveUrl(item) {
+  const base = window.location.protocol === "file:"
+    ? "../../../" + item.relUrl
+    : item.url;
+  const sep = base.includes("?") ? "&" : "?";
+  return base + sep + "lang=" + lang;
+}
+
+function renderArchive() {
+  const titleEl = document.getElementById("archiveTitle");
+  const countEl = document.getElementById("archiveCount");
+  const gridEl = document.getElementById("archiveGrid");
+  if (!gridEl) return;
+  if (titleEl) titleEl.textContent = lang === "ko" ? "지난 사활 더 풀기" : "Past Tsumego Archive";
+  if (countEl) countEl.textContent = lang === "ko"
+    ? `${archiveItems.length}문제`
+    : `${archiveItems.length} ${archiveItems.length === 1 ? "Puzzle" : "Puzzles"}`;
+
+  gridEl.innerHTML = archiveItems.map(item => {
+    const isCur = item.id === CURRENT_PUZZLE_ID;
+    const issueLabel = lang === "ko"
+      ? `제${item.issueNum}호`
+      : `Issue ${String(item.issueNum).padStart(2, "0")}`;
+    const curBadge = isCur
+      ? `<span class="archive-current-badge">${lang === "ko" ? "풀이 중" : "Current"}</span>`
+      : "";
+    const title = lang === "ko" ? item.titleKo : item.titleEn;
+    const meta = lang === "ko" ? item.metaKo : item.metaEn;
+    const goLabel = isCur ? "" : `<span class="archive-item-go">${lang === "ko" ? "풀기 →" : "Solve →"}</span>`;
+    const inner = `
+      <div class="archive-item-top">
+        <span class="archive-badges">
+          <span class="archive-issue-pill">${issueLabel}</span>
+          ${curBadge}
+        </span>
+        <span class="archive-date">${item.date}</span>
+      </div>
+      <div class="archive-item-title">${title}</div>
+      <div class="archive-item-meta"><span>${meta}</span>${goLabel}</div>
+    `;
+    if (isCur) {
+      return `<div class="archive-item is-current" aria-current="page">${inner}</div>`;
+    }
+    return `<a class="archive-item" href="${resolveArchiveUrl(item)}">${inner}</a>`;
+  }).join("");
+}
+
+async function loadArchiveManifest() {
+  if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+  try {
+    const res = await fetch("../../../tsumego-archive.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && Array.isArray(data.puzzles) && data.puzzles.length > 0) {
+      archiveItems = data.puzzles;
+      renderArchive();
+    }
+  } catch (e) {
+    // Keep FALLBACK_ARCHIVE cleanly
+  }
+}
+
 // Boot: parse URL query params (?lang=en)
 const params = new URLSearchParams(window.location.search);
 if (params.get("lang") === "en") {
@@ -1475,6 +1615,7 @@ if (params.get("lang") === "en") {
 }
 
 render();
+loadArchiveManifest();
 </script>
 </body>
 </html>

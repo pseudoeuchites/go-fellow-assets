@@ -269,18 +269,90 @@
     }
     .footer strong { color: var(--ink); }
 
+    .sticky-topbar {
+      position: sticky; top: 0; z-index: 50; width: 100%;
+      background: rgba(251, 248, 241, 0.96);
+      border-bottom: 1px solid #D5CEBE;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .sticky-topbar-inner {
+      max-width: 720px; height: 48px; margin: 0 auto; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-brand {
+      font-family: var(--font-serif); font-size: 16px; font-weight: 700;
+      color: var(--ink); letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .topbar-brand:hover { text-decoration: none; }
+    .topbar-sep { color: var(--border); font-size: 12px; user-select: none; }
+    .topbar-link {
+      font-size: 12.25px; font-weight: 600; color: var(--ink-muted); white-space: nowrap;
+    }
+    .topbar-link:hover { color: var(--ink); text-decoration: underline; }
+    .topbar-lang {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--paper);
+      font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap;
+    }
+    .topbar-lang:hover { background: var(--surface-tint); text-decoration: none; }
+    .topbar-sub-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 14px; border-radius: 999px;
+      background: #171614; color: #FAF7F0;
+      font-size: 12.25px; font-weight: 800; letter-spacing: 0.01em;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .topbar-sub-btn:hover { background: #2E2C29; color: #FAF7F0; text-decoration: none; }
+
+    .sub-footer-bar {
+      margin: 26px 32px 0; padding: 18px 22px; border-radius: 11px;
+      background: #171614; color: #FAF7F0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .sub-footer-text strong {
+      display: block; font-family: var(--font-serif); font-size: 17px;
+      font-weight: 700; color: #FAF7F0; margin-bottom: 3px; word-break: keep-all;
+    }
+    .sub-footer-text span {
+      display: block; font-size: 12.75px; color: rgba(250, 247, 240, 0.82); word-break: keep-all;
+    }
+    .sub-footer-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 999px;
+      background: #FBF8F1; color: #171614;
+      font-size: 13.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+    .sub-footer-btn:hover { background: #EAE2D2; text-decoration: none; }
+
     @media (max-width: 620px) {
+      .sticky-topbar-inner { padding: 0 12px; gap: 8px; }
+      .topbar-brand { font-size: 15px; }
+      .topbar-link { font-size: 11.75px; }
+      .topbar-sub-btn { padding: 0 11px; font-size: 11.75px; }
       .page-shell { margin: 0 auto 24px; padding: 0; }
       .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
       .masthead-meta { padding: 8px 18px 0; }
       .section { padding: 26px 18px 0; }
-      .sponsor-slot, .unified-cta-card, .poll-box { margin: 22px 18px 0; }
+      .sponsor-slot, .unified-cta-card, .poll-box, .sub-footer-bar { margin: 22px 18px 0; }
+      .sub-footer-bar { padding: 16px 18px; }
       .tp-secondary-grid { grid-template-columns: 1fr; }
       .footer { padding: 20px 18px 28px; }
     }
     </style>
 </head>
 <body>
+  <nav class="sticky-topbar" aria-label="Go Fellow Top Navigation">
+    <div class="sticky-topbar-inner">
+      <div class="topbar-left">
+        <a href="https://thegofellow.com/links.html?lang=ko" class="topbar-brand">Go Fellow</a>
+        <span class="topbar-sep" aria-hidden="true">|</span>
+        <a href="https://thegofellow.com/links.html?lang=ko" class="topbar-link">전체 링크</a>
+        <a href="issue-04-2026-12-30-en.html" class="topbar-lang" lang="en">EN</a>
+      </div>
+      <a href="https://gofellow.substack.com/subscribe?utm_source=daily_web&amp;utm_medium=header" target="_blank" rel="noopener" class="topbar-sub-btn">무료 구독 →</a>
+    </div>
+  </nav>
   <div class="page-shell">
     <article class="issue-card">
       <header class="masthead">
@@ -288,7 +360,7 @@
         <div class="masthead-meta">
           <div class="issue-pill">제4호 · 2026년 12월 30일 수요일</div>
           <p class="masthead-intro">
-            세계 바둑 소식을 5분 남짓한 분량으로 추려 월요일부터 금요일까지 무료로 보내 드립니다. 이번 호는 마지막 샘플호입니다. 정적 총보와 인터랙티브 복기 해설판, 사활판은 모두 웹에서 무료로 볼 수 있습니다.
+            세계 바둑 소식을 5분 남짓한 시간으로 만나보세요. 대국 해설과 사활 풀이도 당신을 기다립니다.
           </p>
         </div>
       </header>
@@ -353,7 +425,7 @@
         <div class="board-banner">
           <div class="board-banner-text">
             <strong>인터랙티브 바둑판 바로가기</strong>
-            <span>전 216수 수순 재생 · KataGo 2-pass 승률 그래프 · AI 대안 PV &amp; 5대 승부처 해설</span>
+            <span>전 216수 수순 재생 · KataGo 승률 그래프 · AI 대안 PV &amp; 5대 승부처 해설</span>
           </div>
           <div class="board-banner-actions">
             <a href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/review-jialeague-tuo-wang.html" target="_blank" rel="noopener" class="btn-primary">복기판 열기 →</a>
@@ -366,7 +438,7 @@
       <!-- Slot 1 of 2: Sponsor Banner -->
       <aside class="sponsor-slot" aria-label="스폰서 배너 슬롯">
         <div><strong>SPONSOR</strong> · 직접 제휴 스폰서 배너 슬롯 (미국권 바둑 업체 이미지+링크)</div>
-        <a href="mailto:editor.gofellow@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+        <a href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
       </aside>
 
       <!-- BRIEFING · 02 -->
@@ -544,12 +616,12 @@
       </section>
 
       <!-- Slot 2 of 2: Unified Bottom Card -->
-      <aside class="unified-cta-card" aria-label="맞춤 AI 기보 분석 PDF 주문">
-        <div class="unified-kicker">CUSTOM AI GAME REVIEW PDF</div>
-        <h3 class="unified-title">내 대국을 KataGo + 자연어 해설 소장용 PDF로 받아보세요</h3>
-        <p class="unified-desc">2단계 정밀 분석(200–400 / 1,000–2,000 visits), 변화도 PNG, 30수 단위 약 12~14쪽 소장용 기보집. <strong>24–48h delivery · $10 Launch Price</strong> (19×19 SGF · 호선~9점 접바둑)</p>
-        <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener" class="unified-btn">$10 맞춤 기보 분석 PDF 주문하기 →</a>
-        <p class="unified-sub">무료 일간지가 도움이 되셨나요? <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Buy Me a Coffee로 커피 한 잔 응원하기 →</a></p>
+      <aside class="unified-cta-card" aria-label="맞춤 기보 해설 PDF">
+        <div class="unified-kicker">CUSTOM GAME ANALYSIS PDF</div>
+        <h3 class="unified-title">내 대국을 친절하게 분석한 나만의 기보 해설집을 만나보세요</h3>
+        <p class="unified-desc">30수마다 짚어 주는 KataGo 분석과 친절한 해설로 국면의 흐름을 읽어낼 수 있습니다.<br><strong>최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장</strong><br>SGF 파일 접수 후 최대 48시간 이내 발송됩니다. (19×19 호선~9점 접바둑)</p>
+        <a href="https://thegofellow.com/custom-review.html" target="_blank" rel="noopener" class="unified-btn">내 기보 해설 만들기 →</a>
+        <p class="unified-sub">Go Fellow가 도움이 되셨나요? <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Buy Me a Coffee로 응원해 주세요 →</a></p>
       </aside>
 
       <!-- Substack 1-Click Poll -->
@@ -563,9 +635,18 @@
         </div>
       </aside>
 
+      <!-- Web Free Email Subscribe Bar -->
+      <aside class="sub-footer-bar" aria-label="무료 이메일 구독 신청">
+        <div class="sub-footer-text">
+          <strong>매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</strong>
+          <span>주요 기전 뉴스와 프로 대국 해설은 물론, 매일 새로운 사활도 풀어 보세요.</span>
+        </div>
+        <a href="https://gofellow.substack.com/subscribe?utm_source=daily_web&amp;utm_medium=footer" target="_blank" rel="noopener" class="sub-footer-btn">무료 구독 신청 →</a>
+      </aside>
+
       <footer class="footer">
         <strong>Go Fellow</strong> · 제4호 (2026년 12월 30일 · 마지막 샘플호 무료 발행)<br>
-        문의·SGF 접수·스폰서 제휴: <a href="mailto:editor.gofellow@gmail.com">editor.gofellow@gmail.com</a><br>
+        문의·SGF 접수·스폰서 제휴: <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a><br>
         Copyright &copy; Go Fellow. All rights reserved.
       </footer>
     </article>

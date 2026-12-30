@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0",
+  "source": "Go Fellow Original Curated Proverbs (commercially safe, original phrasing)",
+  "count": 60,
+  "proverbs": [
+    {
+      "id": "P01",
+      "ko": "빈삼각은 피하라",
+      "en": "Don't make an empty triangle",
+      "tags": ["empty_triangle"],
+      "usage_tip_ko": "불가피한 사활·탈출 상황이 아니면 효율이 낮은 빈삼각을 경고할 때 인용.",
+      "usage_tip_en": "Cite when a player forms a heavy empty triangle without a forcing tactical reason."
+    },
+    {
+      "id": "P02",
+      "ko": "모양의 급소는 나의 급소이자 상대의 급소다",
+      "en": "My opponent's vital point is my own vital point",
+      "tags": ["shape", "hane", "peep", "life_and_death"],
+      "usage_tip_ko": "상대와 내가 동시에 노리는 핵심 자리를 선점할 때 인용.",
+      "usage_tip_en": "Use when a single intersection simultaneously builds one side's shape and ruins the other's."
+    },
+    {
+      "id": "P03",
+      "ko": "1선은 패배의 선이다 (끝내기 예외)",
+      "en": "The first line is the line of defeat (outside the endgame)",
+      "tags": ["first_line", "opening"],
+      "usage_tip_ko": "초·중반에 1선으로 일찍 기어 집을 크게 손해 볼 때 인용.",
+      "usage_tip_en": "Cite when early first-line crawling surrenders thickness and tempo."
+    },
+    {
+      "id": "P04",
+      "ko": "2선은 패배의 선, 3선은 실리의 선, 4선은 세력의 선",
+      "en": "Second line loses, third takes territory, fourth builds influence",
+      "tags": ["second_line", "opening", "direction"],
+      "usage_tip_ko": "포석·중반에서 낮은 선(2선)을 기어가며 두꺼움을 내줄 때 인용.",
+      "usage_tip_en": "Use to explain the balance between territory on the 3rd line and influence on the 4th."
+    },
+    {
+      "id": "P05",
+      "ko": "치중은 급소에, 맥은 붙임으로",
+      "en": "Strike inside at the vital point; read tesuji with attachments",
+      "tags": ["life_and_death", "corner_3_3"],
+      "usage_tip_ko": "사활에서 상대의 안형을 깰 때 급소 일격을 설명할 때 인용.",
+      "usage_tip_en": "Use during life-and-death reviews where a direct throw-in or attachment destroys eyes."
+    },
+    {
+      "id": "P06",
+      "ko": "좌우동형 중앙이 급소",
+      "en": "In a symmetrical shape, the center is vital",
+      "tags": ["shape", "life_and_death"],
+      "usage_tip_ko": "좌우 대칭 궁도나 행마에서 정중앙 급소를 놓쳤을 때 인용.",
+      "usage_tip_en": "Cite when symmetry points cleanly to the center vital stone."
+    },
+    {
+      "id": "P07",
+      "ko": "죽은 돌은 살리지 말고 버려라",
+      "en": "Don't try to save dead stones",
+      "tags": ["tenuki", "direction"],
+      "usage_tip_ko": "이미 효용을 다한 돌을 무리하게 구출하려다 더 큰 손해를 볼 때 인용.",
+      "usage_tip_en": "Use when sacrificing a few heavy stones yields a far stronger position elsewhere."
+    },
+    {
+      "id": "P08",
+      "ko": "큰 곳을 먼저 두면 작은 곳은 저절로 따른다",
+      "en": "Play the big point first; small points follow",
+      "tags": ["opening", "direction", "tenuki"],
+      "usage_tip_ko": "포석에서 국지적 응수에 얽매이지 않고 대세를 우선할 때 인용.",
+      "usage_tip_en": "Cite when a player chooses a global extension over a slow local response."
+    },
+    {
+      "id": "P09",
+      "ko": "두꺼움으로 집을 짓지 마라",
+      "en": "Don't use thickness to make territory",
+      "tags": ["direction", "opening"],
+      "usage_tip_ko": "강한 외세를 활용해 상대의 옅은 돌을 공격하는 방향을 짚을 때 인용.",
+      "usage_tip_en": "Use when strong walls should drive an attack rather than passively surround points."
+    },
+    {
+      "id": "P10",
+      "ko": "두꺼움에는 붙이지 마라",
+      "en": "Don't attach to a thick wall",
+      "tags": ["direction", "shape"],
+      "usage_tip_ko": "상대의 강한 세력에 정면으로 붙여 오히려 힘을 실어 줄 때 인용.",
+      "usage_tip_en": "Cite when an unnecessary contact play strengthens an already solid opponent wall."
+    },
+    {
+      "id": "P11",
+      "ko": "이길 수 있는 패도 싸울 가치가 있을 때만",
+      "en": "Fight a ko only when you have the threats to back it up",
+      "tags": ["ko_created"],
+      "usage_tip_ko": "패를 걸기 전 팻감의 크기와 개수를 점검할 때 인용.",
+      "usage_tip_en": "Use when evaluating ko threats before initiating a life-and-death or endgame ko."
+    },
+    {
+      "id": "P12",
+      "ko": "패는 천하를 흔든다",
+      "en": "A ko shakes the whole board",
+      "tags": ["ko_created"],
+      "usage_tip_ko": "작아 보이는 국지 패가 전판의 형세와 팻감 싸움으로 번질 때 인용.",
+      "usage_tip_en": "Cite when a local ko redirects priorities across all four quadrants."
+    },
+    {
+      "id": "P13",
+      "ko": "쌍립은 먼저 젖히는 쪽이 기선을 잡는다",
+      "en": "Hane at the head of two stones",
+      "tags": ["hane"],
+      "usage_tip_ko": "상대 두 점 머리를 젖혀 모양의 주도권을 잡을 때 인용.",
+      "usage_tip_en": "Use whenever curving around the head of two enemy stones dictates shape."
+    },
+    {
+      "id": "P14",
+      "ko": "셋의 머리는 반드시 젖혀라",
+      "en": "Always hane at the head of three stones",
+      "tags": ["hane", "direction"],
+      "usage_tip_ko": "세 점이 나란히 뻗어 나갈 때 머리를 막아 기세를 꺾을 때 인용.",
+      "usage_tip_en": "Cite when blocking three aligned stones prevents overwhelming momentum."
+    },
+    {
+      "id": "P15",
+      "ko": "젖히면 뻗는 것이 기본이다",
+      "en": "Respond to a hane by extending",
+      "tags": ["hane", "shape"],
+      "usage_tip_ko": "복잡한 반발보다 단단한 뻗음으로 약점을 줄일 때 인용.",
+      "usage_tip_en": "Use to explain a calm extension that protects cutting points."
+    },
+    {
+      "id": "P16",
+      "ko": "들여다보면 먼저 잇는 쪽이 무난하다",
+      "en": "Usually connect against a peep",
+      "tags": ["peep", "connects_groups"],
+      "usage_tip_ko": "들여다봄에 억지 반발을 했다가 약점이 드러날 때 인용.",
+      "usage_tip_en": "Cite when answering a peep directly prevents severe splitting attacks."
+    },
+    {
+      "id": "P17",
+      "ko": "단수는 아껴 두면 팻감이 되고, 서두르면 악수가 된다",
+      "en": "An unnecessary atari wastes aji and kills future ko threats",
+      "tags": ["gives_atari", "atari"],
+      "usage_tip_ko": "굳이 안 해도 될 단수를 미리 쳐서 상대 모양을 굳혀 줄 때 인용.",
+      "usage_tip_en": "Use when a premature atari helps the opponent solidify shape for free."
+    },
+    {
+      "id": "P18",
+      "ko": "자충은 돌을 무겁게 만든다",
+      "en": "Self-atari turns flexible stones into a heavy lump",
+      "tags": ["self_atari", "atari"],
+      "usage_tip_ko": "단수로 몰아주는 무리한 자충수를 지적할 때 인용.",
+      "usage_tip_en": "Cite when a player fills their own liberty and hands over a tactical capture."
+    },
+    {
+      "id": "P19",
+      "ko": "단수에서 벗어나도 활로가 2개뿐이면 위험하다",
+      "en": "Escaping atari with only two liberties invites a new net or ladder",
+      "tags": ["saves_atari", "atari"],
+      "usage_tip_ko": "단순히 한 번 도망쳤지만 여전히 포위·축·장문에 걸릴 때 인용.",
+      "usage_tip_en": "Use when saving a stone in atari leads straight into another tactical trap."
+    },
+    {
+      "id": "P20",
+      "ko": "끊어지면 뻗어라, 맞끊음에는 힘싸움이다",
+      "en": "When cross-cut, extend",
+      "tags": ["cuts_opponent", "shape"],
+      "usage_tip_ko": "맞끊음(크로스컷)에서 단수보다 뻗음으로 탄력을 확보할 때 인용.",
+      "usage_tip_en": "Cite in cross-cut fights where extending builds liberties and keeps options open."
+    },
+    {
+      "id": "P21",
+      "ko": "끊는 자리의 약점은 젖힘보다 연결로",
+      "en": "Protect cutting points before rushing to attack",
+      "tags": ["cuts_opponent", "connects_groups"],
+      "usage_tip_ko": "아군 약점을 방치하고 무리한 공격에 나섰다가 역공당할 때 인용.",
+      "usage_tip_en": "Use when leaving a clean cut behind ruins an otherwise promising attack."
+    },
+    {
+      "id": "P22",
+      "ko": "모자 씌움보다 날일자 공격이 부드럽다",
+      "en": "Attack with a knight's move before rushing to cap",
+      "tags": ["keima", "direction"],
+      "usage_tip_ko": "상대 돌을 멀리서 압박하며 아군 모양을 유지할 때 인용.",
+      "usage_tip_en": "Cite when a flexible knight's move keeps pressure without overextending."
+    },
+    {
+      "id": "P23",
+      "ko": "날일자에는 붙임이 상책",
+      "en": "Answer a knight's move with a lean or counter-diagonal",
+      "tags": ["keima", "kosumi"],
+      "usage_tip_ko": "날일자의 틈을 찌르거나 반대쪽 마늘모로 모양을 다질 때 인용.",
+      "usage_tip_en": "Use when testing the slight gap inside an opponent's knight's move."
+    },
+    {
+      "id": "P24",
+      "ko": "마늘모는 느리지만 두텁다",
+      "en": "The diagonal move is slow but solid",
+      "tags": ["kosumi", "connects_groups"],
+      "usage_tip_ko": "전투 한복판에서 끊김 없는 탄탄한 연결을 택했을 때 인용.",
+      "usage_tip_en": "Cite when a diagonal keeps two groups unified under heavy pressure."
+    },
+    {
+      "id": "P25",
+      "ko": "대나무 이음은 끊기지 않는 철벽이다",
+      "en": "A bamboo joint never lets the enemy cut",
+      "tags": ["bamboo_joint", "connects_groups"],
+      "usage_tip_ko": "효율 좋은 대나무 이음(쌍립 연결)으로 수읽기 부담을 덜었을 때 인용.",
+      "usage_tip_en": "Use to praise a clean bamboo joint that secures connection without wasted moves."
+    },
+    {
+      "id": "P26",
+      "ko": "손 빼기는 형세의 저울질이다",
+      "en": "Tenuki is the measure of global judgment",
+      "tags": ["tenuki", "opening", "direction"],
+      "usage_tip_ko": "국지적 작은 이득을 버리고 선수를 잡아 큰 자리로 돌릴 때 인용.",
+      "usage_tip_en": "Cite when playing elsewhere gains far more value than finishing a local exchange."
+    },
+    {
+      "id": "P27",
+      "ko": "세 번 연속 손 빼지 마라",
+      "en": "Don't tenuki three times in the same area",
+      "tags": ["tenuki", "direction"],
+      "usage_tip_ko": "한 곳을 거듭 방치해 돌이 고립되거나 몰살당할 때 인용.",
+      "usage_tip_en": "Use when ignoring a local threat repeatedly crosses into a decisive collapse."
+    },
+    {
+      "id": "P28",
+      "ko": "삼삼 침입은 귀의 실리와 바깥 두꺼움의 거래다",
+      "en": "The 3-3 invasion trades corner territory for outside thickness",
+      "tags": ["corner_3_3", "star_point", "opening"],
+      "usage_tip_ko": "현대 AI 삼삼 정석의 손익 교환 원리를 한 줄로 짚을 때 인용.",
+      "usage_tip_en": "Use to summarize the modern AI trade in every star-point 3-3 invasion."
+    },
+    {
+      "id": "P29",
+      "ko": "화점은 넓게, 소목은 깊게",
+      "en": "Star points invite wide play; 3-4 points invite concrete shapes",
+      "tags": ["star_point", "opening"],
+      "usage_tip_ko": "포석 초반 귀의 착점 성격 차이를 설명할 때 인용.",
+      "usage_tip_en": "Cite when contrasting flexible 4-4 frameworks with concrete 3-4 corner play."
+    },
+    {
+      "id": "P30",
+      "ko": "사석은 마지막까지 아껴 두라",
+      "en": "Keep sente forcing moves for the endgame",
+      "tags": ["endgame", "gives_atari"],
+      "usage_tip_ko": "중반에 써 버린 선수 교환이 끝내기 팻감과 집 차이를 깎을 때 인용.",
+      "usage_tip_en": "Use when saving a forcing exchange preserves flexibility and later endgame gain."
+    },
+    {
+      "id": "P31",
+      "ko": "양선수가 최고, 그다음이 선수, 역선수, 큰 후수 순이다",
+      "en": "Double sente beats sente, reverse sente, and large gote",
+      "tags": ["endgame"],
+      "usage_tip_ko": "끝내기 수순 우선순위를 정리하는 핵심 문장으로 인용.",
+      "usage_tip_en": "Cite as the fundamental endgame hierarchy when comparing candidate yose moves."
+    },
+    {
+      "id": "P32",
+      "ko": "끝내기의 작은 젖힘 하나가 반집을 가른다",
+      "en": "A single hane on the boundary can decide half a point",
+      "tags": ["endgame", "hane", "first_line"],
+      "usage_tip_ko": "미세한 승부에서 1선·2선 젖혀 이음이 승패를 확정할 때 인용.",
+      "usage_tip_en": "Use in close games where a small boundary hane swings the final result."
+    },
+    {
+      "id": "P33",
+      "ko": "원숭이 뛰기는 집과 끝내기 주도권을 동시에 쥔다",
+      "en": "The monkey jump secures deep endgame penetration",
+      "tags": ["endgame", "second_line", "first_line"],
+      "usage_tip_ko": "상대 2선 끝자락을 파고드는 원숭이 뛰기의 가치를 설명할 때 인용.",
+      "usage_tip_en": "Cite when a 1-2/2-1 monkey jump erodes nearly eight to ten points locally."
+    },
+    {
+      "id": "P34",
+      "ko": "집은 지키는 것이 아니라 균형으로 쌓는 것이다",
+      "en": "Territory comes from balance, not greedy enclosure",
+      "tags": ["opening", "direction"],
+      "usage_tip_ko": "무리하게 실리를 챙기다 얇아진 모양이 붕괴될 때 인용.",
+      "usage_tip_en": "Use when over-prioritizing raw territory leaves thin cutting points behind."
+    },
+    {
+      "id": "P35",
+      "ko": "귀는 실리, 변은 균형, 중앙은 두꺼움",
+      "en": "Corners first, then sides, then the center",
+      "tags": ["opening", "direction"],
+      "usage_tip_ko": "포석의 기본 착점 순서를 독자에게 친절히 환기할 때 인용.",
+      "usage_tip_en": "Cite as the opening compass when a player jumps into the center too early."
+    },
+    {
+      "id": "P36",
+      "ko": "적의 약한 돌을 몰며 내 집을 자연스럽게 키워라",
+      "en": "Profit while attacking — don't chase for free",
+      "tags": ["direction"],
+      "usage_tip_ko": "잡으려다 실패하는 대신 자연스러운 추격으로 실리를 챙길 때 인용.",
+      "usage_tip_en": "Use when chasing a weak group yields side territory and strong central shape."
+    },
+    {
+      "id": "P37",
+      "ko": "상대를 잡으려 들기 전에 내 눈부터 확보하라",
+      "en": "Make sure your own group has eyes before trying to kill",
+      "tags": ["life_and_death"],
+      "usage_tip_ko": "내 돌이 미생인 채로 무리한 살해전을 벌이다 역전당할 때 인용.",
+      "usage_tip_en": "Cite when an attack backfires because the attacker lacked a safe base."
+    },
+    {
+      "id": "P38",
+      "ko": "수상전은 활로를 세고 바깥에서 메워라",
+      "en": "In a capturing race, count liberties and fill from the outside",
+      "tags": ["life_and_death", "capture_count"],
+      "usage_tip_ko": "안쪽에서 먼저 메워 자충으로 지는 수상전을 설명할 때 인용.",
+      "usage_tip_en": "Use in capturing races decided by outer versus inner liberty filling."
+    },
+    {
+      "id": "P39",
+      "ko": "눈 있는 돌이 눈 없는 돌을 이긴다",
+      "en": "An eye always wins a capturing race",
+      "tags": ["life_and_death"],
+      "usage_tip_ko": "유가무가·한 집의 위력으로 수상전 승패가 갈릴 때 인용.",
+      "usage_tip_en": "Cite when securing even a single real eye flips a tight capturing race."
+    },
+    {
+      "id": "P40",
+      "ko": "귀에서는 수의 길이가 한 수 길어진다",
+      "en": "The corner gives extra liberties and hidden life-and-death tricks",
+      "tags": ["life_and_death", "corner_3_3"],
+      "usage_tip_ko": "귀의 특수성(패·환격·자충 불가)을 설명할 때 인용.",
+      "usage_tip_en": "Use when edge restrictions create unexpected tesuji inside a corner fight."
+    },
+    {
+      "id": "P41",
+      "ko": "중앙 세력 앞에서는 1수보다 모양의 흐름이 중요하다",
+      "en": "In the center, smooth flow outweighs grabbing one extra stone",
+      "tags": ["direction", "shape"],
+      "usage_tip_ko": "빵때림이나 중앙 두꺼움을 내주고 작은 돌 한 점을 잡는 우를 짚을 때 인용.",
+      "usage_tip_en": "Cite when capturing a single tail stone surrenders devastating central influence."
+    },
+    {
+      "id": "P42",
+      "ko": "거북등(빵때림)은 30집 값어치다",
+      "en": "A ponnuki is worth thirty points",
+      "tags": ["capture_count", "shape"],
+      "usage_tip_ko": "중앙 빵때림의 압도적 효율과 두꺼움을 강조할 때 인용.",
+      "usage_tip_en": "Use to dramatize the radiating power of a clean central ponnuki."
+    },
+    {
+      "id": "P43",
+      "ko": "꼬리 한 점보다 머리 한 점이 크다",
+      "en": "Don't chase a tail stone when the head is wide open",
+      "tags": ["capture_count", "direction"],
+      "usage_tip_ko": "가치 없는 사석 몇 점을 탐내다 대세를 놓칠 때 인용.",
+      "usage_tip_en": "Cite when ignoring dead tail stones keeps focus on the main front."
+    },
+    {
+      "id": "P44",
+      "ko": "축이 유리하면 나가고, 불리하면 참아라",
+      "en": "Read the ladder before cutting",
+      "tags": ["cuts_opponent", "atari"],
+      "usage_tip_ko": "축 관계를 확인하지 않고 끊었다가 무너지는 장면에 인용.",
+      "usage_tip_en": "Use when a single ladder-breaker elsewhere decides whether a cut works."
+    },
+    {
+      "id": "P45",
+      "ko": "아픈 곳은 먼저 찔러 보고, 좋은 곳은 아껴 둬라",
+      "en": "Probe early where shape is vague; save forcing moves where shape is fixed",
+      "tags": ["peep", "direction"],
+      "usage_tip_ko": "타개 전 가볍게 상대의 응수를 묻는 응수타진의 의미를 풀 때 인용.",
+      "usage_tip_en": "Cite when a probing move tests which direction the opponent prefers to answer."
+    },
+    {
+      "id": "P46",
+      "ko": "수비할 때도 한 칸 뛰기로 탄력을 남겨라",
+      "en": "Defend lightly with a one-space jump when possible",
+      "tags": ["shape", "direction"],
+      "usage_tip_ko": "지나치게 무겁게 붙어 잇기보다 가벼운 한 칸 뛰기로 유연함을 챙길 때 인용.",
+      "usage_tip_en": "Use when a light jump escapes pressure without losing speed."
+    },
+    {
+      "id": "P47",
+      "ko": "붙이고 뻗으면 상대는 무거워진다",
+      "en": "Attach and extend to settle quickly",
+      "tags": ["shape", "direction"],
+      "usage_tip_ko": "어려운 타개 국면에서 붙임 수단으로 깔끔히 안형을 만들 때 인용.",
+      "usage_tip_en": "Cite when a contact play helps a weak group settle in good rhythm."
+    },
+    {
+      "id": "P48",
+      "ko": "한 번 진 바둑은 없어도, 한 수로 기울어진 바둑은 많다",
+      "en": "One impatient move can erase fifty careful ones",
+      "tags": ["direction", "tenuki"],
+      "usage_tip_ko": "유리한 국면에서 서두르다 역전 허용한 승부처를 위로·교훈으로 짚을 때 인용.",
+      "usage_tip_en": "Use gently when an impulsive move overturns a long-built lead."
+    },
+    {
+      "id": "P49",
+      "ko": "불리할수록 복잡하게, 유리할수록 단순하게",
+      "en": "Simplify when ahead; complicate when behind",
+      "tags": ["direction", "endgame"],
+      "usage_tip_ko": "우세할 때 무리한 싸움을 걸어 역전당하거나, 열세에서 승부수를 던질 때 인용.",
+      "usage_tip_en": "Cite to frame risk management relative to the current score evaluation."
+    },
+    {
+      "id": "P50",
+      "ko": "상대가 급하면 나는 느긋하게, 상대가 느긋하면 나는 날카롭게",
+      "en": "Answer rush with calm, and passivity with sharpness",
+      "tags": ["direction", "tenuki"],
+      "usage_tip_ko": "상대 템포에 말리지 않고 균형 잡힌 속도로 대응하는 장면에 인용.",
+      "usage_tip_en": "Use when steady timing outperforms matching an opponent's frantic pace."
+    },
+    {
+      "id": "P51",
+      "ko": "약한 돌 둘이 생기면 하나는 반드시 곤란해진다",
+      "en": "Two weak groups make life miserable",
+      "tags": ["direction", "cuts_opponent"],
+      "usage_tip_ko": "분단으로 인해 두 미생마가 동시에 쫓기는 위기를 설명할 때 인용.",
+      "usage_tip_en": "Cite when a single splitting move creates two vulnerable groups at once."
+    },
+    {
+      "id": "P52",
+      "ko": "정석은 배우되, 잊고 두어라",
+      "en": "Learn joseki, then read the whole board before playing it",
+      "tags": ["opening", "corner_3_3", "star_point"],
+      "usage_tip_ko": "주변 배석과 안 맞는 정석을 기계적으로 선택했을 때 인용.",
+      "usage_tip_en": "Use when a textbook corner sequence clashes with the surrounding stones."
+    },
+    {
+      "id": "P53",
+      "ko": "기세보다 형세, 감정보다 수읽기",
+      "en": "Judge the score before trusting fighting spirit",
+      "tags": ["direction"],
+      "usage_tip_ko": "감정적 응수 대신 냉정한 집수 계산이 필요했음을 짚을 때 인용.",
+      "usage_tip_en": "Cite when pride pulls a player into an unnecessary, losing fight."
+    },
+    {
+      "id": "P54",
+      "ko": "반발도 받을 때가 있고, 한 걸음 물러설 때가 있다",
+      "en": "Know when to resist and when to yield one step",
+      "tags": ["hane", "direction"],
+      "usage_tip_ko": "모든 곳에 강수로 응수하다 모양이 찢어지는 순간에 인용.",
+      "usage_tip_en": "Use when a quiet concession keeps the bigger plan intact."
+    },
+    {
+      "id": "P55",
+      "ko": "작은 이득을 취하려다 대마를 잃는다",
+      "en": "Don't trade a living group for a handful of points",
+      "tags": ["life_and_death", "endgame"],
+      "usage_tip_ko": "안형 확보보다 몇 집 실리를 앞세우다 대마가 걸린 장면에 인용.",
+      "usage_tip_en": "Cite when greed over small territory puts an entire group's life at risk."
+    },
+    {
+      "id": "P56",
+      "ko": "막으면 젖히고, 젖히면 끊음을 노려라",
+      "en": "Look behind every hane for the hidden cut",
+      "tags": ["hane", "cuts_opponent"],
+      "usage_tip_ko": "젖힘 뒤에 숨은 끊음 약점과 반격 수순을 점검할 때 인용.",
+      "usage_tip_en": "Use when checking tactical follow-ups after a sharp boundary hane."
+    },
+    {
+      "id": "P57",
+      "ko": "연결이 최선일 때는 멋을 부리지 마라",
+      "en": "When a simple connection is right, don't get fancy",
+      "tags": ["connects_groups", "shape"],
+      "usage_tip_ko": "단단히 이으면 유리한 국면에서 불필요한 묘수를 노리다 자멸할 때 인용.",
+      "usage_tip_en": "Cite when solid simplicity beats flashy but risky tactical detours."
+    },
+    {
+      "id": "P58",
+      "ko": "초반 30수는 설계도다",
+      "en": "The first thirty moves are the blueprint",
+      "tags": ["opening", "star_point", "corner_3_3"],
+      "usage_tip_ko": "초반 30수 구간 총평을 열 때 자연스럽게 인용.",
+      "usage_tip_en": "Use to frame the opening summary covering moves 1 to 30."
+    },
+    {
+      "id": "P59",
+      "ko": "돌은 붙일수록 튼튼해지고, 떼어 놓을수록 가벼워진다",
+      "en": "Stones grow heavier when packed together and lighter when spaced well",
+      "tags": ["shape", "empty_triangle"],
+      "usage_tip_ko": "과도한 뭉침(떡수) 대신 탄력 있는 행마를 권할 때 인용.",
+      "usage_tip_en": "Cite to contrast heavy over-concentration with flexible spacing."
+    },
+    {
+      "id": "P60",
+      "ko": "다음 한 수는 지금의 실수에서 배운다",
+      "en": "Every game's turning point is tomorrow's compass",
+      "tags": ["direction", "opening", "endgame"],
+      "usage_tip_ko": "맞춤 분석 PDF 총평 마무리에서 독자를 격려하는 문장으로 활용.",
+      "usage_tip_en": "Use as an encouraging closing note in a reader's personal review PDF."
+    }
+  ]
+}

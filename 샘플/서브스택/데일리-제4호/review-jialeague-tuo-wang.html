@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>퉈자시 vs 왕싱하오 (216수) · Go Fellow 인터랙티브 복기 해설판</title>
+  <title>퉈자시 vs 왕싱하오 (216수) · Go Fellow Interactive Go, Baduk &amp; Weiqi Game Review</title>
+  <meta name="description" content="Interactive Go, Baduk &amp; Weiqi game review board for Tuo Jiaxi 9p vs. Wang Xinghao 9p (216 moves) with KataGo analysis.">
   <style>
     :root {
       --paper: #F2ECE0;
@@ -93,13 +94,16 @@
     .back-issue-link {
       display: inline-flex;
       align-items: center;
-      font-size: 11.5px;
+      justify-content: center;
+      height: 30px;
+      min-height: 30px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--muted);
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 2px 9px;
+      padding: 0 12px;
       white-space: nowrap;
       flex-shrink: 0;
       text-decoration: none;
@@ -138,12 +142,17 @@
       flex-shrink: 0;
     }
     .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-height: 30px;
       border: 1px solid var(--border);
       background: var(--soft);
       color: var(--ink);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11.5px;
+      padding: 0 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -153,6 +162,8 @@
     .icon-pill.muted { color: var(--muted); }
     .lang-grp {
       display: inline-flex;
+      align-items: stretch;
+      height: 30px;
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
@@ -161,21 +172,66 @@
     .lang-grp button {
       border: 0;
       background: transparent;
-      padding: 5px 10px;
-      font-size: 11.5px;
+      height: 100%;
+      padding: 0 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
-      line-height: 1.2;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
     }
     .lang-grp button.on {
       background: var(--ink);
       color: #FFFFFF;
     }
 
+    .top-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-height: 30px;
+      background: #171614;
+      color: #FAF7F0;
+      border-radius: 999px;
+      font-weight: 800;
+      padding: 0 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .top-sub-btn:hover {
+      background: #2E2C29;
+      color: #FAF7F0;
+      text-decoration: none;
+    }
+
+    /* ── Mobile-Only Top Notice Strip ──────────────────── */
+    .mobile-pc-notice {
+      display: none;
+      background: #EAE2D2;
+      border-bottom: 1px solid #D5CEBE;
+      color: #4A4945;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 12px;
+    }
+
     @media (max-width: 720px) {
+      .mobile-pc-notice { display: block; }
       .event-pill { display: none; }
-      .top-title { font-size: 12px; }
+      .top-title { display: none; }
+      .back-issue-link { display: none; }
+      .top-right { gap: 4px; }
+      .top-sub-btn { height: 28px; min-height: 28px; padding: 0 10px; font-size: 11px; }
+      .icon-pill { height: 28px; min-height: 28px; padding: 0 9px; font-size: 11px; }
+      .lang-grp { height: 28px; }
+      .lang-grp button { padding: 0 8px; font-size: 11px; }
       .wrap { padding: 0 12px; }
     }
 
@@ -992,9 +1048,10 @@
     .sub-bar {
       margin: 4px 0 10px;
       padding: 12px 16px;
-      border: 1px solid #D5CEBE;
+      border: 1px solid #171614;
       border-radius: 10px;
-      background: #EAE2D2;
+      background: #171614;
+      color: #FAF7F0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1004,7 +1061,7 @@
     .sub-bar-text {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--ink);
+      color: #FAF7F0;
       line-height: 1.45;
       word-break: keep-all;
       flex: 1 1 240px;
@@ -1017,8 +1074,8 @@
       min-height: 38px;
       padding: 0 18px;
       border-radius: 999px;
-      background: #171614;
-      color: #FAF7F0;
+      background: #FBF8F1;
+      color: #171614;
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
@@ -1027,7 +1084,8 @@
       transition: background 0.15s ease;
     }
     .sub-bar-cta:hover {
-      background: #2E2C29;
+      background: #EAE2D2;
+      color: #171614;
       text-decoration: none;
     }
     .sponsor {
@@ -1057,22 +1115,215 @@
       color: #7D766B;
     }
   
-    .pdf-context-link {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-strong);
-      font-size: 12px;
-      line-height: 1.5;
+    /* ── Board Legend Chip & Compact Range Lock Banner ───── */
+    .board-legend-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
       color: var(--ink-2);
+      flex-wrap: wrap;
       text-align: center;
     }
-    .pdf-context-link a {
+    .legend-dot-red {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2.6px solid #A83226;
+      background: rgba(23, 22, 20, 0.22);
+      vertical-align: -1.5px;
+      margin-right: 3px;
+    }
+    .legend-dot-ai {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid #4A4945;
+      background: rgba(23, 22, 20, 0.45);
+      vertical-align: -1.5px;
+      margin-right: 3px;
+    }
+    .range-lock-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 2px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 2px;
     }
-    .pdf-context-link a:hover { color: var(--crimson); }
+    .range-lock-banner.show {
+      display: flex;
+    }
+    .range-unlock-btn {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FBF8F1;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .range-unlock-btn:hover {
+      background: #2E2C29;
+    }
+    body.compact-mode #commentTitle,
+    body.compact-mode #commentBody,
+    body.compact-mode #tpDiagramBox,
+    body.compact-mode #timelineCard,
+    body.compact-mode #pdfCtaCard,
+    body.compact-mode .sub-bar,
+    body.compact-mode .sponsor {
+      display: none !important;
+    }
+    body.compact-mode .right-stack {
+      gap: 10px;
+    }
+    .pdf-cta-card {
+      margin-top: 12px;
+      background: #FBF8F1;
+      border: 1px solid #D5CEBE;
+      border-left: 4px solid #A83226;
+      border-radius: 8px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pdf-cta-copy {
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+    .pdf-cta-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #171614;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .pdf-cta-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #76746E;
+      line-height: 1.3;
+    }
+    .pdf-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #A83226;
+      color: #FAF7F0;
+      border-radius: 999px;
+      padding: 0 14px;
+      min-height: 36px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .pdf-cta-btn:hover {
+      background: #8D281E;
+      color: #FAF7F0;
+      text-decoration: none;
+    }
+
+    /* ── Try Moves Free-Play Mode ───────────────────────── */
+    .btn.try-on {
+      background: #A83226;
+      border-color: #A83226;
+      color: #FAF7F0;
+    }
+    .btn.try-on:hover {
+      background: #8D281E;
+      border-color: #8D281E;
+    }
+    .try-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 10px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: #F7EBE8;
+      border: 1px solid #DFB9B3;
+      color: #171614;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .try-bar.show {
+      display: flex;
+    }
+    .try-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .try-bar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #A83226;
+      flex-shrink: 0;
+    }
+    .try-bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .try-mini-btn {
+      border: 1px solid #C2B9A6;
+      background: #FBF8F1;
+      color: #171614;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .try-mini-btn:hover:not(:disabled) {
+      background: #EAE2D2;
+      border-color: #171614;
+    }
+    .try-mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .try-mini-btn.exit {
+      background: #171614;
+      border-color: #171614;
+      color: #FAF7F0;
+    }
+    .try-mini-btn.exit:hover {
+      background: #2E2C29;
+    }
     
   </style>
 </head>
@@ -1082,7 +1333,7 @@
       <div class="top-left">
         <a class="brand-mark" href="https://gofellow.substack.com" target="_blank" rel="noopener">Go Fellow</a>
         <a class="back-issue-link" id="backIssueLink" href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html">← 제4호 본문</a>
-        <span class="event-pill" id="eventPill">제2회 신한은행 세계 기선전 4강</span>
+        <span class="event-pill" id="eventPill">2026 중국 위기 갑조리그 총결승 4R · 주장전</span>
         <span class="top-title" id="topTitle">퉈자시 vs 왕싱하오 · 216수 백 불계승</span>
       </div>
       <div class="top-right">
@@ -1091,11 +1342,17 @@
           <button type="button" data-lang="ko" class="on">KO</button>
           <button type="button" data-lang="en">EN</button>
         </div>
+        <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com" target="_blank" rel="noopener">무료 구독 →</a>
       </div>
     </div>
   </header>
+  <div class="mobile-pc-notice" id="mobilePcNotice">PC로 보시면 보다 편하게 보실 수 있습니다.</div>
 
   <main class="wrap">
+    <div class="range-lock-banner" id="rangeLockBanner">
+      <span id="rangeLockText"></span>
+      <button type="button" class="range-unlock-btn" id="rangeUnlockBtn">전체 기보 보기</button>
+    </div>
     <div class="grid">
       <!-- Left: Status Strip + Board + 2-Row Controls -->
       <section class="panel-card">
@@ -1120,9 +1377,24 @@
           </div>
         </div>
 
+        <div class="try-bar" id="tryBar">
+          <span class="try-bar-label"><i class="try-bar-dot"></i><span id="tryBarText">직접 두어보기 모드</span></span>
+          <div class="try-bar-actions">
+            <button class="try-mini-btn" id="tryUndoBtn" type="button">한 수 무르기</button>
+            <button class="try-mini-btn" id="tryPassBtn" type="button">한 수 쉼</button>
+            <button class="try-mini-btn exit" id="tryExitBtn" type="button">실전 복귀</button>
+          </div>
+        </div>
+
         <div class="board-frame">
           <div class="board-toast" id="boardToast"></div>
           <svg id="boardSvg" viewBox="0 0 760 760" role="img" aria-label="Interactive Go Board"></svg>
+        </div>
+
+        <div class="board-legend-chip" id="boardLegendChip">
+          <span><i class="legend-dot-red"></i>테두리 = 다음 실전 수</span>
+          <span>·</span>
+          <span><i class="legend-dot-ai"></i>반투명 원 = AI 추천수</span>
         </div>
 
         <div class="ctrl-wrap">
@@ -1153,6 +1425,7 @@
             <div class="toggle-grp">
               <button class="btn gold-on" id="recToggleBtn" type="button">AI 추천수 ON</button>
               <button class="btn on" id="coordToggleBtn" type="button">좌표 ON</button>
+              <button class="btn" id="tryToggleBtn" type="button">직접 두어보기</button>
             </div>
           </div>
         </div>
@@ -1185,10 +1458,16 @@
           <h3 class="comment-title" id="commentTitle"></h3>
           <p class="comment-body" id="commentBody"></p>
           <div class="tp-diagram-box" id="tpDiagramBox" style="display:none;"></div>
-          <div class="pdf-context-link" id="pdfContextLink"><a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">내 대국도 이런 KataGo·자연어 해설 PDF로 받아보고 싶다면? $10 →</a></div>
+          <div class="pdf-cta-card" id="pdfCtaCard">
+            <div class="pdf-cta-copy">
+              <div class="pdf-cta-title" id="pdfCtaTitle">보다 자세하고 친절한 나만의 기보 해설집을 만나세요</div>
+              <div class="pdf-cta-sub" id="pdfCtaSub">최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장</div>
+            </div>
+            <a class="pdf-cta-btn" id="pdfCtaBtn" href="https://thegofellow.com/custom-review.html" target="_blank" rel="noopener">내 기보 해설 만들기 →</a>
+          </div>
         </div>
 
-        <div class="panel-card">
+        <div class="panel-card" id="timelineCard">
           <div class="card-head" style="margin-bottom:8px;">
             <h2 class="box-title" id="jumpTitle">승부처 타임라인</h2>
             <span id="jumpCount" style="font-size:11px;font-weight:700;color:var(--muted);">7 scenes</span>
@@ -1203,18 +1482,18 @@
     </div>
 
     <aside class="sub-bar" aria-label="Subscribe to Go Fellow">
-      <div class="sub-bar-text" id="revSubText">내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요</div>
-      <a class="sub-bar-cta" id="revSubCta" href="https://gofellow.substack.com" target="_blank" rel="noopener">구독하기 →</a>
+      <div class="sub-bar-text" id="revSubText">매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+      <a class="sub-bar-cta" id="revSubCta" href="https://gofellow.substack.com/subscribe" target="_blank" rel="noopener">무료 구독 신청 →</a>
     </aside>
 
     <aside class="sponsor" aria-label="Sponsor Banner">
       <div id="revSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)</div>
-      <a id="revSponsorCta" href="mailto:editor.gofellow@gmail.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+      <a id="revSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
     </aside>
   </main>
 
   <footer>
-    <strong>Go Fellow</strong> · Interactive Game Review · <a href="mailto:editor.gofellow@gmail.com">editor.gofellow@gmail.com</a>
+    <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Interactive Game Review · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>
     <div class="kbd-hint" id="kbdHint">단축키: ← / → (±1수) · Shift + ← / → (±5수) · Space (자동재생) · V (이 수의 AI 대안)</div>
   </footer>
 
@@ -1234,6 +1513,10 @@ const TOTAL_MOVES = REVIEW_DATA.moves.length;
 
 let lang = "ko";
 let curMove = 0;
+let rangeMin = 0;
+let rangeMax = TOTAL_MOVES;
+let rangeLocked = false;
+let compactMode = false;
 let numMode = "recent"; // "off" | "recent" | "all"
 let showRecs = true;
 let showCoords = true;
@@ -1249,6 +1532,11 @@ let pvStep = 0;
 
 // Hover preview state (temporary, never alters pinned pvMode)
 let hoverCandIdx = -1;
+
+// Try Moves (free-play sandbox with real Go rules)
+let tryMode = false;
+let tryBaseMove = 0;
+let tryHistory = []; // Array of { b, mnum, tnum, cb, cw, turn, hash, seq, lastX, lastY, isPass }
 
 // KaTrain (MIT) Studio WAV Audio Engine — Web Audio API primary + preloaded HTMLAudioElement fallback
 const STONE_SOUND_FILES = ["stone1.wav", "stone2.wav", "stone3.wav", "stone4.wav", "stone5.wav"];
@@ -1614,13 +1902,191 @@ function renderStatusStrip(cb, cw) {
   }
 }
 
+function boardHash(b) {
+  let s = "";
+  for (let y = 0; y < 19; y++) {
+    s += b[y].join("");
+  }
+  return s;
+}
+
+function cloneGrid(g) {
+  return g.map(row => row.slice());
+}
+
+function enterTryMode() {
+  stopAutoPlay();
+  pvMode = "none";
+  pvStep = 0;
+  hoverCandIdx = -1;
+  showBoardToast("");
+  const basePos = computePosition(curMove, null);
+  const startTurn = (curMove % 2 === 0) ? 1 : 2;
+  tryMode = true;
+  tryBaseMove = curMove;
+  tryHistory = [{
+    b: cloneGrid(basePos.b),
+    mnum: cloneGrid(basePos.mnum),
+    tnum: Array.from({ length: 19 }, () => Array(19).fill(0)),
+    cb: basePos.cb,
+    cw: basePos.cw,
+    turn: startTurn,
+    hash: boardHash(basePos.b),
+    seq: 0,
+    lastX: -1,
+    lastY: -1,
+    isPass: false
+  }];
+  renderBoardSvgOnly();
+  syncControlsUI();
+}
+
+function exitTryMode(silent = false) {
+  if (!tryMode) return;
+  tryMode = false;
+  tryHistory = [];
+  if (!silent) {
+    showBoardToast("");
+    renderBoardSvgOnly();
+    syncControlsUI();
+  }
+}
+
+function getTryState() {
+  return tryHistory.length ? tryHistory[tryHistory.length - 1] : null;
+}
+
+function tryPlayAt(x, y) {
+  const st = getTryState();
+  if (!st || x < 0 || x >= 19 || y < 0 || y >= 19) return;
+  if (st.b[y][x] !== 0) return;
+
+  const b = cloneGrid(st.b);
+  const mnum = cloneGrid(st.mnum);
+  const tnum = cloneGrid(st.tnum);
+  const col = st.turn;
+  const opp = col === 1 ? 2 : 1;
+  const nextSeq = st.seq + 1;
+
+  function nbrs(cx, cy) {
+    const r = [];
+    if (cx > 0) r.push([cx - 1, cy]);
+    if (cx < 18) r.push([cx + 1, cy]);
+    if (cy > 0) r.push([cx, cy - 1]);
+    if (cy < 18) r.push([cx, cy + 1]);
+    return r;
+  }
+  function getGrp(sx, sy) {
+    const c = b[sy][sx];
+    const stack = [[sx, sy]];
+    const vis = new Set([sy * 19 + sx]);
+    const grp = [[sx, sy]];
+    let libs = 0;
+    while (stack.length) {
+      const [cx, cy] = stack.pop();
+      for (const [nx, ny] of nbrs(cx, cy)) {
+        if (b[ny][nx] === 0) libs++;
+        else if (b[ny][nx] === c && !vis.has(ny * 19 + nx)) {
+          vis.add(ny * 19 + nx);
+          grp.push([nx, ny]);
+          stack.push([nx, ny]);
+        }
+      }
+    }
+    return { grp, libs };
+  }
+
+  b[y][x] = col;
+  mnum[y][x] = 0;
+  tnum[y][x] = nextSeq;
+
+  let cap = 0;
+  for (const [nx, ny] of nbrs(x, y)) {
+    if (b[ny][nx] === opp) {
+      const g = getGrp(nx, ny);
+      if (g.libs === 0) {
+        for (const [gx, gy] of g.grp) {
+          b[gy][gx] = 0;
+          mnum[gy][gx] = 0;
+          tnum[gy][gx] = 0;
+          cap++;
+        }
+      }
+    }
+  }
+
+  const selfGrp = getGrp(x, y);
+  if (selfGrp.libs === 0) {
+    showBoardToast(lang === "ko" ? "자충수는 둘 수 없습니다." : "Suicide move is not allowed.");
+    setTimeout(() => showBoardToast(""), 1600);
+    return;
+  }
+
+  const newHash = boardHash(b);
+  if (tryHistory.length >= 2 && newHash === tryHistory[tryHistory.length - 2].hash) {
+    showBoardToast(lang === "ko" ? "패 규칙: 바로 되따낼 수 없습니다." : "Ko rule: cannot recapture immediately.");
+    setTimeout(() => showBoardToast(""), 1600);
+    return;
+  }
+
+  tryHistory.push({
+    b,
+    mnum,
+    tnum,
+    cb: st.cb + (col === 1 ? cap : 0),
+    cw: st.cw + (col === 2 ? cap : 0),
+    turn: opp,
+    hash: newHash,
+    seq: nextSeq,
+    lastX: x,
+    lastY: y,
+    isPass: false
+  });
+
+  showBoardToast("");
+  playStoneSound(cap);
+  renderBoardSvgOnly();
+  syncControlsUI();
+}
+
+function tryPass() {
+  const st = getTryState();
+  if (!st) return;
+  tryHistory.push({
+    b: cloneGrid(st.b),
+    mnum: cloneGrid(st.mnum),
+    tnum: cloneGrid(st.tnum),
+    cb: st.cb,
+    cw: st.cw,
+    turn: st.turn === 1 ? 2 : 1,
+    hash: st.hash,
+    seq: st.seq + 1,
+    lastX: -1,
+    lastY: -1,
+    isPass: true
+  });
+  showBoardToast(lang === "ko" ? "한 수 쉼(패스)" : "Pass");
+  setTimeout(() => showBoardToast(""), 1100);
+  renderBoardSvgOnly();
+  syncControlsUI();
+}
+
+function tryUndo() {
+  if (tryHistory.length <= 1) return;
+  tryHistory.pop();
+  showBoardToast("");
+  renderBoardSvgOnly();
+  syncControlsUI();
+}
+
 function renderBoardSvgOnly() {
   const svg = document.getElementById("boardSvg");
-  const pvSpec = getActivePvSpec();
-  const baseLimit = pvSpec ? pvSpec.baseMove : curMove;
-  const pvSlice = pvSpec ? pvSpec.seq.slice(0, pvSpec.step) : [];
-  const pos = computePosition(baseLimit, pvSlice);
-  const actualPos = pvSpec ? computePosition(curMove, null) : pos;
+  const tState = tryMode ? getTryState() : null;
+  const pvSpec = tState ? null : getActivePvSpec();
+  const baseLimit = tState ? tryBaseMove : (pvSpec ? pvSpec.baseMove : curMove);
+  const pvSlice = (!tState && pvSpec) ? pvSpec.seq.slice(0, pvSpec.step) : [];
+  const pos = tState ? { b: tState.b, mnum: tState.mnum, cb: tState.cb, cw: tState.cw } : computePosition(baseLimit, pvSlice);
+  const actualPos = tState ? pos : (pvSpec ? computePosition(curMove, null) : pos);
 
   const size = 760;
   const pad = showCoords ? 42 : 28;
@@ -1671,10 +2137,27 @@ function renderBoardSvgOnly() {
       const cx = pad + x * step;
       const cy = pad + y * step;
       const mn = pos.mnum[y][x];
-      const isPV = mn < 0;
-      const isLast = !pvSpec && lastActualMove && (lastActualMove.x - 1 === x && 19 - lastActualMove.y === y);
+      const tn = tState ? tState.tnum[y][x] : 0;
+      const isTryStone = tn > 0;
+      const isPV = !isTryStone && mn < 0;
+      const isLast = !tState && !pvSpec && lastActualMove && (lastActualMove.x - 1 === x && 19 - lastActualMove.y === y);
 
-      if (isPV) {
+      if (isTryStone) {
+        const isTryLast = tState && tState.lastX === x && tState.lastY === y;
+        const fs = tn >= 100 ? 10.2 : 12;
+        out += `<g filter="url(#stoneShadow)">`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col === 1 ? 'url(#blackStone)' : 'url(#whiteStone)'}" stroke="${col === 1 ? '#0A0908' : '#9E927E'}" stroke-width="${col === 1 ? 0.5 : 0.8}"/>`;
+        if (col === 1) {
+          out += `<ellipse cx="${cx - r * 0.30}" cy="${cy - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.13}" transform="rotate(-32 ${cx - r * 0.30} ${cy - r * 0.32})" fill="rgba(255,255,255,0.22)"/>`;
+        } else {
+          out += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.30}" rx="${r * 0.20}" ry="${r * 0.11}" transform="rotate(-32 ${cx - r * 0.28} ${cy - r * 0.30})" fill="rgba(255,255,255,0.70)"/>`;
+        }
+        out += `</g>`;
+        if (isTryLast) {
+          out += `<circle cx="${cx}" cy="${cy}" r="${r - 1.8}" fill="none" stroke="#A83226" stroke-width="2.2"/>`;
+        }
+        out += `<text x="${cx}" y="${cy + 4.1}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${isTryLast ? (col === 1 ? '#FCA5A5' : '#A83226') : (col === 1 ? '#FAF7F0' : '#171614')}">${tn}</text>`;
+      } else if (isPV) {
         const pvIdx = -mn;
         const isCurrentPvStep = pvSpec && pvSpec.kind !== "hover" && pvIdx === pvSpec.step;
         const pvStroke = isCurrentPvStep
@@ -1710,31 +2193,34 @@ function renderBoardSvgOnly() {
     }
   }
 
-  // AI Candidate Moves — STRICT Single-Color-Per-Turn Rule!
+  // AI Candidate Moves — Enlarged (+25%) Monochrome Turn Colors + Next Actual Move (#A83226) Ring!
   const nextTurn = (curMove % 2 === 0) ? "B" : "W";
   const recs = getRecs(curMove);
-  if (pvMode === "none" && showRecs && recs.length && curMove < TOTAL_MOVES) {
+  const nextActualMv = (curMove < TOTAL_MOVES) ? REVIEW_DATA.moves[curMove] : null;
+  const candR = step * 0.445; // ~94% of stone radius (enlarged +25% for instant readability)
+
+  if (!tState && pvMode === "none" && showRecs && hoverCandIdx < 0 && curMove < TOTAL_MOVES) {
+    let matchedActual = false;
     recs.slice(0, 3).forEach((rec, i) => {
       const p = parseGtp(rec.move);
-      if (!p) return;
-      // Don't hide the hovered candidate's stone "1", only skip occupied base stones
-      if (pos.b[p.y][p.x] !== 0 && hoverCandIdx < 0) return;
-      if (hoverCandIdx >= 0) return; // Show clean PV stones while hovering
+      if (!p || pos.b[p.y][p.x] !== 0) return;
       const cx = pad + p.x * step;
       const cy = pad + p.y * step;
       const isTop = i === 0;
+      const isNextActual = nextActualMv && (nextActualMv.gtp === rec.move);
+      if (isNextActual) matchedActual = true;
 
       let fill, stroke, sw, textFill;
       if (nextTurn === "B") {
-        fill = isTop ? "rgba(18, 17, 15, 0.82)" : "rgba(18, 17, 15, 0.44)";
-        stroke = isTop ? "#D5CEBE" : "rgba(255,255,255,0.45)";
-        sw = isTop ? 1.5 : 1;
-        textFill = isTop ? "#FAFAF7" : "#FFFFFF";
+        fill = i === 0 ? "rgba(23, 22, 20, 0.78)" : (i === 1 ? "rgba(23, 22, 20, 0.50)" : "rgba(23, 22, 20, 0.36)");
+        stroke = isTop ? "#171614" : "rgba(23,22,20,0.65)";
+        sw = isTop ? 1.8 : 1.1;
+        textFill = "#FAF7F0";
       } else {
-        fill = isTop ? "rgba(255, 253, 248, 0.92)" : "rgba(255, 253, 248, 0.60)";
-        stroke = isTop ? "#171614" : "rgba(42,32,20,0.55)";
-        sw = isTop ? 1.6 : 1;
-        textFill = isTop ? "#171614" : "#1F1D1A";
+        fill = i === 0 ? "rgba(255, 253, 248, 0.86)" : (i === 1 ? "rgba(255, 253, 248, 0.60)" : "rgba(255, 253, 248, 0.44)");
+        stroke = isTop ? "#4A4945" : "rgba(74,73,69,0.58)";
+        sw = isTop ? 1.9 : 1.1;
+        textFill = "#171614";
       }
 
       const displayWr = nextTurn === "B"
@@ -1742,14 +2228,47 @@ function renderBoardSvgOnly() {
         : Math.round(100 - rec.blackWinrate);
 
       out += `<g class="cand-node" data-idx="${i}" style="cursor:pointer;">`;
-      out += `<circle cx="${cx}" cy="${cy}" r="${r * 0.82}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
-      out += `<text x="${cx}" y="${cy + 3.8}" text-anchor="middle" font-size="10.2" font-weight="800" fill="${textFill}" pointer-events="none">${displayWr}%</text>`;
+      if (isNextActual) {
+        out += `<circle cx="${cx}" cy="${cy}" r="${candR + 1.8}" fill="none" stroke="#A83226" stroke-width="3.2"/>`;
+      }
+      out += `<circle cx="${cx}" cy="${cy}" r="${candR}" fill="${fill}" stroke="${isNextActual ? '#FFFFFF' : stroke}" stroke-width="${isNextActual ? 1.1 : sw}"/>`;
+      out += `<text x="${cx}" y="${cy + 4.3}" text-anchor="middle" font-size="11.8" font-weight="800" fill="${textFill}" pointer-events="none">${displayWr}%</text>`;
       out += `</g>`;
     });
+
+    // If the next actual move is NOT in AI's top 3, draw a translucent vermilion-ringed marker
+    if (!matchedActual && nextActualMv) {
+      const np = parseGtp(nextActualMv.gtp);
+      if (np && pos.b[np.y][np.x] === 0) {
+        const ncx = pad + np.x * step;
+        const ncy = pad + np.y * step;
+        const nFill = nextTurn === "B" ? "rgba(23, 22, 20, 0.56)" : "rgba(255, 253, 248, 0.78)";
+        const nText = nextTurn === "B" ? "#FAF7F0" : "#171614";
+        const nLbl = lang === "ko" ? "실전" : "NEXT";
+        const nFs = lang === "ko" ? "9.8" : "8.6";
+        out += `<g class="next-actual-marker" pointer-events="none">`;
+        out += `<circle cx="${ncx}" cy="${ncy}" r="${candR}" fill="${nFill}" stroke="#FFFFFF" stroke-width="1.2"/>`;
+        out += `<circle cx="${ncx}" cy="${ncy}" r="${candR + 1.3}" fill="none" stroke="#A83226" stroke-width="3.0"/>`;
+        out += `<text x="${ncx}" y="${ncy + 3.6}" text-anchor="middle" font-size="${nFs}" font-weight="800" fill="${nText}">${nLbl}</text>`;
+        out += `</g>`;
+      }
+    }
+  }
+
+  // Try Moves interactive empty intersection hit targets
+  if (tState) {
+    for (let y = 0; y < 19; y++) {
+      for (let x = 0; x < 19; x++) {
+        if (pos.b[y][x] !== 0) continue;
+        const cx = pad + x * step;
+        const cy = pad + y * step;
+        out += `<circle class="try-hit" data-x="${x}" data-y="${y}" cx="${cx}" cy="${cy}" r="${step * 0.48}" fill="transparent" style="cursor:pointer;"/>`;
+      }
+    }
   }
 
   // If hovering a candidate, add an invisible hit target on the hovered intersection so mouseleave works smoothly
-  if (hoverCandIdx >= 0 && pvMode === "none" && recs[hoverCandIdx]) {
+  if (!tState && hoverCandIdx >= 0 && pvMode === "none" && recs[hoverCandIdx]) {
     const hp = parseGtp(recs[hoverCandIdx].move);
     if (hp) {
       out += `<circle class="cand-hover-catcher" cx="${pad + hp.x * step}" cy="${pad + hp.y * step}" r="${r * 1.15}" fill="transparent" style="cursor:pointer;"/>`;
@@ -1757,6 +2276,26 @@ function renderBoardSvgOnly() {
   }
 
   svg.innerHTML = out;
+
+  if (tState) {
+    svg.querySelectorAll(".try-hit").forEach(hit => {
+      hit.addEventListener("click", (e) => {
+        e.stopPropagation();
+        tryPlayAt(parseInt(hit.dataset.x, 10), parseInt(hit.dataset.y, 10));
+      });
+    });
+    renderStatusStrip(actualPos.cb, actualPos.cw);
+    const pill = document.getElementById("turnPill");
+    const turnText = document.getElementById("turnText");
+    if (pill && turnText) {
+      const isB = tState.turn === 1;
+      pill.className = `turn-pill ${isB ? "b" : "w"}`;
+      turnText.textContent = lang === "ko"
+        ? `시도 중 · ${isB ? "흑" : "백"} 차례`
+        : `Try · ${isB ? "Black" : "White"}`;
+    }
+    return;
+  }
 
   // Bind candidate hover & click events
   const isTouchOnly = window.matchMedia && window.matchMedia("(hover: none)").matches;
@@ -2008,10 +2547,10 @@ function renderCommentary() {
     headerEl.innerHTML = `<span class="move-badge">${lang === "ko" ? "대국 개시 전" : "Opening Position"}</span>`;
     cmpEl.style.display = "none";
     cmpEl.innerHTML = "";
-    titleEl.textContent = lang === "ko" ? "제2회 신한은행 세계 기선전 4강" : "2nd Shinhan Bank World Kiseon · Semifinal";
+    titleEl.textContent = lang === "ko" ? "2026 중국 위기 갑조리그 총결승 4R · 주장전" : "2026 Chinese Jia League Finals R4 · Captain's Board";
     bodyEl.textContent = lang === "ko"
-      ? "▶ 버튼, 슬라이더 또는 아래 승부처 타임라인을 눌러 223수 전체 기보와 KataGo AI 추천수를 바로 살펴보세요."
-      : "Use ▶, the slider, or the turning point timeline below to step through all 223 moves with KataGo candidate moves.";
+      ? "▶ 버튼, 슬라이더 또는 아래 승부처 타임라인을 눌러 216수 전체 기보와 KataGo AI 추천수를 바로 살펴보세요."
+      : "Use ▶, the slider, or the turning point timeline below to step through all 216 moves with KataGo candidate moves.";
   } else {
     const mv = REVIEW_DATA.moves[curMove - 1];
     const isB = mv.c === "B";
@@ -2222,15 +2761,39 @@ function renderTimeline() {
 }
 
 function syncControlsUI() {
-  document.getElementById("moveSlider").value = curMove;
-  document.getElementById("moveCounter").textContent = `${curMove} / ${TOTAL_MOVES}`;
+  const slider = document.getElementById("moveSlider");
+  slider.min = rangeMin;
+  slider.max = rangeMax;
+  slider.value = curMove;
+  document.getElementById("moveCounter").textContent = rangeLocked
+    ? `${curMove} / ${rangeMax} (${rangeMin}–${rangeMax})`
+    : `${curMove} / ${TOTAL_MOVES}`;
 
-  document.getElementById("bFirst").disabled = curMove <= 0;
-  document.getElementById("bPrev5").disabled = curMove <= 0;
-  document.getElementById("bPrev").disabled = curMove <= 0;
-  document.getElementById("bNext").disabled = curMove >= TOTAL_MOVES;
-  document.getElementById("bNext5").disabled = curMove >= TOTAL_MOVES;
-  document.getElementById("bLast").disabled = curMove >= TOTAL_MOVES;
+  document.getElementById("bFirst").disabled = curMove <= rangeMin;
+  document.getElementById("bPrev5").disabled = curMove <= rangeMin;
+  document.getElementById("bPrev").disabled = curMove <= rangeMin;
+  document.getElementById("bNext").disabled = curMove >= rangeMax;
+  document.getElementById("bNext5").disabled = curMove >= rangeMax;
+  document.getElementById("bLast").disabled = curMove >= rangeMax;
+
+  const lockBanner = document.getElementById("rangeLockBanner");
+  if (lockBanner) {
+    lockBanner.classList.toggle("show", rangeLocked);
+    if (rangeLocked) {
+      document.getElementById("rangeLockText").textContent = lang === "ko"
+        ? `구간 집중 보기: ${rangeMin}–${rangeMax}수 (${compactMode ? "컴팩트 보드 모드" : "범위 잠금"})`
+        : `Chapter View: Moves ${rangeMin}–${rangeMax} (${compactMode ? "Compact Mode" : "Range Locked"})`;
+      document.getElementById("rangeUnlockBtn").textContent = lang === "ko" ? "전체 기보 보기" : "View Full Game";
+    }
+  }
+  document.body.classList.toggle("compact-mode", compactMode);
+
+  const legendChip = document.getElementById("boardLegendChip");
+  if (legendChip) {
+    legendChip.innerHTML = lang === "ko"
+      ? `<span><i class="legend-dot-red"></i>테두리 = 다음 실전 수</span><span>·</span><span><i class="legend-dot-ai"></i>반투명 원 = AI 추천수</span>`
+      : `<span><i class="legend-dot-red"></i>Red ring = Next actual move</span><span>·</span><span><i class="legend-dot-ai"></i>Translucent = AI candidates</span>`;
+  }
 
   const recBtn = document.getElementById("recToggleBtn");
   recBtn.classList.toggle("gold-on", showRecs);
@@ -2243,6 +2806,32 @@ function syncControlsUI() {
   coordBtn.textContent = showCoords
     ? (lang === "ko" ? "좌표 ON" : "Coords ON")
     : (lang === "ko" ? "좌표 OFF" : "Coords OFF");
+
+  const tryBtn = document.getElementById("tryToggleBtn");
+  if (tryBtn) {
+    tryBtn.classList.toggle("try-on", tryMode);
+    tryBtn.textContent = tryMode
+      ? (lang === "ko" ? "실전 복귀" : "Exit Try")
+      : (lang === "ko" ? "직접 두어보기" : "Try Moves");
+  }
+  const tryBar = document.getElementById("tryBar");
+  if (tryBar) {
+    tryBar.classList.toggle("show", tryMode);
+    if (tryMode) {
+      const st = getTryState();
+      const who = st && st.turn === 1
+        ? (lang === "ko" ? "흑 차례" : "Black to play")
+        : (lang === "ko" ? "백 차례" : "White to play");
+      const cnt = st ? st.seq : 0;
+      document.getElementById("tryBarText").textContent = lang === "ko"
+        ? `직접 두어보기 모드 (${who} · ${cnt}수)`
+        : `Try Moves mode (${who} · ${cnt})`;
+      document.getElementById("tryUndoBtn").textContent = lang === "ko" ? "한 수 무르기" : "Undo";
+      document.getElementById("tryUndoBtn").disabled = tryHistory.length <= 1;
+      document.getElementById("tryPassBtn").textContent = lang === "ko" ? "한 수 쉼" : "Pass";
+      document.getElementById("tryExitBtn").textContent = lang === "ko" ? "실전 복귀" : "Restore Game";
+    }
+  }
 
   const sndBtn = document.getElementById("soundBtn");
   sndBtn.classList.toggle("muted", !soundOn);
@@ -2282,9 +2871,9 @@ function toggleAutoPlay() {
     syncControlsUI();
     return;
   }
-  if (curMove >= TOTAL_MOVES) curMove = 0;
+  if (curMove >= rangeMax) curMove = rangeMin;
   timer = setInterval(() => {
-    if (curMove >= TOTAL_MOVES) {
+    if (curMove >= rangeMax) {
       stopAutoPlay();
       syncControlsUI();
       return;
@@ -2295,7 +2884,8 @@ function toggleAutoPlay() {
 }
 
 function goMove(m, sound = false) {
-  const target = Math.max(0, Math.min(TOTAL_MOVES, m));
+  if (tryMode) exitTryMode(true);
+  const target = Math.max(rangeMin, Math.min(rangeMax, m));
   if (target === curMove && pvMode === "none") return;
   curMove = target;
   pvMode = "none";
@@ -2334,18 +2924,41 @@ function applyLang() {
   document.getElementById("sgfLink").textContent = lang === "ko" ? "원본 SGF 다운로드 →" : "Download Original SGF →";
   document.getElementById("srcLabel").textContent = lang === "ko" ? "출처: KifuDepot" : "Source: KifuDepot";
   document.getElementById("revSubText").textContent = lang === "ko"
-    ? "내일 프로 대국 복기와 사활을 메일로 무료로 받아보세요"
-    : "Get tomorrow's pro game & tsumego free in your inbox";
-  document.getElementById("revSubCta").textContent = lang === "ko" ? "구독하기 →" : "Subscribe →";
+    ? "매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요"
+    : "5 minutes every weekday — global Go in your inbox";
+  document.getElementById("revSubCta").textContent = lang === "ko" ? "무료 구독 신청 →" : "Subscribe Free →";
   document.getElementById("revSponsorText").innerHTML = lang === "ko"
     ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯 (Go Fellow 웹 복기판)"
     : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Interactive Review)";
   document.getElementById("revSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Advertise with Go Fellow →";
-  const pdfCtx = document.getElementById("pdfContextLink");
-  if (pdfCtx) {
-    pdfCtx.innerHTML = lang === "ko"
-      ? `<a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">내 대국도 이런 KataGo·자연어 해설 PDF로 받아보고 싶다면? $10 →</a>`
-      : `<a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Want this KataGo + plain-English PDF for your own game? $10 →</a>`;
+  const topSubBtn = document.getElementById("topSubBtn");
+  if (topSubBtn) {
+    topSubBtn.textContent = lang === "ko" ? "무료 구독 →" : "Free Subscribe →";
+  }
+  const mobilePcNotice = document.getElementById("mobilePcNotice");
+  if (mobilePcNotice) {
+    mobilePcNotice.textContent = lang === "ko"
+      ? "PC로 보시면 보다 편하게 보실 수 있습니다."
+      : "For the best viewing experience, view this board on desktop.";
+  }
+  const pdfCtaTitle = document.getElementById("pdfCtaTitle");
+  const pdfCtaSub = document.getElementById("pdfCtaSub");
+  const pdfCtaBtn = document.getElementById("pdfCtaBtn");
+  if (pdfCtaTitle) {
+    pdfCtaTitle.textContent = lang === "ko"
+      ? "보다 자세하고 친절한 나만의 기보 해설집을 만나세요"
+      : "Discover a clearer, more personal review book for your own game";
+  }
+  if (pdfCtaSub) {
+    pdfCtaSub.textContent = lang === "ko"
+      ? "최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장"
+      : "Up to 2,000-visit deep analysis, interactive board with variations, PDF to keep";
+  }
+  if (pdfCtaBtn) {
+    pdfCtaBtn.textContent = lang === "ko" ? "내 기보 해설 만들기 →" : "Build My Game Review →";
+    pdfCtaBtn.href = lang === "ko"
+      ? "https://thegofellow.com/custom-review.html"
+      : "https://thegofellow.com/custom-review.html?lang=en";
   }
   document.getElementById("kbdHint").textContent = lang === "ko"
     ? "단축키: ← / → (±1수) · Shift + ← / → (±5수) · Space (자동재생) · V (이 수의 AI 대안)"
@@ -2354,12 +2967,19 @@ function applyLang() {
 }
 
 // Event Bindings
-document.getElementById("bFirst").onclick = () => { stopAutoPlay(); goMove(0); };
+document.getElementById("bFirst").onclick = () => { stopAutoPlay(); goMove(rangeMin); };
 document.getElementById("bPrev5").onclick = () => { stopAutoPlay(); goMove(curMove - 5, true); };
 document.getElementById("bPrev").onclick = () => { stopAutoPlay(); goMove(curMove - 1, true); };
 document.getElementById("bNext").onclick = () => { stopAutoPlay(); goMove(curMove + 1, true); };
 document.getElementById("bNext5").onclick = () => { stopAutoPlay(); goMove(curMove + 5, true); };
-document.getElementById("bLast").onclick = () => { stopAutoPlay(); goMove(TOTAL_MOVES, true); };
+document.getElementById("bLast").onclick = () => { stopAutoPlay(); goMove(rangeMax, true); };
+document.getElementById("rangeUnlockBtn").onclick = () => {
+  rangeMin = 0;
+  rangeMax = TOTAL_MOVES;
+  rangeLocked = false;
+  compactMode = false;
+  renderAll();
+};
 document.getElementById("playBtn").onclick = () => toggleAutoPlay();
 document.getElementById("moveSlider").oninput = (e) => {
   stopAutoPlay();
@@ -2377,6 +2997,13 @@ document.getElementById("coordToggleBtn").onclick = () => {
   renderBoardSvgOnly();
   syncControlsUI();
 };
+document.getElementById("tryToggleBtn").onclick = () => {
+  if (tryMode) exitTryMode();
+  else enterTryMode();
+};
+document.getElementById("tryUndoBtn").onclick = () => tryUndo();
+document.getElementById("tryPassBtn").onclick = () => tryPass();
+document.getElementById("tryExitBtn").onclick = () => exitTryMode();
 document.getElementById("soundBtn").onclick = () => {
   soundOn = !soundOn;
   syncControlsUI();
@@ -2434,7 +3061,7 @@ document.getElementById("boardSvg").addEventListener("mouseleave", () => {
   }
 });
 
-// Boot: parse URL query params (?lang=en&move=N)
+// Boot: parse URL query params (?lang=en&move=N&from=A&to=B&mode=compact)
 const params = new URLSearchParams(window.location.search);
 if (params.get("lang") === "en") {
   lang = "en";
@@ -2442,12 +3069,27 @@ if (params.get("lang") === "en") {
     x.classList.toggle("on", x.dataset.lang === "en");
   });
 }
+const rawFromParam = params.get("from");
+const rawToParam = params.get("to");
+if (rawFromParam !== null && /^\d+$/.test(rawFromParam.trim())) {
+  rangeMin = Math.max(0, Math.min(TOTAL_MOVES, parseInt(rawFromParam.trim(), 10)));
+  rangeLocked = true;
+}
+if (rawToParam !== null && /^\d+$/.test(rawToParam.trim())) {
+  rangeMax = Math.max(rangeMin, Math.min(TOTAL_MOVES, parseInt(rawToParam.trim(), 10)));
+  rangeLocked = true;
+}
+if (params.get("mode") === "compact") {
+  compactMode = true;
+}
 const rawMoveParam = params.get("move");
 if (rawMoveParam !== null && /^\d+$/.test(rawMoveParam.trim())) {
   const parsedMove = parseInt(rawMoveParam.trim(), 10);
   if (Number.isFinite(parsedMove)) {
-    curMove = Math.max(0, Math.min(TOTAL_MOVES, parsedMove));
+    curMove = Math.max(rangeMin, Math.min(rangeMax, parsedMove));
   }
+} else if (rangeLocked) {
+  curMove = rangeMin;
 }
 
 renderSliderTicks();
