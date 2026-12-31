@@ -337,13 +337,16 @@
       font-size: 13.75px; font-weight: 600; color: var(--ink); line-height: 1.45;
       transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .poll-option:hover { border-color: var(--ink); background: #F5EFE3; }
+    .poll-option:hover:not(:disabled):not(.locked) { border-color: var(--ink); background: #F5EFE3; }
     .poll-option-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .poll-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex-shrink: 0; transition: background 0.14s ease; }
     .poll-check { font-size: 13px; font-weight: 800; color: var(--ink); flex-shrink: 0; opacity: 0; }
     .poll-option.selected { border-color: #171614; background: #EAE2D2; }
     .poll-option.selected .poll-dot { background: #171614; }
     .poll-option.selected .poll-check { opacity: 1; }
+    .poll-option.locked, .poll-option:disabled { cursor: default; pointer-events: none; }
+    .poll-option.locked:not(.selected) { opacity: 0.55; }
+    .poll-option.selected.locked { opacity: 1; }
     .poll-confirm {
       margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #171614; line-height: 1.5;
     }
@@ -834,10 +837,15 @@
       var pollOpts = document.querySelectorAll("#pollOptions .poll-option");
       var pollConfirm = document.getElementById("pollConfirm");
       var STORAGE_KEY = "gf_poll_issue_04";
+      var hasVoted = false;
       function applyVote(idx, fireEvent) {
+        hasVoted = true;
         pollOpts.forEach(function (btn, i) {
           var isSel = i === idx;
           btn.classList.toggle("selected", isSel);
+          btn.classList.add("locked");
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
           btn.setAttribute("aria-pressed", isSel ? "true" : "false");
         });
         if (pollConfirm) pollConfirm.style.display = "block";
@@ -858,6 +866,7 @@
       } catch (e) {}
       pollOpts.forEach(function (btn, idx) {
         btn.addEventListener("click", function () {
+          if (hasVoted) return;
           try { localStorage.setItem(STORAGE_KEY, String(idx)); } catch (e) {}
           applyVote(idx, true);
         });
