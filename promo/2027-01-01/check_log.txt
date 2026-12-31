@@ -12,7 +12,7 @@ OVERALL STATUS: PASS
   [PASS] links_json_tsumego_lang_en: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en
   [PASS] links_json_no_dolbeot: count=0
   [PASS] links_json_no_12page: clean
-  [PASS] rtp_has_reel_today: count=4
+  [PASS] rtp_has_dated_reel: reel_2027-01-01_comic.mp4 (0 ambiguous reel_today.mp4)
   [PASS] rtp_has_patreon_card: count=2
   [PASS] rtp_has_editor_email: count=2
   [PASS] rtp_has_custom_review_html: count=3
@@ -41,8 +41,7 @@ OVERALL STATUS: PASS
   [PASS] issue_html_issue-01-2027-01-01-ko.html: size=63,271 bytes, zero_dolbeot=True, zero_tools=True
   [PASS] issue_html_review-donghu-fan-gu.html: size=210,953 bytes, zero_dolbeot=True, zero_tools=True
   [PASS] issue_html_tsumego-issue-01.html: size=80,446 bytes, zero_dolbeot=True, zero_tools=True
-  [PASS] asset_reel_today.mp4: 5,820,168 bytes (ElevenLabs custom:panel1..4.mp3 + expressive comic)
-  [PASS] asset_reel_comic.mp4: 5,820,168 bytes (ElevenLabs custom:panel1..4.mp3 + expressive comic)
+  [PASS] asset_reel_2027-01-01_comic.mp4: 5,820,168 bytes (SINGLE dated ElevenLabs comic reel, 31.53s)
   [PASS] asset_card_static.png: 451,840 bytes
   [PASS] asset_pdf_teaser_2p.png: 367,522 bytes
   [PASS] asset_patreon_issue_01_card.jpg: 229,274 bytes

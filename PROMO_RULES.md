@@ -52,7 +52,7 @@
 ## 4. `promo/YYYY-MM-DD/` 필수 출력 파일 목록
 앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 웹/코드·Git 본체 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다. *(예외: 오직 `해설집/` 폴더 정리만 허용.)*
 1. `READY_TO_POST.md` — 채널별 영문 본문·캡션·해시태그·UTM 링크 통합본 (미국 매거진·커뮤니티 네이티브 톤, 직역 금지)
-2. `reel_today.mp4` — 당일 릴스 (금요일은 `reel_comic_sat.mp4`, `reel_comic_sun.mp4` 추가)
+2. `reel_YYYY-MM-DD_quiz.mp4` 또는 `reel_YYYY-MM-DD_comic.mp4` — **날짜·유형 명시 당일 릴스** (`reel_today.mp4` 사용 금지; 금요일 주말분은 `reel_YYYY-MM-DD_comic_sat.mp4`, `reel_YYYY-MM-DD_comic_sun.mp4` 추가)
 3. `carousel/` — 금요일 4컷 만화 5장 분할 PNG (`01.png`~`04.png` 각 1컷 + `05_cta.png` 고정 안내 카드)
 4. `card_static.png` — X·Reddit·OGS·폴백용 정지 이미지 (승부처 비교 PNG 또는 사활 문제 PNG)
 5. `pdf_teaser_2p.png` — **맞춤 기보 해설집 샘플 2쪽 티저** (배포 완료 샘플에서 발췌, `12쪽`/`12-page`·범용 `AI` 금지, `KataGo` + 자연스러운 편집 문구 사용)
@@ -80,3 +80,4 @@
 - **4컷 만화 캐릭터 표정·포즈 변화 강제 규칙**: 4컷 만화(특히 고정 남성 캐릭터 사범)가 4컷 내내 같은 미소·정면 포즈로 반복되지 않도록, 콘티 및 `image-generator` 프롬프트에 4컷 각각의 뚜렷한 표정·시선·포즈 변화를 강제 명시하고 생성 직후 육안 검수한다(표정 고정 시 재생성).
 - **4컷 만화 릴스 성우 음성 추출물 사전 요청 규칙**: `reel_comic.mp4` 제작 시 임의로 `edge-tts`로 직행 금지 — **반드시 사용자에게 4컷 영문 대사 스크립트(패널 1~4 화자·대사)와 저장 경로(`promo/YYYY-MM-DD/voice/panel1.mp3`~`panel4.mp3`)를 먼저 전달해 ElevenLabs 음성 추출물을 요청**하고(파일 1개에 4대사 일괄 업로드 시 무음 구간 기준 `panel1..4.mp3` 자동 4분할), 사용자가 제공한 MP3로 합성한다(`edge-tts`는 사용자가 명시적으로 폴백을 지시한 경우에만 사용).
 - **호수 완료 시 `마케팅팀장(뮤즈)` 전달용 지시 스크립트 작성 의무**: 매 호 제작·푸시 완료의 **필수 마지막 단계**로, 사용자가 뮤즈에게 그대로 복붙해 지시할 수 있는 당일 실행 스크립트(`promo/YYYY-MM-DD/MUSE_PROMPT.md` 저장 + 채팅 출력 — Substack 영문 `Draft` 저장·`+ Poll`·8채널 공식 업로드/준비·국문 블로그 및 저장소 본체 쓰기 금지 경계 명시)를 반드시 함께 제공한다.
+- **릴스 파일명 날짜·유형 명시 강제 규칙 (`reel_today.mp4` 폐기)**: 뮤즈 혼동 방지를 위해 모호한 `reel_today.mp4` 파일명을 폐기한다. 모든 릴스는 **날짜·유형 명시 파일명**(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_comic.mp4` 또는 `reel_YYYY-MM-DD_quiz.mp4`) 단일 파일로 저장하고, `MUSE_PROMPT.md`에 **정확한 절대 경로·파일명·영상 내용·길이(초)** 및 이전 날짜 폴더 릴스 사용 금지 경고를 반드시 적는다.

@@ -32,13 +32,17 @@
 ■ 작업 2: 창간호 8채널 공식 홍보 업로드 준비/실행
 공식 카피·UTM 통합 파일: `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/READY_TO_POST.md`
 
+★ 오늘 업로드할 공식 릴스 파일 (이 파일 1개만 사용 — 다른 날짜 폴더 `2026-12-30` 등 절대 사용 금지!)
+- **정확한 파일 경로**: `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4`
+- **영상 정체**: **2027-01-01 창간호 4컷 만화 성우 릴스** (길이 `31.53초` · `5.5 MB` · 우한 '둥후 십국' 보도사진 오프닝 → ElevenLabs 성우 연기 4컷 만화 〈Iron Stamina on Day One〉 → 공식 창간 CTA)
+
 1. **Instagram (`editor.gofellow`) & Threads (`editor.gofellow`)**
-   - 릴스 영상: `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_today.mp4` (보도사진 오프닝 + ElevenLabs 성우 4컷 만화 릴스, 31.5초)
+   - 릴스 영상 (날짜 확인 필수): `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4`
    - (선택 금요일 병행) 5장 캐러셀: `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/carousel/01.png` ~ `05_cta.png`
    - 문구: `READY_TO_POST.md` 섹션 1(IG — 캡션 본문에 URL 넣지 말고 Link in bio 유지)·섹션 2(Threads) 그대로 사용
    - 바이오 링크 허브 확인: `https://thegofellow.com/links.html`
 2. **X (`@EditorGoFellow`)**
-   - 포스트 1(창간 공지 + 릴스): `reel_today.mp4` + 섹션 4 Post 1 문구
+   - 포스트 1(창간 공지 + 릴스): `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4` + 섹션 4 Post 1 문구
    - 답글 포스트 2(승부처 150수): `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/card_static.png` + 섹션 4 Post 2 문구
    - *(초반 새 계정 — 작성 후 최종 게시 전 에디터 확인)*
 3. **Reddit (`u/Editor_GoFellow`, `r/baduk`) — 스팸 밴 방어 필수**
