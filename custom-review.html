@@ -7,6 +7,9 @@
   <title>Go Fellow · Personal Go, Baduk &amp; Weiqi Game Review Book (PDF)</title>
   <meta name="description" content="Flip through a complete 12-page personal Go, Baduk &amp; Weiqi review book sample (up to 2,000-visit KataGo analysis, interactive board with variations, PDF to keep) and build yours for $10.">
   <link rel="canonical" href="https://thegofellow.com/custom-review.html">
+  <link rel="alternate" hreflang="ko" href="https://thegofellow.com/custom-review.html">
+  <link rel="alternate" hreflang="en" href="https://thegofellow.com/custom-review.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://thegofellow.com/custom-review.html">
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Go Fellow">
   <meta property="og:title" content="Go Fellow · Personal Go, Baduk &amp; Weiqi Game Review Book (PDF)">
@@ -55,6 +58,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body {
       margin: 0;
       padding: 0;
@@ -303,9 +307,32 @@
       color: var(--muted);
       font-weight: 600;
     }
+    .jump-order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--seal);
+      color: #FAF7F0;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(168, 50, 38, 0.22);
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .jump-order-btn:hover {
+      background: var(--seal-hover);
+      color: #FAF7F0;
+      transform: translateY(-1px);
+    }
     @media (max-width: 820px) {
       .view-toggle { display: none; }
       .book-hint { display: none; }
+    }
+    @media (max-width: 480px) {
+      .jump-order-btn { padding: 5px 11px; font-size: 11px; }
     }
 
     .book-stage-wrap {
@@ -678,6 +705,45 @@
       text-decoration: underline;
     }
 
+    /* ── Mini Trust FAQ (Hairline-only, Anti-slop) ─────── */
+    .mini-faq {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 22px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 760px) {
+      .mini-faq {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+    .faq-item { min-width: 0; }
+    .faq-q {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .faq-a {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin: 0;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .faq-a a {
+      color: var(--seal);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     /* ── Lightbox Zoom Modal ───────────────────────────── */
     .lightbox {
       position: fixed;
@@ -813,6 +879,7 @@
           <button type="button" data-view="double" id="viewDoubleBtn">양면 펼침 (2쪽)</button>
         </div>
         <span class="book-hint" id="bookHint">← / → 키보드 이동 · 클릭하면 크게 보기</span>
+        <a class="jump-order-btn" id="jumpOrderBtn" href="#orderCard">바로 신청하기 · $10 ↓</a>
       </div>
 
       <div class="book-stage-wrap" id="bookStage">
@@ -865,6 +932,21 @@
           <span class="step-num">Step 3</span>
           <div class="step-title" id="s3Title">최대 48시간 이내 발송</div>
           <div class="step-desc" id="s3Desc">SGF 파일 접수 후 최대 48시간 이내 발송됩니다. <strong>12쪽 나만의 기보 해설집(PDF) + 참고도 내장 인터랙티브 복기판</strong>을 이메일로 받아보세요.</div>
+        </div>
+      </div>
+
+      <div class="mini-faq" id="miniFaq" aria-label="Frequently Asked Questions">
+        <div class="faq-item">
+          <h3 class="faq-q" id="faqQ1">모든 기력 · 접바둑도 가능한가요?</h3>
+          <p class="faq-a" id="faqA1">네. 20급 입문자부터 고단자까지, 19×19 호선·최대 9점 접바둑 모두 기력 눈높이에 맞춰 해설합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q" id="faqQ2">결제 후 SGF는 어떻게 보내나요?</h3>
+          <p class="faq-a" id="faqA2">결제 직후 화면에 뜨는 전용 업로드 폼으로 바로 제출하거나, <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 메일 접수하실 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q" id="faqQ3">48시간 안에 못 받으면 어떻게 되나요?</h3>
+          <p class="faq-a" id="faqA3">SGF 접수 후 48시간 이내 미발송 시 100% 전액 환불해 드립니다.</p>
         </div>
       </div>
     </section>
@@ -1111,6 +1193,9 @@
         document.getElementById("bookHint").textContent = lang === "ko"
           ? "← / → 키보드 이동 · 클릭하면 크게 보기"
           : "Use ← / → keys · Click any page to zoom";
+        document.getElementById("jumpOrderBtn").textContent = lang === "ko"
+          ? "바로 신청하기 · $10 ↓"
+          : "Order Now · $10 ↓";
         document.getElementById("openBoardLink").textContent = lang === "ko"
           ? "이 샘플의 인터랙티브 복기판 열기 →"
           : "Open Interactive Review Board →";
@@ -1156,6 +1241,24 @@
         document.getElementById("s3Desc").innerHTML = lang === "ko"
           ? `SGF 파일 접수 후 최대 48시간 이내 발송됩니다. <strong>12쪽 나만의 기보 해설집(PDF) + 참고도 내장 인터랙티브 복기판</strong>을 이메일로 받아보세요.`
           : `Delivered within 48 hours after we receive your SGF. Your <strong>12-page personal review book (PDF) + interactive board with variations</strong> arrives by email.`;
+        document.getElementById("faqQ1").textContent = lang === "ko"
+          ? "모든 기력 · 접바둑도 가능한가요?"
+          : "Any rank or handicap game?";
+        document.getElementById("faqA1").textContent = lang === "ko"
+          ? "네. 20급 입문자부터 고단자까지, 19×19 호선·최대 9점 접바둑 모두 기력 눈높이에 맞춰 해설합니다."
+          : "Yes. From 20-kyu beginners to high dan players, every 19×19 even or up to 9-stone handicap game is tailored to your level.";
+        document.getElementById("faqQ2").textContent = lang === "ko"
+          ? "결제 후 SGF는 어떻게 보내나요?"
+          : "How do I send my SGF?";
+        document.getElementById("faqA2").innerHTML = lang === "ko"
+          ? `결제 직후 화면에 뜨는 전용 업로드 폼으로 바로 제출하거나, <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 메일 접수하실 수 있습니다.`
+          : `Upload straight to the private form shown right after checkout, or email your SGF with your buyer name to <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>.`;
+        document.getElementById("faqQ3").textContent = lang === "ko"
+          ? "48시간 안에 못 받으면 어떻게 되나요?"
+          : "What if it takes over 48 hours?";
+        document.getElementById("faqA3").textContent = lang === "ko"
+          ? "SGF 접수 후 48시간 이내 미발송 시 100% 전액 환불해 드립니다."
+          : "If your review book isn't delivered within 48 hours of receiving your SGF, we issue a 100% full refund.";
 
         renderBook();
         if (document.getElementById("lightbox").classList.contains("open")) {

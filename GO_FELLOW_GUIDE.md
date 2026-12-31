@@ -274,6 +274,7 @@
 - 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (SNS 바이오 허브 — 오늘의 무료 일간지·복기판·사활판·`$10` 나만의 12쪽 기보 해설집·`Buy Me a Coffee` 후원)
 - 나만의 12쪽 기보 해설집 샘플·결제 랜딩 페이지: `https://thegofellow.com/custom-review.html` (배포 완료 — 12쪽 플립북 샘플 및 결제 안내, **Google Form 링크 비공개**)
 - 검색엔진 SEO: `https://thegofellow.com/robots.txt` · `https://thegofellow.com/sitemap.xml` (매 호 갱신)
+- **디자인·전환 QA 3원칙 (`impeccable`·`marketingskills` 선별 도입, 2026-12-31)**: ① `Anti-slop` 불필요한 카드 중첩 금지 ② `P0~P3` 심각도 분류 검수 ③ `Harden` 한·영 다국어 문장 길이 초과 및 모바일 `390px` 엣지케이스 점검 (+ 한·영 양방향 `hreflang` 기본 삽입).
 - 지난 사활 동적 아카이브: `https://thegofellow.com/tsumego-archive.json` (배포 완료)
 - **GA4 측정 ID**: `G-2G2YHFNX1R` (모든 `thegofellow.com` HTML 페이지 `<head>` 기본 삽입 — `substack-paste-*`·`blog-paste-*` 제외)
 - **맞춤 PDF 주문 접수 폼 & 관리 시트**: Google Form URL은 **공개 웹(`custom-review.html`)에 노출하지 않고 Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**하며, 접수 시 BMC 결제 내역과 1:1 대조 (구글 계정 없는 독자는 `editor@thegofellow.com` 보조 접수) / Google Sheets `https://docs.google.com/spreadsheets/d/14DpvlG5yzQG2_P61SjOZTkTLtYErD6HatxuftQtk24k/edit`
