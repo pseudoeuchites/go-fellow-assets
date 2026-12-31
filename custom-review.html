@@ -738,6 +738,14 @@
     }
     footer.colophon a:hover { text-decoration: underline; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2G2YHFNX1R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2G2YHFNX1R');
+  </script>
 </head>
 <body>
   <header class="top">
@@ -822,8 +830,8 @@
         </div>
         <div class="step-box">
           <span class="step-num">Step 2</span>
-          <div class="step-title" id="s2Title">SGF 파일 이메일 발송</div>
-          <div class="step-desc" id="s2Desc"><a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 SGF 첨부 발송 (① 흑/백 본인 아이디 ② 기력(선택) ③ 결제자 성함 · 보낸 메일로 PDF 회신, 다른 주소로 받으시려면 수령 이메일 함께 기재)</div>
+          <div class="step-title" id="s2Title">SGF 파일 제출 (구글 폼 또는 메일)</div>
+          <div class="step-desc" id="s2Desc"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform" target="_blank" rel="noopener">온라인 SGF 접수 폼 →</a>에 파일·아이디·기력을 올려 주세요. (구글 계정이 없으면 <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 메일 발송)</div>
         </div>
         <div class="step-box">
           <span class="step-num">Step 3</span>
@@ -1109,11 +1117,11 @@
           ? "위 버튼으로 단품 주문($10 Launch Price)을 결제해 주세요."
           : "Place your single-game order using the $10 Launch Price button above.";
         document.getElementById("s2Title").textContent = lang === "ko"
-          ? "SGF 파일 이메일 발송"
-          : "Email Your SGF File";
+          ? "SGF 파일 제출 (구글 폼 또는 메일)"
+          : "Submit Your SGF (Online Form or Email)";
         document.getElementById("s2Desc").innerHTML = lang === "ko"
-          ? `<a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 SGF 첨부 발송 (① 흑/백 본인 아이디 ② 기력(선택) ③ 결제자 성함 · 보낸 메일로 PDF 회신, 다른 주소로 받으시려면 수령 이메일 함께 기재)`
-          : `Email your SGF to <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a> with: ① Color &amp; ID ② Rank (optional) ③ Buyer name (we reply to your sender email — include another delivery email if preferred).`;
+          ? `<a href="https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform" target="_blank" rel="noopener">온라인 SGF 접수 폼 →</a>에 파일·아이디·기력을 올려 주세요. (구글 계정이 없으면 <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>으로 메일 발송)`
+          : `Upload your 19×19 SGF, color/ID &amp; rank via our <a href="https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform" target="_blank" rel="noopener">Online SGF Form →</a> (or email <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a> if you don't have a Google account).`;
         document.getElementById("s3Title").textContent = lang === "ko"
           ? "최대 48시간 이내 발송"
           : "Delivered Within 48 Hours";

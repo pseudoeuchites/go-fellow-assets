@@ -1,5 +1,7 @@
 ![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
+[![Read the Web Edition on thegofellow.com](https://thegofellow.com/assets/banners/web_edition_banner_en.jpg)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html?utm_source=substack&utm_medium=web_banner)
+
 **Go Fellow · Issue 4 · Wednesday, December 30, 2026**
 
 Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews and daily tsumego are waiting for you.

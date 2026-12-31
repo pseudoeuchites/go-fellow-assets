@@ -5,10 +5,61 @@
   <title>Go Fellow · Issue 4 · Paste HTML</title>
   <style>
     body { max-width: 680px; margin: 24px auto; font-family: Georgia, serif; line-height: 1.65; color: #171614; }
+      #copyToolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 12px 16px;
+      margin: 0 0 22px;
+      background: #FBF8F1;
+      border: 1px solid #D5CEBE;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(23, 22, 20, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #copyRichBtn {
+      border: 0;
+      border-radius: 999px;
+      background: #171614;
+      color: #FAF7F0;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    #copyRichBtn:hover { background: #2E2C29; }
+    #copyRichBtn:active { transform: scale(0.98); }
+    #copyRichBtn.copied { background: #1E6B43; }
+    #copyStatus {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4A4945;
+      line-height: 1.4;
+    }
+    #copyStatus.copied { color: #1E6B43; }
+    #copyStatus.error { color: #A83226; }
+    #pasteBody { margin: 0; padding: 0; }
+    @media print { #copyToolbar { display: none; } }
   </style>
 </head>
 <body>
+<div id="copyToolbar" contenteditable="false" aria-label="Copy controls">
+  <button type="button" id="copyRichBtn">📋 Copy Rich HTML for Substack (with 9 Images)</button>
+  <span id="copyStatus" role="status" aria-live="polite">Works on file:// & https:// — pastes directly into Substack</span>
+</div>
+
+<article id="pasteBody">
 <p><img src="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg" alt="Go Fellow" style="max-width:100%;height:auto;"></p>
+
+<p><a href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html?utm_source=substack&amp;utm_medium=web_banner"><img src="https://thegofellow.com/assets/banners/web_edition_banner_en.jpg" alt="Read the Web Edition on thegofellow.com" style="max-width:100%;height:auto;"></a></p>
 
 <p>Catch up on global Go (Baduk · Weiqi) news in five minutes. Pro game reviews and daily tsumego are waiting for you.</p>
 
@@ -215,5 +266,85 @@ Delivered within 48 hours of receiving your SGF. (19×19 · even or up to 9-ston
 <hr>
 
 <p><em>Go Fellow · Independent Go · Baduk · Weiqi Journal · Issue 4 (2026-12-30) · Contact &amp; sponsorships: editor@thegofellow.com</em></p>
+</article>
+
+<script>
+  (function () {
+    var DEFAULT_BTN = '📋 Copy Rich HTML for Substack (with 9 Images)';
+    var DONE_BTN = '✓ Copied!';
+    var OK_MSG = '✓ Copied with formatting & 9 images! Now focus Substack body and press Cmd+V.';
+    var ERR_MSG = 'Copy failed — please select the article manually and press Cmd+C.';
+    var resetTimer = null;
+
+    function fallbackRangeCopy(el) {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } finally {
+        sel.removeAllRanges();
+      }
+      return ok;
+    }
+
+    window.copyRichContent = async function () {
+      var el = document.getElementById("pasteBody");
+      var btn = document.getElementById("copyRichBtn");
+      var status = document.getElementById("copyStatus");
+      if (!el || !btn || !status) return;
+
+      var copied = false;
+      if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+        try {
+          var htmlBlob = new Blob([el.innerHTML], { type: "text/html" });
+          var textBlob = new Blob([el.innerText], { type: "text/plain" });
+          await navigator.clipboard.write([
+            new ClipboardItem({ "text/html": htmlBlob, "text/plain": textBlob })
+          ]);
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          copied = fallbackRangeCopy(el);
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+
+      if (copied) {
+        btn.classList.add("copied");
+        btn.textContent = DONE_BTN;
+        status.classList.remove("error");
+        status.classList.add("copied");
+        status.textContent = OK_MSG;
+        resetTimer = setTimeout(function () {
+          btn.classList.remove("copied");
+          btn.textContent = DEFAULT_BTN;
+        }, 4000);
+      } else {
+        btn.classList.remove("copied");
+        status.classList.remove("copied");
+        status.classList.add("error");
+        status.textContent = ERR_MSG;
+      }
+    };
+
+    var btn = document.getElementById("copyRichBtn");
+    if (btn) btn.addEventListener("click", window.copyRichContent);
+  })();
+</script>
 </body>
 </html>

@@ -35,9 +35,9 @@ OVERALL STATUS: PASS
 
 [Static & Media Asset Presence]
   [PASS] asset_reel_today.mp4: 2,042,872 bytes
-  [PASS] asset_reel_comic.mp4: 5,590,391 bytes (29.13s · AriaNeural + BrianNeural + AndrewNeural)
+  [PASS] asset_reel_comic.mp4: 4,866,195 bytes (26.78s · ElevenLabs Disciple/Master + AndrewNeural Intro/CTA)
   [PASS] asset_card_static.png: 235,837 bytes
-  [PASS] asset_comic_dialogue_en.json: 2,273 bytes
+  [PASS] asset_comic_dialogue_en.json: 2,481 bytes
   [PASS] asset_links.json: 2,023 bytes
   [PASS] asset_READY_TO_POST.md: 9,358 bytes
 

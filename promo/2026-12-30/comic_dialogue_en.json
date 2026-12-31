@@ -15,6 +15,7 @@
     {
       "panel": 1,
       "speaker": "DISCIPLE",
+      "audio": "promo/2026-12-30/voice/panel1.mp3",
       "voice": "en-US-AriaNeural",
       "rate": "+8%",
       "pitch": "+6Hz",
@@ -25,6 +26,7 @@
     {
       "panel": 2,
       "speaker": "DISCIPLE",
+      "audio": "promo/2026-12-30/voice/panel2.mp3",
       "voice": "en-US-AriaNeural",
       "rate": "-2%",
       "pitch": "+2Hz",
@@ -35,6 +37,7 @@
     {
       "panel": 3,
       "speaker": "DISCIPLE",
+      "audio": "promo/2026-12-30/voice/panel3.mp3",
       "voice": "en-US-AriaNeural",
       "rate": "+14%",
       "pitch": "+10Hz",
@@ -45,6 +48,7 @@
     {
       "panel": 4,
       "speaker": "MASTER",
+      "audio": "promo/2026-12-30/voice/panel4.mp3",
       "voice": "en-US-BrianNeural",
       "rate": "-4%",
       "pitch": "-4Hz",

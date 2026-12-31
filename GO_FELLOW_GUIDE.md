@@ -64,7 +64,7 @@
 6. **바둑 만화경** — 한·영 4컷 컬러 만화 각 1장 (500KB 이하 WebP/JPG 압축; **고정 화풍 프리셋** + 비인물 날 **고정 캐릭터**)
 - **일간지 사진 1장+ 의무 → 4컷 만화 → 성우 릴스 연계 (2026-12-31 확정)**: 매 호 일간지에는 1차 출처 현장 보도사진을 **최소 1장 이상** 수록(`Photo: 원출처` 1줄 크레딧 필수)하고, 그 사진과 연결된 화제 뉴스를 **`바둑 만화경` 4컷 만화 소재**로 삼아 **[뉴스 사진 오프닝 카드 → 4컷 만화 캐릭터별 성우 연기(`build_promo_reel.py comic --dialogue-json`) → CTA]** 릴스로 연계한다. **안전장치 2원칙**: ① 언론사 보도사진은 무료 일간지·무료 SNS 릴스에만 사용하고 유료 월간지(Amazon KDP·Patreon)에는 전면 제외(자체 생성 4컷 만화만 수록) ② 휴무일·비수기 등 당일 보도사진이 없는 날은 AI 실사 사진 날조 금지 → 48~72시간 내 1차 출처 사진 우선 탐색, 정 없을 때만 자체 기보·고정 캐릭터 기원 일상 에피소드로 폴백.
 - **독자용 마케팅·카드 문구 원칙 (2026-12-31 확정)**: 독자 화면·카드·결제 안내문에서는 로봇·엔지니어링 용어(`자연어 해설`, `소장용 PDF`, `2단계 정밀 분석`, `2-pass`, `plain-English`) 대신 자연스러운 편집 문구(`친절한 해설`, `나만의 기보 해설집`, `최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장`, `SGF 파일 접수 후 최대 48시간 이내 발송됩니다`, `내 기보 해설 만들기 →`)를 사용한다.
-- **+ Substack 독자 투표(Poll)**: 매 호 Substack 복붙 패키지 맨 아래에 3지선다 1클릭 독자 투표 1줄(난이도 체감·빅매치 승부 예측 등)을 기본 포함한다.
+- **+ Substack 독자 투표(Poll)**: 매 호 Substack 복붙 패키지 맨 아래에 3지선다 1클릭 독자 투표 1줄(난이도 체감·빅매치 승부 예측 등)을 기본 포함한다. **※ Substack 네이티브 `+ Poll` 선택지는 공백 포함 최대 35자 제한이 있으므로, 각 선택지는 반드시 35자 이하(권장 25~32자)로 작성한다.** 또한 `substack-paste-issue-NN-en.html`·`blog-paste-issue-NN-ko.html` 상단에는 **`[📋 원클릭 서식+이미지 복사]` 버튼**(`ClipboardItem` + `file://` `Range` 폴백)을 기본 탑재한다.
 
 **+ 확정 영구 양식 (2026-12-26 반영):**
 - **브랜드 디자인 시스템 (`v3.1` 한지 수묵 통일, 2026-12-29 확정)**:
@@ -273,6 +273,9 @@
 - 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (배포 완료 — 오늘의 무료 일간지·복기판·사활판·`$10` 나만의 12쪽 기보 해설집·`Buy Me a Coffee` 후원)
 - 나만의 12쪽 기보 해설집 샘플·결제 랜딩 페이지: `https://thegofellow.com/custom-review.html` (배포 완료 — 12쪽 플립북 샘플 및 결제 안내)
 - 지난 사활 동적 아카이브: `https://thegofellow.com/tsumego-archive.json` (배포 완료)
+- **GA4 측정 ID**: `G-2G2YHFNX1R` (모든 `thegofellow.com` HTML 페이지 `<head>` 기본 삽입 — `substack-paste-*`·`blog-paste-*` 제외)
+- **맞춤 PDF 주문 접수 폼 & 관리 시트**: Google Form `https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform` (구글 계정 없는 독자는 `editor@thegofellow.com` 보조 접수) / Google Sheets `https://docs.google.com/spreadsheets/d/14DpvlG5yzQG2_P61SjOZTkTLtYErD6HatxuftQtk24k/edit`
+- **공용 수묵 웹 에디션 배너**: `assets/banners/web_edition_banner_en.jpg` · `assets/banners/web_edition_banner_ko.jpg` (매 호 `substack-paste-*`·`blog-paste-*`·`substack-issue-*` 최상단 마스트헤드 바로 아래에 클릭 링크 이미지로 기본 삽입)
 - 자산 저장소: `https://github.com/pseudoeuchites/go-fellow-assets`
 - GitHub Pages: `https://thegofellow.com/`
 - 저장소 내 자산 폴더: `issue-01/`, `patreon-01/`, `webtoon/`

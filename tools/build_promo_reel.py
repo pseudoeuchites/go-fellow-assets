@@ -1695,34 +1695,54 @@ def render_voiced_comic(args: argparse.Namespace) -> None:
     with tempfile.TemporaryDirectory(prefix="gf_vcomic_") as td:
         tmp = Path(td)
 
-        def get_tts(key: str, text: str, voice: str, rate: str, pitch: str) -> Tuple[Path, float]:
-            if tts_cache_dir:
-                mp3 = tts_cache_dir / f"{key}.mp3"
-                if mp3.exists() and mp3.stat().st_size >= 512:
-                    return mp3, get_media_duration(mp3)
-            else:
-                mp3 = tmp / f"{key}.mp3"
-            dur = synthesize_tts_clip(text, mp3, voice=voice, rate=rate, pitch=pitch)
-            return mp3, dur
+        def normalize_voice_to_wav(src_audio: Path, dst_wav: Path) -> float:
+            """Normalize any voice clip (custom ElevenLabs or edge-tts) to matched studio loudness."""
+            run_ffmpeg([
+                "-i", str(src_audio),
+                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-ar", "44100", "-ac", "2",
+                "-c:a", "pcm_s16le",
+                str(dst_wav),
+            ])
+            return get_media_duration(dst_wav)
 
-        # 1. Load/synthesize all 6 expressive TTS voiceover clips
-        vo_intro_path, vo_intro_dur = get_tts(
-            "00_intro", news["vo"], news.get("voice", DEFAULT_TTS_VOICE),
-            news.get("rate", "+4%"), news.get("pitch", "+0Hz"),
-        )
+        def get_tts(key: str, entry: dict) -> Tuple[Path, float, str]:
+            custom_audio = (entry.get("audio") or "").strip()
+            if custom_audio:
+                src = Path(custom_audio)
+                if not src.is_absolute():
+                    src = (ROOT / src).resolve()
+                if not src.exists():
+                    raise FileNotFoundError(f"Custom audio file not found: {src}")
+                source_label = f"custom:{src.name}"
+            else:
+                if tts_cache_dir:
+                    src = tts_cache_dir / f"{key}.mp3"
+                else:
+                    src = tmp / f"{key}.mp3"
+                if not (src.exists() and src.stat().st_size >= 512):
+                    synthesize_tts_clip(
+                        entry["vo"], src,
+                        voice=entry.get("voice", DEFAULT_TTS_VOICE),
+                        rate=entry.get("rate", "+0%"),
+                        pitch=entry.get("pitch", "+0Hz"),
+                    )
+                source_label = f"edge_tts:{entry.get('voice', DEFAULT_TTS_VOICE)}"
+            norm_wav = tmp / f"{key}_norm.wav"
+            dur = normalize_voice_to_wav(src, norm_wav)
+            return norm_wav, dur, source_label
+
+        # 1. Load/normalize all 6 voiceover clips (custom audio if provided, else edge-tts)
+        audio_sources: Dict[str, str] = {}
+        vo_intro_path, vo_intro_dur, audio_sources["news_intro"] = get_tts("00_intro", news)
         vo_panel_paths: List[Path] = []
         vo_panel_durs: List[float] = []
         for idx, p in enumerate(panels_cfg, start=1):
-            mp3, dur = get_tts(
-                f"0{idx}_panel{idx}", p["vo"], p.get("voice", DEFAULT_TTS_VOICE),
-                p.get("rate", "+0%"), p.get("pitch", "+0Hz"),
-            )
-            vo_panel_paths.append(mp3)
+            wav, dur, src_lbl = get_tts(f"0{idx}_panel{idx}", p)
+            vo_panel_paths.append(wav)
             vo_panel_durs.append(dur)
-        vo_cta_path, vo_cta_dur = get_tts(
-            "05_cta", cta_cfg["vo"], cta_cfg.get("voice", DEFAULT_TTS_VOICE),
-            cta_cfg.get("rate", "+4%"), cta_cfg.get("pitch", "+0Hz"),
-        )
+            audio_sources[f"panel{idx}"] = src_lbl
+        vo_cta_path, vo_cta_dur, audio_sources["cta"] = get_tts("05_cta", cta_cfg)
 
         # 2. Compute exact beat durations & smooth transition timeline
         xfade_dur = 0.25
@@ -1879,15 +1899,15 @@ def render_voiced_comic(args: argparse.Namespace) -> None:
             if sfx_kind == "pop":
                 sfx_events.append(("stone1.wav", t0 + 0.06, 0.48))
             elif sfx_kind == "spill":
-                # Authentic multi-stone bowl spill cascade!
+                # Authentic multi-stone bowl spill cascade balanced below normalized voice!
                 spill_base = t0 + 0.08
                 cascade = [
-                    ("stone1.wav", 0.00, 0.72),
-                    ("stone3.wav", 0.09, 0.65),
-                    ("stone5.wav", 0.17, 0.58),
-                    ("stone2.wav", 0.27, 0.48),
-                    ("stone4.wav", 0.38, 0.38),
-                    ("stone1.wav", 0.51, 0.28),
+                    ("stone1.wav", 0.00, 0.55),
+                    ("stone3.wav", 0.09, 0.49),
+                    ("stone5.wav", 0.17, 0.43),
+                    ("stone2.wav", 0.27, 0.36),
+                    ("stone4.wav", 0.38, 0.29),
+                    ("stone1.wav", 0.51, 0.22),
                 ]
                 for wav, dt, vol in cascade:
                     sfx_events.append((wav, spill_base + dt, vol))
@@ -1917,6 +1937,7 @@ def render_voiced_comic(args: argparse.Namespace) -> None:
     print(json.dumps({
         "status": "ok",
         "template": "comic_voiced",
+        "audio_sources": audio_sources,
         "voices": {
             "news_intro": news.get("voice"),
             "panel1": panels_cfg[0].get("voice"),

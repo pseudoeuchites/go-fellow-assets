@@ -1,5 +1,7 @@
 ![Go Fellow](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/masthead_banner_4x1.jpg)
 
+[![Thegofellow.com 웹 에디션으로 읽어보세요](https://thegofellow.com/assets/banners/web_edition_banner_ko.jpg)](https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-ko.html?utm_source=blog&utm_medium=web_banner)
+
 **Go Fellow · 제4호 · 2026년 12월 30일 수요일**
 
 세계 바둑 소식을 5분 남짓한 시간으로 만나보세요. 대국 해설과 사활 풀이도 당신을 기다립니다.

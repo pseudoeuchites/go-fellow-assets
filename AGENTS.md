@@ -43,6 +43,10 @@
   - **일간지 사진 1장+ 의무 → 4컷 만화 → 성우 릴스 연계 (2026-12-31 확정)**: 매 호 일간지에는 1차 출처 현장 보도사진을 **최소 1장 이상** 수록(`Photo: 원출처` 1줄 크레딧 필수)하고, 그 사진과 연결된 화제 뉴스를 **`바둑 만화경` 4컷 만화 소재**로 삼아 **[뉴스 사진 오프닝 카드 → 4컷 만화 캐릭터별 성우 연기(`build_promo_reel.py comic --dialogue-json`) → CTA]** 릴스로 연계한다. **안전장치 2원칙**: ① 언론사 보도사진은 무료 일간지·무료 SNS 릴스에만 사용하고 유료 월간지(Amazon KDP·Patreon)에는 전면 제외(자체 생성 4컷 만화만 수록) ② 휴무일·비수기 등 당일 보도사진이 없는 날은 AI 실사 사진 날조 금지 → 48~72시간 내 1차 출처 사진 우선 탐색, 정 없을 때만 자체 기보·고정 캐릭터 기원 일상 에피소드로 폴백.
   - **독자용 마케팅·카드 문구 원칙 (2026-12-31 확정)**: 독자 화면·카드·결제 안내문에서는 로봇·엔지니어링 용어(`자연어 해설`, `소장용 PDF`, `2단계 정밀 분석`, `2-pass`, `plain-English`) 사용을 피하고 자연스러운 편집 문구(`친절한 해설`, `나만의 기보 해설집`, `최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장`, `SGF 파일 접수 후 최대 48시간 이내 발송됩니다`, `내 기보 해설 만들기 →`)를 쓴다.
   - **신규 배포 고정 자산 (2026-12-31 기준)**: `custom-review.html` (12쪽 플립북 샘플 및 `$10` 결제 랜딩 페이지) · `tsumego-archive.json` (지난 사활 동적 아카이브 JSON).
+  - **상시 인프라 (2026-12-31 확정)**:
+    - **GA4 측정 ID**: `G-2G2YHFNX1R` (앞으로 생성하는 모든 `thegofellow.com` HTML 페이지 `<head>`에 기본 삽입 — `substack-paste-*`·`blog-paste-*` 제외).
+    - **맞춤 PDF 주문 접수 폼 & 장부**: Google Form `https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform` (구글 계정 없는 독자는 `editor@thegofellow.com` 보조 접수) / 주문 관리 시트 `https://docs.google.com/spreadsheets/d/14DpvlG5yzQG2_P61SjOZTkTLtYErD6HatxuftQtk24k/edit`.
+    - **공용 수묵 웹 에디션 배너**: `assets/banners/web_edition_banner_en.jpg` · `assets/banners/web_edition_banner_ko.jpg` (매 호 `substack-paste-*`·`blog-paste-*`·`substack-issue-*` 최상단 마스트헤드 바로 아래에 클릭 링크 이미지로 기본 삽입).
   - 웹 제미나이는 파일·도구 연결이 없는 1회성 보조용으로만 사용
 - 홍보 체제 (2026-12-28 확정 — 상세는 [PROMO_RULES.md](PROMO_RULES.md)):
   - **8개 채널 그대로 유지**(3채널 축소 금지): Substack · Patreon · Reddit · OGS · Instagram · Threads · X · Discord (+ Gmail 발송). **`promo/YYYY-MM-DD/` 폴더 전체 생성**(파일·카피·로그)과 `links.json` 갱신은 **앤티그래비티**가 전담하고, **`마케팅팀장`(메타 뮤즈 맥 앱: IG·Threads·Gmail 직접 연동 + Mac Chrome 로그인)**은 **로컬/저장소 쓰기 권한 없음(읽기 전용)** — 완성 파일·카피를 읽어 8개 채널 업로드 준비/실행만 담당한다.
@@ -53,7 +57,7 @@
   - **`$10` 맞춤 PDF 티저**: 홍보 패키지에 `$10` 맞춤 PDF **샘플 2쪽 티저** 포함.
   - **고정 바이오 링크 허브 `links.html`**: ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`).
 - 확정 영구 양식(고정 6칸 · 제3호 논의 반영):
-  - **고정 6칸 구성**: ① 오늘의 결정적 대국 / ② **세계 바둑 브리핑** / ③ 어제의 주요 대국 결과 / ④ 오늘의 주요 대국 일정 / ⑤ 오늘의 사활·프로의 다음 한 수(**본문 정답지 섹션 제거**, 인터랙티브 보드에서 풀이·정답·변화도 확인) / ⑥ **바둑 만화경** (+ Substack 복붙 패키지 하단 **1클릭 독자 투표 Poll** 1줄 기본 포함)
+  - **고정 6칸 구성**: ① 오늘의 결정적 대국 / ② **세계 바둑 브리핑** / ③ 어제의 주요 대국 결과 / ④ 오늘의 주요 대국 일정 / ⑤ 오늘의 사활·프로의 다음 한 수(**본문 정답지 섹션 제거**, 인터랙티브 보드에서 풀이·정답·변화도 확인) / ⑥ **바둑 만화경** (+ Substack 복붙 패키지 하단 **1클릭 독자 투표 Poll** 1줄 기본 포함 — **Substack 네이티브 Poll 선택지는 공백 포함 최대 35자 제한이므로 반드시 35자 이하로 작성**, `substack-paste-issue-NN-en.html`·`blog-paste-issue-NN-ko.html` 상단에는 **`[📋 원클릭 서식+이미지 복사]` 버튼**을 기본 탑재한다)
   - **타이틀롤·브랜드 디자인 시스템 (`v3.1` 한지 수묵 통일, 2026-12-29 확정)**:
     - **공통 컬러 토큰**: 한지 캔버스 `--bg: #F2ECE0` / 카드 `--card: #FBF8F1` / 보조·호버 `#EAE2D2` / 먹선 `--ink: #171614` / 본문 차콜 `#4A4945` / 보조 회색 `#76746E` / 헤어라인 `--border: #D5CEBE` / 트랙 `#DFD8C8` / 바둑판 외곽 `#3A3229`
     - **단일 인주(붉은 도장) 포인트**: `--seal: #A83226` (호버 `#8D281E`, 배경 `#F7EBE8`, 테두리 `#DFB9B3`) — 오직 `주목`/`HEADLINE` 좌측 바·배지와 오답/함정수 표시에만 절제 사용. **청록(`#2B6E68`, `#1B5E5A`, `#EEF5F4`, `#CFE0DD`), 남색, 금색/브론즈 UI 크롬 전면 금지**
