@@ -1,0 +1,63 @@
+Go Fellow Promo QA Check Log — Issue 01 (2027-01-01 Fri · Inaugural Issue)
+========================================================================
+OVERALL STATUS: PASS
+
+  [PASS] links_json_valid: keys=21
+  [PASS] promo_links_json_valid: keys=21
+  [PASS] links_json_exact_match: root matches promo/2027-01-01/links.json
+  [PASS] links_json_pdf_url: https://thegofellow.com/custom-review.html?lang=en
+  [PASS] links_json_bmc_support_home: https://www.buymeacoffee.com/editorgofellow
+  [PASS] links_json_no_shop_checkout_in_bmcUrl: strict BMC separation
+  [PASS] links_json_review_lang_en: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en
+  [PASS] links_json_tsumego_lang_en: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en
+  [PASS] links_json_no_dolbeot: count=0
+  [PASS] links_json_no_12page: clean
+  [PASS] rtp_has_reel_today: count=4
+  [PASS] rtp_has_patreon_card: count=2
+  [PASS] rtp_has_editor_email: count=2
+  [PASS] rtp_has_custom_review_html: count=3
+  [PASS] rtp_has_bmc_support_home: present
+  [PASS] rtp_no_shop_checkout_leak: clean
+  [PASS] rtp_zero_dolbeot: count=0
+  [PASS] rtp_zero_tools_path: count=0
+  [PASS] rtp_zero_sgf_id: clean
+  [PASS] rtp_zero_12page: clean
+  [PASS] rtp_zero_subscribe_now: clean
+  [PASS] rtp_zero_button_price_10: count=0
+  [PASS] rtp_zero_generic_ai_term: uses KataGo only
+  [PASS] rtp_utm_instagram: present=True
+  [PASS] rtp_utm_threads: present=True
+  [PASS] rtp_utm_x: present=True
+  [PASS] rtp_utm_reddit: present=True
+  [PASS] rtp_utm_ogs: present=True
+  [PASS] rtp_utm_discord: present=True
+  [PASS] rtp_has_lang_en: count=9
+  [PASS] rtp_ig_caption_no_urls: no raw URLs inside IG caption body
+  [PASS] custom_review_single_10_badge: present
+  [PASS] custom_review_bmc_checkout: Shop checkout URL intact
+  [PASS] custom_review_no_private_form_url: private Google Form hidden
+  [PASS] custom_review_zero_dolbeot: clean
+  [PASS] issue_html_issue-01-2027-01-01-en.html: size=62,286 bytes, zero_dolbeot=True, zero_tools=True
+  [PASS] issue_html_issue-01-2027-01-01-ko.html: size=63,271 bytes, zero_dolbeot=True, zero_tools=True
+  [PASS] issue_html_review-donghu-fan-gu.html: size=210,953 bytes, zero_dolbeot=True, zero_tools=True
+  [PASS] issue_html_tsumego-issue-01.html: size=80,446 bytes, zero_dolbeot=True, zero_tools=True
+  [PASS] asset_reel_today.mp4: 5,820,168 bytes (ElevenLabs custom:panel1..4.mp3 + expressive comic)
+  [PASS] asset_reel_comic.mp4: 5,820,168 bytes (ElevenLabs custom:panel1..4.mp3 + expressive comic)
+  [PASS] asset_card_static.png: 451,840 bytes
+  [PASS] asset_pdf_teaser_2p.png: 367,522 bytes
+  [PASS] asset_patreon_issue_01_card.jpg: 229,274 bytes
+  [PASS] asset_comic_dialogue_en.json: 2,360 bytes
+  [PASS] asset_links.json: 1,840 bytes
+  [PASS] asset_READY_TO_POST.md: 11,646 bytes (official launch copy)
+  [PASS] carousel_01.png: 862,288 bytes
+  [PASS] carousel_02.png: 771,002 bytes
+  [PASS] carousel_03.png: 797,642 bytes
+  [PASS] carousel_04.png: 669,748 bytes
+  [PASS] carousel_05_cta.png: 131,859 bytes
+  [PASS] comic_dialogue_no_coords: hits=[]
+
+  [PASS] voice_elevenlabs_panels: panel1..4.mp3 (4.82s / 4.66s / 3.35s / 3.20s, normalized -16 LUFS)
+
+[Boundary Checks]
+  [PASS] source_issue_folder_untouched: read-only source respected
+  [PASS] no_git_commit_or_push: skipped as instructed

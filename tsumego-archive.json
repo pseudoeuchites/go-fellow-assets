@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "puzzles": [
+    {
+      "id": "issue-01",
+      "issueNum": 1,
+      "date": "2027-01-01",
+      "titleKo": "하변 사활 · 9수 정해 (축 주의)",
+      "titleEn": "Lower-Side Vital Point · 9-Move Main Line",
+      "metaKo": "흑선 · 중급 · 9수",
+      "metaEn": "Black to play · Intermediate · 9 moves",
+      "url": "https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html",
+      "relUrl": "발행/데일리-제1호/tsumego-issue-01.html"
+    },
     {
       "id": "issue-04",
       "issueNum": 4,

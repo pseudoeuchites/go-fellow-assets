@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0",
+  "source_sgf": "발행/데일리-제1호/2026-12-31_donghu_fantingyu_guzihao.sgf",
+  "max_move": 30,
+  "board_size": 19,
+  "game_meta": {
+    "PB": "范廷鈺",
+    "PW": "辜梓豪",
+    "DT": "2026-12-31",
+    "RE": "B+R",
+    "KM": "7.5"
+  },
+  "sources_used": {
+    "ai_joseki_names": true,
+    "joseki_extraction_tree": "katago_training_joseki.sgf",
+    "boardmatcher_library": true
+  },
+  "corners": {
+    "UR": {
+      "corner": "UR",
+      "moves_in_corner": [
+        {
+          "move_num": 1,
+          "color": "B",
+          "gtp": "Q16",
+          "sgf": "pd",
+          "dx": 3,
+          "dy": 3
+        },
+        {
+          "move_num": 11,
+          "color": "B",
+          "gtp": "O17",
+          "sgf": "nc",
+          "dx": 5,
+          "dy": 2
+        },
+        {
+          "move_num": 26,
+          "color": "W",
+          "gtp": "N14",
+          "sgf": "mf",
+          "dx": 6,
+          "dy": 5
+        },
+        {
+          "move_num": 27,
+          "color": "B",
+          "gtp": "P14",
+          "sgf": "of",
+          "dx": 4,
+          "dy": 5
+        },
+        {
+          "move_num": 28,
+          "color": "W",
+          "gtp": "N16",
+          "sgf": "md",
+          "dx": 6,
+          "dy": 3
+        },
+        {
+          "move_num": 29,
+          "color": "B",
+          "gtp": "N17",
+          "sgf": "mc",
+          "dx": 6,
+          "dy": 2
+        }
+      ],
+      "matched_joseki_ko": "화점 날일자 걸침 · 한 칸 받음",
+      "matched_joseki_en": "Star-Point Knight Approach · One-Space Jump",
+      "matched_joseki_id": "J07",
+      "matched_depth": 2,
+      "curated_depth": 2,
+      "joseki_extraction_depth": 1,
+      "deviation_move": 11,
+      "intent_ko": "가장 고전적이고 유연한 화점 응수.",
+      "intent_en": "Flexible classic response keeping both sides balanced.",
+      "deviation_note_ko": "변이 비어 있는데 너무 좁게 붙으면 효율이 떨어진다.",
+      "deviation_note_en": "Attaching tightly with open sides can lose flexibility.",
+      "ai_frequency_stats": {
+        "count": 151399,
+        "b_win": 70955,
+        "w_win": 70116,
+        "winrate_mover_first_pct": 46.9,
+        "winrate_opponent_pct": 46.3,
+        "color_inverted": false,
+        "top_next_branches": [
+          {
+            "move": "rel(2,5)",
+            "color_norm": "W",
+            "count": 45341,
+            "winrate_black_pct": 47.4,
+            "winrate_white_pct": 45.7
+          },
+          {
+            "move": "rel(2,2)",
+            "color_norm": "W",
+            "count": 45207,
+            "winrate_black_pct": 46.0,
+            "winrate_white_pct": 46.8
+          },
+          {
+            "move": "tenuki",
+            "color_norm": "W",
+            "count": 38457,
+            "winrate_black_pct": 46.3,
+            "winrate_white_pct": 47.2
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "star_point",
+        "keima",
+        "attachment"
+      ]
+    },
+    "UL": {
+      "corner": "UL",
+      "moves_in_corner": [
+        {
+          "move_num": 2,
+          "color": "W",
+          "gtp": "D16",
+          "sgf": "dd",
+          "dx": 3,
+          "dy": 3
+        },
+        {
+          "move_num": 5,
+          "color": "B",
+          "gtp": "C17",
+          "sgf": "cc",
+          "dx": 2,
+          "dy": 2
+        },
+        {
+          "move_num": 6,
+          "color": "W",
+          "gtp": "C16",
+          "sgf": "cd",
+          "dx": 2,
+          "dy": 3
+        },
+        {
+          "move_num": 7,
+          "color": "B",
+          "gtp": "D17",
+          "sgf": "dc",
+          "dx": 3,
+          "dy": 2
+        },
+        {
+          "move_num": 8,
+          "color": "W",
+          "gtp": "E16",
+          "sgf": "ed",
+          "dx": 4,
+          "dy": 3
+        },
+        {
+          "move_num": 9,
+          "color": "B",
+          "gtp": "F18",
+          "sgf": "fb",
+          "dx": 5,
+          "dy": 1
+        },
+        {
+          "move_num": 25,
+          "color": "B",
+          "gtp": "G17",
+          "sgf": "gc",
+          "dx": 6,
+          "dy": 2
+        },
+        {
+          "move_num": 30,
+          "color": "W",
+          "gtp": "H15",
+          "sgf": "he",
+          "dx": 7,
+          "dy": 4
+        }
+      ],
+      "matched_joseki_ko": "화점 삼삼 침입 (기본형)",
+      "matched_joseki_en": "Star-Point 3-3 Invasion (Basic)",
+      "matched_joseki_id": "J01",
+      "matched_depth": 6,
+      "curated_depth": 4,
+      "joseki_extraction_depth": 6,
+      "deviation_move": 25,
+      "intent_ko": "백이 귀의 실리를 확보하고 흑은 외세 두꺼움을 얻는 현대 AI 대표 정석.",
+      "intent_en": "Classic AI trade: invader takes corner territory while the star-point side gains outside thickness.",
+      "deviation_note_ko": "흑이 막는 방향을 바꾸면 전판 배석과 연결된 별도 변화로 갈린다.",
+      "deviation_note_en": "Blocking from the opposite side shifts which flank receives the thickness.",
+      "ai_frequency_stats": {
+        "count": 11127,
+        "b_win": 5158,
+        "w_win": 5181,
+        "winrate_mover_first_pct": 46.4,
+        "winrate_opponent_pct": 46.6,
+        "color_inverted": true,
+        "top_next_branches": [
+          {
+            "move": "tenuki",
+            "color_norm": "B",
+            "count": 6888,
+            "winrate_black_pct": 46.9,
+            "winrate_white_pct": 46.1
+          },
+          {
+            "move": "rel(3,9)",
+            "color_norm": "B",
+            "count": 725,
+            "winrate_black_pct": 44.8,
+            "winrate_white_pct": 48.3
+          },
+          {
+            "move": "rel(5,2)",
+            "color_norm": "B",
+            "count": 649,
+            "winrate_black_pct": 46.5,
+            "winrate_white_pct": 47.0
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "star_point",
+        "corner_3_3_invasion",
+        "hane_or_shoulder",
+        "attachment",
+        "second_line",
+        "knight_approach",
+        "kosumi"
+      ]
+    },
+    "LR": {
+      "corner": "LR",
+      "moves_in_corner": [
+        {
+          "move_num": 3,
+          "color": "B",
+          "gtp": "Q3",
+          "sgf": "pq",
+          "dx": 3,
+          "dy": 2
+        },
+        {
+          "move_num": 12,
+          "color": "W",
+          "gtp": "R5",
+          "sgf": "qo",
+          "dx": 2,
+          "dy": 4
+        },
+        {
+          "move_num": 14,
+          "color": "W",
+          "gtp": "P4",
+          "sgf": "op",
+          "dx": 4,
+          "dy": 3
+        },
+        {
+          "move_num": 15,
+          "color": "B",
+          "gtp": "P3",
+          "sgf": "oq",
+          "dx": 4,
+          "dy": 2
+        },
+        {
+          "move_num": 16,
+          "color": "W",
+          "gtp": "O4",
+          "sgf": "np",
+          "dx": 5,
+          "dy": 3
+        },
+        {
+          "move_num": 17,
+          "color": "B",
+          "gtp": "O3",
+          "sgf": "nq",
+          "dx": 5,
+          "dy": 2
+        },
+        {
+          "move_num": 18,
+          "color": "W",
+          "gtp": "N4",
+          "sgf": "mp",
+          "dx": 6,
+          "dy": 3
+        },
+        {
+          "move_num": 19,
+          "color": "B",
+          "gtp": "M3",
+          "sgf": "lq",
+          "dx": 7,
+          "dy": 2
+        },
+        {
+          "move_num": 21,
+          "color": "B",
+          "gtp": "R7",
+          "sgf": "qm",
+          "dx": 2,
+          "dy": 6
+        },
+        {
+          "move_num": 22,
+          "color": "W",
+          "gtp": "P7",
+          "sgf": "om",
+          "dx": 4,
+          "dy": 6
+        },
+        {
+          "move_num": 24,
+          "color": "W",
+          "gtp": "L5",
+          "sgf": "ko",
+          "dx": 8,
+          "dy": 4
+        }
+      ],
+      "matched_joseki_ko": "소목 낮은 걸침 · 마늘모 받음",
+      "matched_joseki_en": "3-4 Point Low Approach · Diagonal Response",
+      "matched_joseki_id": "J19",
+      "matched_depth": 3,
+      "curated_depth": 3,
+      "joseki_extraction_depth": 2,
+      "deviation_move": 14,
+      "intent_ko": "중앙 세력을 보강하며 상대의 움직임을 제한.",
+      "intent_en": "Reinforces central influence while limiting the approacher's options.",
+      "deviation_note_ko": "삼삼으로 파고드는 변화에 대비해야 한다.",
+      "deviation_note_en": "Stay ready for the corner slide or 3-3 probe.",
+      "ai_frequency_stats": {
+        "count": 22571,
+        "b_win": 10449,
+        "w_win": 10619,
+        "winrate_mover_first_pct": 46.3,
+        "winrate_opponent_pct": 47.0,
+        "color_inverted": false,
+        "top_next_branches": [
+          {
+            "move": "rel(3,4)",
+            "color_norm": "B",
+            "count": 8436,
+            "winrate_black_pct": 46.8,
+            "winrate_white_pct": 46.4
+          },
+          {
+            "move": "tenuki",
+            "color_norm": "B",
+            "count": 6246,
+            "winrate_black_pct": 46.6,
+            "winrate_white_pct": 46.7
+          },
+          {
+            "move": "rel(3,5)",
+            "color_norm": "B",
+            "count": 2464,
+            "winrate_black_pct": 46.9,
+            "winrate_white_pct": 46.4
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "komoku_3_4",
+        "knight_approach",
+        "keima",
+        "attachment",
+        "hane_or_shoulder"
+      ]
+    },
+    "LL": {
+      "corner": "LL",
+      "moves_in_corner": [
+        {
+          "move_num": 4,
+          "color": "W",
+          "gtp": "D3",
+          "sgf": "dq",
+          "dx": 3,
+          "dy": 2
+        },
+        {
+          "move_num": 10,
+          "color": "W",
+          "gtp": "D5",
+          "sgf": "do",
+          "dx": 3,
+          "dy": 4
+        }
+      ],
+      "matched_joseki_ko": "소목 높은 걸침 · 한 칸 협공",
+      "matched_joseki_en": "3-4 Point High Approach · One-Space Pincer",
+      "matched_joseki_id": "J22",
+      "matched_depth": 2,
+      "curated_depth": 2,
+      "joseki_extraction_depth": 1,
+      "deviation_move": 10,
+      "intent_ko": "높은 걸침에 강하게 맞서는 전통·현대 겸용 협공.",
+      "intent_en": "Classic aggressive pincer putting immediate pressure on the high approach.",
+      "deviation_note_ko": "어깨짚기·붙임 반격에 대한 대비가 필요하다.",
+      "deviation_note_en": "Prepare responses against the shoulder hit or attachment.",
+      "ai_frequency_stats": {
+        "count": 68447,
+        "b_win": 31842,
+        "w_win": 32243,
+        "winrate_mover_first_pct": 46.5,
+        "winrate_opponent_pct": 47.1,
+        "color_inverted": true,
+        "top_next_branches": [
+          {
+            "move": "tenuki",
+            "color_norm": "W",
+            "count": 28397,
+            "winrate_black_pct": 46.3,
+            "winrate_white_pct": 47.3
+          },
+          {
+            "move": "rel(4,2)",
+            "color_norm": "W",
+            "count": 22571,
+            "winrate_black_pct": 46.3,
+            "winrate_white_pct": 47.0
+          },
+          {
+            "move": "rel(4,3)",
+            "color_norm": "W",
+            "count": 9304,
+            "winrate_black_pct": 46.1,
+            "winrate_white_pct": 47.5
+          }
+        ]
+      },
+      "fallback_shape_tags": [
+        "komoku_3_4"
+      ]
+    }
+  }
+}

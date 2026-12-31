@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 사활 · 축(래더) 피하기 (흑선) · Go Fellow Interactive Go, Baduk &amp; Weiqi Tsumego</title>
+  <meta name="description" content="Playable Go, Baduk &amp; Weiqi life-and-death tsumego puzzle (Black to play) from Go Fellow Issue 01.">
+  <style>
+    :root {
+      --paper: #F2ECE0; --card: #FBF8F1; --soft: #EAE2D2; --ink: #171614;
+      --muted: #4A4945; --border: #D5CEBE; --accent: #171614; --accent-dark: #2E2C29;
+      --bronze: #4A4945; --ok: #171614; --fail: #A83226; --seal: #A83226; --seal-tint: #F7EBE8; --seal-border: #DFB9B3;
+      --serif: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
+      --sans: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.65; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 18px; }
+    header { background:var(--card); border-bottom:1px solid var(--border); }
+    .top-in { display:flex; justify-content:space-between; align-items:center; padding:12px 0; gap:10px; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:15px; display:flex; align-items:center; gap:9px; color:var(--ink); flex-wrap:wrap; }
+    .brand-link { color:var(--ink); text-decoration:none; }
+    .brand-link:hover { color:var(--accent); text-decoration:none; }
+    .back-issue-link { display:inline-flex; align-items:center; justify-content:center; height:30px; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--soft); border:1px solid var(--border); border-radius:999px; padding:0 11px; white-space:nowrap; text-decoration:none; }
+    .back-issue-link:hover { color:var(--ink); border-color:var(--ink); text-decoration:none; }
+    .pill { font-size:11.5px; font-weight:700; color:var(--ink); background:var(--soft); border:1px solid var(--border); padding:2px 9px; border-radius:999px; }
+    .top-actions { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .lang-grp { display:inline-flex; align-items:stretch; height:30px; border:1px solid var(--border); border-radius:999px; overflow:hidden; background:var(--soft); }
+    .lang-grp button { border:0; background:transparent; height:100%; padding:0 11px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .lang-grp button.on { background:var(--ink); color:#FFF; }
+    .top-sub-btn { display:inline-flex; align-items:center; justify-content:center; height:30px; padding:0 12px; border-radius:999px; background:#171614; color:#FAF7F0; font-size:12px; font-weight:800; white-space:nowrap; text-decoration:none; transition:background 0.15s ease; }
+    .top-sub-btn:hover { background:#2E2C29; color:#FAF7F0; text-decoration:none; }
+    .mobile-pc-notice { display:none; background:#EAE2D2; border-bottom:1px solid #D5CEBE; color:#4A4945; font-size:12px; font-weight:600; text-align:center; padding:7px 14px; line-height:1.4; }
+    @media (max-width:720px) {
+      .mobile-pc-notice { display:block; }
+      .back-issue-link, .btn.sound, .lang-grp, .top-sub-btn { height:28px; min-height:28px; font-size:11.5px; }
+      .btn.sound { padding:0 9px; }
+      .lang-grp button { padding:0 9px; font-size:11.5px; }
+      .top-sub-btn { padding:0 10px; }
+      .top-actions { gap:6px; }
+    }
+
+    .grid { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(300px, 0.88fr); gap:22px; padding:24px 0 18px; align-items:start; }
+    .grid > * { min-width:0; }
+    @media (max-width:860px) { .grid { grid-template-columns:minmax(0, 1fr); gap:16px; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 4px 18px rgba(23,22,20,0.05); min-width:0; max-width:100%; }
+    .board-frame { position:relative; border-radius:10px; overflow:hidden; max-width:100%; box-shadow:0 10px 26px rgba(56,36,12,0.22), 0 2px 6px rgba(56,36,12,0.14); }
+    .board-toast {
+      position:absolute; top:14px; left:50%; transform:translate(-50%, -6px);
+      pointer-events:none; z-index:20; opacity:0;
+      padding:8px 16px; border-radius:999px;
+      font-size:13px; font-weight:800; color:#FFFFFF; letter-spacing:-0.01em;
+      white-space:nowrap; max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis;
+      box-shadow:0 8px 22px rgba(23,22,20,0.28), 0 2px 6px rgba(23,22,20,0.16);
+      backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+      transition:opacity 0.22s ease, transform 0.22s ease;
+    }
+    .board-toast.show { opacity:1; transform:translate(-50%, 0); }
+    .board-toast.ok { background:rgba(23, 22, 20, 0.94); }
+    .board-toast.fail { background:rgba(168, 50, 38, 0.93); }
+    .board-toast.info { background:rgba(74, 73, 69, 0.92); }
+
+    .free-play-bar {
+      display:none; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      margin-bottom:10px; padding:8px 11px; border-radius:8px;
+      background:var(--soft); border:1px solid var(--border);
+      font-size:12.5px; color:var(--ink);
+    }
+    .free-play-bar.on { display:flex; }
+    .free-play-status { display:flex; align-items:center; gap:7px; font-weight:700; flex-wrap:wrap; }
+    .free-turn-dot { display:inline-block; width:10px; height:10px; border-radius:50%; border:1px solid #57534E; vertical-align:-1px; }
+    .free-turn-dot.b { background:#1C1B19; border-color:#0A0908; }
+    .free-turn-dot.w { background:#FFFFFF; border-color:#8C8270; }
+    .free-caps { font-size:11.5px; font-weight:600; color:var(--muted); }
+    .free-play-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .btn.compact { padding:4px 10px; font-size:12px; border-radius:6px; }
+    .btn.playout-ready { border-color:var(--ink); color:var(--ink); background:var(--soft); }
+    .btn.playout-ready:hover:not(:disabled) { border-color:var(--ink); background:#DFD8C8; }
+    .btn.subtle { background:transparent; border-color:var(--border); color:var(--muted); padding:5px 11px; font-size:12px; border-radius:999px; }
+    .btn.subtle:hover:not(:disabled) { color:var(--ink); border-color:var(--ink); background:var(--soft); }
+    #tsmBoard { display:block; width:100%; height:auto; cursor:pointer; touch-action:manipulation; user-select:none; }
+    .hit { cursor:pointer; }
+    .hit:hover { fill:rgba(23,22,20,0.16); }
+
+    .kicker { font-size:11px; font-weight:700; letter-spacing:0.16em; color:var(--bronze); text-transform:uppercase; }
+    h1 { margin:6px 0 10px; font-family:var(--serif); font-size:clamp(20px, 2.5vw, 24px); line-height:1.38; word-break:keep-all; }
+    .meta-badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .badge { background:var(--soft); border:1px solid var(--border); border-radius:6px; padding:2px 8px; font-weight:600; }
+    .stone-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#1C1B19; vertical-align:-1px; margin-right:5px; }
+
+    .status-box { padding:13px 14px; border-radius:10px; background:var(--soft); border-left:4px solid var(--accent); margin-bottom:12px; font-size:14px; line-height:1.6; word-break:keep-all; min-height:66px; }
+    .status-box.ok { background:var(--soft); border-left-color:var(--ink); color:var(--ink); }
+    .status-box.fail { background:var(--seal-tint); border-left-color:var(--seal); color:#7F2219; }
+    .status-box.busy { background:#F2ECE0; border-left-color:var(--muted); color:var(--ink); }
+
+    .btn-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+    .btn { border:1px solid var(--border); background:var(--soft); color:var(--ink); border-radius:7px; padding:7px 12px; font-size:12.5px; font-weight:700; cursor:pointer; transition:background 0.12s, border-color 0.12s; }
+    .btn:hover:not(:disabled) { border-color:var(--ink); }
+    .btn:disabled { opacity:0.42; cursor:not-allowed; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#FFF; }
+    .btn.primary:hover:not(:disabled) { background:var(--accent-dark); }
+    .btn.sound { height:30px; padding:0 11px; font-size:12px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+
+    .hint-panel { margin-top:12px; padding:11px 13px; border-radius:8px; background:#F2ECE0; border-left:3px solid var(--ink); font-size:13.5px; color:var(--ink); display:none; word-break:keep-all; }
+    .seq-log { margin-top:12px; padding:9px 11px; border-radius:8px; background:#F2ECE0; border:1px solid var(--border); font-size:12px; color:var(--muted); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; min-height:36px; word-break:break-word; }
+
+    .sol-tabs-card { margin-bottom:18px; }
+    .sol-locked {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:18px 14px; gap:6px;
+      border-radius:10px; background:#F2ECE0; border:1px dashed var(--border);
+    }
+    .sol-locked-title { font-size:14.5px; font-weight:800; color:var(--ink); }
+    .sol-locked-sub { font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .tab-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px; }
+    .tab-group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .tab-btn { border:1px solid var(--border); background:var(--soft); color:var(--muted); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab-btn.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
+    .tab-btn.on.ok-tab { background:var(--ok); border-color:var(--ok); }
+    .tab-btn.on.fail-tab { background:var(--fail); border-color:var(--fail); }
+    .sub-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .sub-pill { border:1px solid var(--border); background:#FAF8F4; color:var(--muted); border-radius:999px; padding:3px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    .sub-pill.on { background:var(--ink); border-color:var(--ink); color:#FFF; }
+    .sub-pill.on.fail-pill { background:var(--fail); border-color:var(--fail); color:#FFF; }
+    .tab-body { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .tab-desc { flex:1 1 280px; font-size:13.5px; color:#2B2925; word-break:keep-all; }
+    .tab-desc strong { color:var(--ink); }
+    .tab-seq { margin-top:6px; font-size:12.5px; color:var(--muted); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .source-line { margin-top:14px; padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); word-break:keep-all; }
+    @media (max-width:640px) {
+      .wrap { padding:0 12px; }
+      .btn:not(.sound):not(.compact), .tab-btn, .sub-pill { min-height:40px; display:inline-flex; align-items:center; justify-content:center; }
+    }
+    .archive-card { margin-bottom:18px; }
+    .archive-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .archive-title { font-family:var(--serif); font-size:17px; font-weight:800; color:var(--ink); margin:0; }
+    .archive-count { font-size:11.5px; font-weight:700; color:var(--muted); background:var(--soft); border:1px solid var(--border); border-radius:999px; padding:2px 10px; white-space:nowrap; }
+    .archive-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    @media (max-width:680px) { .archive-grid { grid-template-columns:1fr; } }
+    .archive-item { display:flex; flex-direction:column; gap:5px; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#FAF7F0; color:var(--ink); text-decoration:none; transition:border-color 0.14s ease, background 0.14s ease, transform 0.12s ease; }
+    a.archive-item:hover { border-color:var(--ink); background:var(--soft); text-decoration:none; transform:translateY(-1px); }
+    .archive-item.is-current { border:1.5px solid var(--ink); background:var(--soft); cursor:default; }
+    .archive-item-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .archive-badges { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .archive-issue-pill { font-size:11px; font-weight:800; color:var(--ink); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:1px 8px; }
+    .archive-current-badge { font-size:10.5px; font-weight:800; color:#FAF7F0; background:var(--ink); border-radius:999px; padding:1px 8px; }
+    .archive-date { font-size:11.5px; color:#76746E; font-weight:600; font-variant-numeric:tabular-nums; }
+    .archive-item-title { font-family:var(--serif); font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.38; word-break:keep-all; }
+    .archive-item-meta { font-size:12px; color:#4A4945; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .archive-item-go { font-size:11.5px; font-weight:800; color:var(--ink); white-space:nowrap; }
+    .sub-bar { margin:6px 0 10px; padding:14px 18px; border:1px solid #171614; border-radius:10px; background:#171614; color:#FAF7F0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .sub-bar-text { font-size:13.5px; font-weight:700; color:#FAF7F0; line-height:1.45; word-break:keep-all; flex:1 1 240px; min-width:0; }
+    .sub-bar-cta { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 18px; border-radius:999px; background:#FBF8F1; color:#171614; font-size:13px; font-weight:800; white-space:nowrap; flex-shrink:0; text-decoration:none; transition:background 0.15s ease; }
+    .sub-bar-cta:hover { background:#EAE2D2; color:#171614; text-decoration:none; }
+    .solved-sub-bar { display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:10px 12px; border:1px solid #171614; border-radius:8px; background:#171614; color:#FAF7F0; }
+    .solved-sub-bar .sub-bar-text { font-size:12.5px; flex:1 1 180px; color:#FAF7F0; }
+    .solved-sub-bar .sub-bar-cta { min-height:34px; padding:0 14px; font-size:12px; background:#FBF8F1; color:#171614; }
+    .solved-sub-bar .sub-bar-cta:hover { background:#EAE2D2; color:#171614; }
+    .sponsor { margin:6px 0 28px; padding:12px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--muted); }
+    footer { border-top:1px solid var(--border); padding:16px 0 26px; text-align:center; font-size:12px; color:var(--muted); }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2G2YHFNX1R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2G2YHFNX1R');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap top-in">
+      <div class="brand">
+        <a class="brand-link" href="https://gofellow.substack.com" target="_blank" rel="noopener">Go Fellow</a>
+        <a class="back-issue-link" id="backIssueLink" href="issue-01-2027-01-01-ko.html">← 창간호 본문</a>
+        <span class="pill" id="tagText">인터랙티브 사활판 · 창간호</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn sound" id="soundBtn" type="button" aria-label="Sound toggle">🔊 소리 ON</button>
+        <div class="lang-grp">
+          <button type="button" data-lang="ko" class="on">KO</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=header" target="_blank" rel="noopener">무료 구독 →</a>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-pc-notice" id="mobilePcNotice">PC로 보시면 보다 편하게 보실 수 있습니다.</div>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card" style="padding:14px;">
+        <div class="free-play-bar" id="freePlayBar" aria-live="polite">
+          <div class="free-play-status" id="freePlayStatus"></div>
+          <div class="free-play-actions">
+            <button type="button" class="btn compact" id="passBtn">한 수 쉼 (Pass)</button>
+            <button type="button" class="btn compact" id="exitFreeBtn">풀이로 복귀</button>
+          </div>
+        </div>
+        <div class="board-frame">
+          <div id="boardToast" class="board-toast" role="status" aria-live="polite"></div>
+          <svg id="tsmBoard" viewBox="0 0 596 688" role="img" aria-label="Interactive Tsumego Board"></svg>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="kicker" id="kicker">TSUMEGO · ISSUE 01</div>
+        <h1 id="title"></h1>
+        <div class="meta-badges" id="metaBadges"></div>
+        <div class="status-box" id="statusBox" aria-live="polite"></div>
+        <aside class="solved-sub-bar" id="solvedSubBar" aria-label="Subscribe to Go Fellow">
+          <div class="sub-bar-text" id="solvedSubText">매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+          <a class="sub-bar-cta" id="solvedSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=solved" target="_blank" rel="noopener">무료 구독 신청 →</a>
+        </aside>
+
+        <div class="btn-row">
+          <button class="btn primary" id="resetBtn" type="button">처음부터</button>
+          <button class="btn" id="undoBtn" type="button">한 수 무르기</button>
+          <button class="btn" id="hintBtn" type="button">힌트</button>
+          <button class="btn" id="playOutBtn" type="button" disabled>계속 두어보기</button>
+        </div>
+
+        <div class="hint-panel" id="hintPanel"></div>
+        <div class="seq-log" id="seqLog"></div>
+        <div class="source-line" id="tsmSource"></div>
+      </aside>
+    </div>
+
+    <section class="card sol-tabs-card" aria-label="Solution Variations">
+      <div class="sol-locked" id="solLockedView">
+        <div class="sol-locked-title" id="solLockedTitle">🔒 정답 · 다른 응수 · 함정수 해설</div>
+        <div class="sol-locked-sub" id="solLockedSub">문제를 맞히면 자동으로 열립니다.</div>
+        <button type="button" class="btn subtle" id="revealSolBtn">정답 바로 보기</button>
+      </div>
+      <div class="tab-bar" id="solTabBar" style="display:none;">
+        <div class="tab-group">
+          <button type="button" class="tab-btn ok-tab on" data-tab="main" id="tabMain">정답</button>
+          <button type="button" class="tab-btn ok-tab" data-tab="alt" id="tabAlt">다른 응수</button>
+          <button type="button" class="tab-btn fail-tab" data-tab="trap" id="tabTrap">함정수</button>
+        </div>
+        <button type="button" class="btn subtle" id="hideSolBtn">정답 숨기기</button>
+      </div>
+      <div class="sub-pills" id="subPills" style="display:none;"></div>
+      <div class="tab-body" id="solTabBody" style="display:none;">
+        <div class="tab-desc" id="tabDesc"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn primary" id="playTabBtn">▶ 한 수씩 재생</button>
+          <button type="button" class="btn" id="stopTabBtn" style="display:none;">■ 멈춤</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card archive-card" id="pastArchiveSection" aria-label="Past Tsumego Archive">
+      <div class="archive-head">
+        <h2 class="archive-title" id="archiveTitle">지난 사활 더 풀기</h2>
+        <span class="archive-count" id="archiveCount">2문제</span>
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
+    <aside class="sub-bar" aria-label="Subscribe to Go Fellow">
+      <div class="sub-bar-text" id="tsmSubText">매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+      <a class="sub-bar-cta" id="tsmSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=footer" target="_blank" rel="noopener">무료 구독 신청 →</a>
+    </aside>
+
+    <aside class="sponsor" aria-label="Sponsor Banner">
+      <div id="tsmSponsorText"><strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
+      <a id="tsmSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+    </aside>
+  </main>
+
+  <footer>
+    <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Interactive Tsumego Board · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>
+  </footer>
+
+<script>
+const SOUND_BASE = "../../assets/sounds/";
+// KaTrain (MIT) Studio WAV Audio Engine — Web Audio API primary + preloaded HTMLAudioElement fallback
+const STONE_SOUND_FILES = ["stone1.wav", "stone2.wav", "stone3.wav", "stone4.wav", "stone5.wav"];
+const CAPTURE_SOUND_FILES = ["capturing.wav"];
+const STONE_GAIN = 0.72;
+const CAPTURE_GAIN = 0.85;
+
+let soundOn = true;
+let audioCtx = null;
+let audioBuffersLoading = false;
+const stoneBuffers = [];
+const captureBuffers = [];
+let activeVoice = null;
+let lastStoneIdx = -1;
+
+const stoneAudioPool = [];
+const captureAudioPool = [];
+let activeHtmlAudio = null;
+
+function initHtmlAudioPools() {
+  STONE_SOUND_FILES.forEach(file => {
+    const a = new Audio(SOUND_BASE + file);
+    a.volume = STONE_GAIN;
+    a.preload = "auto";
+    try { a.load(); } catch (e) {}
+    stoneAudioPool.push(a);
+  });
+  CAPTURE_SOUND_FILES.forEach(file => {
+    const a = new Audio(SOUND_BASE + file);
+    a.volume = CAPTURE_GAIN;
+    a.preload = "auto";
+    try { a.load(); } catch (e) {}
+    captureAudioPool.push(a);
+  });
+}
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  return audioCtx;
+}
+
+async function preloadWebAudioBuffers() {
+  if (audioBuffersLoading) return;
+  const ctx = getAudioContext();
+  if (!ctx || typeof fetch !== "function") return;
+  audioBuffersLoading = true;
+  try {
+    const decodeFile = async (file) => {
+      const res = await fetch(SOUND_BASE + file, { mode: "cors" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const buf = await res.arrayBuffer();
+      return await ctx.decodeAudioData(buf);
+    };
+    const [stones, captures] = await Promise.all([
+      Promise.all(STONE_SOUND_FILES.map(decodeFile)),
+      Promise.all(CAPTURE_SOUND_FILES.map(decodeFile))
+    ]);
+    stoneBuffers.length = 0;
+    captureBuffers.length = 0;
+    stoneBuffers.push(...stones);
+    captureBuffers.push(...captures);
+  } catch (e) {
+    // Fallback to preloaded HTMLAudioElement pool (e.g. file:// CORS)
+  } finally {
+    audioBuffersLoading = false;
+  }
+}
+
+function pickSoundIndex(len, isCapture) {
+  if (len <= 1) return 0;
+  if (isCapture) return Math.floor(Math.random() * len);
+  let idx = Math.floor(Math.random() * len);
+  if (idx === lastStoneIdx) idx = (idx + 1 + Math.floor(Math.random() * (len - 1))) % len;
+  lastStoneIdx = idx;
+  return idx;
+}
+
+initHtmlAudioPools();
+preloadWebAudioBuffers();
+
+function playStoneAudio(capturedCount) {
+  if (!soundOn) return;
+  const isCapture = capturedCount > 0;
+  const targetGain = isCapture ? CAPTURE_GAIN : STONE_GAIN;
+
+  // Primary: Web Audio API
+  const ctx = getAudioContext();
+  const buffers = isCapture ? captureBuffers : stoneBuffers;
+  if (ctx && buffers.length > 0) {
+    try {
+      if (ctx.state === "suspended") {
+        const r = ctx.resume();
+        if (r && typeof r.catch === "function") r.catch(() => {});
+      }
+      const now = ctx.currentTime;
+      if (activeVoice) {
+        try {
+          activeVoice.gain.gain.cancelScheduledValues(now);
+          const cur = Math.max(0.0001, activeVoice.gain.gain.value);
+          activeVoice.gain.gain.setValueAtTime(cur, now);
+          activeVoice.gain.gain.linearRampToValueAtTime(0.0001, now + 0.012);
+          activeVoice.src.stop(now + 0.015);
+        } catch (e) {}
+        activeVoice = null;
+      }
+      const idx = pickSoundIndex(buffers.length, isCapture);
+      const src = ctx.createBufferSource();
+      src.buffer = buffers[idx];
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(targetGain, now);
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      const voice = { src, gain };
+      activeVoice = voice;
+      src.onended = () => {
+        if (activeVoice === voice) activeVoice = null;
+      };
+      src.start(now);
+      return;
+    } catch (e) {}
+  }
+
+  // Fallback: preloaded HTMLAudioElement pool
+  try {
+    const pool = isCapture ? captureAudioPool : stoneAudioPool;
+    if (!pool.length) return;
+    if (activeHtmlAudio) {
+      activeHtmlAudio.pause();
+      activeHtmlAudio.currentTime = 0;
+    }
+    const idx = pickSoundIndex(pool.length, isCapture);
+    const audio = pool[idx];
+    audio.volume = targetGain;
+    audio.currentTime = 0;
+    activeHtmlAudio = audio;
+    const p = audio.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  } catch (e) {}
+}
+
+// Restrained acoustic feedback tones (Web Audio API — zero harsh buzzers)
+function playFeedbackTone(type) {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      const r = ctx.resume();
+      if (r && typeof r.catch === "function") r.catch(() => {});
+    }
+    const now = ctx.currentTime;
+    if (type === "ok") {
+      // Delicate 2-note acoustic chime: D5 (587.33Hz) -> A5 (880Hz), 85ms apart, soft 0.38s decay
+      const notes = [
+        { freq: 587.33, offset: 0, peak: 0.10 },
+        { freq: 880.0, offset: 0.085, peak: 0.11 }
+      ];
+      notes.forEach(({ freq, offset, peak }) => {
+        const t0 = now + offset;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, t0);
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, t0);
+
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.18, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
+
+        osc1.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(t0);
+        osc2.start(t0);
+        osc1.stop(t0 + 0.41);
+        osc2.stop(t0 + 0.41);
+      });
+    } else if (type === "fail") {
+      // Calm, low muted wooden double-knock: G3 (196Hz) -> Eb3 (155.56Hz), short 0.18s decay
+      const notes = [
+        { freq: 196.0, offset: 0, peak: 0.10 },
+        { freq: 155.56, offset: 0.10, peak: 0.09 }
+      ];
+      notes.forEach(({ freq, offset, peak }) => {
+        const t0 = now + offset;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, t0);
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq, t0);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(460, t0);
+        filter.Q.setValueAtTime(0.8, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(peak, t0 + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(t0);
+        osc2.start(t0);
+        osc1.stop(t0 + 0.21);
+        osc2.stop(t0 + 0.21);
+      });
+    }
+  } catch (e) {}
+}
+
+function scheduleFeedbackTone(type) {
+  const id = setTimeout(() => playFeedbackTone(type), 140);
+  timers.push(id);
+}
+
+// Verified lower-left corner life-and-death puzzle (Black to play)
+const INIT_B = ["D5", "C4", "E4", "F4", "C3", "C2"];
+const INIT_W = ["C6", "C5", "D4", "D3", "D2", "F2"];
+
+const VARIATIONS = {
+  "main": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "F3"
+      },
+      {
+        "c": "W",
+        "gtp": "E2"
+      },
+      {
+        "c": "B",
+        "gtp": "G2"
+      },
+      {
+        "c": "W",
+        "gtp": "G3"
+      },
+      {
+        "c": "B",
+        "gtp": "H3"
+      },
+      {
+        "c": "W",
+        "gtp": "E5"
+      },
+      {
+        "c": "B",
+        "gtp": "D6"
+      },
+      {
+        "c": "W",
+        "gtp": "F5"
+      },
+      {
+        "c": "B",
+        "gtp": "G5"
+      }
+    ],
+    "kind": "ok",
+    "desc": {
+      "ko": "<strong>정답 (9수):</strong> 1.<strong>F3</strong>로 하변 백 두 점의 급소를 먼저 끊어 젖힙니다. 백 2.E2 → 3.<strong>G2</strong> → 4.G3 → 5.<strong>H3</strong>로 몰아세운 뒤, 백이 6.E5로 탈출을 시도해도 7.<strong>D6</strong> → 8.F5 → 9.<strong>G5</strong>로 깔끔하게 축을 피하며 백을 제압합니다.",
+      "en": "<strong>Solution (9 moves):</strong> Strike first with 1.<strong>F3</strong> to threaten White's cutting stone. After 2.E2 → 3.<strong>G2</strong> → 4.G3 → 5.<strong>H3</strong>, when White tries to escape with 6.E5 → 7.<strong>D6</strong> → 8.F5, finish sharply with 9.<strong>G5</strong> to avoid the ladder and win the fight."
+    }
+  },
+  "alt1": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "F3"
+      },
+      {
+        "c": "W",
+        "gtp": "E5"
+      },
+      {
+        "c": "B",
+        "gtp": "D6"
+      },
+      {
+        "c": "W",
+        "gtp": "F5"
+      },
+      {
+        "c": "B",
+        "gtp": "G5"
+      }
+    ],
+    "kind": "ok",
+    "label": {
+      "ko": "다른 응수 1 (2.W E5)",
+      "en": "Alt 1 (2.W E5)"
+    },
+    "desc": {
+      "ko": "<strong>다른 응수 1 (5수):</strong> 1.F3에 백이 2.E5로 바로 탈출을 시도해도 흑 3.<strong>D6</strong> → 4.F5 → 5.<strong>G5</strong>로 깔끔하게 봉쇄해 정답에 도달합니다.",
+      "en": "<strong>Alt Defense 1 (5 moves):</strong> If White pushes out immediately with 2.E5 after 1.F3, Black responds 3.<strong>D6</strong> → 4.F5 → 5.<strong>G5</strong> and wins cleanly."
+    }
+  },
+  "alt2": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "F3"
+      },
+      {
+        "c": "W",
+        "gtp": "G2"
+      },
+      {
+        "c": "B",
+        "gtp": "E2"
+      },
+      {
+        "c": "W",
+        "gtp": "E1"
+      },
+      {
+        "c": "B",
+        "gtp": "E3"
+      },
+      {
+        "c": "W",
+        "gtp": "D1"
+      },
+      {
+        "c": "B",
+        "gtp": "F1"
+      },
+      {
+        "c": "W",
+        "gtp": "G1"
+      },
+      {
+        "c": "B",
+        "gtp": "C1"
+      },
+      {
+        "c": "W",
+        "gtp": "F1"
+      },
+      {
+        "c": "B",
+        "gtp": "H3"
+      }
+    ],
+    "kind": "ok",
+    "label": {
+      "ko": "다른 응수 2 (2.W G2)",
+      "en": "Alt 2 (2.W G2)"
+    },
+    "desc": {
+      "ko": "<strong>다른 응수 2 (2.백 G2):</strong> 백이 2.G2로 버티면 흑 3.<strong>E2</strong>로 끊어 패와 수상전을 엮은 뒤, 11.<strong>H3</strong>로 바깥을 제압하며 우세를 굳힙니다. (이어 12.W J2 → 13.B H2 … 23.B N3까지 정답)",
+      "en": "<strong>Alt Defense 2 (2.W G2):</strong> Against White's 2.G2, Black cuts at 3.<strong>E2</strong> and trades through the first line to finish on top with 11.<strong>H3</strong> (continuing cleanly through the lower-right capture race)."
+    }
+  },
+  "trap1": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "G2"
+      },
+      {
+        "c": "W",
+        "gtp": "G3"
+      },
+      {
+        "c": "B",
+        "gtp": "F3"
+      },
+      {
+        "c": "W",
+        "gtp": "E5"
+      },
+      {
+        "c": "B",
+        "gtp": "D6"
+      },
+      {
+        "c": "W",
+        "gtp": "F5"
+      },
+      {
+        "c": "B",
+        "gtp": "G4"
+      },
+      {
+        "c": "W",
+        "gtp": "D7"
+      },
+      {
+        "c": "B",
+        "gtp": "E6"
+      },
+      {
+        "c": "W",
+        "gtp": "F6"
+      }
+    ],
+    "kind": "fail",
+    "label": {
+      "ko": "함정 1 (1.B G2)",
+      "en": "Trap 1 (1.B G2)"
+    },
+    "desc": {
+      "ko": "<strong>함정수 1 (1.흑 G2):</strong> 아래부터 먼저 젖히면 백이 2.<strong>G3</strong>으로 되받아칩니다. 이후 3.F3 → 4.E5 → 5.D6 → 6.F5 → 7.G4로 쫓아가도 백 8.<strong>D7</strong> → 9.E6 → 10.<strong>F6</strong>에 흑이 축(래더)에 걸려 실패합니다.",
+      "en": "<strong>Trap 1 (1.B G2):</strong> Playing 1.G2 first lets White block at 2.<strong>G3</strong>. After 3.F3 → 4.E5 → 5.D6 → 6.F5 → 7.G4, White plays 8.<strong>D7</strong> → 9.E6 → 10.<strong>F6</strong> and catches Black in a ladder."
+    }
+  },
+  "trap2": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "E2"
+      },
+      {
+        "c": "W",
+        "gtp": "E3"
+      },
+      {
+        "c": "B",
+        "gtp": "F3"
+      },
+      {
+        "c": "W",
+        "gtp": "E1"
+      },
+      {
+        "c": "B",
+        "gtp": "C1"
+      },
+      {
+        "c": "W",
+        "gtp": "D1"
+      },
+      {
+        "c": "B",
+        "gtp": "G2"
+      },
+      {
+        "c": "W",
+        "gtp": "H2"
+      }
+    ],
+    "kind": "fail",
+    "label": {
+      "ko": "함정 2 (1.B E2)",
+      "en": "Trap 2 (1.B E2)"
+    },
+    "desc": {
+      "ko": "<strong>함정수 2 (1.흑 E2):</strong> 성급하게 1.E2로 끼우면 백이 2.<strong>E3</strong>으로 단단히 이은 뒤, 3.F3 → 4.E1 → 5.C1 → 6.D1 → 7.G2에 백 8.<strong>H2</strong>로 막혀 실패합니다.",
+      "en": "<strong>Trap 2 (1.B E2):</strong> Cutting at 1.E2 immediately runs into White's solid 2.<strong>E3</strong>. Continuing 3.F3 → 4.E1 → 5.C1 → 6.D1 → 7.G2 meets White's 8.<strong>H2</strong>."
+    }
+  },
+  "trap3": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "G3"
+      },
+      {
+        "c": "W",
+        "gtp": "G2"
+      },
+      {
+        "c": "B",
+        "gtp": "H2"
+      },
+      {
+        "c": "W",
+        "gtp": "H3"
+      },
+      {
+        "c": "B",
+        "gtp": "H4"
+      },
+      {
+        "c": "W",
+        "gtp": "J3"
+      }
+    ],
+    "kind": "fail",
+    "label": {
+      "ko": "함정 3 (1.B G3)",
+      "en": "Trap 3 (1.B G3)"
+    },
+    "desc": {
+      "ko": "<strong>함정수 3 (1.흑 G3):</strong> 1.G3으로 느긋하게 받으면 백이 2.<strong>G2</strong>로 먼저 내려선 뒤 3.H2 → 4.H3 → 5.H4 → 6.<strong>J3</strong>으로 바깥 활로가 늘어나 흑이 축에 걸리거나 맛을 잃습니다.",
+      "en": "<strong>Trap 3 (1.B G3):</strong> Starting at 1.G3 allows White to push down at 2.<strong>G2</strong>. After 3.H2 → 4.H3 → 5.H4 → 6.<strong>J3</strong>, White gains too many liberties outside."
+    }
+  },
+  "trap4": {
+    "moves": [
+      {
+        "c": "B",
+        "gtp": "F3"
+      },
+      {
+        "c": "W",
+        "gtp": "E2"
+      },
+      {
+        "c": "B",
+        "gtp": "G2"
+      },
+      {
+        "c": "W",
+        "gtp": "G3"
+      },
+      {
+        "c": "B",
+        "gtp": "H3"
+      },
+      {
+        "c": "W",
+        "gtp": "E5"
+      },
+      {
+        "c": "B",
+        "gtp": "D6"
+      },
+      {
+        "c": "W",
+        "gtp": "F5"
+      },
+      {
+        "c": "B",
+        "gtp": "G4"
+      },
+      {
+        "c": "W",
+        "gtp": "D7"
+      }
+    ],
+    "kind": "fail",
+    "label": {
+      "ko": "함정 4 (9.B G4 축!)",
+      "en": "Trap 4 (9.B G4 Ladder)"
+    },
+    "desc": {
+      "ko": "<strong>마지막 수 축 함정 (9.흑 G4):</strong> 8수까지 완벽하게 두었더라도 9수에 <strong>G4</strong>로 잘못 막으면 백 10.<strong>D7</strong>에 흑이 곧바로 축(래더)에 걸려 무너집니다! 반드시 9.<strong>G5</strong>로 마무리하세요.",
+      "en": "<strong>Final-move ladder trap (9.B G4):</strong> Even after playing Moves 1–8 accurately, blocking at <strong>G4</strong> instead of <strong>G5</strong> walks straight into White's 10.<strong>D7</strong> ladder!"
+    }
+  }
+};
+
+// Interactive trap refutation sequences played step-by-step on wrong Black first moves
+const TRAP_SEQUENCES = {
+  "G2": {
+    "seq": [
+      "W:G3",
+      "B:F3",
+      "W:E5",
+      "B:D6",
+      "W:F5",
+      "B:G4",
+      "W:D7",
+      "B:E6",
+      "W:F6"
+    ],
+    "msg": {
+      "ko": "함정수입니다! 1.G2는 백 2.G3 반격 뒤 8.D7 → 9.E6 → 10.F6으로 흑이 축(래더)에 걸립니다.",
+      "en": "Trap move! After 1.G2 and 2.G3, Black gets caught in a ladder after 8.D7 → 9.E6 → 10.F6."
+    }
+  },
+  "E2": {
+    "seq": [
+      "W:E3",
+      "B:F3",
+      "W:E1",
+      "B:C1",
+      "W:D1",
+      "B:G2",
+      "W:H2"
+    ],
+    "msg": {
+      "ko": "함정수입니다! 1.E2는 백이 2.E3으로 이어 버티면 8.H2까지 진행되어 실패합니다.",
+      "en": "Trap move! White connects solidly at 2.E3, refuting 1.E2 through 8.H2."
+    }
+  },
+  "G3": {
+    "seq": [
+      "W:G2",
+      "B:H2",
+      "W:H3",
+      "B:H4",
+      "W:J3"
+    ],
+    "msg": {
+      "ko": "함정수입니다! 1.G3에는 백 2.G2가 날카로워 바깥으로 밀고 나오면 흑이 실패합니다.",
+      "en": "Trap move! Against 1.G3, White pushes at 2.G2 and gets out into the open."
+    }
+  }
+};
+
+// Mid-line trap refutations when Black deviates after starting correctly
+const MID_TRAPS = {
+  "F3,E2,G2,G3,H3,E5,D6,F5|G4": {
+    "seq": [
+      "W:D7"
+    ],
+    "msg": {
+      "ko": "앗, 마지막 수 축 함정! 9.G4는 백 10.D7에 흑이 축(래더)에 걸립니다. 한 수 무르고 한 칸 위를 보세요!",
+      "en": "Wait—ladder trap! 9.G4 walks straight into White 10.D7. Undo and look one intersection higher!"
+    }
+  },
+  "F3,E2,G2,G3|H2": {
+    "seq": [
+      "W:E5",
+      "B:D6",
+      "W:F5",
+      "B:G4",
+      "W:D7",
+      "B:E6",
+      "W:F6"
+    ],
+    "msg": {
+      "ko": "아쉽습니다! 5.H2는 백 6.E5 탈출을 허용해 흑이 축(래더)에 걸립니다.",
+      "en": "Not quite! 5.H2 lets White push out at 6.E5 and catch Black in a ladder."
+    }
+  },
+  "F3,E2,G2,G3|G4": {
+    "seq": [
+      "W:H3",
+      "B:H2",
+      "W:J2",
+      "B:J3",
+      "W:H4",
+      "B:K2",
+      "W:J4"
+    ],
+    "msg": {
+      "ko": "아쉽습니다! 5.G4는 백 6.H3으로 빠져나가 흑의 포위가 느슨해집니다.",
+      "en": "Not quite! 5.G4 allows White to break through at 6.H3."
+    }
+  }
+};
+
+// Interactive correct tree (main line 1.B4 -> 2.B5 -> 3.A5 -> 4.B6 -> 5.B3 -> 6.E7 -> 7.A7 + 3.A7 alt)
+const CORRECT_REPLIES = {
+  "": {
+    "expected": [
+      "F3"
+    ]
+  },
+  "F3": {
+    "reply": "E2",
+    "note": {
+      "ko": "정확한 급소입니다! 백이 E2로 끊어 왔습니다. 아래쪽 급소를 이어가세요.",
+      "en": "Sharp vital point! White cuts at E2. Keep the pressure on below."
+    }
+  },
+  "F3,E2": {
+    "expected": [
+      "G2"
+    ]
+  },
+  "F3,E2,G2": {
+    "reply": "G3",
+    "note": {
+      "ko": "좋습니다! 백이 G3으로 막았습니다. 바깥을 뻗어 조이세요.",
+      "en": "Nice! White blocks at G3. Push forward on the third line."
+    }
+  },
+  "F3,E2,G2,G3": {
+    "expected": [
+      "H3"
+    ]
+  },
+  "F3,E2,G2,G3,H3": {
+    "reply": "E5",
+    "note": {
+      "ko": "백이 E5로 탈출을 시도합니다. 침착하게 끊어 막으세요!",
+      "en": "White tries to break out at E5. Cut calmly to hold!"
+    }
+  },
+  "F3,E2,G2,G3,H3,E5": {
+    "expected": [
+      "D6"
+    ]
+  },
+  "F3,E2,G2,G3,H3,E5,D6": {
+    "reply": "F5",
+    "note": {
+      "ko": "마지막 한 수! 백이 F5로 단수 쳤습니다. 축(래더) 함정을 조심하세요!",
+      "en": "Final move! White strikes F5. Watch out for the ladder trap!"
+    }
+  },
+  "F3,E2,G2,G3,H3,E5,D6,F5": {
+    "expected": [
+      "G5"
+    ],
+    "win": true
+  }
+};
+
+const ALL_COLS = "ABCDEFGHJKLMNOPQRST";
+const MIN_C = 0, MAX_C = 10; // A..L (11 columns)
+const MIN_R = 1, MAX_R = 9;  // 1..9 (9 rows, bottom edge is 1)
+const N_COLS = MAX_C - MIN_C + 1;
+const N_ROWS = MAX_R - MIN_R + 1;
+
+let lang = "ko";
+let historyMoves = [];     // [{c:'B'|'W', gtp:'Q15', ring:'ok'|'fail'|null}]
+let statusState = "play";  // 'play' | 'ok' | 'fail' | 'busy'
+let statusMsg = null;
+let busy = false;
+let solutionUnlocked = false;
+let activeTab = "main";    // 'main' | 'alt' | 'trap'
+let activeAltKey = "alt1"; // 'alt1' | 'alt2'
+let activeTrapKey = "trap1"; // 'trap1' | 'trap2' | 'trap3'
+let timers = [];
+let toastTimer = null;
+
+// Free-Play ("Play Out") state
+let freePlayMode = false;
+let savedQuizHistory = [];
+let savedQuizStatus = "play";
+let savedQuizMsg = null;
+let freeMoves = [];        // [{c:'B'|'W', gtp:'Q15'|null, pass?:true, captured:number, prevKey:string, ring:'free'}]
+let freeTurn = "B";
+let freeCaptures = { B: 0, W: 0 };
+
+function hideBoardToast() {
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  const el = document.getElementById("boardToast");
+  if (el) {
+    el.classList.remove("show", "ok", "fail", "info");
+  }
+}
+
+function showBoardToast(kind, text, durationMs = 2400) {
+  const el = document.getElementById("boardToast");
+  if (!el) return;
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  el.textContent = text;
+  el.className = "board-toast " + kind;
+  // Force reflow so rapid consecutive toasts re-animate smoothly
+  void el.offsetWidth;
+  el.classList.add("show");
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+    toastTimer = null;
+  }, durationMs);
+}
+
+function getCombinedMoves() {
+  if (!freePlayMode) return historyMoves;
+  const base = savedQuizHistory.map((m, i) => ({ ...m, num: i + 1 }));
+  const extras = freeMoves
+    .map((m, i) => ({
+      c: m.c,
+      gtp: m.gtp,
+      pass: m.pass,
+      ring: "free",
+      isFree: true,
+      num: base.length + i + 1
+    }))
+    .filter(m => !m.pass && m.gtp);
+  return base.concat(extras);
+}
+
+function boardStateKey(b) {
+  let s = "";
+  for (let y = 0; y < 19; y++) {
+    for (let x = 0; x < 19; x++) s += b[y][x];
+  }
+  return s;
+}
+
+function currentVariationKey() {
+  if (activeTab === "main") return "main";
+  if (activeTab === "alt") return activeAltKey;
+  return activeTrapKey;
+}
+
+function clearTimers() {
+  timers.forEach(id => clearTimeout(id));
+  timers = [];
+  busy = false;
+  document.getElementById("playTabBtn").style.display = "inline-block";
+  document.getElementById("stopTabBtn").style.display = "none";
+}
+
+function enterFreePlay() {
+  if (busy || freePlayMode) return;
+  if (!(statusState === "ok" || statusState === "fail" || solutionUnlocked)) return;
+  clearTimers();
+  hideBoardToast();
+  savedQuizHistory = historyMoves.map(m => ({ ...m }));
+  savedQuizStatus = statusState;
+  savedQuizMsg = statusMsg;
+  freeMoves = [];
+  freeCaptures = { B: 0, W: 0 };
+  freeTurn = historyMoves.length > 0 ? (historyMoves[historyMoves.length - 1].c === "B" ? "W" : "B") : "B";
+  freePlayMode = true;
+  render();
+}
+
+function exitFreePlay(skipRender = false) {
+  if (!freePlayMode) return;
+  clearTimers();
+  hideBoardToast();
+  freePlayMode = false;
+  freeMoves = [];
+  freeCaptures = { B: 0, W: 0 };
+  historyMoves = savedQuizHistory.map(m => ({ ...m }));
+  statusState = savedQuizStatus;
+  statusMsg = savedQuizMsg;
+  if (!skipRender) render();
+}
+
+function gtpToXY(s) {
+  return { x: ALL_COLS.indexOf(s[0]), y: 19 - parseInt(s.slice(1), 10) };
+}
+function xyToGtp(x, y) {
+  return ALL_COLS[x] + String(19 - y);
+}
+
+function simulateBoard(moves) {
+  const b = Array.from({ length: 19 }, () => Array(19).fill(0));
+  const mnum = Array.from({ length: 19 }, () => Array(19).fill(0));
+  const mring = Array.from({ length: 19 }, () => Array(19).fill(null));
+  INIT_B.forEach(s => { const p = gtpToXY(s); b[p.y][p.x] = 1; });
+  INIT_W.forEach(s => { const p = gtpToXY(s); b[p.y][p.x] = 2; });
+
+  function nb(x, y) {
+    const r = [];
+    if (x > 0) r.push([x - 1, y]);
+    if (x < 18) r.push([x + 1, y]);
+    if (y > 0) r.push([x, y - 1]);
+    if (y < 18) r.push([x, y + 1]);
+    return r;
+  }
+  function grp(sx, sy) {
+    const col = b[sy][sx], st = [[sx, sy]], vis = new Set([sy * 19 + sx]), g = [[sx, sy]], libs = new Set();
+    while (st.length) {
+      const [cx, cy] = st.pop();
+      for (const [nx, ny] of nb(cx, cy)) {
+        if (b[ny][nx] === 0) libs.add(ny * 19 + nx);
+        else if (b[ny][nx] === col && !vis.has(ny * 19 + nx)) {
+          vis.add(ny * 19 + nx);
+          g.push([nx, ny]);
+          st.push([nx, ny]);
+        }
+      }
+    }
+    return { g, libs: libs.size };
+  }
+
+  let lastCaptured = 0;
+  moves.forEach((mv, idx) => {
+    const p = gtpToXY(mv.gtp);
+    const col = mv.c === "B" ? 1 : 2;
+    const opp = col === 1 ? 2 : 1;
+    b[p.y][p.x] = col;
+    mnum[p.y][p.x] = mv.num || (idx + 1);
+    mring[p.y][p.x] = mv.ring || null;
+    let cap = 0;
+    for (const [nx, ny] of nb(p.x, p.y)) {
+      if (b[ny][nx] === opp) {
+        const g = grp(nx, ny);
+        if (g.libs === 0) {
+          cap += g.g.length;
+          g.g.forEach(([gx, gy]) => { b[gy][gx] = 0; mnum[gy][gx] = 0; mring[gy][gx] = null; });
+        }
+      }
+    }
+    if (idx === moves.length - 1) lastCaptured = cap;
+  });
+  return { b, mnum, mring, lastCaptured };
+}
+
+function getSvgDefs() {
+  return `<defs>
+    <linearGradient id="kayaBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E4C184"/>
+      <stop offset="32%" stop-color="#DCBA79"/>
+      <stop offset="68%" stop-color="#DFBC7C"/>
+      <stop offset="100%" stop-color="#D1A45E"/>
+    </linearGradient>
+    <filter id="kayaGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16 0.009" numOctaves="4" seed="7" result="noise"/>
+      <feColorMatrix type="matrix" in="noise" values="
+        0 0 0 0 0.56
+        0 0 0 0 0.36
+        0 0 0 0 0.14
+        0 0 0 0.18 0" result="grain"/>
+      <feComposite operator="over" in="grain" in2="SourceGraphic"/>
+    </filter>
+    <radialGradient id="blackStone" cx="32%" cy="28%" r="72%" fx="30%" fy="26%">
+      <stop offset="0%" stop-color="#5C5954"/>
+      <stop offset="22%" stop-color="#2D2B28"/>
+      <stop offset="68%" stop-color="#141312"/>
+      <stop offset="100%" stop-color="#050504"/>
+    </radialGradient>
+    <radialGradient id="whiteStone" cx="33%" cy="28%" r="72%" fx="30%" fy="26%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F6F2E9"/>
+      <stop offset="82%" stop-color="#DFD7C8"/>
+      <stop offset="100%" stop-color="#BFB5A2"/>
+    </radialGradient>
+    <filter id="stoneShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1.8" dy="2.6" stdDeviation="2.0" flood-color="#2A1C0A" flood-opacity="0.38"/>
+    </filter>
+    <linearGradient id="boardRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7C992" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#9A6D30" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>`;
+}
+
+function render() {
+  const displayMoves = getCombinedMoves();
+  const { b, mnum, mring } = simulateBoard(displayMoves);
+  const svg = document.getElementById("tsmBoard");
+  const W = 596, H = 688;
+  const step = 56;
+  const gx0 = 48, gy0 = 44;
+  const gxMax = gx0 + (N_COLS - 1) * step;
+  const gyMax = gy0 + (N_ROWS - 1) * step;
+
+  let out = getSvgDefs();
+  // Vertical-grain kaya wood surface with subtle bevel rim
+  out += `<rect width="${W}" height="${H}" fill="url(#kayaBase)" rx="10"/>`;
+  out += `<rect width="${W}" height="${H}" fill="url(#kayaBase)" filter="url(#kayaGrain)" rx="10" opacity="0.92"/>`;
+  out += `<rect x="2" y="2" width="${W - 4}" height="${H - 4}" fill="none" stroke="url(#boardRim)" stroke-width="4" rx="9"/>`;
+
+  // Vertical grid lines (A..J, left edge A is thick)
+  for (let i = 0; i < N_COLS; i++) {
+    const x = gx0 + i * step;
+    const isEdge = (MIN_C + i === 0);
+    out += `<line x1="${x}" y1="${gy0 - 24}" x2="${x}" y2="${gyMax}" stroke="#3C2B17" stroke-width="${isEdge ? 2.8 : 1.25}"/>`;
+    out += `<text x="${x}" y="${gyMax + 46}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A351E" font-family="sans-serif">${ALL_COLS[MIN_C + i]}</text>`;
+  }
+  // Horizontal grid lines (11..1, bottom edge 1 is thick)
+  for (let j = 0; j < N_ROWS; j++) {
+    const y = gy0 + j * step;
+    const isEdge = (MAX_R - j === 1);
+    out += `<line x1="${gx0}" y1="${y}" x2="${gxMax + 24}" y2="${y}" stroke="#3C2B17" stroke-width="${isEdge ? 2.8 : 1.25}"/>`;
+    out += `<text x="${gxMax + 52}" y="${y + 5}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A351E" font-family="sans-serif">${MAX_R - j}</text>`;
+  }
+  // Star points in lower-left crop: D4 (3, 15) and D10 (3, 9)
+  const stars = [[3, 15], [3, 9]];
+  stars.forEach(([sx, sy]) => {
+    const i = sx - MIN_C, j = sy - (19 - MAX_R);
+    if (i >= 0 && i < N_COLS && j >= 0 && j < N_ROWS) {
+      out += `<circle cx="${gx0 + i * step}" cy="${gy0 + j * step}" r="4.2" fill="#2A1D0E"/>`;
+    }
+  });
+
+  // Stones & interactive click targets
+  const r = step * 0.455;
+  const lastMove = displayMoves.length ? displayMoves[displayMoves.length - 1] : null;
+  const lastNum = lastMove ? (lastMove.num || displayMoves.length) : 0;
+  const lastIsFree = freePlayMode && freeMoves.length > 0 && !freeMoves[freeMoves.length - 1].pass;
+  for (let j = 0; j < N_ROWS; j++) {
+    for (let i = 0; i < N_COLS; i++) {
+      const bx = MIN_C + i, by = (19 - MAX_R) + j;
+      const cx = gx0 + i * step, cy = gy0 + j * step;
+      const col = b[by][bx];
+      if (col) {
+        const mn = mnum[by][bx];
+        const ring = mring[by][bx];
+        out += `<g filter="url(#stoneShadow)">`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col === 1 ? "url(#blackStone)" : "url(#whiteStone)"}" stroke="${col === 1 ? "#0A0908" : "#9E927E"}" stroke-width="${col === 1 ? 0.6 : 0.9}"/>`;
+        if (col === 1) {
+          out += `<ellipse cx="${cx - r * 0.30}" cy="${cy - r * 0.32}" rx="${r * 0.22}" ry="${r * 0.13}" transform="rotate(-32 ${cx - r * 0.30} ${cy - r * 0.32})" fill="rgba(255,255,255,0.22)"/>`;
+        } else {
+          out += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.30}" rx="${r * 0.20}" ry="${r * 0.11}" transform="rotate(-32 ${cx - r * 0.28} ${cy - r * 0.30})" fill="rgba(255,255,255,0.72)"/>`;
+        }
+        out += `</g>`;
+
+        if (mn > 0) {
+          const isLast = !!(lastMove && mn === lastNum);
+          const isFreeStone = ring === "free";
+          const textFill = ring === "ok" ? (col === 1 ? "#FBF8F1" : "#171614") : (ring === "fail" ? (col === 1 ? "#FFD4CE" : "#A83226") : (isLast ? (col === 1 ? "#FFFFFF" : "#111111") : (col === 1 ? "#F9FAFB" : "#171614")));
+          const numColor = isFreeStone ? (col === 1 ? "#F5EFE6" : "#1C1917") : textFill;
+          out += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="16.5" font-weight="800" fill="${numColor}" font-family="sans-serif">${mn}</text>`;
+          if (ring === "ok") {
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.0}" fill="none" stroke="#171614" stroke-width="2.6"/>`;
+          } else if (ring === "fail") {
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 2.0}" fill="none" stroke="#A83226" stroke-width="2.8"/>`;
+          } else if (isFreeStone && isLast && lastIsFree) {
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 1.8}" fill="none" stroke="#171614" stroke-width="2.8"/>`;
+          } else if (isLast && !freePlayMode) {
+            out += `<circle cx="${cx}" cy="${cy}" r="${r - 2.0}" fill="none" stroke="${col === 1 ? "#FBF8F1" : "#A83226"}" stroke-width="2.2"/>`;
+          }
+        }
+      } else {
+        out += `<circle class="hit" data-x="${bx}" data-y="${by}" cx="${cx}" cy="${cy}" r="${r * 0.92}" fill="transparent"/>`;
+      }
+    }
+  }
+
+  svg.innerHTML = out;
+  svg.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("click", () => onUserMove(parseInt(el.dataset.x, 10), parseInt(el.dataset.y, 10)));
+  });
+  updateUI();
+}
+
+function tryPlayFreeMove(x, y) {
+  const gtp = xyToGtp(x, y);
+  const currentMoves = getCombinedMoves();
+  const prevSim = simulateBoard(currentMoves);
+  const b = prevSim.b.map(row => row.slice());
+  if (b[y][x] !== 0) return;
+
+  const prevKey = boardStateKey(b);
+  const col = freeTurn === "B" ? 1 : 2;
+  const opp = col === 1 ? 2 : 1;
+
+  function nb(px, py) {
+    const r = [];
+    if (px > 0) r.push([px - 1, py]);
+    if (px < 18) r.push([px + 1, py]);
+    if (py > 0) r.push([px, py - 1]);
+    if (py < 18) r.push([px, py + 1]);
+    return r;
+  }
+  function grp(sx, sy) {
+    const c = b[sy][sx], st = [[sx, sy]], vis = new Set([sy * 19 + sx]), g = [[sx, sy]], libs = new Set();
+    while (st.length) {
+      const [cx, cy] = st.pop();
+      for (const [nx, ny] of nb(cx, cy)) {
+        if (b[ny][nx] === 0) libs.add(ny * 19 + nx);
+        else if (b[ny][nx] === c && !vis.has(ny * 19 + nx)) {
+          vis.add(ny * 19 + nx);
+          g.push([nx, ny]);
+          st.push([nx, ny]);
+        }
+      }
+    }
+    return { g, libs: libs.size };
+  }
+
+  b[y][x] = col;
+  let captured = 0;
+  for (const [nx, ny] of nb(x, y)) {
+    if (b[ny][nx] === opp) {
+      const g = grp(nx, ny);
+      if (g.libs === 0) {
+        captured += g.g.length;
+        g.g.forEach(([gx, gy]) => { b[gy][gx] = 0; });
+      }
+    }
+  }
+
+  // Suicide check
+  const selfGroup = grp(x, y);
+  if (selfGroup.libs === 0 && captured === 0) {
+    showBoardToast("info", lang === "ko" ? "자충수입니다" : "Illegal suicide move", 1800);
+    return;
+  }
+
+  // Simple Ko check
+  const nextKey = boardStateKey(b);
+  if (freeMoves.length > 0) {
+    const lastFree = freeMoves[freeMoves.length - 1];
+    if (!lastFree.pass && nextKey === lastFree.prevKey) {
+      showBoardToast("info", lang === "ko" ? "패(동형반복) 금지" : "Ko rule — cannot recapture immediately", 2000);
+      return;
+    }
+  }
+
+  hideBoardToast();
+  freeMoves.push({ c: freeTurn, gtp, pass: false, captured, prevKey, ring: "free" });
+  if (captured > 0) freeCaptures[freeTurn] += captured;
+  playStoneAudio(captured);
+  freeTurn = freeTurn === "B" ? "W" : "B";
+  render();
+}
+
+function passFreeMove() {
+  if (!freePlayMode || busy) return;
+  const curMoves = getCombinedMoves();
+  const prevKey = boardStateKey(simulateBoard(curMoves).b);
+  const who = freeTurn;
+  freeMoves.push({ c: who, gtp: null, pass: true, captured: 0, prevKey, ring: "free" });
+  freeTurn = who === "B" ? "W" : "B";
+  showBoardToast(
+    "info",
+    lang === "ko"
+      ? (who === "B" ? "흑 한 수 쉼 (Pass)" : "백 한 수 쉼 (Pass)")
+      : (who === "B" ? "Black passed" : "White passed"),
+    1600
+  );
+  render();
+}
+
+function playStepSequence(steps, ringColor, finalState, finalMsg) {
+  busy = true;
+  statusState = "busy";
+  updateUI();
+  const stepMs = finalState === "fail" ? 950 : 550;
+  steps.forEach((entry, i) => {
+    const [color, gtp] = entry.split(":");
+    const id = setTimeout(() => {
+      historyMoves.push({ c: color, gtp, ring: ringColor });
+      const res = simulateBoard(historyMoves);
+      playStoneAudio(res.lastCaptured);
+      if (i === steps.length - 1) {
+        busy = false;
+        statusState = finalState;
+        statusMsg = finalMsg;
+        if (finalState === "fail") {
+          scheduleFeedbackTone("fail");
+          showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
+        } else if (finalState === "ok") {
+          solutionUnlocked = true;
+          scheduleFeedbackTone("ok");
+          showBoardToast("ok", lang === "ko" ? "✓ 정답입니다 · 흑 성공" : "✓ Solved! Cleanly played", 2400);
+        }
+      }
+      render();
+    }, stepMs * (i + 1));
+    timers.push(id);
+  });
+}
+
+function pickFallbackWhiteReply(board) {
+  const candidates = ["C6", "B6", "B5", "B4", "B3", "A5", "E7", "E5"];
+  for (const gtp of candidates) {
+    const p = gtpToXY(gtp);
+    if (board[p.y][p.x] === 0) return gtp;
+  }
+  return null;
+}
+
+function onUserMove(x, y) {
+  if (busy) return;
+  if (freePlayMode) {
+    tryPlayFreeMove(x, y);
+    return;
+  }
+  if (statusState !== "play") return;
+  hideBoardToast();
+  const gtp = xyToGtp(x, y);
+  const pathKey = historyMoves.map(m => m.gtp).join(",");
+  const node = CORRECT_REPLIES[pathKey];
+
+  // Check if user played an accepted correct move at this point
+  if (node && node.expected && node.expected.includes(gtp)) {
+    historyMoves.push({ c: "B", gtp, ring: "ok" });
+    const res = simulateBoard(historyMoves);
+    playStoneAudio(res.lastCaptured);
+
+    if (node.win) {
+      statusState = "ok";
+      solutionUnlocked = true;
+      statusMsg = node.winMsg || {
+        ko: `정답입니다! (${historyMoves.length}수) 흑이 좌하귀 급소를 찔러 완벽하게 해결했습니다.`,
+        en: `Solved! (${historyMoves.length} moves) Black nails the lower-left vital point cleanly.`
+      };
+      scheduleFeedbackTone("ok");
+      showBoardToast("ok", lang === "ko" ? "✓ 정답입니다 · 흑 성공" : "✓ Solved! Cleanly played", 2400);
+      render();
+      return;
+    }
+
+    const nextKey = historyMoves.map(m => m.gtp).join(",");
+    const nextNode = CORRECT_REPLIES[nextKey];
+    busy = true;
+    statusState = "busy";
+    statusMsg = {
+      ko: "좋은 수입니다! 백의 응수를 기다리는 중...",
+      en: "Nice move! Waiting for White's reply..."
+    };
+    render();
+
+    const id = setTimeout(() => {
+      historyMoves.push({ c: "W", gtp: nextNode.reply, ring: null });
+      const wRes = simulateBoard(historyMoves);
+      playStoneAudio(wRes.lastCaptured);
+      busy = false;
+      statusState = "play";
+      statusMsg = nextNode.note;
+      render();
+    }, 450);
+    timers.push(id);
+    return;
+  }
+
+  // Mid-line verified trap refutations
+  const midKey = pathKey + "|" + gtp;
+  if (MID_TRAPS[midKey]) {
+    const trap = MID_TRAPS[midKey];
+    historyMoves.push({ c: "B", gtp, ring: "fail" });
+    const res = simulateBoard(historyMoves);
+    playStoneAudio(res.lastCaptured);
+    statusMsg = {
+      ko: "잠깐! 백의 반격 수순을 확인해 보세요...",
+      en: "Watch White's counterattack..."
+    };
+    render();
+    playStepSequence(trap.seq, "fail", "fail", trap.msg);
+    return;
+  }
+
+  // First-move known trap refutations with step-by-step playback (950ms per move)
+  if (historyMoves.length === 0 && TRAP_SEQUENCES[gtp]) {
+    const trap = TRAP_SEQUENCES[gtp];
+    historyMoves.push({ c: "B", gtp, ring: "fail" });
+    const res = simulateBoard(historyMoves);
+    playStoneAudio(res.lastCaptured);
+    statusMsg = {
+      ko: "잠깐! 백의 반격 수순을 확인해 보세요...",
+      en: "Watch White's counterattack..."
+    };
+    render();
+    playStepSequence(trap.seq, "fail", "fail", trap.msg);
+    return;
+  }
+
+  // Any other off-tree wrong move
+  historyMoves.push({ c: "B", gtp, ring: "fail" });
+  const res = simulateBoard(historyMoves);
+  playStoneAudio(res.lastCaptured);
+  const wReply = pickFallbackWhiteReply(res.b);
+
+  if (wReply) {
+    busy = true;
+    statusState = "busy";
+    statusMsg = {
+      ko: `${gtp}는 급소가 아닙니다. 백의 응수를 확인해 보세요...`,
+      en: `${gtp} misses the vital point. Watch White's reply...`
+    };
+    render();
+    const id = setTimeout(() => {
+      historyMoves.push({ c: "W", gtp: wReply, ring: "fail" });
+      const wRes = simulateBoard(historyMoves);
+      playStoneAudio(wRes.lastCaptured);
+      busy = false;
+      statusState = "fail";
+      statusMsg = {
+        ko: `실패입니다 (${gtp}). 백이 급소 ${wReply}를 차지하며 반격합니다. '한 수 무르기'로 다시 도전해 보세요.`,
+        en: `Incorrect (${gtp}). White counters at the vital point ${wReply}. Try Undo and look again.`
+      };
+      scheduleFeedbackTone("fail");
+      showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
+      render();
+    }, 800);
+    timers.push(id);
+  } else {
+    statusState = "fail";
+    statusMsg = {
+      ko: `${gtp}는 정답 수순이 아닙니다. '한 수 무르기'나 '힌트'를 눌러 다시 시도해 보세요.`,
+      en: `${gtp} is not on the winning line. Try Undo or Hint and test again.`
+    };
+    scheduleFeedbackTone("fail");
+    showBoardToast("fail", lang === "ko" ? "✕ 실패 · 백 반격에 걸렸습니다" : "✕ Not quite · White counters", 2400);
+    render();
+  }
+}
+
+function playTabVariation() {
+  if (freePlayMode) exitFreePlay(true);
+  clearTimers();
+  hideBoardToast();
+  const key = currentVariationKey();
+  const v = VARIATIONS[key];
+  historyMoves = [];
+  busy = true;
+  statusState = "busy";
+  statusMsg = {
+    ko: v.kind === "fail" ? "함정수 반격 수순을 한 수씩 재생합니다..." : "정답 변화도를 한 수씩 재생합니다...",
+    en: v.kind === "fail" ? "Playing trap refutation step-by-step..." : "Playing solution line step-by-step..."
+  };
+  document.getElementById("playTabBtn").style.display = "none";
+  document.getElementById("stopTabBtn").style.display = "inline-block";
+  render();
+
+  const seqText = v.moves.map((m, i) => `${i + 1}.${m.gtp}`).join(" → ");
+  v.moves.forEach((mv, idx) => {
+    const id = setTimeout(() => {
+      historyMoves.push({ c: mv.c, gtp: mv.gtp, ring: v.kind });
+      const res = simulateBoard(historyMoves);
+      playStoneAudio(res.lastCaptured);
+      if (idx === v.moves.length - 1) {
+        busy = false;
+        statusState = v.kind;
+        statusMsg = v.kind === "ok"
+          ? {
+              ko: `재생 완료 (${v.moves.length}수): ${seqText} — 흑 성공`,
+              en: `Line complete (${v.moves.length} moves): ${seqText} — Black succeeds`
+            }
+          : {
+              ko: `함정수 확인 (${v.moves.length}수): ${seqText} — 백 반격 성공`,
+              en: `Trap refuted (${v.moves.length} moves): ${seqText} — White counters`
+            };
+        document.getElementById("playTabBtn").style.display = "inline-block";
+        document.getElementById("stopTabBtn").style.display = "none";
+      }
+      render();
+    }, (v.kind === "fail" ? 950 : 700) * (idx + 1));
+    timers.push(id);
+  });
+}
+
+function renderSubPills() {
+  const el = document.getElementById("subPills");
+  if (activeTab === "main") {
+    el.style.display = "none";
+    el.innerHTML = "";
+    return;
+  }
+  el.style.display = "flex";
+  const keys = activeTab === "alt" ? ["alt1", "alt2", "alt3", "alt4"] : ["trap1", "trap2", "trap3", "trap4", "trap5"];
+  const cur = activeTab === "alt" ? activeAltKey : activeTrapKey;
+  el.innerHTML = keys.map(k => {
+    const isOn = k === cur;
+    const cls = "sub-pill" + (isOn ? (activeTab === "trap" ? " on fail-pill" : " on") : "");
+    return `<button type="button" class="${cls}" data-sub="${k}">${VARIATIONS[k].label[lang]}</button>`;
+  }).join("");
+  el.querySelectorAll(".sub-pill").forEach(btn => {
+    btn.onclick = () => {
+      if (busy || statusState === "busy") {
+        clearTimers();
+        statusState = "play";
+        statusMsg = null;
+      } else {
+        clearTimers();
+      }
+      if (activeTab === "alt") activeAltKey = btn.dataset.sub;
+      else activeTrapKey = btn.dataset.sub;
+      updateUI();
+    };
+  });
+}
+
+function updateUI() {
+  document.getElementById("tagText").textContent = lang === "ko" ? "인터랙티브 사활판 · 창간호" : "Interactive Tsumego · Issue 01";
+  const backLink = document.getElementById("backIssueLink");
+  if (backLink) {
+    backLink.textContent = lang === "ko" ? "← 창간호 본문" : "← Issue #1";
+    backLink.href = lang === "ko"
+      ? "issue-01-2027-01-01-ko.html"
+      : "issue-01-2027-01-01-en.html";
+  }
+  document.getElementById("kicker").textContent = "TSUMEGO · ISSUE 01";
+  document.getElementById("title").textContent = lang === "ko"
+    ? "오늘의 사활 · 축(래더) 피하기 (흑선)"
+    : "Daily Tsumego · Escape the Ladder (Black to Play)";
+  document.title = (lang === "ko"
+    ? "오늘의 사활 · 축(래더) 피하기 (흑선)"
+    : "Daily Tsumego · Escape the Ladder (Black to Play)") + " · Go Fellow";
+
+  document.getElementById("metaBadges").innerHTML = lang === "ko"
+    ? `<span class="badge"><i class="stone-dot"></i>흑선</span><span class="badge">중급 · 9수</span><span class="badge">축 함정 4종</span>`
+    : `<span class="badge"><i class="stone-dot"></i>Black to play</span><span class="badge">Intermediate · 9 moves</span><span class="badge">4 trap lines</span>`;
+
+  const box = document.getElementById("statusBox");
+  if (freePlayMode) {
+    box.className = "status-box busy";
+    box.textContent = lang === "ko"
+      ? "자유 놓아보기 모드입니다. 흑과 백을 번갈아 두어 사활과 수상전 끝을 직접 확인해 보세요. (따냄 · 자충 · 패 규칙 적용)"
+      : "Free Play sandbox active. Alternate Black and White stones to play out the race and captures (captures, suicide & Ko rules enforced).";
+  } else {
+    box.className = "status-box" + (statusState === "ok" ? " ok" : (statusState === "fail" ? " fail" : (statusState === "busy" ? " busy" : "")));
+    box.textContent = statusMsg ? statusMsg[lang] : (lang === "ko"
+      ? "바둑판 위 교차점을 눌러 흑의 첫 수를 두세요. 백이 0.45초 뒤 자동으로 응수합니다."
+      : "Click an empty intersection to play Black's first move. White replies after 0.45s.");
+  }
+
+  // Free-Play bar directly above board
+  const fpBar = document.getElementById("freePlayBar");
+  const fpStatus = document.getElementById("freePlayStatus");
+  const passBtn = document.getElementById("passBtn");
+  const exitFreeBtn = document.getElementById("exitFreeBtn");
+  if (freePlayMode) {
+    fpBar.classList.add("on");
+    const dotCls = freeTurn === "B" ? "free-turn-dot b" : "free-turn-dot w";
+    const turnLabel = lang === "ko"
+      ? (freeTurn === "B" ? "자유 놓아보기 · 흑 차례" : "자유 놓아보기 · 백 차례")
+      : (freeTurn === "B" ? "Free Play · Black to play" : "Free Play · White to play");
+    const hasCaps = freeCaptures.B > 0 || freeCaptures.W > 0;
+    const capHtml = hasCaps
+      ? `<span class="free-caps">· ${lang === "ko" ? `따냄 흑 ${freeCaptures.B} / 백 ${freeCaptures.W}` : `Captures B:${freeCaptures.B} W:${freeCaptures.W}`}</span>`
+      : "";
+    fpStatus.innerHTML = `<i class="${dotCls}"></i><span>${turnLabel}</span>${capHtml}`;
+    passBtn.textContent = lang === "ko" ? "한 수 쉼 (Pass)" : "Pass";
+    exitFreeBtn.textContent = lang === "ko" ? "풀이로 복귀" : "Back to Quiz";
+  } else {
+    fpBar.classList.remove("on");
+  }
+
+  document.getElementById("soundBtn").textContent = soundOn
+    ? (lang === "ko" ? "🔊 소리 ON" : "🔊 Sound ON")
+    : (lang === "ko" ? "🔇 소리 OFF" : "🔇 Sound OFF");
+
+  const resetBtn = document.getElementById("resetBtn");
+  const undoBtn = document.getElementById("undoBtn");
+  const playOutBtn = document.getElementById("playOutBtn");
+  resetBtn.textContent = lang === "ko" ? "처음부터" : "Reset";
+  undoBtn.textContent = lang === "ko" ? "한 수 무르기" : "Undo";
+  document.getElementById("hintBtn").textContent = lang === "ko" ? "힌트" : "Hint";
+  playOutBtn.textContent = lang === "ko" ? "계속 두어보기" : "Play Out";
+
+  // Fail-state Undo emphasis (outside free play)
+  if (statusState === "fail" && !freePlayMode) {
+    undoBtn.className = "btn primary";
+    resetBtn.className = "btn";
+  } else {
+    resetBtn.className = "btn primary";
+    undoBtn.className = "btn";
+  }
+
+  undoBtn.disabled = busy || (freePlayMode ? freeMoves.length === 0 : historyMoves.length === 0);
+
+  const canPlayOut = !busy && !freePlayMode && (statusState === "ok" || statusState === "fail" || solutionUnlocked);
+  playOutBtn.disabled = !canPlayOut;
+  playOutBtn.className = canPlayOut ? "btn playout-ready" : "btn";
+
+  document.getElementById("hintPanel").textContent = lang === "ko"
+    ? "하변 백을 끊기 전에 마지막 수까지 축(래더) 관계를 꼭 확인하세요. 첫 수는 백의 연결을 끊는 3선 급소입니다."
+    : "Check the ladder carefully all the way to move 9! Start by cutting White's lower-side shape on the third line.";
+
+  if (freePlayMode) {
+    const baseLen = savedQuizHistory.length;
+    const baseSeq = savedQuizHistory.map((m, i) => `${i + 1}.${m.c}${m.gtp}`);
+    const extraSeq = freeMoves.map((m, i) => `${baseLen + i + 1}.${m.c}${m.pass ? "PASS" : m.gtp}`);
+    const allSeq = baseSeq.concat(extraSeq);
+    document.getElementById("seqLog").textContent = allSeq.length
+      ? (lang === "ko" ? "진행 수순: " : "Moves: ") + allSeq.join(" ")
+      : (lang === "ko" ? "진행 수순: (아직 착수 없음)" : "Moves: (none yet)");
+  } else {
+    document.getElementById("seqLog").textContent = historyMoves.length
+      ? (lang === "ko" ? "진행 수순: " : "Moves: ") + historyMoves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" ")
+      : (lang === "ko" ? "진행 수순: (아직 착수 없음)" : "Moves: (none yet)");
+  }
+
+  // Spoiler-locked bottom solution & variation panel
+  const lockedView = document.getElementById("solLockedView");
+  const tabBar = document.getElementById("solTabBar");
+  const subPills = document.getElementById("subPills");
+  const tabBody = document.getElementById("solTabBody");
+
+  document.getElementById("solLockedTitle").textContent = lang === "ko"
+    ? "🔒 정답 · 다른 응수 · 함정수 해설"
+    : "🔒 Solution, Alt Defenses & Trap Analysis";
+  document.getElementById("solLockedSub").textContent = lang === "ko"
+    ? "문제를 맞히면 자동으로 열립니다."
+    : "Unlocks automatically once you solve the puzzle.";
+  document.getElementById("revealSolBtn").textContent = lang === "ko" ? "정답 바로 보기" : "Reveal Solution";
+  document.getElementById("hideSolBtn").textContent = lang === "ko" ? "정답 숨기기" : "Hide Solution";
+
+  document.getElementById("tabMain").textContent = lang === "ko" ? "정답" : "Solution";
+  document.getElementById("tabAlt").textContent = lang === "ko" ? "다른 응수" : "Alt Defense";
+  document.getElementById("tabTrap").textContent = lang === "ko" ? "함정수" : "Trap Try";
+  document.getElementById("playTabBtn").textContent = lang === "ko" ? "▶ 한 수씩 재생" : "▶ Play Step-by-Step";
+  document.getElementById("stopTabBtn").textContent = lang === "ko" ? "■ 멈춤" : "■ Stop";
+
+  if (!solutionUnlocked) {
+    lockedView.style.display = "flex";
+    tabBar.style.display = "none";
+    subPills.style.display = "none";
+    tabBody.style.display = "none";
+  } else {
+    lockedView.style.display = "none";
+    tabBar.style.display = "flex";
+    tabBody.style.display = "flex";
+    renderSubPills();
+    const v = VARIATIONS[currentVariationKey()];
+    const seqStr = v.moves.map((m, i) => `${i + 1}.${m.c}${m.gtp}`).join(" → ");
+    document.getElementById("tabDesc").innerHTML = `${v.desc[lang]}<div class="tab-seq">${seqStr}</div>`;
+  }
+
+  document.getElementById("tsmSource").innerHTML = lang === "ko"
+    ? "문제 유형: 좌하귀 사활 · 수읽기 (정답 7수·다른 응수/정답 4종·축 함정 4종 검증 완료)"
+    : "Problem: Lower-Left Reading & Ladder Trap (9-move main line, 2 alt defenses & 4 trap refutations verified)";
+  const subTextCopy = lang === "ko"
+    ? "매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요"
+    : "5 minutes every weekday — global Go in your inbox";
+  const subCtaCopy = lang === "ko" ? "무료 구독 신청 →" : "Subscribe Free →";
+  document.getElementById("tsmSubText").textContent = subTextCopy;
+  document.getElementById("tsmSubCta").textContent = subCtaCopy;
+  const topSubBtn = document.getElementById("topSubBtn");
+  if (topSubBtn) topSubBtn.textContent = lang === "ko" ? "무료 구독 →" : "Free Subscribe →";
+  const mobilePcNotice = document.getElementById("mobilePcNotice");
+  if (mobilePcNotice) {
+    mobilePcNotice.textContent = lang === "ko"
+      ? "PC로 보시면 보다 편하게 보실 수 있습니다."
+      : "For the best viewing experience, view this board on desktop.";
+  }
+  const solvedSubBar = document.getElementById("solvedSubBar");
+  if (solvedSubBar) {
+    solvedSubBar.style.display = (!freePlayMode && statusState === "ok") ? "flex" : "none";
+  }
+  document.getElementById("solvedSubText").textContent = subTextCopy;
+  document.getElementById("solvedSubCta").textContent = subCtaCopy;
+  if (typeof renderArchive === "function") renderArchive();
+  document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
+    ? "<strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다"
+    : "<strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players";
+  document.getElementById("tsmSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Inquire →";
+}
+
+document.getElementById("soundBtn").onclick = () => { soundOn = !soundOn; updateUI(); };
+document.getElementById("resetBtn").onclick = () => {
+  clearTimers();
+  hideBoardToast();
+  if (freePlayMode) {
+    freePlayMode = false;
+    freeMoves = [];
+    freeCaptures = { B: 0, W: 0 };
+  }
+  historyMoves = [];
+  statusState = "play";
+  statusMsg = null;
+  render();
+};
+document.getElementById("undoBtn").onclick = () => {
+  if (busy) return;
+  hideBoardToast();
+  if (freePlayMode) {
+    if (!freeMoves.length) return;
+    const popped = freeMoves.pop();
+    freeTurn = popped.c;
+    if (popped.captured > 0) freeCaptures[popped.c] = Math.max(0, freeCaptures[popped.c] - popped.captured);
+    render();
+    return;
+  }
+  if (!historyMoves.length) return;
+  clearTimers();
+  if (statusState === "fail") {
+    // Roll back every move belonging to the failed branch, preserving prior valid/ok line moves (including White replies with ring: null)
+    while (historyMoves.length && historyMoves[historyMoves.length - 1].ring === "fail") {
+      historyMoves.pop();
+    }
+  } else {
+    const popN = (historyMoves.length >= 2 && historyMoves[historyMoves.length - 1].c === "W") ? 2 : 1;
+    historyMoves = historyMoves.slice(0, -popN);
+  }
+  statusState = "play";
+  statusMsg = null;
+  render();
+};
+document.getElementById("hintBtn").onclick = () => {
+  const hp = document.getElementById("hintPanel");
+  hp.style.display = hp.style.display === "block" ? "none" : "block";
+};
+document.getElementById("playOutBtn").onclick = enterFreePlay;
+document.getElementById("passBtn").onclick = passFreeMove;
+document.getElementById("exitFreeBtn").onclick = () => exitFreePlay(false);
+document.getElementById("revealSolBtn").onclick = () => {
+  solutionUnlocked = true;
+  updateUI();
+};
+document.getElementById("hideSolBtn").onclick = () => {
+  if (busy || statusState === "busy") {
+    clearTimers();
+    statusState = "play";
+    statusMsg = null;
+  }
+  solutionUnlocked = false;
+  updateUI();
+};
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    if (busy || statusState === "busy") {
+      clearTimers();
+      statusState = "play";
+      statusMsg = null;
+    } else {
+      clearTimers();
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    activeTab = btn.dataset.tab;
+    updateUI();
+  };
+});
+document.getElementById("playTabBtn").onclick = playTabVariation;
+document.getElementById("stopTabBtn").onclick = () => {
+  clearTimers();
+  statusState = "play";
+  statusMsg = null;
+  updateUI();
+};
+document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".lang-grp button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  lang = b.dataset.lang;
+  updateUI();
+});
+
+// Past Tsumego Dynamic Archive
+const CURRENT_PUZZLE_ID = "issue-01";
+const FALLBACK_ARCHIVE = [
+  {
+    id: "issue-04",
+    issueNum: 4,
+    date: "2026-12-30",
+    titleKo: "좌하귀 수읽기 · 7수 정해",
+    titleEn: "Lower-Left Vital Point · 7-Move Main Line",
+    metaKo: "흑선 · 중급 · 9수",
+    metaEn: "Black to play · Intermediate · 9 moves",
+    url: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html",
+    relUrl: "샘플/서브스택/데일리-제4호/tsumego-issue-04.html"
+  },
+  {
+    id: "issue-03",
+    issueNum: 3,
+    date: "2026-12-25",
+    titleKo: "우상 수상전 · 흑선 백사",
+    titleEn: "Top-Right Capturing Race · Black to Kill",
+    metaKo: "흑선 · 중급 · 9수",
+    metaEn: "Black to play · Intermediate · 9 moves",
+    url: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html",
+    relUrl: "샘플/서브스택/데일리-제3호/tsumego-issue-03.html"
+  }
+];
+let archiveItems = FALLBACK_ARCHIVE.slice();
+
+function resolveArchiveUrl(item) {
+  const base = window.location.protocol === "file:"
+    ? "../../" + item.relUrl
+    : item.url;
+  const sep = base.includes("?") ? "&" : "?";
+  return base + sep + "lang=" + lang;
+}
+
+function renderArchive() {
+  const titleEl = document.getElementById("archiveTitle");
+  const countEl = document.getElementById("archiveCount");
+  const gridEl = document.getElementById("archiveGrid");
+  if (!gridEl) return;
+  if (titleEl) titleEl.textContent = lang === "ko" ? "지난 사활 더 풀기" : "Past Tsumego Archive";
+  if (countEl) countEl.textContent = lang === "ko"
+    ? `${archiveItems.length}문제`
+    : `${archiveItems.length} ${archiveItems.length === 1 ? "Puzzle" : "Puzzles"}`;
+
+  gridEl.innerHTML = archiveItems.map(item => {
+    const isCur = item.id === CURRENT_PUZZLE_ID;
+    const issueLabel = lang === "ko"
+      ? `제${item.issueNum}호`
+      : `Issue ${String(item.issueNum).padStart(2, "0")}`;
+    const curBadge = isCur
+      ? `<span class="archive-current-badge">${lang === "ko" ? "풀이 중" : "Current"}</span>`
+      : "";
+    const title = lang === "ko" ? item.titleKo : item.titleEn;
+    const meta = lang === "ko" ? item.metaKo : item.metaEn;
+    const goLabel = isCur ? "" : `<span class="archive-item-go">${lang === "ko" ? "풀기 →" : "Solve →"}</span>`;
+    const inner = `
+      <div class="archive-item-top">
+        <span class="archive-badges">
+          <span class="archive-issue-pill">${issueLabel}</span>
+          ${curBadge}
+        </span>
+        <span class="archive-date">${item.date}</span>
+      </div>
+      <div class="archive-item-title">${title}</div>
+      <div class="archive-item-meta"><span>${meta}</span>${goLabel}</div>
+    `;
+    if (isCur) {
+      return `<div class="archive-item is-current" aria-current="page">${inner}</div>`;
+    }
+    return `<a class="archive-item" href="${resolveArchiveUrl(item)}">${inner}</a>`;
+  }).join("");
+}
+
+async function loadArchiveManifest() {
+  if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+  try {
+    const res = await fetch("../../tsumego-archive.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && Array.isArray(data.puzzles) && data.puzzles.length > 0) {
+      archiveItems = data.puzzles;
+      renderArchive();
+    }
+  } catch (e) {
+    // Keep FALLBACK_ARCHIVE cleanly
+  }
+}
+
+// Boot: parse URL query params (?lang=en)
+const params = new URLSearchParams(window.location.search);
+if (params.get("lang") === "en") {
+  lang = "en";
+  document.querySelectorAll(".lang-grp button").forEach(x => {
+    x.classList.toggle("on", x.dataset.lang === "en");
+  });
+}
+
+render();
+loadArchiveManifest();
+</script>
+</body>
+</html>

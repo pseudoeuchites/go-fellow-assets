@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Go Fellow · Issue 01 · Paste HTML for Substack</title>
+  <style>
+    body { max-width: 680px; margin: 24px auto; font-family: Georgia, serif; line-height: 1.65; color: #171614; }
+    #copyToolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 12px 16px;
+      margin: 0 0 22px;
+      background: #FBF8F1;
+      border: 1px solid #D5CEBE;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(23, 22, 20, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #copyRichBtn {
+      border: 0;
+      border-radius: 999px;
+      background: #171614;
+      color: #FAF7F0;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    #copyRichBtn:hover { background: #2E2C29; }
+    #copyRichBtn:active { transform: scale(0.98); }
+    #copyRichBtn.copied { background: #1E6B43; }
+    #copyStatus {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4A4945;
+      line-height: 1.4;
+    }
+    #copyStatus.copied { color: #1E6B43; }
+    #copyStatus.error { color: #A83226; }
+    #pasteBody { margin: 0; padding: 0; }
+    #pollGuide {
+      margin: 28px 0 16px;
+      padding: 16px 20px;
+      background: #FBF8F1;
+      border: 2px dashed #A83226;
+      border-radius: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #171614;
+    }
+    #pollGuide h4 { margin: 0 0 8px; font-size: 14px; color: #A83226; }
+    #pollGuide ul { margin: 6px 0 8px; padding-left: 20px; }
+    #pollGuide code { background: #EAE2D2; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+    @media print { #copyToolbar, #pollGuide { display: none; } }
+  </style>
+</head>
+<body>
+<div id="copyToolbar" contenteditable="false" aria-label="Copy controls">
+  <button type="button" id="copyRichBtn">📋 Copy Rich HTML for Substack (with 9 Images)</button>
+  <span id="copyStatus" role="status" aria-live="polite">Works on file:// &amp; https:// — pastes directly into Substack Draft</span>
+</div>
+
+<article id="pasteBody">
+<p><img src="https://thegofellow.com/go-fellow-banner-reddit-4x1-3.png" alt="Go Fellow" style="max-width:100%;height:auto;"></p>
+
+<p><a href="https://thegofellow.com/?utm_source=substack&amp;utm_medium=web_banner"><img src="https://thegofellow.com/assets/banners/web_edition_banner_en.jpg" alt="Read the Web Edition on thegofellow.com" style="max-width:100%;height:auto;"></a></p>
+
+<p><strong>Go Fellow · Issue 01 (Inaugural Issue) · Friday, January 1, 2027</strong><br>
+<em>Daily Go · Baduk · Weiqi journal</em></p>
+
+<p>Welcome to the first issue of <strong>Go Fellow</strong>, arriving on New Year's Day 2027. Every morning, we'll bring you the pulse of the global Go scene, one featured game worth studying, a daily tsumego to sharpen your reading, and a four-panel strip to send you to the board with a smile.</p>
+
+<hr>
+
+<h2>01. Featured Game of the Day</h2>
+
+<h3>2026 Wuhan "East Lake Ten Games" World Champion Tournament — Losers' Final</h3>
+
+<ul>
+  <li><strong>Matchup:</strong> Fan Tingyu 9p (Black) vs. Gu Zihao 9p (White)</li>
+  <li><strong>Date / Venue:</strong> December 31, 2026 / East Lake (Donghu) Yacht Venue, Wuhan, Hubei, China</li>
+  <li><strong>Result:</strong> Black (Fan Tingyu) wins by resignation (<code>B+R</code>, 189 moves · Chinese rules, 7.5 komi)</li>
+</ul>
+
+<p><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/photo_donghu_fan_ding_0.jpg" alt="The special playing venue for the Wuhan East Lake Ten Games" style="max-width:100%;height:auto;"><br>
+<em>The special playing venue for the Wuhan "East Lake Ten Games" (Donghu Ten Games). Photo: Sina Sports (新浪体育)</em></p>
+
+<p>On the last day of 2026, a purpose-built yacht venue on Wuhan's East Lake hosted the centerpiece of the "East Lake Ten Games" (<em>Donghu Ten Games</em>), a festival honoring the classic <em>Danghu Ten Games</em> played more than three centuries ago. The program paired four Chinese Jia League games with a six-game world-champion shootout. In that shootout, four active world champions (Fan Tingyu, Gu Zihao, Liao Yuanhe, and Xu Haohong) fought through a rapid double-elimination bracket (30 minutes main time, 15-second byo-yomi) for a place in the New Year's final.</p>
+
+<p>Fan Tingyu 9p held Black in the losers' final against Gu Zihao 9p, a player he had already beaten in Round 1. A loss to Liao Yuanhe 9p in the winners' final had pushed Fan to the brink. He regrouped in the rematch and forced a resignation on move 189. The win sends Fan into a rematch with Liao in the final on January 1 at 9:30 a.m. local time (10:30 KST), with the first trophy of the new year on the line.</p>
+
+<p><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/board_fan_gu_189_en.png" alt="Fan Tingyu vs Gu Zihao 189-move game record" style="max-width:100%;height:auto;"><br>
+<em>Fan Tingyu 9p (B) vs. Gu Zihao 9p (W) · B+R (189 moves, Chinese rules, 7.5 komi)</em></p>
+
+<h3>Top Turning Point · Biggest Swing · The Peep That Closed the Door</h3>
+
+<p><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&amp;move=150"><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tp_150_compare_en.png" alt="Move 150 Actual White L4 vs KataGo Best O8" style="max-width:100%;height:auto;"></a></p>
+
+<blockquote>
+<p><strong>KataGo Analysis (Move 150 · Actual W L4 vs. AI Best O8)</strong><br>
+One move after Black left an opening, White's local peep at L4 on Move 150 produced the game's largest winrate swing and slammed the comeback window shut. Black's winrate jumped 24.6 percentage points from 61.9% (+1.0 point) to 86.6% (+2.9 points), costing White 1.9 points at the decisive moment. KataGo's top alternative was to tenuki to the right-center diagonal at O8 (Black 61.3%, +1.0 point). Pressing with O8 and shifting to J12 after Black M10 kept the gap within a single point heading into the final endgame.</p>
+<ul>
+  <li>Black WR: 61.9% → 86.6% (+24.6 pts) · Lead +1.0 → +2.9</li>
+  <li><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&amp;move=150">Jump to Move 150 on the review board →</a></li>
+</ul>
+</blockquote>
+
+<p><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&amp;move=60"><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tp_60_compare_en.png" alt="Move 60 Actual White E14 vs AI Best H14" style="max-width:100%;height:auto;"></a><br>
+<em>Key ② · Move 60 W E14 vs. AI H14 (6.4-pt blunder · Black WR 11.0% → 30.7%, +19.7 pts)</em> · <a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&amp;move=60">Move 60 →</a></p>
+
+<p><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&amp;move=114"><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tp_114_compare_en.png" alt="Move 114 Actual White D1 vs AI Best B14" style="max-width:100%;height:auto;"></a><br>
+<em>Key ③ · Move 114 W D1 vs. AI B14 (Black WR 43.6% → 67.2%, +23.7 pts lead flip)</em> · <a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&amp;move=114">Move 114 →</a></p>
+
+<p><strong><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en">Open Interactive Board →</a></strong> | <strong><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/2026-12-31_donghu_fantingyu_guzihao.sgf">Download SGF</a></strong></p>
+
+<p><em>Sources: Sina Sports (sports.sina.com.cn), FoxWQ (foxwq.com), 163 Sports, KifuDepot (kifudepot.net)</em></p>
+
+<hr>
+
+<h2>02. Global Go Briefing</h2>
+
+<h3>🇰🇷 Korea</h3>
+
+<p><strong>[HEADLINE] 2026–2027 Hana Bank Korea Baduk League Round 4 Opens — CyberOro Tops Jeonju 3–1 to Enter the New Year in First Place</strong></p>
+
+<ul>
+  <li><strong>Why it matters:</strong> Park Junghwan 9p came through on the deciding captain's board on New Year's Eve. His win lifted CyberOro into sole possession of first place just ahead of Round 4's marquee January 1–3 slate.</li>
+  <li>On December 31 at the Baduk TV Studio in Seoul, CyberOro beat Hanok Village Jeonju 3–1 in the opening match of Round 4 of the 2026–2027 Hana Bank Korea Baduk League. The result banked three match points and moved CyberOro to the top of the table.</li>
+  <li>CyberOro seized the early edge: Kang Seungmin 9p beat Kang Yutaek 9p on Board 1, and Kim Jinhwi 9p downed Lee Jaesung 6p on Board 2.</li>
+  <li>Jeonju answered on Board 4, where An Jungki 8p defeated Kim Junghyun 9p. That left everything riding on the last game still in play, the captains' duel on Board 3.</li>
+  <li>There, CyberOro captain Park Junghwan 9p (Black) climbed out of an early hole. He turned the game by pressing White's lower-left stones from the middlegame on, and beat An Sungjoon 9p by 2.5 points. The win gives Park 192 career regular-season victories in the league and closes his 2026 at 44–20 (69%) in official play. <em>(Sources: CyberOro, Korea Baduk Association)</em></li>
+</ul>
+
+<p><strong>Korea Baduk League Round 4 Marquee Fixtures Set for Jan. 1–2 (Hapcheon vs. Wonik; GS Caltex vs. Hwaseong)</strong></p>
+
+<ul>
+  <li>Round 4 of the 2026–2027 Hana Bank Korea Baduk League rolls on through the holiday weekend with a run of headline matchups.</li>
+  <li>On New Year's Day (January 1, 18:00 KST), Suryeohan Hapcheon meets Wonik in Match 2. The marquee games are a captains' clash between Kang Dongyun 9p and Byun Sangil 9p, and Chen Yunong 8p vs. Jin Yucheng 9p on the foreign-player board.</li>
+  <li>On Saturday, January 2 (18:00 KST), Match 3 pits GS Caltex against Hwaseong Special City. GS Caltex's foreign signing Wang Xinghao 9p makes his Korea Baduk League debut against Ryu Minhyung 9p, while captain Shin Jinseo 9p takes on Hwaseong's Li Weiqing 9p.</li>
+  <li>Round 4 wraps up on Sunday, January 3, when the Jangseong Dragons face Ulsan Korea Zinc in a match that will help shape the early-season standings. <em>(Sources: Korea Baduk Association, Tygem)</em></li>
+</ul>
+
+<p><strong>2026 Korean Go Year-End Honors: Shin Jinseo and Kim Eunji Sweep MVPs; Lee Changho Honored for 2,000 Career Wins</strong></p>
+
+<ul>
+  <li>Korea's year-end awards and Top 10 news roundup celebrated both present-day dominance and historic longevity.</li>
+  <li>At the 2026 Baduk Awards, Shin Jinseo 9p collected four honors, including his seventh straight (and eighth overall) Men's MVP. Kim Eunji 9p took five, headlined by her second consecutive Women's MVP, as both held their ground at the summit of the game.</li>
+  <li>Lee Changho 9p received a Special Record Award. In October he became the first player in the history of professional Go worldwide to reach 2,000 career wins.</li>
+  <li>The Korea Baduk Association's Top 10 Stories of 2026 included Korea's sweep of the Big Four world titles, Shin Jinseo's two-stone handicap exhibition against KataGo, the launch of the Hana Bank Korea Baduk League and its semi-franchise system, and the creation of the Women's World Masters with a 200 million KRW winner's prize. <em>(Sources: Korea Baduk Association, CyberOro, Tygem)</em></li>
+</ul>
+
+<p><strong><em>Monthly Baduk</em>'s January 2027 Issue Hits Shelves as World Champions Kang Dongyun and Oh Yujin Announce Wedding</strong></p>
+
+<ul>
+  <li>Korean Go closed out the year on a warm note, with a fresh issue on newsstands and a celebration off the board.</li>
+  <li><em>Monthly Baduk</em> released its January 2027 New Year issue. Among its features is a new series, <em>"10 Fighters Cho Hunhyun Met,"</em> which traces the people and competitive lineage of Korean Go.</li>
+  <li>Meanwhile, news that Kang Dongyun 9p (37) and Oh Yujin 9p (28) will marry, first reported in late December, has remained a top talking point into the new year.</li>
+  <li>After four years together, the couple will wed in Seoul on February 27, 2027. They will become the first married couple of professional players in which both partners have won a world title. <em>(Sources: CyberOro, Chosun Ilbo, Hankyoreh)</em></li>
+</ul>
+
+<h3>🇯🇵 Japan</h3>
+
+<p><strong>[HEADLINE] <em>Hikaru no Go</em> 25th Anniversary Anime Exhibition Heads to Nihon Ki-in Tokyo HQ, Paired With Official App Collaboration</strong></p>
+
+<ul>
+  <li><strong>Why it matters:</strong> The Nihon Ki-in is staging both the exhibition and the app tie-in at its own headquarters. That turns its signature IP into a fresh on-ramp for younger players and international newcomers.</li>
+  <li><em>Hikaru no Go</em>, the TV anime that premiered in 2001 and set off a worldwide Go boom, is getting its first anime exhibition to mark 25 years since its broadcast debut.</li>
+  <li>The venue is the Nihon Ki-in's Tokyo headquarters, itself an iconic setting in the series. The exhibition runs March 5–22, 2027, with flat admission of 2,000 yen (tax included).</li>
+  <li>It will gather fan-favorite scenes and the history of the anime's production in one place.</li>
+  <li>The Nihon Ki-in also announced a collaboration with its official app <em>Igo Shiru</em> (<em>囲碁シル</em>) featuring Fujiwara no Sai (voiced by Susumu Chiba), a move expected to widen the fan base heading into the new year. <em>(Sources: Nihon Ki-in, Oricon)</em></li>
+</ul>
+
+<p><strong>2026 Japan Year-End Shake-Up: Iyama Yuta Holds Two Crowns and Claims Sixth Ryusei Title in a New Three-Way Race</strong></p>
+
+<ul>
+  <li>Japanese professional Go closed 2026 with a sweeping redistribution of its major titles and a new multipolar balance of power.</li>
+  <li>Ichiriki Ryo 9p, who held five titles a year earlier, surrendered all five and finished without a crown. In his place came a three-way landscape led by Shibano Toramaru (three titles), Iyama Yuta (two), and Fukuoka Kotaro (two).</li>
+  <li>Iyama Yuta 9p was the story of December. On December 15 he reclaimed the 52nd Tengen seven terms after he last held it, his ninth career Tengen title. Then, in the 35th Ryusei final aired December 28, he beat Ichiriki Ryo for his sixth career Ryusei championship.</li>
+  <li>On the women's side, Women's Honinbo Fujisawa Rina earned challenger rights for the 30th Docomo Cup Women's Kisei on December 17, setting up a title match in early 2027. <em>(Sources: Nihon Ki-in, Pandanet)</em></li>
+</ul>
+
+<p><strong>Nihon Ki-in and Kansai Ki-in Enter Year-End Holiday Recess Ahead of January Restart</strong></p>
+
+<ul>
+  <li>Japan's two major professional associations have wrapped up their December schedules and gone on their traditional New Year break to prepare for the season ahead.</li>
+  <li>The Kansai Ki-in closed its Go salon and classes on December 28 and its administrative office on December 29. Normal operations resume January 5, 2027.</li>
+  <li>The Nihon Ki-in's Tokyo headquarters likewise completed its late-December official games and is on break through January 4. It is using the time to finalize upcoming title matches and qualifying schedules.</li>
+  <li>Official play in Japan will take a brief breather into the first week of the year before the 2027 tournament calendar gets fully under way. <em>(Sources: Kansai Ki-in, Nihon Ki-in)</em></li>
+</ul>
+
+<h3>🇨🇳 China</h3>
+
+<p><strong>[HEADLINE] Wuhan "East Lake Ten Games" Shootout: Fan Tingyu and Liao Yuanhe Set Up New Year's Day Final</strong></p>
+
+<ul>
+  <li><strong>Why it matters:</strong> At an open-air yacht stage honoring the classic <em>Danghu Ten Games</em>, four active world champions ground through five rapid games in a single day. The result is a New Year's morning showdown for Chinese Go's first trophy of 2027.</li>
+  <li>On December 31, the "East Lake Ten Games" World Champion Tournament staged five straight games at its yacht venue on Wuhan's East Lake. The field was Fan Tingyu, Gu Zihao, Liao Yuanhe, and Xu Haohong.</li>
+  <li>In Round 1, Liao Yuanhe 9p beat Xu Haohong 9p (Black, by resignation in 247 moves), and Fan Tingyu 9p beat Gu Zihao 9p (White, by resignation in 262 moves).</li>
+  <li>Both advanced to the winners' final, where Liao claimed the first berth in the final by defeating Fan (White, by resignation in 196 moves).</li>
+  <li>Gu, meanwhile, eliminated Xu in the losers' first round (Black, by resignation in 285 moves). Fan then got the better of Gu once more in the losers' final (Black, by resignation in 189 moves), booking a January 1 rematch with Liao for the title. <em>(Sources: Sina Sports, FoxWQ, KifuDepot)</em></li>
+</ul>
+
+<p><strong>Sina Sports Spotlights the Hubei–Qilu "East Lake Ten Games" and the Prospect of a Wuhan Pro Team Revival</strong></p>
+
+<ul>
+  <li>A December 31 Sina Sports feature examined what the "East Lake Ten Games" means for Go in Hubei Province.</li>
+  <li>Wuhan hosted a Chinese Jia League stop in August, and the event arrives just four months later. That has fueled talk, locally and beyond, of a Hubei team returning to the Jia League.</li>
+  <li>At the opening ceremony, Shandong Yinpeng head coach Cao Dayuan 9p said he hoped to produce "games remembered 300 years from now." He also pledged that all ten games would be permanently recorded in the inaugural <em>East Lake Ten Games</em> honor roll.</li>
+  <li>Side events for local fans added to the festival atmosphere, including the Dongfang Dadi Insurance Cup masters friendly and the Banmutang Cup world-champion relay match. <em>(Sources: Sina Sports, Wuhan Municipal Government)</em></li>
+</ul>
+
+<p><strong>Sina Sports Profiles AGA Veteran Terry Benson's 50-Year Go Mission and the Philosophy of AGA Rules</strong></p>
+
+<ul>
+  <li>On December 31, Sina Sports ran an interview and essay featuring Terry Benson, the American Go Association (AGA) veteran who has spent half a century promoting Go in the United States.</li>
+  <li>The piece followed Benson's five decades of work to trace how the North American Go community took shape and took root, introducing Chinese readers to a key figure in its history.</li>
+  <li>It also unpacked the logic and philosophy behind AGA rules and scoring, widely used at amateur tournaments across North America and Europe.</li>
+  <li>Observers called it a meaningful look at how East Asian and Western Go share common values beyond their differing rules traditions. <em>(Source: Sina Sports)</em></li>
+</ul>
+
+<h3>🌐 World &amp; Western</h3>
+
+<p><strong>[HEADLINE] 52nd London Open Go Congress Wraps Up on New Year's Eve</strong></p>
+
+<ul>
+  <li><strong>Why it matters:</strong> With East Asia's major pro events on holiday hiatus, the West's most storied in-person open drew amateur fans worldwide through live OGS coverage.</li>
+  <li>The 52nd London Open Go Congress closed out its four-day run at the London Go Centre on December 31, after opening December 28. It is an official European Go Federation (EGF) Class A rated event with Level B bonus points.</li>
+  <li>The main event was a seven-round McMahon tournament under Fischer time controls (70 minutes base time plus 10 seconds per move), a demanding competitive test.</li>
+  <li>Top boards were streamed live to OGS via smart IZIS boards. Pair Go and Lightning side events rounded out Europe's traditional holiday Go festival.</li>
+  <li>Final standings and division winners have not yet been published, pending official upload to the British Go Association (BGA) and the European Go Database (EGD). <em>(Sources: British Go Association, European Go Federation, London Go Club)</em></li>
+</ul>
+
+<p><strong>January 2027 Western Tournament Calendar Locked In Across Europe and North America (EGF &amp; AGA)</strong></p>
+
+<ul>
+  <li>Europe and North America have finalized a brisk January 2027 slate of in-person and online tournaments to open the new season.</li>
+  <li>In Europe (EGF), the month opens with the 33rd Olomouc International in the Czech Republic (January 16–17) and the TIGGRE Ellie Cup in Grenoble, France (January 23–24), building to the 2026 European Grand Prix Final in Vienna (January 28–31) with the Class A 4th Lanke Cup Vienna Open (January 30–31) as a side event.</li>
+  <li>In North America (AGA), regional play gets going with the Northern California Ing Cup in San Francisco (January 16) and the Colorado 2027 Winter Open in Boulder (January 23).</li>
+  <li>Over the same January 23–24 weekend, the 2027 Legends Cup North American Senior Online Tournament runs on Pandanet, carrying the new-year momentum forward. <em>(Sources: European Go Federation, American Go Association)</em></li>
+</ul>
+
+<p><strong>OGS Community Highlight: "OGS Year in Review" and the Rise of Offline KataGo Mobile Tools</strong></p>
+
+<ul>
+  <li>Through December, the OGS forums buzzed with shared data visualizations and offline review tools.</li>
+  <li>A standout was <em>OGS Year in Review</em> (<code>hleb.dev</code>), a community project from user <em>dizzypanda</em>. It drew strong praise for laying out annual game counts, most frequent opponents, and rank trends at a glance.</li>
+  <li>On the mobile front, fully offline Android KataGo coaches running on smartphone NPUs drew attention—among them <em>Pocket Go Coach</em> and <em>XGo</em>, which can read a physical board through the phone's camera.</li>
+  <li>Add the iOS app <em>Go Lab</em> and the LLM-assisted coach <em>NeoAI Goban</em>, and self-directed players have a fast-growing set of options for analyzing games anytime, anywhere. <em>(Source: OGS Forums)</em></li>
+</ul>
+
+<hr>
+
+<blockquote>
+<p><strong>Enjoying Go Fellow?</strong><br>
+Support a sustainable, independent Go Fellow with a coffee.<br>
+<strong><a href="https://www.buymeacoffee.com/editorgofellow">Buy Me a Coffee →</a></strong></p>
+</blockquote>
+
+<hr>
+
+<h2>03. Yesterday's Major Results (December 31, 2026)</h2>
+
+<p><strong>2026–2027 Hana Bank Korea Baduk League R4, Match 1 (CyberOro 3–1 Hanok Village Jeonju)</strong> <em>(Note: Stone colors for Boards 1, 2, and 4 unconfirmed)</em></p>
+<ul>
+  <li><strong>2026-12-31 · Captain's Board (Board 3)</strong> — Park Junghwan 9p (B, CyberOro) vs. An Sungjoon 9p (W, Jeonju) · <strong>Black wins by 2.5 pts</strong></li>
+  <li><strong>2026-12-31 · Board 1</strong> — <strong>Kang Seungmin 9p</strong> (CyberOro) def. Kang Yutaek 9p (Jeonju) · <strong>Kang wins</strong></li>
+  <li><strong>2026-12-31 · Board 2</strong> — <strong>Kim Jinhwi 9p</strong> (CyberOro) def. Lee Jaesung 6p (Jeonju) · <strong>Kim wins</strong></li>
+  <li><strong>2026-12-31 · Board 4</strong> — <strong>An Jungki 8p</strong> (Jeonju) def. Kim Junghyun 9p (CyberOro) · <strong>An wins</strong></li>
+</ul>
+
+<p><strong>2026 Wuhan "East Lake Ten Games" World Champion Tournament</strong></p>
+<ul>
+  <li><strong>2026-12-31 · Losers' Final</strong> — Fan Tingyu 9p (B) vs. Gu Zihao 9p (W) · <strong>B+R (189 moves)</strong></li>
+  <li><strong>2026-12-31 · Winners' Final</strong> — Fan Tingyu 9p (B) vs. Liao Yuanhe 9p (W) · <strong>W+R (196 moves)</strong></li>
+  <li><strong>2026-12-31 · Losers' Round 1</strong> — Gu Zihao 9p (B) vs. Xu Haohong 9p (W) · <strong>B+R (285 moves)</strong></li>
+  <li><strong>2026-12-31 · Round 1</strong> — Liao Yuanhe 9p (B) vs. Xu Haohong 9p (W) · <strong>B+R (247 moves)</strong></li>
+  <li><strong>2026-12-31 · Round 1</strong> — Gu Zihao 9p (B) vs. Fan Tingyu 9p (W) · <strong>W+R (262 moves)</strong></li>
+</ul>
+
+<hr>
+
+<h2>04. Today's Major Schedule (January 1–2, 2027)</h2>
+
+<ul>
+  <li><strong>2027-01-01 (Fri) · 9:30 a.m. local (10:30 KST) · Wuhan "East Lake Ten Games" World Champion Final</strong> — Liao Yuanhe 9p vs. Fan Tingyu 9p <em>(Sina / FoxWQ)</em></li>
+  <li><strong>2027-01-01 (Fri) · 18:00 KST · 2026–2027 Hana Bank Korea Baduk League R4 (Match 2)</strong> — <strong>Suryeohan Hapcheon vs. Wonik</strong> (Song Jihoon vs. Hong Seongji, Chen Yunong vs. Jin Yucheng, Kang Dongyun vs. Byun Sangil [Captain], Han Seungjoo vs. Won Seongjin)</li>
+  <li><strong>2027-01-02 (Sat) · 18:00 KST · 2026–2027 Hana Bank Korea Baduk League R4 (Match 3)</strong> — <strong>GS Caltex vs. Hwaseong Special City</strong> (Lee Changseok vs. Lee Wonyoung, Wang Xinghao vs. Ryu Minhyung, Shin Jinseo vs. Li Weiqing [Captain], Park Mingyu vs. Kim Myounghoon)</li>
+  <li><strong>2027-01-01 (Fri) · Japan Official Pro Circuit</strong> — Year-end/New Year holiday recess (paused through January 4)</li>
+</ul>
+
+<p><em>Looking ahead: Korea Baduk League Round 4 wraps up Sunday, January 3 with Jangseong Dragons vs. Ulsan Korea Zinc.</em></p>
+
+<hr>
+
+<h2>05. Today's Tsumego</h2>
+
+<ul>
+  <li><strong>Friday Life &amp; Death · Black to play · Intermediate · 9-move main line</strong></li>
+  <li><strong>Hint:</strong> Rather than thrusting straight between White's two stones, start by reading moves that narrow White's escape route on the outside. And when you chase all the way to the end, mind the direction so you don't run into a diagonal ladder.</li>
+</ul>
+
+<p><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en"><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego_issue_01_problem.png" alt="Today's Tsumego Problem" style="max-width:100%;height:auto;"></a></p>
+
+<p>👉 <strong><a href="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en">Solve on the Interactive Tsumego Board →</a></strong></p>
+
+<hr>
+
+<h2>06. Go Kaleidoscope</h2>
+
+<p><img src="https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/issue-01-comic-4panel-en.jpg" alt="Go Kaleidoscope — Iron Stamina on Day One" style="max-width:100%;height:auto;"><br>
+<em><strong>Iron Stamina on Day One</strong> — Inspired by world champions grinding through five rapid games in a single day at Wuhan's "East Lake Ten Games," an amateur student declares her iron-stamina 2027 resolution—only to walk straight into a diagonal ladder in her very first game.</em></p>
+
+<hr>
+
+<blockquote>
+<p><strong>CUSTOM GAME ANALYSIS PDF</strong><br>
+<strong>Discover a Personal, Easy-to-Follow Review Book for Your Own Game</strong><br>
+Read the flow of your game with 30-move KataGo chapters and clear, friendly commentary.<br>
+<strong>Up to 2,000-visit deep analysis, interactive board with variations, yours to keep as a PDF.</strong><br>
+Delivered within 48 hours of receiving your SGF. (19×19 · even or up to 9-stone handicap)<br>
+<strong><a href="https://thegofellow.com/custom-review.html?lang=en">Build My Game Review →</a></strong></p>
+</blockquote>
+
+<blockquote>
+<p><strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players — <a href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">Inquire →</a></p>
+</blockquote>
+
+<hr>
+
+<p><em>Go Fellow · Daily Go · Baduk · Weiqi journal · Issue 01 (Inaugural Issue · 2027-01-01) · Contact &amp; tips: editor@thegofellow.com</em></p>
+</article>
+
+<aside id="pollGuide" contenteditable="false">
+  <h4>🗳️ Substack Native <code>+ Poll</code> Insertion Guide (Not copied into body)</h4>
+  <p>After pasting above into the Substack editor, click <strong>+ → Poll</strong> right above the footer and enter:</p>
+  <ul>
+    <li><strong>Question:</strong> <code>What's your No. 1 Go goal for 2027?</code></li>
+    <li><strong>Option 1 (26 chars):</strong> <code>Reach a new rank milestone</code></li>
+    <li><strong>Option 2 (27 chars):</strong> <code>Build a daily tsumego habit</code></li>
+    <li><strong>Option 3 (27 chars):</strong> <code>Analyze my games to improve</code></li>
+  </ul>
+  <p style="margin:0;color:#4A4945;"><em>Save as <strong>Draft</strong> only — do NOT click Publish until the editor reviews and approves.</em></p>
+</aside>
+
+<script>
+  (function () {
+    var DEFAULT_BTN = '📋 Copy Rich HTML for Substack (with 9 Images)';
+    var DONE_BTN = '✓ Copied!';
+    var OK_MSG = '✓ Copied with formatting & 9 images! Now focus Substack body and press Cmd+V.';
+    var ERR_MSG = 'Copy failed — please select the article manually and press Cmd+C.';
+    var resetTimer = null;
+
+    function fallbackRangeCopy(el) {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } finally {
+        sel.removeAllRanges();
+      }
+      return ok;
+    }
+
+    window.copyRichContent = async function () {
+      var el = document.getElementById("pasteBody");
+      var btn = document.getElementById("copyRichBtn");
+      var status = document.getElementById("copyStatus");
+      if (!el || !btn || !status) return;
+
+      var copied = false;
+      if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+        try {
+          var htmlBlob = new Blob([el.innerHTML], { type: "text/html" });
+          var textBlob = new Blob([el.innerText], { type: "text/plain" });
+          await navigator.clipboard.write([
+            new ClipboardItem({ "text/html": htmlBlob, "text/plain": textBlob })
+          ]);
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          copied = fallbackRangeCopy(el);
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+
+      if (copied) {
+        btn.classList.add("copied");
+        btn.textContent = DONE_BTN;
+        status.classList.remove("error");
+        status.classList.add("copied");
+        status.textContent = OK_MSG;
+        resetTimer = setTimeout(function () {
+          btn.classList.remove("copied");
+          btn.textContent = DEFAULT_BTN;
+        }, 4000);
+      } else {
+        btn.classList.remove("copied");
+        status.classList.remove("copied");
+        status.classList.add("error");
+        status.textContent = ERR_MSG;
+      }
+    };
+
+    var btn = document.getElementById("copyRichBtn");
+    if (btn) btn.addEventListener("click", window.copyRichContent);
+  })();
+</script>
+</body>
+</html>

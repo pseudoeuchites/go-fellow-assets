@@ -1,0 +1,1350 @@
+{
+  "schema": "gofellow.facts.v1",
+  "source_sgf": "발행/데일리-제1호/2026-12-31_donghu_fantingyu_guzihao.sgf",
+  "sgf_encoding": "utf-8-sig",
+  "source_katago": "발행/데일리-제1호/katago_analysis.json",
+  "engine": "KataGo v1.19.0 (OpenCL, b18c384nbt, Modal T4)",
+  "max_visits": 1200,
+  "metadata": {
+    "SZ": 19,
+    "KM": "7.5",
+    "PB": "范廷鈺",
+    "PW": "辜梓豪",
+    "BR": "九段",
+    "WR": "九段",
+    "RE": "B+R",
+    "DT": "2026-12-31",
+    "GN": "東湖十局囲棋世界冠軍争覇戦敗者組決勝",
+    "komi": 7.5
+  },
+  "total_moves": 189,
+  "all_moves_legal": true,
+  "illegal_moves": [],
+  "final_captures": {
+    "B": 7,
+    "W": 11
+  },
+  "turning_points": [
+    {
+      "move": 150,
+      "color": "W",
+      "played_gtp": "L4",
+      "prev_gtp": "J4",
+      "black_wr_before": 61.94,
+      "black_wr_after": 86.55,
+      "delta_wr": 24.61,
+      "black_score_before": 1.0,
+      "black_score_after": 2.91,
+      "delta_score": 1.91,
+      "score_loss_for_mover": 1.91,
+      "captures_by_played": {
+        "count": 0,
+        "coords": []
+      },
+      "played_group_liberties": 6,
+      "atari_groups_after_played": [],
+      "tactical_tags": [
+        "peep"
+      ],
+      "ai_best_gtp": "O8",
+      "ai_best_wr": 61.3,
+      "ai_best_score": 0.96,
+      "ai_top3": [
+        {
+          "gtp": "O8",
+          "black_wr": 61.3,
+          "black_score": 0.96,
+          "visits": 1013
+        },
+        {
+          "gtp": "J12",
+          "black_wr": 67.63,
+          "black_score": 1.55,
+          "visits": 136
+        },
+        {
+          "gtp": "O9",
+          "black_wr": 77.14,
+          "black_score": 1.94,
+          "visits": 23
+        }
+      ],
+      "ai_pv": [
+        {
+          "color": "W",
+          "gtp": "O8"
+        },
+        {
+          "color": "B",
+          "gtp": "M10"
+        },
+        {
+          "color": "W",
+          "gtp": "J12"
+        },
+        {
+          "color": "B",
+          "gtp": "A15"
+        },
+        {
+          "color": "W",
+          "gtp": "M9"
+        },
+        {
+          "color": "B",
+          "gtp": "L11"
+        },
+        {
+          "color": "W",
+          "gtp": "K11"
+        },
+        {
+          "color": "B",
+          "gtp": "N9"
+        }
+      ],
+      "ai_pv_verified_facts": {
+        "legal_all": true,
+        "illegal_at_step": null,
+        "total_captures": 0,
+        "steps": [
+          {
+            "step": 1,
+            "color": "W",
+            "gtp": "O8",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 2,
+            "color": "B",
+            "gtp": "M10",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": []
+          },
+          {
+            "step": 3,
+            "color": "W",
+            "gtp": "J12",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 5,
+            "atari_groups_after": [],
+            "tactical_tags": []
+          },
+          {
+            "step": 4,
+            "color": "B",
+            "gtp": "A15",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "first_line",
+              "hane",
+              "keima",
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 5,
+            "color": "W",
+            "gtp": "M9",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "hane",
+              "keima",
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 6,
+            "color": "B",
+            "gtp": "L11",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "hane",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 7,
+            "color": "W",
+            "gtp": "K11",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 5,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "cuts_opponent"
+            ]
+          },
+          {
+            "step": 8,
+            "color": "B",
+            "gtp": "N9",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          }
+        ]
+      },
+      "allowed_coords": [
+        "A15",
+        "G14",
+        "J12",
+        "J4",
+        "J6",
+        "K11",
+        "K14",
+        "K3",
+        "K7",
+        "L11",
+        "L14",
+        "L15",
+        "L4",
+        "L5",
+        "M10",
+        "M12",
+        "M15",
+        "M3",
+        "M9",
+        "N10",
+        "N11",
+        "N4",
+        "N9",
+        "O4",
+        "O8",
+        "O9",
+        "P10",
+        "P7",
+        "Q7",
+        "Q8",
+        "Q9",
+        "R8"
+      ]
+    },
+    {
+      "move": 114,
+      "color": "W",
+      "played_gtp": "D1",
+      "prev_gtp": "B2",
+      "black_wr_before": 43.57,
+      "black_wr_after": 67.23,
+      "delta_wr": 23.66,
+      "black_score_before": -0.32,
+      "black_score_after": 3.23,
+      "delta_score": 3.55,
+      "score_loss_for_mover": 3.55,
+      "captures_by_played": {
+        "count": 1,
+        "coords": [
+          "D2"
+        ]
+      },
+      "played_group_liberties": 3,
+      "atari_groups_after_played": [],
+      "tactical_tags": [
+        "captures_stones",
+        "first_line",
+        "hane",
+        "keima",
+        "kosumi"
+      ],
+      "ai_best_gtp": "B14",
+      "ai_best_wr": 42.09,
+      "ai_best_score": -0.49,
+      "ai_top3": [
+        {
+          "gtp": "B14",
+          "black_wr": 42.09,
+          "black_score": -0.49,
+          "visits": 1072
+        },
+        {
+          "gtp": "B3",
+          "black_wr": 63.78,
+          "black_score": 1.87,
+          "visits": 71
+        },
+        {
+          "gtp": "C15",
+          "black_wr": 73.6,
+          "black_score": 4.08,
+          "visits": 12
+        }
+      ],
+      "ai_pv": [
+        {
+          "color": "W",
+          "gtp": "B14"
+        },
+        {
+          "color": "B",
+          "gtp": "B13"
+        },
+        {
+          "color": "W",
+          "gtp": "C15"
+        },
+        {
+          "color": "B",
+          "gtp": "K13"
+        },
+        {
+          "color": "W",
+          "gtp": "Q17"
+        },
+        {
+          "color": "B",
+          "gtp": "P16"
+        },
+        {
+          "color": "W",
+          "gtp": "S17"
+        },
+        {
+          "color": "B",
+          "gtp": "Q18"
+        }
+      ],
+      "ai_pv_verified_facts": {
+        "legal_all": true,
+        "illegal_at_step": null,
+        "total_captures": 0,
+        "steps": [
+          {
+            "step": 1,
+            "color": "W",
+            "gtp": "B14",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "second_line",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 2,
+            "color": "B",
+            "gtp": "B13",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "second_line"
+            ]
+          },
+          {
+            "step": 3,
+            "color": "W",
+            "gtp": "C15",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 5,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "connects_groups",
+              "empty_triangle"
+            ]
+          },
+          {
+            "step": 4,
+            "color": "B",
+            "gtp": "K13",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "keima",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 5,
+            "color": "W",
+            "gtp": "Q17",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [
+              {
+                "color": "B",
+                "size": 1,
+                "stones": [
+                  "Q16"
+                ],
+                "liberty": "P16"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "cuts_opponent",
+              "hane",
+              "keima",
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 6,
+            "color": "B",
+            "gtp": "P16",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "saves_atari"
+            ]
+          },
+          {
+            "step": 7,
+            "color": "W",
+            "gtp": "S17",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [
+              {
+                "color": "B",
+                "size": 1,
+                "stones": [
+                  "R17"
+                ],
+                "liberty": "R18"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "second_line"
+            ]
+          },
+          {
+            "step": 8,
+            "color": "B",
+            "gtp": "Q18",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "Q17"
+                ],
+                "liberty": "P17"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "second_line",
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          }
+        ]
+      },
+      "allowed_coords": [
+        "A2",
+        "A5",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "C1",
+        "C14",
+        "C15",
+        "C16",
+        "C2",
+        "C3",
+        "C4",
+        "D1",
+        "D13",
+        "D2",
+        "D3",
+        "D4",
+        "E14",
+        "E2",
+        "E3",
+        "K13",
+        "P16",
+        "Q17",
+        "Q18",
+        "S17"
+      ]
+    },
+    {
+      "move": 51,
+      "color": "B",
+      "played_gtp": "D18",
+      "prev_gtp": "F19",
+      "black_wr_before": 39.21,
+      "black_wr_after": 16.46,
+      "delta_wr": -22.75,
+      "black_score_before": -0.74,
+      "black_score_after": -4.34,
+      "delta_score": -3.6,
+      "score_loss_for_mover": 3.6,
+      "captures_by_played": {
+        "count": 0,
+        "coords": []
+      },
+      "played_group_liberties": 3,
+      "atari_groups_after_played": [],
+      "tactical_tags": [
+        "connects_groups",
+        "second_line",
+        "empty_triangle"
+      ],
+      "ai_best_gtp": "H18",
+      "ai_best_wr": 39.74,
+      "ai_best_score": -0.67,
+      "ai_top3": [
+        {
+          "gtp": "H18",
+          "black_wr": 39.74,
+          "black_score": -0.67,
+          "visits": 1087
+        },
+        {
+          "gtp": "D18",
+          "black_wr": 22.65,
+          "black_score": -3.16,
+          "visits": 74
+        },
+        {
+          "gtp": "C18",
+          "black_wr": 29.48,
+          "black_score": -2.1,
+          "visits": 15
+        }
+      ],
+      "ai_pv": [
+        {
+          "color": "B",
+          "gtp": "H18"
+        },
+        {
+          "color": "W",
+          "gtp": "D18"
+        },
+        {
+          "color": "B",
+          "gtp": "G19"
+        },
+        {
+          "color": "W",
+          "gtp": "C18"
+        },
+        {
+          "color": "B",
+          "gtp": "F11"
+        },
+        {
+          "color": "W",
+          "gtp": "E10"
+        },
+        {
+          "color": "B",
+          "gtp": "J13"
+        },
+        {
+          "color": "W",
+          "gtp": "L13"
+        }
+      ],
+      "ai_pv_verified_facts": {
+        "legal_all": true,
+        "illegal_at_step": null,
+        "total_captures": 3,
+        "steps": [
+          {
+            "step": 1,
+            "color": "B",
+            "gtp": "H18",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "G18"
+                ],
+                "liberty": "G19"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "second_line"
+            ]
+          },
+          {
+            "step": 2,
+            "color": "W",
+            "gtp": "D18",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [
+              {
+                "color": "B",
+                "size": 2,
+                "stones": [
+                  "C17",
+                  "D17"
+                ],
+                "liberty": "C18"
+              },
+              {
+                "color": "B",
+                "size": 2,
+                "stones": [
+                  "E18",
+                  "F18"
+                ],
+                "liberty": "E19"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "cuts_opponent",
+              "second_line",
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 3,
+            "color": "B",
+            "gtp": "G19",
+            "captures": [
+              "G18"
+            ],
+            "capture_count": 1,
+            "liberties": 2,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "F19"
+                ],
+                "liberty": "E19"
+              }
+            ],
+            "tactical_tags": [
+              "captures_stones",
+              "gives_atari",
+              "cuts_opponent",
+              "first_line",
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 4,
+            "color": "W",
+            "gtp": "C18",
+            "captures": [
+              "C17",
+              "D17"
+            ],
+            "capture_count": 2,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "captures_stones",
+              "cuts_opponent",
+              "second_line",
+              "bamboo_joint"
+            ]
+          },
+          {
+            "step": 5,
+            "color": "B",
+            "gtp": "F11",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "E11"
+                ],
+                "liberty": "E10"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "hane",
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 6,
+            "color": "W",
+            "gtp": "E10",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 6,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "saves_atari",
+              "connects_groups",
+              "peep"
+            ]
+          },
+          {
+            "step": 7,
+            "color": "B",
+            "gtp": "J13",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "keima"
+            ]
+          },
+          {
+            "step": 8,
+            "color": "W",
+            "gtp": "L13",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "keima"
+            ]
+          }
+        ]
+      },
+      "allowed_coords": [
+        "B17",
+        "B18",
+        "C16",
+        "C17",
+        "C18",
+        "D16",
+        "D17",
+        "D18",
+        "E10",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "F11",
+        "F13",
+        "F14",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "G14",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "J13",
+        "J17",
+        "L13"
+      ]
+    },
+    {
+      "move": 60,
+      "color": "W",
+      "played_gtp": "E14",
+      "prev_gtp": "G19",
+      "black_wr_before": 10.98,
+      "black_wr_after": 30.69,
+      "delta_wr": 19.71,
+      "black_score_before": -8.11,
+      "black_score_after": -1.74,
+      "delta_score": 6.37,
+      "score_loss_for_mover": 6.37,
+      "captures_by_played": {
+        "count": 0,
+        "coords": []
+      },
+      "played_group_liberties": 3,
+      "atari_groups_after_played": [
+        {
+          "color": "B",
+          "size": 4,
+          "stones": [
+            "F14",
+            "F15",
+            "F16",
+            "G15"
+          ],
+          "liberty": "E15"
+        }
+      ],
+      "tactical_tags": [
+        "gives_atari",
+        "hane",
+        "keima",
+        "kosumi"
+      ],
+      "ai_best_gtp": "H14",
+      "ai_best_wr": 10.91,
+      "ai_best_score": -8.13,
+      "ai_top3": [
+        {
+          "gtp": "H14",
+          "black_wr": 10.91,
+          "black_score": -8.13,
+          "visits": 1157
+        },
+        {
+          "gtp": "E14",
+          "black_wr": 22.02,
+          "black_score": -3.89,
+          "visits": 27
+        },
+        {
+          "gtp": "E15",
+          "black_wr": 39.11,
+          "black_score": 0.02,
+          "visits": 1
+        }
+      ],
+      "ai_pv": [
+        {
+          "color": "W",
+          "gtp": "H14"
+        },
+        {
+          "color": "B",
+          "gtp": "K17"
+        },
+        {
+          "color": "W",
+          "gtp": "E14"
+        },
+        {
+          "color": "B",
+          "gtp": "E10"
+        },
+        {
+          "color": "W",
+          "gtp": "Q15"
+        },
+        {
+          "color": "B",
+          "gtp": "R15"
+        },
+        {
+          "color": "W",
+          "gtp": "R16"
+        },
+        {
+          "color": "B",
+          "gtp": "R17"
+        }
+      ],
+      "ai_pv_verified_facts": {
+        "legal_all": true,
+        "illegal_at_step": null,
+        "total_captures": 0,
+        "steps": [
+          {
+            "step": 1,
+            "color": "W",
+            "gtp": "H14",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 4,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "saves_atari",
+              "connects_groups"
+            ]
+          },
+          {
+            "step": 2,
+            "color": "B",
+            "gtp": "K17",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "keima"
+            ]
+          },
+          {
+            "step": 3,
+            "color": "W",
+            "gtp": "E14",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [
+              {
+                "color": "B",
+                "size": 4,
+                "stones": [
+                  "F14",
+                  "F15",
+                  "F16",
+                  "G15"
+                ],
+                "liberty": "E15"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "hane",
+              "keima",
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 4,
+            "color": "B",
+            "gtp": "E10",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "E11"
+                ],
+                "liberty": "F11"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "cuts_opponent",
+              "hane",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 5,
+            "color": "W",
+            "gtp": "Q15",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "tenuki"
+            ]
+          },
+          {
+            "step": 6,
+            "color": "B",
+            "gtp": "R15",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 7,
+            "color": "W",
+            "gtp": "R16",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "cuts_opponent",
+              "hane",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 8,
+            "color": "B",
+            "gtp": "R17",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "R16"
+                ],
+                "liberty": "S16"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "corner_3_3",
+              "hane",
+              "kosumi"
+            ]
+          }
+        ]
+      },
+      "allowed_coords": [
+        "D16",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "K17",
+        "Q15",
+        "Q4",
+        "Q5",
+        "R15",
+        "R16",
+        "R17"
+      ]
+    },
+    {
+      "move": 149,
+      "color": "B",
+      "played_gtp": "J4",
+      "prev_gtp": "R6",
+      "black_wr_before": 78.99,
+      "black_wr_after": 61.94,
+      "delta_wr": -17.05,
+      "black_score_before": 2.11,
+      "black_score_after": 1.0,
+      "delta_score": -1.11,
+      "score_loss_for_mover": 1.11,
+      "captures_by_played": {
+        "count": 0,
+        "coords": []
+      },
+      "played_group_liberties": 4,
+      "atari_groups_after_played": [],
+      "tactical_tags": [
+        "kosumi",
+        "tenuki"
+      ],
+      "ai_best_gtp": "P6",
+      "ai_best_wr": 79.75,
+      "ai_best_score": 2.16,
+      "ai_top3": [
+        {
+          "gtp": "P6",
+          "black_wr": 79.75,
+          "black_score": 2.16,
+          "visits": 781
+        },
+        {
+          "gtp": "M4",
+          "black_wr": 70.84,
+          "black_score": 1.37,
+          "visits": 37
+        },
+        {
+          "gtp": "K5",
+          "black_wr": 77.02,
+          "black_score": 2.25,
+          "visits": 234
+        }
+      ],
+      "ai_pv": [
+        {
+          "color": "B",
+          "gtp": "P6"
+        },
+        {
+          "color": "W",
+          "gtp": "O6"
+        },
+        {
+          "color": "B",
+          "gtp": "O7"
+        },
+        {
+          "color": "W",
+          "gtp": "P5"
+        },
+        {
+          "color": "B",
+          "gtp": "P8"
+        },
+        {
+          "color": "W",
+          "gtp": "J12"
+        },
+        {
+          "color": "B",
+          "gtp": "A15"
+        },
+        {
+          "color": "W",
+          "gtp": "G14"
+        }
+      ],
+      "ai_pv_verified_facts": {
+        "legal_all": true,
+        "illegal_at_step": null,
+        "total_captures": 5,
+        "steps": [
+          {
+            "step": 1,
+            "color": "B",
+            "gtp": "P6",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 2,
+            "color": "W",
+            "gtp": "O6",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 3,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 3,
+            "color": "B",
+            "gtp": "O7",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [
+              {
+                "color": "W",
+                "size": 1,
+                "stones": [
+                  "P7"
+                ],
+                "liberty": "P8"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "cuts_opponent",
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          },
+          {
+            "step": 4,
+            "color": "W",
+            "gtp": "P5",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 6,
+            "atari_groups_after": [
+              {
+                "color": "B",
+                "size": 1,
+                "stones": [
+                  "P6"
+                ],
+                "liberty": "Q6"
+              }
+            ],
+            "tactical_tags": [
+              "gives_atari",
+              "empty_triangle",
+              "bamboo_joint"
+            ]
+          },
+          {
+            "step": 5,
+            "color": "B",
+            "gtp": "P8",
+            "captures": [
+              "P7"
+            ],
+            "capture_count": 1,
+            "liberties": 5,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "captures_stones",
+              "empty_triangle"
+            ]
+          },
+          {
+            "step": 6,
+            "color": "W",
+            "gtp": "J12",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 5,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "tenuki"
+            ]
+          },
+          {
+            "step": 7,
+            "color": "B",
+            "gtp": "A15",
+            "captures": [],
+            "capture_count": 0,
+            "liberties": 2,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "first_line",
+              "hane",
+              "keima",
+              "kosumi",
+              "tenuki"
+            ]
+          },
+          {
+            "step": 8,
+            "color": "W",
+            "gtp": "G14",
+            "captures": [
+              "F14",
+              "F15",
+              "F16",
+              "G15"
+            ],
+            "capture_count": 4,
+            "liberties": 2,
+            "atari_groups_after": [],
+            "tactical_tags": [
+              "captures_stones",
+              "cuts_opponent",
+              "hane",
+              "keima",
+              "kosumi"
+            ]
+          }
+        ]
+      },
+      "allowed_coords": [
+        "A15",
+        "G14",
+        "J12",
+        "J4",
+        "J6",
+        "K3",
+        "K5",
+        "K6",
+        "K7",
+        "L5",
+        "M4",
+        "M5",
+        "O4",
+        "O6",
+        "O7",
+        "O8",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "Q6",
+        "Q7",
+        "Q8",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ]
+    }
+  ]
+}

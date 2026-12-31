@@ -1,0 +1,37 @@
+[
+  {
+    "move": 51,
+    "title_ko": "초반 승부처 · 빈삼각으로 웅크린 흑 51수",
+    "title_en": "Early Turning Point · Folding Into an Empty Triangle",
+    "ko": "두 집을 지키려 굳게 이은 51수(D18)가 오히려 스스로 발을 묶은 빈삼각이었습니다. '빈삼각은 악수'라는 격언대로 이 수로 흑 승률은 39.2%(-0.7집)에서 16.5%(-4.3집)로 22.8%p 급락하며 단번에 3.6집을 잃었습니다. KataGo의 1순위 대안은 상변 백 1점(G18)을 단수 치며 맞서는 H18(흑 승률 39.7%, -0.7집)이었습니다. H18로 반격해 백 D18 때 G19로 백 1점을 따내는 바꿔치기를 선택했다면 초반 균형을 그대로 유지할 수 있었습니다.",
+    "en": "Connecting solidly at D18 on Move 51 looked safe, yet it folded Black into a heavy empty triangle. True to the proverb against empty triangles, Black's winrate plunged 22.8 percentage points from 39.2% (-0.7 points) to 16.5% (-4.3 points), giving away 3.6 points in one stroke. KataGo's top alternative was the direct atari at H18 (39.7%, -0.7 points), putting White's G18 stone in atari. Countering with H18 and capturing G18 at G19 after White D18 would have kept the opening completely level."
+  },
+  {
+    "move": 60,
+    "title_ko": "단수의 역설 · 급소를 비워 둔 백 60수",
+    "title_en": "The Atari That Backfired · White Skips the Vital Connection",
+    "ko": "흑 4점을 단수 친 60수(E14)는 통쾌한 공격수처럼 보였지만, 정작 자기 급소를 비워 둔 6.4집짜리 대형 실착이었습니다. 이 수로 흑 F14·F15·F16·G15 넉 점을 단수(활로 E15)에 몰았음에도 흑 승률은 11.0%(-8.1집)에서 30.7%(-1.7집)로 19.7%p나 반등했습니다. KataGo가 고른 최선은 먼저 자기 돌을 잇는 H14(흑 승률 10.9%, -8.1집)였습니다. H14로 먼저 연결해 두고 흑 K17 이후 E14 단수를 뒀다면 6.4집의 여유를 고스란히 지켜 낼 수 있었습니다.",
+    "en": "Throwing four Black stones into atari at E14 on Move 60 looked lethal, yet it was a 6.4-point blunder that left White's own vital point undefended. Even though E14 put Black's four-stone group (F14, F15, F16, G15) in atari at E15, Black's winrate surged 19.7 percentage points from 11.0% (-8.1 points) to 30.7% (-1.7 points). KataGo overwhelmingly preferred connecting at H14 first (Black 10.9%, -8.1 points). Stabilizing with H14 before playing E14 after Black K17 kept White's 8.1-point cushion intact."
+  },
+  {
+    "move": 114,
+    "title_ko": "선수의 무게 · 1선 따냄에 멈춘 백 114수",
+    "title_en": "Surrendering Sente · A Costly First-Line Capture",
+    "ko": "좌하귀 1선에서 흑 1점(D2)을 따낸 114수(D1)는 깔끔한 마무리처럼 보였지만, 팽팽하던 승부의 저울추를 단번에 흑 쪽으로 넘긴 수였습니다. 직전까지 흑 승률은 43.6%(-0.3집)로 반집 다툼이었으나, 백 114수 직후 흑 승률이 67.2%(+3.2집)로 23.7%p 치솟으며 백이 3.6집을 손해 봤습니다. KataGo의 1순위 대안은 좌변 2선으로 손을 돌리는 B14(흑 승률 42.1%, -0.5집)였습니다. B14로 선수를 잡아 흑 B13 뒤 C15로 연결했다면 백이 미세하게 앞서며 종반을 이끌 수 있었습니다.",
+    "en": "Capturing one Black stone (D2) on the first line at D1 on Move 114 felt tidy, yet it handed Fan Tingyu the lead in a dead-even game. Entering the move, Black stood at 43.6% (-0.3 points), but White's capture sent Black's winrate soaring 23.7 percentage points to 67.2% (+3.2 points), costing White 3.6 points. KataGo's top choice was to tenuki to the left side at B14 (Black 42.1%, -0.5 points). Taking sente at B14 and connecting solidly at C15 after Black B13 kept White slightly ahead entering the endgame."
+  },
+  {
+    "move": 149,
+    "title_ko": "마지막 추격의 틈 · 손을 돌린 흑 149수",
+    "title_en": "A Narrow Opening · Black Steps Away on the Lower Side",
+    "ko": "하변을 두텁게 받은 149수(J4)는 승리를 굳히려는 안전 운행이었지만, 구쯔하오에게 마지막 추격의 틈을 열어 줬습니다. 이 수로 흑 승률은 79.0%(+2.1집)에서 61.9%(+1.0집)로 17.1%p 내려앉으며 격차가 다시 한 집 차로 좁혀졌습니다. KataGo의 최선은 우하 중앙 쪽을 먼저 밀고 나가는 P6(흑 승률 79.8%, +2.2집)이었습니다. P6에 이어 백 O6 때 O7으로 백 1점(P7)을 단수 치며 압박했다면 1.2집 더 넉넉한 우세를 지킬 수 있었습니다.",
+    "en": "Turning calmly to J4 on the lower side on Move 149 looked like a safe way to protect the lead, yet it briefly reopened the door for Gu Zihao. Black's winrate slipped 17.1 percentage points from 79.0% (+2.1 points) to 61.9% (+1.0 point), trimming the margin back to a single point. KataGo preferred pushing immediately on the lower right at P6 (79.8%, +2.2 points). Following up with O7 after White O6 to put White's P7 stone in atari kept Black roughly 1.2 points clearer."
+  },
+  {
+    "move": 150,
+    "title_ko": "최대 승부처 · 마지막 기회를 닫은 백 150수",
+    "title_en": "Biggest Swing · The Peep That Closed the Door",
+    "ko": "흑이 틈을 보인 직후 하변을 들여다본 150수(L4)가 백의 마지막 역전 창문을 닫아 버린 최대 승부처였습니다. 직전 흑 승률은 61.9%(+1.0집)로 추격권이었으나, 백 L4 직후 흑 승률은 86.6%(+2.9집)로 24.6%p나 뛰며 백이 1.9집을 더 내줬습니다. KataGo가 제시한 1순위 대안은 하변에서 손을 빼고 우중앙을 압박하는 O8(흑 승률 61.3%, +1.0집)이었습니다. O8에 이어 흑 M10 때 J12로 중앙을 견제했다면 1집 안팎의 미세 승부로 끝까지 흔들 수 있었습니다.",
+    "en": "One move after Black left an opening, White's local peep at L4 on Move 150 produced the game's largest winrate swing and slammed the comeback window shut. Black's winrate jumped 24.6 percentage points from 61.9% (+1.0 point) to 86.6% (+2.9 points), costing White 1.9 points at the decisive moment. KataGo's top alternative was to tenuki to the right-center diagonal at O8 (Black 61.3%, +1.0 point). Pressing with O8 and shifting to J12 after Black M10 kept the gap within a single point heading into the final endgame."
+  }
+]

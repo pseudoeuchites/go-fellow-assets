@@ -1,0 +1,59 @@
+{
+  "news_intro": {
+    "photo": "발행/데일리-제1호/photo_donghu_fan_ding_0.jpg",
+    "kicker": "GLOBAL GO BRIEFING · CHINA",
+    "headline": "Four World Champions Play Five Rapid Games in One Day",
+    "subhead": "At Wuhan’s East Lake Ten Games yacht venue, Fan Tingyu and Liao Yuanhe battle into the New Year’s Day final.",
+    "source": "Go Fellow Daily · Issue 01 · Photo: Sina Sports",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "vo": "Four active world champions played five rapid games in a single day on Wuhan’s East Lake.",
+    "subtitle": "Four world champions played five rapid games in one day."
+  },
+  "panels": [
+    {
+      "panel": 1,
+      "speaker": "DISCIPLE",
+      "audio": "promo/2027-01-01/voice/panel1.mp3",
+      "vo": "Master! World champions played FIVE rapid games in one day!",
+      "subtitle": "Master! World champions played FIVE rapid games in one day!",
+      "sfx": "pop"
+    },
+    {
+      "panel": 2,
+      "speaker": "DISCIPLE",
+      "audio": "promo/2027-01-01/voice/panel2.mp3",
+      "vo": "My 2027 resolution: iron stamina and zero tilt!",
+      "subtitle": "My 2027 resolution: iron stamina and zero tilt!",
+      "sfx": "none"
+    },
+    {
+      "panel": 3,
+      "speaker": "DISCIPLE",
+      "audio": "promo/2027-01-01/voice/panel3.mp3",
+      "vo": "Wait—I walked straight into a ladder in Game 1?!",
+      "subtitle": "Wait—I walked straight into a ladder in Game 1?!",
+      "sfx": "snap"
+    },
+    {
+      "panel": 4,
+      "speaker": "MASTER",
+      "audio": "promo/2027-01-01/voice/panel4.mp3",
+      "vo": "Look on the bright side—you saved four games of stamina.",
+      "subtitle": "Look on the bright side—you saved four games of stamina.",
+      "sfx": "snap_after"
+    }
+  ],
+  "cta": {
+    "voice": "en-US-AndrewNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "vo": "Go Fellow officially launches today—daily Go news, interactive reviews, and comics free. Link in bio.",
+    "kicker": "OFFICIAL LAUNCH · ISSUE 01",
+    "headline": "Read Issue 01 Free",
+    "subcopy": "Daily pro game reviews, playable tsumego & Go comics.",
+    "button": "Read Free  →  Link in Bio",
+    "footer": "thegofellow.com  ·  gofellow.substack.com"
+  }
+}
