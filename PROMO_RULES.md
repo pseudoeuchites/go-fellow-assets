@@ -69,7 +69,7 @@
   - **`r/baduk` 제재 방어 원칙 (2026-12-28 확정)**: 스팸 밴 방지를 위해 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**.
 - **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
 - **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.
-- **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
+- **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천·`세계바둑(baduk.life)` 등 비영어권 바둑 DB 제작자 정식 영문권 교류/상호 링크 협업 중심, 이후 바둑 업체 스폰서 영업). *(※ `baduk.life` 등 외부 DB 사이트는 무단 크롤링·스크래핑 절대 금지, 1차 확인·UI 벤치마킹·정식 협업 제안용으로만 활용.)*
 - **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출). 게시물에는 반드시 자체 에셋 기반 시각 요약 카드(`patreon_issue_NN_card.jpg`, 언론사 보도사진 제외)를 첨부한다.
 - **루트·SEO·폼 보안 원칙 (2026-12-31 확정 · 2027-01-01 갱신)**: `index.html` = 최신호 영문 일간지 1면(매 호 동기화), `links.html` = 배포 완료 SNS 바이오 허브, `robots.txt`/`sitemap.xml`은 매 호 갱신한다. 비공개 구글 폼(`https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform`) 링크는 공개 웹(`custom-review.html`)에 절대 노출하지 않고 **Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**(`창을 닫지 말고 반드시 링크 클릭` 굵은 긴급 SGF 업로드 경고 포함)하며, Google Form에는 국·영문 **스팸/정크 메일함 확인 안내(`editor.gofellow@gmail.com` 발송)**를 포함한다. 접수 시 BMC 결제 내역과 1:1 대조한다.
 
