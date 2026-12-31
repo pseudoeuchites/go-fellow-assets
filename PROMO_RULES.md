@@ -66,4 +66,5 @@
 - **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
 - **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.
 - **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
-- **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출).
+- **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출). 게시물에는 반드시 자체 에셋 기반 시각 요약 카드(`patreon_issue_NN_card.jpg`, 언론사 보도사진 제외)를 첨부한다.
+- **루트·SEO·폼 보안 원칙 (2026-12-31 확정)**: `index.html` = 최신호 영문 일간지 1면(매 호 동기화), `links.html` = SNS 바이오 허브, `robots.txt`/`sitemap.xml`은 매 호 갱신한다. 구글 폼 링크는 공개 웹(`custom-review.html`)에 노출하지 않고 **Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**하며 BMC 결제 내역과 1:1 대조한다.

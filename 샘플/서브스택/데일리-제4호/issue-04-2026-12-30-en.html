@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Go Fellow · Issue 4 · Go, Baduk &amp; Weiqi Daily · December 30, 2026</title>
+  <meta name="description" content="Catch up on global Go (Baduk · Weiqi) news in five minutes. Wang Xinghao vs. Tuo Jiaxi Jia League KataGo review, Korea/Japan/China/World briefing, interactive tsumego, and 4-panel Go comic.">
+  <link rel="canonical" href="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Go Fellow">
+  <meta property="og:title" content="Go Fellow · Issue 4 · Go, Baduk &amp; Weiqi Daily · December 30, 2026">
+  <meta property="og:description" content="Catch up on global Go (Baduk · Weiqi) news in five minutes. Wang Xinghao vs. Tuo Jiaxi Jia League KataGo review, Korea/Japan/China/World briefing, interactive tsumego, and 4-panel Go comic.">
+  <meta property="og:url" content="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html">
+  <meta property="og:image" content="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/board_tuo_wang_216_en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": "Go Fellow · Issue 4 · 2026 Chinese Jia League Finals R4: Wang Xinghao Beats Tuo Jiaxi",
+    "datePublished": "2026-12-30",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Go Fellow",
+      "url": "https://thegofellow.com/"
+    },
+    "url": "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-2026-12-30-en.html",
+    "image": "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/board_tuo_wang_216_en.png"
+  }
+  </script>
   <style>
     :root {
       --paper: #F2ECE0;
@@ -290,17 +314,28 @@
       font-size: 12.25px; font-weight: 600; color: var(--ink-muted); white-space: nowrap;
     }
     .topbar-link:hover { color: var(--ink); text-decoration: underline; }
-    .topbar-lang {
-      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--paper);
-      font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap;
+    .top-right {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
     }
-    .topbar-lang:hover { background: var(--surface-tint); text-decoration: none; }
+    .lang-grp {
+      display: inline-flex; align-items: stretch; height: 30px;
+      border: 1px solid #D5CEBE; border-radius: 999px; overflow: hidden;
+      background: #EAE2D2;
+    }
+    .lang-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 100%; padding: 0 11px; font-size: 12px; font-weight: 800;
+      color: #76746E; line-height: 1; text-decoration: none; white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .lang-btn:hover { color: #171614; text-decoration: none; }
+    .lang-btn.on { background: #171614; color: #FAF7F0; }
+    .lang-btn.on:hover { color: #FAF7F0; }
     .topbar-sub-btn {
       display: inline-flex; align-items: center; justify-content: center;
-      height: 30px; padding: 0 14px; border-radius: 999px;
+      height: 30px; padding: 0 12px; border-radius: 999px;
       background: #171614; color: #FAF7F0;
-      font-size: 12.25px; font-weight: 800; letter-spacing: 0.01em;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.01em;
       white-space: nowrap; flex-shrink: 0;
     }
     .topbar-sub-btn:hover { background: #2E2C29; color: #FAF7F0; text-decoration: none; }
@@ -325,11 +360,20 @@
     }
     .sub-footer-btn:hover { background: #EAE2D2; text-decoration: none; }
 
+    @media (max-width: 720px) {
+      .sticky-topbar-inner { padding: 0 10px; gap: 6px; }
+      .topbar-left { gap: 7px; }
+      .topbar-brand { font-size: 14.5px; }
+      .topbar-link { font-size: 11.5px; }
+      .top-right { gap: 5px; }
+      .lang-grp { height: 28px; }
+      .lang-btn { padding: 0 9px; font-size: 11px; }
+      .topbar-sub-btn { height: 28px; padding: 0 10px; font-size: 11px; }
+    }
+    @media (max-width: 560px) {
+      .topbar-extra { display: none; }
+    }
     @media (max-width: 620px) {
-      .sticky-topbar-inner { padding: 0 12px; gap: 8px; }
-      .topbar-brand { font-size: 15px; }
-      .topbar-link { font-size: 11.75px; }
-      .topbar-sub-btn { padding: 0 11px; font-size: 11.75px; }
       .page-shell { margin: 0 auto 24px; padding: 0; }
       .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
       .masthead-meta { padding: 8px 18px 0; }
@@ -356,9 +400,16 @@
         <a href="https://thegofellow.com/links.html?lang=en" class="topbar-brand">Go Fellow</a>
         <span class="topbar-sep" aria-hidden="true">|</span>
         <a href="https://thegofellow.com/links.html?lang=en" class="topbar-link">All Links</a>
-        <a href="issue-04-2026-12-30-ko.html" class="topbar-lang" lang="ko">KO</a>
+        <span class="topbar-sep topbar-extra" aria-hidden="true">·</span>
+        <a href="https://thegofellow.com/custom-review.html?lang=en" class="topbar-link topbar-extra">Review Book</a>
       </div>
-      <a href="https://gofellow.substack.com/subscribe?utm_source=daily_web&amp;utm_medium=header" target="_blank" rel="noopener" class="topbar-sub-btn">Free Subscribe →</a>
+      <div class="top-right">
+        <div class="lang-grp" role="group" aria-label="Language">
+          <a href="issue-04-2026-12-30-ko.html" class="lang-btn" lang="ko">KO</a>
+          <a href="issue-04-2026-12-30-en.html" class="lang-btn on" lang="en" aria-current="page">EN</a>
+        </div>
+        <a href="https://gofellow.substack.com/subscribe?utm_source=daily_web&amp;utm_medium=header" target="_blank" rel="noopener" class="topbar-sub-btn">Free Subscribe →</a>
+      </div>
     </div>
   </nav>
   <div class="page-shell">

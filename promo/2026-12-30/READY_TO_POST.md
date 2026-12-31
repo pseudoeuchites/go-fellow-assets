@@ -4,7 +4,7 @@
 > **Featured Game:** Tuo Jiaxi 9p (Black) vs. Wang Xinghao 9p (White) — 2026 Chinese Jia League Finals, Round 4, Captain's Board (W+R, 216 moves)
 > **Bio Link Hub:** `https://thegofellow.com/links.html`
 > **Personal Go Review Book ($10):** `https://thegofellow.com/custom-review.html?lang=en` (`12-page flipbook sample + $10 checkout` · `delivered within 48h · $10 Launch Price` · SGF to `editor@thegofellow.com` — include ① Color/ID ② Rank (optional) ③ Buyer name & delivery email if different)
-> **Assets in this folder:** `reel_today.mp4` (9:16 v3.1 Tsumego Reel) · `reel_comic.mp4` (9:16 Voiced 4-Panel Comic Reel — Donghu Yacht News Intro & multi-character voiceover) · `card_static.png` (Problem card) · `links.json` · `check_log.txt`
+> **Assets in this folder:** `reel_today.mp4` (9:16 v3.1 Tsumego Reel) · `reel_comic.mp4` (9:16 Voiced 4-Panel Comic Reel — Donghu Yacht News Intro & multi-character voiceover) · `card_static.png` (Problem card) · `patreon_issue_04_card.jpg` (16:9 100% copyright-safe Patreon digest card, `1200×675`) · `bmc_shop_cover.jpg` (16:9 Buy Me a Coffee Shop product cover, `1280×720`) · `links.json` · `check_log.txt`
 
 ---
 
@@ -112,6 +112,7 @@
 ---
 
 ## 9. Patreon (`GoFellow`) — Monthly Note Teaser
+- **Asset:** `patreon_issue_04_card.jpg` (MUST attach — never post text-only on Patreon!)
 - **Post:**
   Issue 04 wraps up our final sample edition before the January 1 launch of Go Fellow. Every weekday brief stays free — complete with interactive KataGo review boards and playable tsumego.
 

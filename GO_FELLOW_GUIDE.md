@@ -270,11 +270,13 @@
 - Substack: `https://gofellow.substack.com`
 - Patreon: `https://www.patreon.com/gofellow` (`GoFellow` — 개설·연동 완료, 2026-12-28 기준)
 - Buy Me a Coffee: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료 2026-12-28)
-- 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (배포 완료 — 오늘의 무료 일간지·복기판·사활판·`$10` 나만의 12쪽 기보 해설집·`Buy Me a Coffee` 후원)
-- 나만의 12쪽 기보 해설집 샘플·결제 랜딩 페이지: `https://thegofellow.com/custom-review.html` (배포 완료 — 12쪽 플립북 샘플 및 결제 안내)
+- 루트 영문 일간지 1면: `https://thegofellow.com/` (`index.html` — 최신호 영문 일간지 1면, 매 호 동기화)
+- 고정 바이오 링크 허브: `https://thegofellow.com/links.html` (SNS 바이오 허브 — 오늘의 무료 일간지·복기판·사활판·`$10` 나만의 12쪽 기보 해설집·`Buy Me a Coffee` 후원)
+- 나만의 12쪽 기보 해설집 샘플·결제 랜딩 페이지: `https://thegofellow.com/custom-review.html` (배포 완료 — 12쪽 플립북 샘플 및 결제 안내, **Google Form 링크 비공개**)
+- 검색엔진 SEO: `https://thegofellow.com/robots.txt` · `https://thegofellow.com/sitemap.xml` (매 호 갱신)
 - 지난 사활 동적 아카이브: `https://thegofellow.com/tsumego-archive.json` (배포 완료)
 - **GA4 측정 ID**: `G-2G2YHFNX1R` (모든 `thegofellow.com` HTML 페이지 `<head>` 기본 삽입 — `substack-paste-*`·`blog-paste-*` 제외)
-- **맞춤 PDF 주문 접수 폼 & 관리 시트**: Google Form `https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform` (구글 계정 없는 독자는 `editor@thegofellow.com` 보조 접수) / Google Sheets `https://docs.google.com/spreadsheets/d/14DpvlG5yzQG2_P61SjOZTkTLtYErD6HatxuftQtk24k/edit`
+- **맞춤 PDF 주문 접수 폼 & 관리 시트**: Google Form URL은 **공개 웹(`custom-review.html`)에 노출하지 않고 Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**하며, 접수 시 BMC 결제 내역과 1:1 대조 (구글 계정 없는 독자는 `editor@thegofellow.com` 보조 접수) / Google Sheets `https://docs.google.com/spreadsheets/d/14DpvlG5yzQG2_P61SjOZTkTLtYErD6HatxuftQtk24k/edit`
 - **공용 수묵 웹 에디션 배너**: `assets/banners/web_edition_banner_en.jpg` · `assets/banners/web_edition_banner_ko.jpg` (매 호 `substack-paste-*`·`blog-paste-*`·`substack-issue-*` 최상단 마스트헤드 바로 아래에 클릭 링크 이미지로 기본 삽입)
 - 자산 저장소: `https://github.com/pseudoeuchites/go-fellow-assets`
 - GitHub Pages: `https://thegofellow.com/`
