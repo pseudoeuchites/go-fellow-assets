@@ -159,11 +159,18 @@
     .solved-sub-bar .sub-bar-text { font-size:12.5px; flex:1 1 180px; color:#FAF7F0; }
     .solved-sub-bar .sub-bar-cta { min-height:34px; padding:0 14px; font-size:12px; background:#FBF8F1; color:#171614; }
     .solved-sub-bar .sub-bar-cta:hover { background:#EAE2D2; color:#171614; }
-    .sponsor { width:300px; max-width:100%; aspect-ratio:6 / 5; margin:16px auto 0; padding:18px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--panel); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; font-size:12.5px; color:var(--muted); box-sizing:border-box; }
+    /* Sponsor Slot — Right Panel Box (600×500 Retina / 300×250 IAB Medium Rectangle; add class "has-banner" for contracted image) */
+    .sponsor { width:300px; max-width:100%; min-height:250px; margin:16px auto 0; padding:18px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--panel); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; font-size:12.5px; line-height:1.5; word-break:keep-all; color:var(--muted); box-sizing:border-box; }
     .sponsor strong { color:var(--ink); letter-spacing:0.08em; }
     .sponsor a { font-weight:800; color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
-    .sponsor img { display:block; width:100%; height:100%; object-fit:cover; border-radius:6px; }
-    @media (max-width: 900px) { .sponsor { width:100%; max-width:300px; aspect-ratio:6 / 5; margin:16px auto 0; } }
+    .sponsor img { display:block; width:100%; height:auto; object-fit:cover; border-radius:6px; }
+    .sponsor.has-banner { padding:0; border:none; min-height:0; background:transparent; aspect-ratio:6 / 5; overflow:hidden; }
+    .sponsor.has-banner a { display:block; width:100%; height:100%; }
+    .sponsor.has-banner img { width:100%; height:100%; }
+    @media (max-width: 900px) {
+      .sponsor { width:100%; max-width:300px; min-height:160px; margin:16px auto 0; padding:16px 14px; }
+      .sponsor.has-banner { padding:0; min-height:0; aspect-ratio:6 / 5; }
+    }
     footer { border-top:1px solid var(--border); padding:16px 0 26px; text-align:center; font-size:12px; color:var(--muted); }
   </style>
   <!-- Google tag (gtag.js) -->

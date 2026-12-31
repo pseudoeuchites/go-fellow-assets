@@ -12,8 +12,10 @@ Runs EVERY automated verification gate in one non-bypassable command:
      Free Play (`tryMode`), toggles, slider/winrate parity, TP PNG existence, zero stale strings.
   4. `verify_commentary.py --strict`: KataGo factual grounding check (0 errors, 0 warnings).
   5. Sponsor Ad Slot & Layout Spec Check:
-     - Daily (`index.html`, `issue-*-en/ko.html`, `substack-paste-*.html`): wide 600x125 sponsor slot
-     - Review & Tsumego boards: right-panel 300x250 (aspect-ratio 6 / 5) sponsor box, 0 BMC links
+     - Daily (`index.html`, `issue-*-en/ko.html`, `substack-paste-*.html`) & Review board (`review-*.html`):
+       wide 1200x250 Retina / 600x125 display (`.has-banner` fixes aspect-ratio 600 / 125 with padding 0 & border none;
+       placeholder uses min-height to prevent mobile text clipping; Review board sponsor sits below left board controls)
+     - Tsumego board (`tsumego-*.html`): right-panel 600x500 Retina / 300x250 IAB Medium Rectangle (`.has-banner` aspect-ratio 6 / 5), 0 BMC links
   6. Promo & Muse Safety Check (`promo/YYYY-MM-DD/`):
      - ZERO ambiguous `reel_today.mp4` or undated `reel_comic.mp4`
      - MUST contain dated+issue-numbered reel (`reel_YYYY-MM-DD_issueNN_*.mp4`)
@@ -49,31 +51,41 @@ def run_step(title: str, cmd: list[str]) -> tuple[bool, str]:
 
 
 def check_sponsor_specs(issue_dir: Path, errors: list[str]) -> None:
-    # Daily wide horizontal 600/125 check
+    # Daily wide horizontal 1200x250 (600x125 display) + .has-banner + min-height placeholder check
     daily_files = [ROOT / "index.html"] + sorted(issue_dir.glob("issue-*-en.html")) + sorted(issue_dir.glob("issue-*-ko.html"))
     for df in daily_files:
         txt = df.read_text(encoding="utf-8")
-        if "aspect-ratio: 600 / 125" not in txt or "max-width: 600px" not in txt:
-            errors.append(f"[{df.name}] Missing 600x125 responsive wide sponsor CSS spec")
+        if "aspect-ratio: 600 / 125" not in txt or "max-width: 600px" not in txt or ".sponsor-slot.has-banner" not in txt:
+            errors.append(f"[{df.name}] Missing 600x125 wide sponsor CSS + .has-banner rule")
         if "editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry" not in txt and 'rel="noopener noreferrer sponsored"' not in txt:
             errors.append(f"[{df.name}] Missing Option 3 sponsor mailto or contracted sponsored link")
 
     for paste in sorted(issue_dir.glob("substack-paste-*.html")) + sorted(issue_dir.glob("blog-paste-*.html")):
         txt = paste.read_text(encoding="utf-8")
-        if "SPONSOR_AD_SLOT" not in txt or "data-sponsor-slot=\"daily-wide\"" not in txt:
+        if "SPONSOR_AD_SLOT" not in txt or 'data-sponsor-slot="daily-wide"' not in txt:
             errors.append(f"[{paste.name}] Missing dedicated Substack/Blog 600x125 SPONSOR_AD_SLOT block")
 
-    # Board right-panel 300x250 IAB Medium Rectangle check
-    board_files = sorted(issue_dir.glob("review-*.html")) + sorted(issue_dir.glob("tsumego-*.html"))
-    for bf in board_files:
-        txt = bf.read_text(encoding="utf-8")
-        if "aspect-ratio: 6 / 5" not in txt and "aspect-ratio:6 / 5" not in txt:
-            errors.append(f"[{bf.name}] Missing 300x250 (aspect-ratio 6 / 5) board sponsor box CSS")
+    # Review board: wide horizontal 1200x250 (600x125) below left board controls inside <section class="panel-card">
+    for rf in sorted(issue_dir.glob("review-*.html")):
+        txt = rf.read_text(encoding="utf-8")
+        if "aspect-ratio: 600 / 125" not in txt or ".sponsor.has-banner" not in txt or "max-width: 600px" not in txt:
+            errors.append(f"[{rf.name}] Missing 600x125 wide sponsor CSS + .has-banner rule on review board")
         if "buymeacoffee.com" in txt.lower():
-            errors.append(f"[{bf.name}] Forbidden Buy Me a Coffee link found on interactive board")
-        # Ensure sponsor is inside right <aside>, NOT directly before </main>
+            errors.append(f"[{rf.name}] Forbidden Buy Me a Coffee link found on review board")
+        if not re.search(r'<section class="panel-card">.*?<aside class="sponsor"[^>]*>.*?</aside>\s*</section>', txt, re.S):
+            errors.append(f"[{rf.name}] Review board sponsor must sit inside left <section class=\"panel-card\"> below controls!")
+        if "body.compact-mode .sponsor" not in txt:
+            errors.append(f"[{rf.name}] Missing body.compact-mode .sponsor hide rule")
+
+    # Tsumego board: right-panel 600x500 (300x250 IAB Medium Rectangle)
+    for tf in sorted(issue_dir.glob("tsumego-*.html")):
+        txt = tf.read_text(encoding="utf-8")
+        if ("aspect-ratio: 6 / 5" not in txt and "aspect-ratio:6 / 5" not in txt) or ".sponsor.has-banner" not in txt:
+            errors.append(f"[{tf.name}] Missing 300x250 (aspect-ratio 6 / 5) + .has-banner sponsor CSS on tsumego board")
+        if "buymeacoffee.com" in txt.lower():
+            errors.append(f"[{tf.name}] Forbidden Buy Me a Coffee link found on tsumego board")
         if re.search(r'</aside>\s*<aside class="sponsor"[^>]*>.*?</aside>\s*</main>', txt, re.S):
-            errors.append(f"[{bf.name}] Sponsor banner is still at full-width bottom instead of inside right panel!")
+            errors.append(f"[{tf.name}] Tsumego sponsor is still at full-width bottom instead of inside right panel!")
 
 
 def check_tsumego_archive_hygiene(issue_dir: Path, issue_num: int, errors: list[str]) -> None:
@@ -139,13 +151,14 @@ def check_live_urls(issue_dir: Path, errors: list[str]) -> None:
             continue
         urls.append(f"https://thegofellow.com/{rel_dir}/{urllib.parse.quote(hf.name)}")
     for u in urls:
-        try:
-            req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "GoFellow-QA/1.0"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                if resp.status != 200:
-                    errors.append(f"[LIVE] HTTP {resp.status} for {u}")
-        except Exception as e:
-            errors.append(f"[LIVE] Failed {u}: {e}")
+        proc = subprocess.run(
+            ["curl", "-sIL", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "10", u],
+            capture_output=True,
+            text=True,
+        )
+        code = proc.stdout.strip()
+        if proc.returncode != 0 or code != "200":
+            errors.append(f"[LIVE] HTTP {code or 'ERR'} for {u}")
 
 
 def main() -> int:

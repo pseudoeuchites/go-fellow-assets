@@ -229,7 +229,7 @@
 - **핵심 구축 현황**: 8-5 참고 — 핵심 도구·스킬·웹 자산은 **2027-01-01 기준 구축 완료**됐다(월간 Print PDF 자동 조판 템플릿만 창간 후 월간 1호 제작 시 완성). 없는 코드를 있는 것처럼 보고하지 않는다.
 - **동결 산출물**: 제3호 산출물(`2d0707d`/`1b007d0` HTML·복기판)은 **수정 금지**. 제3호 제작·수정 기록은 [AGENTS.md](AGENTS.md) 및 8장 참고.
 - **연락처·스폰서·푸터 이메일**: 공개 문서 전체 **`editor@thegofellow.com`**으로 통일(내부적으로 `editor.gofellow@gmail.com` 수신함으로 전달; 구 개인 메일 사용 금지).
-- **홍보·수익화 규칙**: 외부 스폰서 1곳 + 내부 모듈 분리 규격(일간지 가로 와이드 `600×125` · 복기판/사활판 우측 패널 `300×250` IAB Medium Rectangle · `links.html`/`custom-review.html` 광고 0개)·`links.html`·`remotion` 제외 ffmpeg 릴스·`r/baduk` 댓글 규칙·`$10` PDF 운영 규칙은 1장·7-1·8-3 및 [PROMO_RULES.md](PROMO_RULES.md) 참고.
+- **홍보·수익화 규칙**: 외부 스폰서 1곳 + 내부 모듈 분리 규격(일간지·복기판 가로 와이드 `1200×250` 원본 / `600×125` 표시 — 복기판은 좌측 바둑판 조작 바 아래 배치 · 사활판 우측 패널 `600×500` 원본 / `300×250` 표시 IAB Medium Rectangle · 텍스트 플레이스홀더 `min-height` 완화 + 실이미지 삽입 시 `.has-banner` 클래스로 패딩·점선 제거 및 비율 고정 · `links.html`/`custom-review.html` 광고 0개)·`links.html`·`remotion` 제외 ffmpeg 릴스·`r/baduk` 댓글 규칙·`$10` PDF 운영 규칙은 1장·7-1·8-3 및 [PROMO_RULES.md](PROMO_RULES.md) 참고.
 - **발행 전 확인**: 6장 체크리스트를 적용한다.
 
 ---

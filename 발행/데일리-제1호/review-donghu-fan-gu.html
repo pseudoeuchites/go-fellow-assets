@@ -1088,30 +1088,43 @@
       color: #171614;
       text-decoration: none;
     }
+    /* Sponsor Slot — Wide Horizontal matching Daily Issue (1200×250 Retina / 600×125 display) */
     .sponsor {
-      width: 300px;
-      max-width: 100%;
-      aspect-ratio: 6 / 5;
+      width: 100%;
+      max-width: 600px;
+      min-height: 76px;
       margin: 16px auto 0;
-      padding: 18px 16px;
+      padding: 14px 18px;
       border: 1px dashed #C8C1B4;
       border-radius: 10px;
       background: var(--card);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      gap: 10px;
-      font-size: 12.5px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 13px;
+      line-height: 1.5;
       color: var(--muted);
+      word-break: keep-all;
       box-sizing: border-box;
     }
     .sponsor strong { color: #171614; letter-spacing: 0.08em; }
-    .sponsor a { font-weight: 800; color: #171614; text-decoration: underline; text-underline-offset: 2px; }
-    .sponsor img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+    .sponsor a { font-weight: 800; color: #171614; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+    .sponsor img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 6px; }
+    .sponsor.has-banner {
+      padding: 0;
+      border: none;
+      min-height: 0;
+      background: transparent;
+      aspect-ratio: 600 / 125;
+      overflow: hidden;
+    }
+    .sponsor.has-banner a { display: block; width: 100%; height: 100%; }
+    .sponsor.has-banner img { width: 100%; height: 100%; }
     @media (max-width: 1020px) {
-      .sponsor { width: 100%; max-width: 300px; aspect-ratio: 6 / 5; margin: 16px auto 0; }
+      .sponsor { width: 100%; max-width: 600px; min-height: 72px; margin: 16px auto 0; padding: 12px 14px; }
+      .sponsor.has-banner { padding: 0; min-height: 0; aspect-ratio: 600 / 125; }
     }
     footer {
       border-top: 1px solid var(--border);
@@ -1448,6 +1461,12 @@
             </div>
           </div>
         </div>
+
+        <!-- Sponsor Banner — Wide Horizontal below board controls (1200×250 Retina / 600×125 display; add class "has-banner" when replacing with contracted image) -->
+        <aside class="sponsor" aria-label="Sponsor Banner">
+          <div id="revSponsorText"><strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
+          <a id="revSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+        </aside>
       </section>
 
       <!-- Right: Tug-of-War & Graph / Commentary & Alt PV / Timeline -->
@@ -1484,10 +1503,6 @@
             </div>
             <a class="pdf-cta-btn" id="pdfCtaBtn" href="../../custom-review.html" target="_blank" rel="noopener">내 기보 해설 만들기 →</a>
           </div>
-          <aside class="sponsor" aria-label="Sponsor Banner">
-            <div id="revSponsorText"><strong>SPONSOR</strong><br>Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
-            <a id="revSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
-          </aside>
         </div>
 
         <div class="panel-card" id="timelineCard">
@@ -2947,8 +2962,8 @@ function applyLang() {
     : "5 minutes every weekday — global Go in your inbox";
   document.getElementById("revSubCta").textContent = lang === "ko" ? "무료 구독 신청 →" : "Subscribe Free →";
   document.getElementById("revSponsorText").innerHTML = lang === "ko"
-    ? "<strong>SPONSOR</strong><br>Go Fellow와 함께할 바둑 파트너를 기다립니다"
-    : "<strong>SPONSOR</strong><br>Partner with Go Fellow to reach global Go players";
+    ? "<strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다"
+    : "<strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players";
   document.getElementById("revSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Inquire →";
   const topSubBtn = document.getElementById("topSubBtn");
   if (topSubBtn) {
