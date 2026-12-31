@@ -64,6 +64,9 @@ def check_sponsor_specs(issue_dir: Path, errors: list[str]) -> None:
         txt = paste.read_text(encoding="utf-8")
         if "SPONSOR_AD_SLOT" not in txt or 'data-sponsor-slot="daily-wide"' not in txt:
             errors.append(f"[{paste.name}] Missing dedicated Substack/Blog 600x125 SPONSOR_AD_SLOT block")
+        # Substack/Blog editors strip <a href> off pasted <img>; require an explicit standalone text link with utm_medium=web_banner
+        if not re.search(r'<a\b[^>]*utm_medium=web_banner[^>]*>(?!\s*<img\b)[^<]+</a>', txt, re.I):
+            errors.append(f"[{paste.name}] Web Edition banner lacks a standalone clickable TEXT link below the image (Substack strips image links on paste!)")
 
     # Review board: wide horizontal 1200x250 (600x125) below left board controls inside <section class="panel-card">
     for rf in sorted(issue_dir.glob("review-*.html")):
@@ -131,7 +134,7 @@ def check_promo_and_muse(promo_dir: Path, issue_num: int, errors: list[str]) -> 
         errors.append(f"[MUSE_PROMPT.md] Missing exact dated+issue reel filename prefix '{expected_prefix}'")
     if "READY_TO_POST.md 섹션" in mtxt:
         errors.append("[MUSE_PROMPT.md] Contains indirect 'READY_TO_POST.md 섹션' reference — all copy must be 100% inline!")
-    for req_phrase in ("Draft saved", "Continue", "Publish", "9:16", date_str):
+    for req_phrase in ("Draft saved", "Continue", "Publish", "9:16", date_str, "Add link", "Preview", "utm_medium=web_banner"):
         if req_phrase not in mtxt:
             errors.append(f"[MUSE_PROMPT.md] Missing mandatory safety phrase: '{req_phrase}'")
 
