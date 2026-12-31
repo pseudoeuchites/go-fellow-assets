@@ -159,7 +159,11 @@
     .solved-sub-bar .sub-bar-text { font-size:12.5px; flex:1 1 180px; color:#FAF7F0; }
     .solved-sub-bar .sub-bar-cta { min-height:34px; padding:0 14px; font-size:12px; background:#FBF8F1; color:#171614; }
     .solved-sub-bar .sub-bar-cta:hover { background:#EAE2D2; color:#171614; }
-    .sponsor { margin:6px 0 28px; padding:12px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--muted); }
+    .sponsor { width:300px; max-width:100%; aspect-ratio:6 / 5; margin:16px auto 0; padding:18px 16px; border:1px dashed #C8C1B4; border-radius:10px; background:var(--panel); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; font-size:12.5px; color:var(--muted); box-sizing:border-box; }
+    .sponsor strong { color:var(--ink); letter-spacing:0.08em; }
+    .sponsor a { font-weight:800; color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
+    .sponsor img { display:block; width:100%; height:100%; object-fit:cover; border-radius:6px; }
+    @media (max-width: 900px) { .sponsor { width:100%; max-width:300px; aspect-ratio:6 / 5; margin:16px auto 0; } }
     footer { border-top:1px solid var(--border); padding:16px 0 26px; text-align:center; font-size:12px; color:var(--muted); }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -175,7 +179,7 @@
   <header>
     <div class="wrap top-in">
       <div class="brand">
-        <a class="brand-link" href="https://gofellow.substack.com" target="_blank" rel="noopener">Go Fellow</a>
+        <a class="brand-link" href="https://thegofellow.com/">Go Fellow</a>
         <a class="back-issue-link" id="backIssueLink" href="issue-01-2027-01-01-ko.html">← 창간호 본문</a>
         <span class="pill" id="tagText">인터랙티브 사활판 · 창간호</span>
       </div>
@@ -203,7 +207,7 @@
         </div>
         <div class="board-frame">
           <div id="boardToast" class="board-toast" role="status" aria-live="polite"></div>
-          <svg id="tsmBoard" viewBox="0 0 596 688" role="img" aria-label="Interactive Tsumego Board"></svg>
+          <svg id="tsmBoard" viewBox="0 0 696 568" role="img" aria-label="Interactive Tsumego Board"></svg>
         </div>
       </section>
 
@@ -227,6 +231,11 @@
         <div class="hint-panel" id="hintPanel"></div>
         <div class="seq-log" id="seqLog"></div>
         <div class="source-line" id="tsmSource"></div>
+
+        <aside class="sponsor" aria-label="Sponsor Banner">
+          <div id="tsmSponsorText"><strong>SPONSOR</strong><br>Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
+          <a id="tsmSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
+        </aside>
       </aside>
     </div>
 
@@ -266,15 +275,11 @@
       <div class="sub-bar-text" id="tsmSubText">매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
       <a class="sub-bar-cta" id="tsmSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=footer" target="_blank" rel="noopener">무료 구독 신청 →</a>
     </aside>
-
-    <aside class="sponsor" aria-label="Sponsor Banner">
-      <div id="tsmSponsorText"><strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
-      <a id="tsmSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
-    </aside>
   </main>
 
   <footer>
-    <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Interactive Tsumego Board · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a>
+    <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Interactive Tsumego Board · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a><br>
+    Published by Euchites · South Korea
   </footer>
 
 <script>
@@ -1216,7 +1221,7 @@ function render() {
   const displayMoves = getCombinedMoves();
   const { b, mnum, mring } = simulateBoard(displayMoves);
   const svg = document.getElementById("tsmBoard");
-  const W = 596, H = 688;
+  const W = 696, H = 568;
   const step = 56;
   const gx0 = 48, gy0 = 44;
   const gxMax = gx0 + (N_COLS - 1) * step;
@@ -1421,11 +1426,47 @@ function playStepSequence(steps, ringColor, finalState, finalMsg) {
   });
 }
 
+function isLegalWhiteReply(board, gtp) {
+  const p = gtpToXY(gtp);
+  if (p.x < 0 || p.x >= 19 || p.y < 0 || p.y >= 19) return false;
+  if (board[p.y][p.x] !== 0) return false;
+  const b = board.map(row => row.slice());
+  b[p.y][p.x] = 2;
+  function nb(x, y) {
+    const r = [];
+    if (x > 0) r.push([x - 1, y]);
+    if (x < 18) r.push([x + 1, y]);
+    if (y > 0) r.push([x, y - 1]);
+    if (y < 18) r.push([x, y + 1]);
+    return r;
+  }
+  function grp(sx, sy) {
+    const col = b[sy][sx], st = [[sx, sy]], vis = new Set([sy * 19 + sx]), g = [[sx, sy]], libs = new Set();
+    while (st.length) {
+      const [cx, cy] = st.pop();
+      for (const [nx, ny] of nb(cx, cy)) {
+        if (b[ny][nx] === 0) libs.add(ny * 19 + nx);
+        else if (b[ny][nx] === col && !vis.has(ny * 19 + nx)) {
+          vis.add(ny * 19 + nx);
+          g.push([nx, ny]);
+          st.push([nx, ny]);
+        }
+      }
+    }
+    return { g, libs: libs.size };
+  }
+  let cap = 0;
+  for (const [nx, ny] of nb(p.x, p.y)) {
+    if (b[ny][nx] === 1 && grp(nx, ny).libs === 0) cap++;
+  }
+  return cap > 0 || grp(p.x, p.y).libs > 0;
+}
+
 function pickFallbackWhiteReply(board) {
-  const candidates = ["C6", "B6", "B5", "B4", "B3", "A5", "E7", "E5"];
+  // Strictly local vital points from THIS puzzle's verified SGF tree (never unrelated edge points)
+  const candidates = ["F3", "G3", "E5", "E2", "E3", "D1"];
   for (const gtp of candidates) {
-    const p = gtpToXY(gtp);
-    if (board[p.y][p.x] === 0) return gtp;
+    if (isLegalWhiteReply(board, gtp)) return gtp;
   }
   return null;
 }
@@ -1608,7 +1649,9 @@ function renderSubPills() {
     return;
   }
   el.style.display = "flex";
-  const keys = activeTab === "alt" ? ["alt1", "alt2", "alt3", "alt4"] : ["trap1", "trap2", "trap3", "trap4", "trap5"];
+  const keys = activeTab === "alt"
+    ? Object.keys(VARIATIONS).filter(k => k.startsWith("alt"))
+    : Object.keys(VARIATIONS).filter(k => k.startsWith("trap"));
   const cur = activeTab === "alt" ? activeAltKey : activeTrapKey;
   el.innerHTML = keys.map(k => {
     const isOn = k === cur;
@@ -1769,7 +1812,7 @@ function updateUI() {
   }
 
   document.getElementById("tsmSource").innerHTML = lang === "ko"
-    ? "문제 유형: 좌하귀 사활 · 수읽기 (정답 7수·다른 응수/정답 4종·축 함정 4종 검증 완료)"
+    ? "문제 유형: 하변·좌하귀 사활 · 수읽기 (정답 9수 · 다른 응수 2종 · 함정수 4종 검증 완료)"
     : "Problem: Lower-Left Reading & Ladder Trap (9-move main line, 2 alt defenses & 4 trap refutations verified)";
   const subTextCopy = lang === "ko"
     ? "매일 아침 5분, 세계 바둑 소식을 메일로 받아보세요"
@@ -1793,8 +1836,8 @@ function updateUI() {
   document.getElementById("solvedSubCta").textContent = subCtaCopy;
   if (typeof renderArchive === "function") renderArchive();
   document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
-    ? "<strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다"
-    : "<strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players";
+    ? "<strong>SPONSOR</strong><br>Go Fellow와 함께할 바둑 파트너를 기다립니다"
+    : "<strong>SPONSOR</strong><br>Partner with Go Fellow to reach global Go players";
   document.getElementById("tsmSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Inquire →";
 }
 
@@ -1887,28 +1930,32 @@ document.querySelectorAll(".lang-grp button").forEach(b => b.onclick = () => {
   updateUI();
 });
 
-// Past Tsumego Dynamic Archive
+// Past Tsumego Dynamic Archive (excludes current puzzle; pre-launch puzzles labeled Bonus)
 const CURRENT_PUZZLE_ID = "issue-01";
 const FALLBACK_ARCHIVE = [
   {
-    id: "issue-04",
-    issueNum: 4,
+    id: "bonus-02",
+    issueNum: 0,
+    labelKo: "보너스 사활",
+    labelEn: "Bonus Puzzle",
     date: "2026-12-30",
     titleKo: "좌하귀 수읽기 · 7수 정해",
     titleEn: "Lower-Left Vital Point · 7-Move Main Line",
-    metaKo: "흑선 · 중급 · 9수",
-    metaEn: "Black to play · Intermediate · 9 moves",
+    metaKo: "흑선 · 중급 · 7수",
+    metaEn: "Black to play · Intermediate · 7 moves",
     url: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/tsumego-issue-04.html",
     relUrl: "샘플/서브스택/데일리-제4호/tsumego-issue-04.html"
   },
   {
-    id: "issue-03",
-    issueNum: 3,
+    id: "bonus-01",
+    issueNum: 0,
+    labelKo: "보너스 사활",
+    labelEn: "Bonus Puzzle",
     date: "2026-12-25",
     titleKo: "우상 수상전 · 흑선 백사",
     titleEn: "Top-Right Capturing Race · Black to Kill",
-    metaKo: "흑선 · 중급 · 9수",
-    metaEn: "Black to play · Intermediate · 9 moves",
+    metaKo: "흑선 · 중급 · 7수",
+    metaEn: "Black to play · Intermediate · 7 moves",
     url: "https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C3%ED%98%B8/tsumego-issue-03.html",
     relUrl: "샘플/서브스택/데일리-제3호/tsumego-issue-03.html"
   }
@@ -1924,40 +1971,35 @@ function resolveArchiveUrl(item) {
 }
 
 function renderArchive() {
+  const secEl = document.getElementById("pastArchiveSection");
   const titleEl = document.getElementById("archiveTitle");
   const countEl = document.getElementById("archiveCount");
   const gridEl = document.getElementById("archiveGrid");
   if (!gridEl) return;
+  const pastItems = archiveItems.filter(item => item.id !== CURRENT_PUZZLE_ID);
+  if (secEl) secEl.style.display = pastItems.length ? "" : "none";
   if (titleEl) titleEl.textContent = lang === "ko" ? "지난 사활 더 풀기" : "Past Tsumego Archive";
   if (countEl) countEl.textContent = lang === "ko"
-    ? `${archiveItems.length}문제`
-    : `${archiveItems.length} ${archiveItems.length === 1 ? "Puzzle" : "Puzzles"}`;
+    ? `${pastItems.length}문제`
+    : `${pastItems.length} ${pastItems.length === 1 ? "Puzzle" : "Puzzles"}`;
 
-  gridEl.innerHTML = archiveItems.map(item => {
-    const isCur = item.id === CURRENT_PUZZLE_ID;
+  gridEl.innerHTML = pastItems.map(item => {
     const issueLabel = lang === "ko"
-      ? `제${item.issueNum}호`
-      : `Issue ${String(item.issueNum).padStart(2, "0")}`;
-    const curBadge = isCur
-      ? `<span class="archive-current-badge">${lang === "ko" ? "풀이 중" : "Current"}</span>`
-      : "";
+      ? (item.labelKo || (item.issueNum ? `제${item.issueNum}호` : "보너스 사활"))
+      : (item.labelEn || (item.issueNum ? `Issue ${String(item.issueNum).padStart(2, "0")}` : "Bonus Puzzle"));
     const title = lang === "ko" ? item.titleKo : item.titleEn;
     const meta = lang === "ko" ? item.metaKo : item.metaEn;
-    const goLabel = isCur ? "" : `<span class="archive-item-go">${lang === "ko" ? "풀기 →" : "Solve →"}</span>`;
+    const goLabel = `<span class="archive-item-go">${lang === "ko" ? "풀기 →" : "Solve →"}</span>`;
     const inner = `
       <div class="archive-item-top">
         <span class="archive-badges">
           <span class="archive-issue-pill">${issueLabel}</span>
-          ${curBadge}
         </span>
         <span class="archive-date">${item.date}</span>
       </div>
       <div class="archive-item-title">${title}</div>
       <div class="archive-item-meta"><span>${meta}</span>${goLabel}</div>
     `;
-    if (isCur) {
-      return `<div class="archive-item is-current" aria-current="page">${inner}</div>`;
-    }
     return `<a class="archive-item" href="${resolveArchiveUrl(item)}">${inner}</a>`;
   }).join("");
 }

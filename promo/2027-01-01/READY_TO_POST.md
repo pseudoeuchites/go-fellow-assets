@@ -5,12 +5,12 @@
 > **Bio Link Hub:** `https://thegofellow.com/links.html`
 > **Personal Go Review Book:** `https://thegofellow.com/custom-review.html?lang=en` (`30-move chapter analysis · KataGo deep review · Interactive board included · 0–48h delivery`)
 > **Support Home (Buy Me a Coffee):** `https://www.buymeacoffee.com/editorgofellow`
-> **Assets in this folder:** `reel_2027-01-01_comic.mp4` (SINGLE official Launch Issue 01 9:16 voiced comic reel — News photo intro + ElevenLabs `voice/panel1..4.mp3` + *Iron Stamina on Day One*, `31.53s`) · `voice/panel1..4.mp3` · `carousel/01.png`–`05_cta.png` (5-slide Instagram/Threads carousel) · `card_static.png` (TP 150 comparison PNG) · `pdf_teaser_2p.png` (2-page Personal Go Review Book preview) · `patreon_issue_01_card.jpg` (16:9 100% own-assets Patreon digest card, ZERO press photos) · `links.json` · `check_log.txt` · `MUSE_PROMPT.md`
+> **Assets in this folder:** `reel_2027-01-01_issue01_comic.mp4` (SINGLE official Launch Issue 01 9:16 voiced comic reel — News photo intro + ElevenLabs `voice/panel1..4.mp3` + *Iron Stamina on Day One*, `31.53s`) · `voice/panel1..4.mp3` · `carousel/01.png`–`05_cta.png` (5-slide Instagram/Threads carousel) · `card_static.png` (TP 150 comparison PNG) · `pdf_teaser_2p.png` (2-page Personal Go Review Book preview) · `patreon_issue_01_card.jpg` (16:9 100% own-assets Patreon digest card, ZERO press photos) · `links.json` · `check_log.txt` · `MUSE_PROMPT.md`
 
 ---
 
 ## 1. Instagram (`editor.gofellow`)
-- **Asset A (Reel):** `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4` (9:16 vertical, `31.53s` — News photo intro + ElevenLabs voiced 4-panel comic *Iron Stamina on Day One* + KaTrain WAV clicks; DO NOT use any older date folder!)
+- **Asset A (Reel):** `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_issue01_comic.mp4` (9:16 vertical, `31.53s` — News photo intro + ElevenLabs voiced 4-panel comic *Iron Stamina on Day One* + KaTrain WAV clicks; DO NOT use any older date folder!)
 - **Asset B (Carousel — optional Friday post):** `carousel/01.png` ~ `05_cta.png` (5 slides)
 - **Link in Bio:** `https://thegofellow.com/links.html?utm_source=instagram&utm_medium=social`
 - **Caption (zero raw URLs in caption):**
@@ -23,7 +23,7 @@
 ---
 
 ## 2. Threads (`editor.gofellow`)
-- **Asset:** `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4` (`31.53s`, ElevenLabs voiced 4-panel comic) or `carousel/01.png`–`05_cta.png`
+- **Asset:** `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_issue01_comic.mp4` (`31.53s`, ElevenLabs voiced 4-panel comic) or `carousel/01.png`–`05_cta.png`
 - **Post:**
   Official launch day: Go Fellow Issue 01 is live for New Year’s Day 2027!
   We started Go Fellow to bring global Go news (Korea, Japan, China, Europe & North America), one daily interactive KataGo game review, a playable tsumego board, and a 4-panel comic into a free 5-minute morning read — zero logins required.
@@ -50,7 +50,7 @@
 ---
 
 ## 4. X (`@EditorGoFellow`)
-- **Post 1 (Official Launch + Voiced Comic Reel):** `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4` (`31.53s`, fallback: `card_static.png`)
+- **Post 1 (Official Launch + Voiced Comic Reel):** `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_issue01_comic.mp4` (`31.53s`, fallback: `card_static.png`)
   Official launch day: **Go Fellow** Issue 01 is live for New Year’s Day 2027!
   A free daily Go · Baduk · Weiqi journal with 5-minute global pro news, browser-playable KataGo game reviews, daily tsumego, and original 4-panel comics — zero logins.
   Read Issue 01 free: https://thegofellow.com/?utm_source=x&utm_medium=social

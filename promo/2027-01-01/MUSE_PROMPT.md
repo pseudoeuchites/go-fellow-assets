@@ -13,9 +13,10 @@
 ==================================================
 1. 파일 수정/삭제/Git 커밋/푸시 절대 금지 (모든 파일은 읽기·업로드 전용).
 2. 국문 블로그(네이버/티스토리 등) 절대 작성·접속 금지 (에디터가 직접 올림).
-3. 이전 날짜 폴더(`/Users/leeyoujeong/Desktop/gofellow/promo/2026-12-30/` 등)의 파일 절대 사용 금지. 반드시 `2027-01-01` 폴더 파일만 사용.
-4. Substack은 **Draft(초안) 저장까지만** 하고 `Publish` 버튼 절대 클릭 금지.
-5. X · Reddit · OGS · Discord · Gmail은 작성·첨부까지만 끝내고 **최종 게시/발송 버튼을 누르기 전 멈춰서 에디터에게 보고**하세요.
+3. 이전 날짜 폴더(`/Users/leeyoujeong/Desktop/gofellow/promo/2026-12-30/` 등)의 파일 절대 사용 금지. **파일 업로드 전 반드시 `2027-01-01` 날짜 폴더 전체 경로를 확인**하고 `reel_2027-01-01_issue01_comic.mp4`만 사용.
+4. Substack에서 **`Continue / Publish / Send` 클릭 절대 금지** — 반드시 **`Draft saved` 화면을 캡처한 뒤 무조건 정지**하세요.
+5. Instagram 업로드 시 **비율(`원본`/`9:16`) 미리보기 화면을 반드시 캡처**해 잘림이 없는지 확인하세요.
+6. X · Reddit · OGS · Discord · Gmail은 작성·첨부까지만 끝내고 **최종 게시/발송 버튼을 누르기 전 멈춰서 에디터에게 보고**하세요.
 
 ==================================================
 ■ 작업 1. Substack 영문 창간호 — Draft 저장만 (`https://gofellow.substack.com`)
@@ -33,14 +34,15 @@
    - **Option 1**: `Reach a new rank milestone`
    - **Option 2**: `Build a daily tsumego habit`
    - **Option 3**: `Analyze my games to improve`
-7. **`Draft` 자동 저장을 확인하고 여기서 멈추세요 (`Continue` / `Publish` 절대 클릭 금지!).**
+7. **`Draft saved` 문구가 뜬 화면을 캡처하고 여기서 무조건 정지하세요 (`Continue` / `Publish` / `Send` 절대 클릭 금지!).**
 
 ==================================================
 ■ 작업 2. Instagram (`editor.gofellow`) — 릴스 1건 업로드
 ==================================================
-1. 업로드할 유일한 영상 파일 (31.53초 · 5.5MB · 2027-01-01 창간호 ElevenLabs 성우 4컷 만화 릴스):
-   `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4`
-2. 캡션 칸에 아래 문구를 **한 글자도 바꾸지 말고 그대로** 붙여넣으세요 (URL 넣지 말 것):
+1. 업로드할 유일한 영상 파일 (31.53초 · 5.5MB · 2027-01-01 창간호 Issue 01 ElevenLabs 성우 4컷 만화 릴스 — **파일 선택창에서 반드시 `2027-01-01` 폴더 경로와 파일명 확인!**):
+   `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_issue01_comic.mp4`
+2. 업로드 직후 **인스타 비율을 `원본` 또는 `9:16`으로 맞추고 미리보기 화면을 반드시 캡처**해 잘림 없음을 확인하세요.
+3. 캡션 칸에 아래 문구를 **한 글자도 바꾸지 말고 그대로** 붙여넣으세요 (URL 넣지 말 것):
 ---
 We officially launched Go Fellow today — a free daily Go · Baduk · Weiqi journal built for players who want global pro news, browser-playable KataGo game reviews, and daily tsumego in five minutes a morning.
 
@@ -54,7 +56,7 @@ For Issue 01: four world champions played five rapid games in a single day on Wu
 ■ 작업 3. Threads (`editor.gofellow`) — 릴스 1건 업로드
 ==================================================
 1. 첨부 영상 파일 (Instagram과 동일한 파일):
-   `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4`
+   `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_issue01_comic.mp4`
 2. 본문 칸에 아래 문구를 그대로 붙여넣으세요:
 ---
 Official launch day: Go Fellow Issue 01 is live for New Year’s Day 2027!
@@ -76,7 +78,7 @@ We officially launched Go Fellow today on New Year’s Day 2027 — a free daily
 ■ 작업 5. X (`@EditorGoFellow`) — 트윗 작성 후 게시 직전 대기
 ==================================================
 1. 첨부 영상 파일:
-   `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_comic.mp4`
+   `/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/reel_2027-01-01_issue01_comic.mp4`
 2. 본문 칸에 아래 문구를 그대로 입력하고 **Post 버튼 누르기 전 멈춰서 보고**하세요:
 ---
 Official launch day: Go Fellow Issue 01 is live for New Year’s Day 2027!
@@ -142,5 +144,5 @@ Read all links in one place: https://thegofellow.com/links.html
 ■ 완료 보고 (작업 끝난 뒤 아래 2가지만 짧게 보고)
 ==================================================
 1) 작업 1~8 중 완료된 항목과, 에디터 최종 클릭 대기 중인 탭 목록
-2) 실제 업로드/첨부한 릴스 파일명이 `reel_2027-01-01_comic.mp4`인지 확인 결과
+2) 실제 업로드/첨부한 릴스 파일명이 `reel_2027-01-01_issue01_comic.mp4`인지 + `Draft saved` 캡처·인스타 `9:16` 미리보기 캡처 확인 결과
 ```

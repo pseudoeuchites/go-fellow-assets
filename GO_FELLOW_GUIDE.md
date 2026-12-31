@@ -229,7 +229,7 @@
 - **핵심 구축 현황**: 8-5 참고 — 핵심 도구·스킬·웹 자산은 **2027-01-01 기준 구축 완료**됐다(월간 Print PDF 자동 조판 템플릿만 창간 후 월간 1호 제작 시 완성). 없는 코드를 있는 것처럼 보고하지 않는다.
 - **동결 산출물**: 제3호 산출물(`2d0707d`/`1b007d0` HTML·복기판)은 **수정 금지**. 제3호 제작·수정 기록은 [AGENTS.md](AGENTS.md) 및 8장 참고.
 - **연락처·스폰서·푸터 이메일**: 공개 문서 전체 **`editor@thegofellow.com`**으로 통일(내부적으로 `editor.gofellow@gmail.com` 수신함으로 전달; 구 개인 메일 사용 금지).
-- **홍보·수익화 규칙**: 2슬롯 배너 상한제·`links.html`·`remotion` 제외 ffmpeg 릴스·`r/baduk` 댓글 규칙·`$10` PDF 운영 규칙은 1장·7-1·8-3 및 [PROMO_RULES.md](PROMO_RULES.md) 참고.
+- **홍보·수익화 규칙**: 외부 스폰서 1곳 + 내부 모듈 분리 규격(일간지 가로 와이드 `600×125` · 복기판/사활판 우측 패널 `300×250` IAB Medium Rectangle · `links.html`/`custom-review.html` 광고 0개)·`links.html`·`remotion` 제외 ffmpeg 릴스·`r/baduk` 댓글 규칙·`$10` PDF 운영 규칙은 1장·7-1·8-3 및 [PROMO_RULES.md](PROMO_RULES.md) 참고.
 - **발행 전 확인**: 6장 체크리스트를 적용한다.
 
 ---
@@ -413,4 +413,9 @@
 - **4컷 만화 캐릭터 표정·포즈 변화 강제 규칙**: 고정 남성 캐릭터(사범)가 4컷 내내 같은 '온화한 미소'·동일 정면 포즈로 굳어 있지 않도록, 콘티(`02_comic_storyboard.md`)와 `image-generator` 프롬프트에 **4컷 각각의 뚜렷하게 다른 표정(호기심·활짝 웃음·황당/식은땀 난감·능청스러운 반미소 등)·시선·고개 각도·손동작 변화**를 명시적으로 차별화해 지시한다(**동일 표정 반복 금지**). 생성 직후 4컷 표정 변화를 육안 검수해 표정이 고정돼 있으면 재생성한다.
 - **4컷 만화 릴스 성우 음성 추출물 사전 요청 규칙**: `reel_comic.mp4` 제작 시 임의로 `edge-tts`로 직행하지 말고, **먼저 사용자에게 4컷 영문 대사 스크립트(패널 1~4 화자·대사)와 저장 경로(`promo/YYYY-MM-DD/voice/panel1.mp3`~`panel4.mp3`)를 제시해 ElevenLabs 음성 추출물 제공을 요청**한다(사용자가 **파일 1개에 4컷 대사를 일괄 업로드**한 경우 무음 구간 기준으로 `panel1..4.mp3` 자동 4분할 후 합성). 사용자가 음성 파일을 제공하면 해당 MP3로 합성하고, 사용자가 명시적으로 생략/대체를 지시한 경우에만 `edge-tts` 폴백으로 렌더링한다.
 - **호수 완료 시 `마케팅팀장(뮤즈)` 초정밀 지시 스크립트 작성 의무 (모호함 0% 원칙)**: 매 호 제작 및 GitHub Pages 푸시 완료의 **필수 마지막 단계**로, 뮤즈가 사소한 부분에서도 헤매거나 헷갈리지 않도록 **완전 자기완결형 초정밀 실행 스크립트**(`promo/YYYY-MM-DD/MUSE_PROMPT.md` 저장 + 채팅 복붙 블록 출력)를 작성한다. ① `"READY_TO_POST.md 참고"` 같은 간접 참조 금지 — **채널별 제목·본문·캡션·댓글·UTM URL을 스크립트 안에 100% 인라인 기재** ② `"A 또는 B"`, `"(선택)"` 금지 — **채널당 단일 절대 파일 경로·내용·길이(초) 지정** ③ 접속 URL·입력 칸 이름·클릭 순서·멈춤 지점(`Draft 저장` / `게시 직전 대기`)·금지 경계를 단계 번호로 명시한다.
-- **릴스 파일명 날짜·유형 명시 강제 규칙 (`reel_today.mp4` 폐기)**: 뮤즈 혼동 방지를 위해 모호한 `reel_today.mp4` 파일명을 폐기하고, 모든 릴스를 **날짜·유형 명시 파일명**(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_comic.mp4` 또는 `reel_YYYY-MM-DD_quiz.mp4`)으로만 저장한다. 뮤즈 지시 스크립트(`MUSE_PROMPT.md`)에는 반드시 **정확한 절대 경로·파일명·영상 내용·길이(초)**와 이전 날짜 폴더 릴스 사용 금지 경고를 명시한다.
+- **릴스 파일명 날짜·호수·유형 명시 강제 규칙 (`reel_today.mp4` 폐기)**: 뮤즈 혼동 방지를 위해 모든 홍보 미디어 파일명에 **발행 날짜·호수·유형**을 포함한다(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_issueNN_comic.mp4` 또는 `reel_YYYY-MM-DD_issueNN_quiz.mp4`). `MUSE_PROMPT.md`에는 ① **Substack `Continue / Publish / Send` 클릭 절대 금지 (`Draft saved` 화면 캡처 후 무조건 정지)** ② **업로드 전 `YYYY-MM-DD` 날짜 폴더 전체 경로 확인 + 인스타 비율(`원본`/`9:16`) 미리보기 캡처 필수**를 반드시 명시한다.
+- **HTML 이미지 Git 추적·로고 링크·푸터·스폰서 배너·아카이브 통합 규칙**:
+  - `python3 tools/verify_html_assets.py`로 모든 `<img src>` 로컬 실존 **및 Git 추적(`git ls-files`)**, 보드 좌측 상단 `Go Fellow` 로고 → `https://thegofellow.com/`(Substack 금지), 전 페이지 푸터 **`Published by Euchites · South Korea`**, `links.html`·`custom-review.html` 외부 광고 0개를 자동 검증한다.
+  - 2027-01-01 공식 창간호가 **제1호(Issue 01)**이며, 사활판 `"지난 사활 더 풀기"`에서 현재 호수(`CURRENT_PUZZLE_ID`)는 자동 제외하고 창간 전 샘플 사활은 `보너스 사활` / `Bonus Puzzle`로 표기한다.
+  - **스폰서 배너 3자리 규격**: ① 일간지(`index.html`·`issue-*.html`·`substack-paste-*`) 가로 와이드 `600×125`(Retina `1200×250`, 모바일 `100%` `600:125`) ② 복기판·사활판 우측 패널 하단(모바일 하단 `margin: 16px auto 0`) 박스형 `300×250`(Retina `600×500`, `aspect-ratio: 6/5`, BMC 없음 유지). 계약 후 `rel="noopener noreferrer sponsored"` + `utm_source=gofellow`.
+- **사활판·복기판 인터랙션 자동 검증 의무 (`tools/verify_tsumego_board.py` + `tools/verify_review_board.py` 통과 필수)**: 이전 호 HTML 복제 잔재(오답 폴백 좌표·`alt`/`trap` 키 하드코딩 크래시·`viewBox` 잘림·옛 수순 번호 잔재)를 원천 차단하기 위해 단순 페이지 로드 확인만으로 통과 처리 금지 — 매 호 발행·푸시 전 반드시 `tools/verify_tsumego_board.py`, `tools/verify_review_board.py`, `tools/verify_html_assets.py` 3종 모두 **`PASS`**를 확인한 뒤에만 발행·푸시한다.

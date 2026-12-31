@@ -4,6 +4,9 @@
     {
       "id": "issue-01",
       "issueNum": 1,
+      "labelKo": "제1호 (창간호)",
+      "labelEn": "Issue 01 (Launch)",
+      "isSample": false,
       "date": "2027-01-01",
       "titleKo": "하변 사활 · 9수 정해 (축 주의)",
       "titleEn": "Lower-Side Vital Point · 9-Move Main Line",
@@ -13,8 +16,11 @@
       "relUrl": "발행/데일리-제1호/tsumego-issue-01.html"
     },
     {
-      "id": "issue-04",
-      "issueNum": 4,
+      "id": "bonus-02",
+      "issueNum": 0,
+      "labelKo": "보너스 사활",
+      "labelEn": "Bonus Puzzle",
+      "isSample": true,
       "date": "2026-12-30",
       "titleKo": "좌하귀 수읽기 · 7수 정해",
       "titleEn": "Lower-Left Vital Point · 7-Move Main Line",
@@ -24,8 +30,11 @@
       "relUrl": "샘플/서브스택/데일리-제4호/tsumego-issue-04.html"
     },
     {
-      "id": "issue-03",
-      "issueNum": 3,
+      "id": "bonus-01",
+      "issueNum": 0,
+      "labelKo": "보너스 사활",
+      "labelEn": "Bonus Puzzle",
+      "isSample": true,
       "date": "2026-12-25",
       "titleKo": "우상 수상전 · 흑선 백사",
       "titleEn": "Top-Right Capturing Race · Black to Kill",

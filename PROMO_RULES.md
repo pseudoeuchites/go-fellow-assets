@@ -52,7 +52,7 @@
 ## 4. `promo/YYYY-MM-DD/` 필수 출력 파일 목록
 앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 웹/코드·Git 본체 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다. *(예외: 오직 `해설집/` 폴더 정리만 허용.)*
 1. `READY_TO_POST.md` — 채널별 영문 본문·캡션·해시태그·UTM 링크 통합본 (미국 매거진·커뮤니티 네이티브 톤, 직역 금지)
-2. `reel_YYYY-MM-DD_quiz.mp4` 또는 `reel_YYYY-MM-DD_comic.mp4` — **날짜·유형 명시 당일 릴스** (`reel_today.mp4` 사용 금지; 금요일 주말분은 `reel_YYYY-MM-DD_comic_sat.mp4`, `reel_YYYY-MM-DD_comic_sun.mp4` 추가)
+2. `reel_YYYY-MM-DD_issueNN_quiz.mp4` 또는 `reel_YYYY-MM-DD_issueNN_comic.mp4` — **날짜·호수·유형 명시 당일 릴스** (`reel_today.mp4` 사용 금지; 금요일 주말분은 `reel_YYYY-MM-DD_issueNN_comic_sat.mp4`, `reel_YYYY-MM-DD_issueNN_comic_sun.mp4` 추가)
 3. `carousel/` — 금요일 4컷 만화 5장 분할 PNG (`01.png`~`04.png` 각 1컷 + `05_cta.png` 고정 안내 카드)
 4. `card_static.png` — X·Reddit·OGS·폴백용 정지 이미지 (승부처 비교 PNG 또는 사활 문제 PNG)
 5. `pdf_teaser_2p.png` — **맞춤 기보 해설집 샘플 2쪽 티저** (배포 완료 샘플에서 발췌, `12쪽`/`12-page`·범용 `AI` 금지, `KataGo` + 자연스러운 편집 문구 사용)
@@ -80,4 +80,7 @@
 - **4컷 만화 캐릭터 표정·포즈 변화 강제 규칙**: 4컷 만화(특히 고정 남성 캐릭터 사범)가 4컷 내내 같은 미소·정면 포즈로 반복되지 않도록, 콘티 및 `image-generator` 프롬프트에 4컷 각각의 뚜렷한 표정·시선·포즈 변화를 강제 명시하고 생성 직후 육안 검수한다(표정 고정 시 재생성).
 - **4컷 만화 릴스 성우 음성 추출물 사전 요청 규칙**: `reel_comic.mp4` 제작 시 임의로 `edge-tts`로 직행 금지 — **반드시 사용자에게 4컷 영문 대사 스크립트(패널 1~4 화자·대사)와 저장 경로(`promo/YYYY-MM-DD/voice/panel1.mp3`~`panel4.mp3`)를 먼저 전달해 ElevenLabs 음성 추출물을 요청**하고(파일 1개에 4대사 일괄 업로드 시 무음 구간 기준 `panel1..4.mp3` 자동 4분할), 사용자가 제공한 MP3로 합성한다(`edge-tts`는 사용자가 명시적으로 폴백을 지시한 경우에만 사용).
 - **호수 완료 시 `마케팅팀장(뮤즈)` 초정밀 지시 스크립트 작성 의무 (모호함 0% 원칙)**: 매 호 제작·푸시 완료의 **필수 마지막 단계**로, 뮤즈가 헤매지 않도록 **완전 자기완결형 초정밀 스크립트**(`promo/YYYY-MM-DD/MUSE_PROMPT.md` 저장 + 채팅 출력)를 작성한다. ① `"READY_TO_POST.md 참고"` 금지 — **모든 채널의 제목·본문·캡션·댓글·URL을 인라인 전문 기재** ② `"A 또는 B"`, `"(선택)"` 금지 — **채널당 단일 절대 파일 경로·영상 길이·정체 명시** ③ 접속 URL·입력 칸·클릭 순서·멈춤 버튼(`Draft 저장` / `게시 직전 대기`)·금지 사항(이전 날짜 폴더 금지, 국문 블로그 금지, 저장소 수정 금지)을 사소한 것까지 번호로 지시한다.
-- **릴스 파일명 날짜·유형 명시 강제 규칙 (`reel_today.mp4` 폐기)**: 뮤즈 혼동 방지를 위해 모호한 `reel_today.mp4` 파일명을 폐기한다. 모든 릴스는 **날짜·유형 명시 파일명**(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_comic.mp4` 또는 `reel_YYYY-MM-DD_quiz.mp4`) 단일 파일로 저장하고, `MUSE_PROMPT.md`에 **정확한 절대 경로·파일명·영상 내용·길이(초)** 및 이전 날짜 폴더 릴스 사용 금지 경고를 반드시 적는다.
+- **릴스 파일명 날짜·호수·유형 명시 강제 + 뮤즈 안전 규칙 2줄 (`reel_today.mp4` 폐기)**: 모든 홍보 미디어 파일명에 **발행 날짜·호수·유형**을 반드시 포함한다(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_issueNN_comic.mp4` 또는 `reel_YYYY-MM-DD_issueNN_quiz.mp4`). 또한 `MUSE_PROMPT.md` 및 본 규칙서에 아래 2줄 안전 규칙을 상시 명시한다:
+  - **Substack에서 `Continue / Publish / Send` 클릭 절대 금지 (`Draft saved` 화면 캡처 후 무조건 정지)**
+  - **파일 업로드 전 `YYYY-MM-DD` 날짜 폴더 전체 경로 확인 + 인스타 비율(`원본`/`9:16`) 미리보기 캡처 필수**
+- **사활판·복기판·에셋 자동 검증 의무 (`verify_tsumego_board.py` + `verify_review_board.py` + `verify_html_assets.py`)**: 모든 HTML `<img src>`의 로컬 실존·Git 추적, 보드 로고 `https://thegofellow.com/` 연결, 푸터 `Published by Euchites · South Korea`, 사활판·복기판 전 인터랙션 자동 검증 3종 **`PASS`** 후에만 발행·홍보 링크 배포를 허용한다.
