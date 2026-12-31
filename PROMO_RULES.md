@@ -13,7 +13,7 @@
 - **노출 금지 항목**: `tools/...` 등 내부 경로, 편집 메모, 사활 원본 SGF 파일명·ID, 한국식 급수 병기, 광고성 표현(`Subscribe now!`, `Check out my newsletter!`, 과도한 이모지).
 - **공식 문의·스폰서·푸터 이메일**: **`editor@thegofellow.com`** (내부적으로 `editor.gofellow@gmail.com` 수신함으로 전달; 구 개인 메일 사용 금지).
 - **릴스 규칙 통일 (2026-12-28 확정 — `AGENTS.md`·`GO_FELLOW_GUIDE.md`·본 문서 3문서 일치)**: **일간 자동 릴스(`promo/`)는 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지), 명국·월간지 특집 릴스만 별도 수동 기획 예외**. 승률 수치나 AI 해설을 읽는 자동 릴스는 만들지 않는다. 복기 승부처는 정지 비교 PNG + 인터랙티브 복기판 딥링크로만 배포한다.
-- **일간지 사진 1장+ 의무 → 4컷 만화 → 성우 릴스 연계 (2026-12-31 확정)**: 매 호 일간지에는 1차 출처 현장 보도사진을 **최소 1장 이상** 수록(`Photo: 원출처` 1줄 크레딧 필수)하고, 그 사진과 연결된 화제 뉴스를 **`바둑 만화경` 4컷 만화 소재**로 삼아 **[뉴스 사진 오프닝 카드 → 4컷 만화 캐릭터별 성우 연기(`build_promo_reel.py comic --dialogue-json`) → CTA]** 릴스로 연계한다. **안전장치 2원칙**: ① 언론사 보도사진은 무료 일간지·무료 SNS 릴스에만 사용하고 유료 월간지(Amazon KDP·Patreon)에는 전면 제외(자체 생성 4컷 만화만 수록) ② 휴무일·비수기 등 당일 보도사진이 없는 날은 AI 실사 사진 날조 금지 → 48~72시간 내 1차 출처 사진 우선 탐색, 정 없을 때만 자체 기보·고정 캐릭터 기원 일상 에피소드로 폴백.
+- **일간지 사진 1장+ 의무 → 4컷 만화 → 성우 릴스 연계 (2026-12-31 확정)**: 매 호 일간지에는 1차 출처 현장 보도사진을 **최소 1장 이상** 수록(`Photo: 원출처` 1줄 크레딧 필수)하고, 그 사진과 연결된 화제 뉴스를 **`바둑 만화경` 4컷 만화 소재**로 삼아 **[뉴스 사진 오프닝 카드 → 4컷 만화 캐릭터별 성우 연기(`build_promo_reel.py comic --dialogue-json`) → CTA]** 릴스로 연계한다. **안전장치 2원칙**: ① 언론사 보도사진은 무료 일간지·무료 SNS 릴스에만 사용하고 유료 월간지(Amazon KDP·Patreon)에는 전면 제외(자체 생성 4컷 만화만 수록) ② 휴무일·비수기 등 당일 보도사진이 없는 날은 AI 실사 사진 날조 금지 → 48~72시간 내 1차 출처 사진 우선 탐색, 정 없을 때만 자체 기보·**고정 캐릭터(사범: 40대 잘생긴 동양인 남자 / 제자: 10대 예쁜 미국 소녀)** 기원 일상 에피소드로 폴백.
 
 ## 2. 공식 채널 및 UTM 규격
 - 기본 URL:
@@ -47,7 +47,7 @@
   - 구성: ① 문제 국면 + 카운트다운 → ② 흔한 함정수 착수(인주색 `#A83226` 배지) → ③ 클린 리셋 → ④ 정답 수순 전체 재생(먹색 `#171614` 배지 + 2초 정지) → ⑤ 한지 클로징 CTA(`Play the full interactive board free — link in bio`).
 - **템플릿 B — `reel_comic.mp4` (금·토·일, 16–18초)**
   - 대상: 금요일은 당일 `issue-NN-comic-4panel-en.jpg`, 토·일은 이번 주(월~목) 영문 4컷 만화 중 베스트 2편을 금요일에 일괄 렌더링(`reel_comic_sat.mp4`, `reel_comic_sun.mp4`).
-  - 구성: **[뉴스 사진 오프닝 카드(해당 시)] → 1~4컷 순차 전환(2× 슈퍼샘플 켄 번즈, `#F2ECE0` 한지 배경·먹선 프레임)** + **ElevenLabs 성우 MP3(`promo/YYYY-MM-DD/voice/panel1..4.mp3`) + KaTrain 돌소리(`-16 LUFS` 정규화, `edge-tts` 폴백)** + 마지막 3.7초 `Free daily Go brief — Go Fellow (link in bio)`. 5장 캐러셀 PNG 동시 생성.
+  - 구성: **[뉴스 사진 오프닝 카드(해당 시)] → 1~4컷 순차 전환(2× 슈퍼샘플 켄 번즈, `#F2ECE0` 한지 배경·먹선 프레임; 비인물 날 고정 캐릭터: 사범 40대 잘생긴 동양인 남자 / 제자 10대 예쁜 미국 소녀)** + **ElevenLabs 성우 MP3(`promo/YYYY-MM-DD/voice/panel1..4.mp3`) + KaTrain 돌소리(`-16 LUFS` 정규화, `edge-tts` 폴백)** + 마지막 3.7초 `Free daily Go brief — Go Fellow (link in bio)`. 5장 캐러셀 PNG 동시 생성.
 
 ## 4. `promo/YYYY-MM-DD/` 필수 출력 파일 목록
 앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 웹/코드·Git 본체 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다. *(예외: 오직 `해설집/` 폴더 정리만 허용.)*
@@ -63,7 +63,7 @@
 
 ## 5. 채널별 톤 & 요일 투입 기준
 - **Instagram (`editor.gofellow`) + Threads (`editor.gofellow`)**: 매일 릴스 1건 (`마케팅팀장` 뮤즈가 승인 후 직접 업로드). 짧은 영문 2~3줄 + 해시태그 5개(`#baduk #weiqi #gogame #tsumego #gofellow`). 금요일은 5장 캐러셀 병행 가능.
-- **Substack (`gofellow.substack.com`)**: 평일 풀 본문 발행 + Notes 1건(당일 `HEADLINE`의 `Why it matters` 2줄 또는 4컷 만화).
+- **Substack (`gofellow.substack.com`)**: 평일 풀 본문 발행 + Notes 1건(당일 `HEADLINE`의 `Why it matters` 2줄 또는 4컷 만화). 테마 고정값: 배경 `#F2ECE0` · 강조 `#A83226` · 폰트 `Lora`. 최상단 고정 인트로 `"세계 바둑 소식을 5분 남짓한 시간으로 만나보세요. 대국 해설과 사활 풀이도 당신을 기다립니다."`(영문 1:1 대응) 및 공용 수묵 웹 에디션 배너(`assets/banners/web_edition_banner_en/ko.jpg`, 책 이모지 금지, `"이 페이지는 웹으로 보다 더 편리하게 보실 수 있습니다 / Thegofellow.com 웹 에디션으로 읽어보세요"` 클릭 링크 적용).
 - **X (`@EditorGoFellow`)**: 평일 1~2트윗 (2줄 요약 + 정지 PNG 또는 릴스 + UTM 링크).
 - **Reddit (`u/Editor_GoFellow`, `r/baduk`)**: 화요일(빅매치 승부처 PNG + 복기판 딥링크, 숫자 나열 대신 대국 배경 2줄 + "로그인 없이 브라우저 복기 가능" 담백 톤), 금요일(4컷 만화 원본 JPG + 댓글에 원문 링크 1줄).
   - **`r/baduk` 제재 방어 원칙 (2026-12-28 확정)**: 스팸 밴 방지를 위해 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**.
@@ -77,3 +77,5 @@
 - **BMC 링크 엄격 분리**: 후원 홈 `https://www.buymeacoffee.com/editorgofellow`는 후원 바·바이오 허브 05번에만, Shop 직접 결제 `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5`는 맞춤 기보 해설집 결제 CTA에만 사용한다.
 - **맞춤 해설집 주문 폴더 운영**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<바둑ID>.pdf`(앤티그래비티가 Modal T4 + `go-commentary-master` + `build_review_pdf.py`로 PDF 생성; 고객 QR 복기판 HTML은 별도 웹 폴더 `custom-boards/`에 호스팅) → 에디터 확인 후 지시 시 **뮤즈가 Gmail 발송(`To:` = 폴더명) + 구글 시트 `🟢 발송완료` 표기 + `해설집/발송완료/` 이동(이동 후 5일 경과 폴더 휴지통 삭제)**. *(※ 단, 웹/코드·Git 저장소 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 예외 허용!)*
 - **카피 & 배너 통일**: `12쪽`/`12-page`·범용 `AI` 표기 금지(`KataGo` + 자연 문구), 일반 CTA 버튼 `$10` 미표기(`custom-review.html` 단일 `$10 Launch Price` 스펙 배지 유지), 전 페이지 스폰서 배너 **옵션 ③** 적용(`SPONSOR · Go Fellow와 함께할 바둑 파트너를 기다립니다 · 제휴 문의 →` / `SPONSOR · Partner with Go Fellow to reach global Go players · Inquire →`), 일간지 웹 Section 02 직하단 독립 `Buy Me a Coffee` 후원 바(`.bmc-support-bar`)·클릭형 `<button>` GA4(`poll_vote`) **1회 클릭 후 영구 잠금**(`hasVoted` 가드 + `disabled` + `pointer-events: none` + `localStorage` 새로고침 유지)·6개 섹션 `↑ 목차`/`↑ Contents` + 우하단 플로팅 탑(`↑`) 버튼 + 모바일 상단 안내(`PC로 보시면 보다 편하게 보실 수 있습니다`) 적용.
+- **4컷 만화 캐릭터 표정·포즈 변화 강제 규칙**: 4컷 만화(특히 고정 남성 캐릭터 사범)가 4컷 내내 같은 미소·정면 포즈로 반복되지 않도록, 콘티 및 `image-generator` 프롬프트에 4컷 각각의 뚜렷한 표정·시선·포즈 변화를 강제 명시하고 생성 직후 육안 검수한다(표정 고정 시 재생성).
+- **4컷 만화 릴스 성우 음성 추출물 사전 요청 규칙**: `reel_comic.mp4` 제작 시 임의로 `edge-tts`로 직행 금지 — **반드시 사용자에게 4컷 영문 대사 스크립트(패널 1~4 화자·대사)와 저장 경로(`promo/YYYY-MM-DD/voice/panel1.mp3`~`panel4.mp3`)를 먼저 전달해 ElevenLabs 음성 추출물을 요청**하고, 사용자가 제공한 MP3로 합성한다(`edge-tts`는 사용자가 명시적으로 폴백을 지시한 경우에만 사용).
