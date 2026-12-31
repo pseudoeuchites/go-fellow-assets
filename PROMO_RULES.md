@@ -68,3 +68,8 @@
 - **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
 - **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출). 게시물에는 반드시 자체 에셋 기반 시각 요약 카드(`patreon_issue_NN_card.jpg`, 언론사 보도사진 제외)를 첨부한다.
 - **루트·SEO·폼 보안 원칙 (2026-12-31 확정)**: `index.html` = 최신호 영문 일간지 1면(매 호 동기화), `links.html` = SNS 바이오 허브, `robots.txt`/`sitemap.xml`은 매 호 갱신한다. 구글 폼 링크는 공개 웹(`custom-review.html`)에 노출하지 않고 **Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**하며 BMC 결제 내역과 1:1 대조한다.
+
+## 2027-01-01 확정 영구 운영 규칙
+- **BMC 링크 엄격 분리**: 후원 홈 `https://www.buymeacoffee.com/editorgofellow`는 후원 바·바이오 허브 05번에만, Shop 직접 결제 `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5`는 맞춤 기보 해설집 결제 CTA에만 사용한다.
+- **맞춤 해설집 주문 폴더 운영**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<ID>.pdf`(앤티그래비티가 PDF 생성; 고객 QR 복기판 HTML은 별도 웹 폴더 `custom-boards/`에 호스팅) → **뮤즈가 Gmail 발송 + 구글 시트 완료 표기 + 발송된 파일을 `해설집/발송완료/`로 이동(5일 보관 후 뮤즈가 5일 경과 파일 삭제)**. *(※ 단, 웹/코드·Git 저장소 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 예외 허용!)*
+- **카피 & 배너 통일**: `12쪽`/`12-page`·범용 `AI` 표기 금지(`KataGo` + 자연 문구), 일반 CTA 버튼 `$10` 미표기(`custom-review.html` 단일 `$10 Launch Price` 스펙 배지 유지), 전 페이지 스폰서 배너 옵션 ③ 적용(`Go Fellow와 함께할 바둑 파트너를 기다립니다` / `Partner with Go Fellow to reach global Go players`), 일간지 웹 Section 02 직하단 독립 `Buy Me a Coffee` 후원 바·클릭형 GA4 투표·6개 섹션 `↑ 목차`/`↑ Contents` + 플로팅 탑 버튼 적용.

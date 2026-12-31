@@ -387,3 +387,9 @@
 - `tools/build_promo_reel.py` — `ffmpeg` 기반 9:16 홍보 릴스 생성 스크립트(`remotion` 제외)
 - `links.html` — GitHub Pages 고정 바이오 링크 허브
 - 맞춤 PDF(12쪽) / 월간 Print PDF 자동 조판 템플릿(분량 유동) — 공개 샘플 PDF 1부(12쪽) 제작하며 완성
+
+## 2027-01-01 확정 영구 운영 규칙
+- **BMC 링크 엄격 분리**: 후원 홈(`https://www.buymeacoffee.com/editorgofellow`)과 맞춤 기보 해설집 Shop 직접 결제(`https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5`)를 엄격히 분리해 사용한다.
+- **맞춤 해설집 주문 폴더 흐름**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<ID>.pdf`(앤티그래비티가 PDF 생성; 고객 QR 복기판 HTML은 별도 웹 폴더 `custom-boards/`에 호스팅) → **뮤즈가 Gmail 발송 + 구글 시트 완료 표기 + 발송된 파일을 `해설집/발송완료/`로 이동(5일 보관 후 뮤즈가 5일 경과 파일 삭제)**. *(※ 단, 웹/코드·Git 저장소 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 예외 허용!)*
+- **맞춤 해설집 카피 원칙**: `12쪽`/`12-page` 및 범용 `AI` 표현을 금지하고 `KataGo` + 자연스러운 편집 문구만 사용한다. CTA 버튼에서는 `$10`을 빼고, `custom-review.html` 내 단일 `$10 Launch Price` 스펙 배지로만 가격을 표기한다.
+- **일간지 웹 UX 표준**: Section 02 직하단 독립 `Buy Me a Coffee` 후원 바 배치(하단 해설집 카드에서 제거), 클릭형 GA4(`poll_vote`) 웹 독자 투표, 6개 섹션 우측 `↑ 목차`/`↑ Contents` 링크 + 우하단 플로팅 탑 버튼, 전 페이지 스폰서 배너 옵션 ③(`Go Fellow와 함께할 바둑 파트너를 기다립니다` / `Partner with Go Fellow to reach global Go players`).

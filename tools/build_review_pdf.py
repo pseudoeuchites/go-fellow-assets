@@ -1852,7 +1852,7 @@ table.tp-table tr:last-child td {{
   grid-template-columns: 3.92in 1fr;
   gap: 12pt;
   align-items: start;
-  margin-bottom: 10.5pt;
+  margin-bottom: 8pt;
 }}
 .main-board-card {{
   background: {CARD_BG};
@@ -1928,7 +1928,7 @@ table.tp-table tr:last-child td {{
 .notes-section {{
   display: flex;
   flex-direction: column;
-  margin-bottom: 9pt;
+  margin-bottom: 6pt;
 }}
 .notes-grid-1 {{
   display: flex;
@@ -1963,7 +1963,7 @@ table.tp-table tr:last-child td {{
   background: {CARD_BG};
   border: 0.8pt solid {BORDER_WARM};
   border-radius: 4pt;
-  padding: 10pt 12.5pt;
+  padding: 8.5pt 11.5pt;
   break-inside: avoid;
 }}
 .note-card.mistake {{
@@ -2013,7 +2013,7 @@ table.tp-table tr:last-child td {{
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 9pt;
+  gap: 6pt;
   padding-bottom: 0;
 }}
 .joseki-clinic {{
@@ -2021,7 +2021,7 @@ table.tp-table tr:last-child td {{
   border: 0.8pt solid {BORDER_WARM};
   border-top: 2.2pt solid {INK};
   border-radius: 4pt;
-  padding: 8pt 11pt;
+  padding: 6.5pt 10pt;
 }}
 .jc-title {{
   font-size: 8.2pt;
@@ -2561,7 +2561,7 @@ def build_html_document(
     tp_title = "Key Turning Points" if lang == "en" else "주요 승부처 색인"
     tk_title = "Top 3 Takeaways" if lang == "en" else "핵심 요약 3가지"
     th_cols = (
-        ("Move", "Actual", "AI Best", f"Swing ({c_lbl_en})", f"Client ({c_lbl_en}) / Lead", "Page")
+        ("Move", "Actual", "KataGo Best", f"Swing ({c_lbl_en})", f"Client ({c_lbl_en}) / Lead", "Page")
         if lang == "en"
         else ("수순", "실전", "AI 최선", f"의뢰자({c_lbl_ko}) 변동", f"의뢰자({c_lbl_ko}) 승률 / 집차", "수록면")
     )
@@ -2617,7 +2617,7 @@ def build_html_document(
     </ul>
   </div>
 
-  {render_footer(f"Go Fellow Custom AI Game Review · {ov_kicker}", 2, total_pages)}
+  {render_footer(f"Go Fellow Personal Game Review · {ov_kicker}" if lang == "en" else f"Go Fellow Custom AI Game Review · {ov_kicker}", 2, total_pages)}
 </section>
 """)
 
@@ -2708,9 +2708,10 @@ def build_html_document(
                 lang=lang,
             )
             wrap_cls = "ref-svg-wrap" if len(refs) == 2 else "ref-svg-wrap single"
+            ref_fallback = f"Diagram {r_i + 1}" if lang == "en" else f"참고도 {r_i + 1}"
             ref_cards_html.append(f"""
             <div class="ref-card">
-              <div class="ref-label">{esc(ref.get("label", f"참고도 {r_i + 1}"))}</div>
+              <div class="ref-label">{esc(ref.get("label", ref_fallback))}</div>
               <div class="{wrap_cls}">{ref_svg}</div>
               <div class="ref-caption">{render_rich_text(ref.get("caption", ""))}</div>
             </div>
@@ -2761,7 +2762,7 @@ def build_html_document(
             jc_mini_html = f'<div class="jc-mini">{render_rich_text(jc_mini)}</div>' if jc_mini else ""
             bottom_blocks.append(f"""
             <div class="joseki-clinic">
-              <div class="jc-title">{esc(jc.get("title", "초반 정석 클리닉"))}</div>
+              <div class="jc-title">{esc(jc.get("title", "Opening Joseki Clinic" if lang == "en" else "초반 정석 클리닉"))}</div>
               <div class="jc-grid">{jc_items_html}</div>
               {jc_mini_html}
             </div>
@@ -2818,7 +2819,7 @@ def build_html_document(
             )
             bottom_blocks.append(f"""
             <div class="endgame-guide">
-              <div class="jc-title">{esc(eg.get("title", "끝내기 우선순위 가이드"))}</div>
+              <div class="jc-title">{esc(eg.get("title", "Endgame Priority Guide" if lang == "en" else "끝내기 우선순위 가이드"))}</div>
               <div class="eg-grid">{eg_items_html}</div>
             </div>
             """)
@@ -2831,7 +2832,7 @@ def build_html_document(
             mini_goban_svg = render_mini_goban_svg(f"portal-ch{ch_num}")
             if lang == "en":
                 p_title = f"Open Interactive Board: Ch.{ch_num} (Moves {sm}–{em}) →"
-                p_sub = f"AI candidates · Reference PVs · Winrate graph (locked to {sm}–{em})"
+                p_sub = f"KataGo candidates · Reference PVs · Winrate graph (locked to {sm}–{em})"
             else:
                 p_title = f"제{ch_num}보 ({sm}–{em}수) 인터랙티브 복기판 열기 →"
                 p_sub = f"추천수 · 참고도 · 승률 그래프 ({sm}–{em}수 구간 전용 · QR 스캔/클릭)"
@@ -2898,7 +2899,7 @@ def build_html_document(
 
   {bottom_stack_html}
 
-  {render_footer(f"Go Fellow Custom AI Game Review · Chapter {ch_num} ({range_txt})", page_num, total_pages)}
+  {render_footer(f"Go Fellow Personal Game Review · Chapter {ch_num} ({range_txt})" if lang == "en" else f"Go Fellow Custom AI Game Review · Chapter {ch_num} ({range_txt})", page_num, total_pages)}
 </section>
 """)
 
@@ -2960,12 +2961,12 @@ def build_html_document(
 
   <div class="final-colophon">
     <div>
-      <strong>Go Fellow Custom AI Game Review</strong> · Analyzed with KataGo {esc(mode_name)} ({esc(p1)}→{esc(p2)} visits) &amp; deterministic Go rules verification.
+      <strong>{"Go Fellow Personal Game Review" if lang == "en" else "Go Fellow Custom AI Game Review"}</strong> · Analyzed with KataGo {esc(mode_name)} ({esc(p1)}→{esc(p2)} visits) &amp; deterministic Go rules verification.
     </div>
     <div style="text-align:right;white-space:nowrap;">https://thegofellow.com &nbsp;·&nbsp; editor@thegofellow.com</div>
   </div>
 
-  {render_footer(f"Go Fellow Custom AI Game Review · {fk_title}", total_pages, total_pages)}
+  {render_footer(f"Go Fellow Personal Game Review · {fk_title}" if lang == "en" else f"Go Fellow Custom AI Game Review · {fk_title}", total_pages, total_pages)}
 </section>
 """)
 

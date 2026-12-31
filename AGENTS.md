@@ -124,3 +124,9 @@
 - 실행·경계: 요청 없는 선실행·기존 파일 덮어쓰기·이메일 발송·GitHub 푸시 금지, 다른 저장소(`botanical-note` 등)·결제·외부 게시는 요청 전 건드리지 않기
 - 디자인·영상: 웹 UI는 `ui-ux-pro-max`, 홍보 릴스는 **`remotion` 제외 — `brew install ffmpeg` + Python(`tools/build_promo_reel.py`, 구축 대상) + 기존 `KaTrain` WAV 돌소리**(2019 인텔 아이맥 최적화), 창간 전 1회 실전 렌더 테스트 필수. 그 밖의 영상 작업은 `ai-motion-studio`(FFmpeg 계열) 사용
 - GitHub Pages 호환 유지, 수정 후 Chrome DevTools/헤드리스 브라우저로 PC·모바일 화면 깨짐·콘솔 에러 확인
+
+## 2027-01-01 확정 영구 운영 규칙
+- **BMC 링크 엄격 분리**: 후원 홈 `https://www.buymeacoffee.com/editorgofellow` vs 맞춤 기보 해설집 Shop 직접 결제 `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5` (상호 혼용 금지).
+- **맞춤 해설집 주문 워크플로우 폴더**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<ID>.pdf`(앤티그래비티가 PDF 생성; 고객 QR 복기판 HTML은 별도 웹 폴더 `custom-boards/`에 호스팅) → **뮤즈가 Gmail 발송 + 구글 시트 완료 표기 + 발송된 파일을 `해설집/발송완료/`로 이동(5일 보관 후 뮤즈가 5일 경과 파일 삭제)**. *(※ 단, 웹/코드·Git 저장소 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 예외 허용!)*
+- **맞춤 해설집 카피 기준**: `12쪽`/`12-page` 및 범용 `AI` 표기 금지(`KataGo` 엔진명 + 자연스러운 편집 문구 사용). 일반 CTA 버튼에는 `$10` 미표기(`custom-review.html` 내 단일 `$10 Launch Price` 스펙 배지로만 안내).
+- **일간지 웹 레이아웃 고정 요소**: Section 02(`세계 바둑 브리핑`/`Global Go Briefing`) 직하단 독립 `Buy Me a Coffee` 후원 바(하단 해설집 카드에서는 분리), 클릭형 GA4(`poll_vote`) 웹 독자 투표, 6개 섹션 전체 우측 `↑ 목차`/`↑ Contents` + 우하단 플로팅 탑 버튼, 전 페이지 스폰서 배너 옵션 ③(`Go Fellow와 함께할 바둑 파트너를 기다립니다` / `Partner with Go Fellow to reach global Go players`).

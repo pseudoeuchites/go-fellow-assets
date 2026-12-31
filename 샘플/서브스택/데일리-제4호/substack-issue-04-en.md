@@ -41,7 +41,7 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 
 ---
 
-> **SPONSOR** · Direct Go sponsor banner slot (image + link) — [Advertise with Go Fellow](mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
+> **SPONSOR** · Partner with Go Fellow to reach global Go players — [Inquire →](mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
 
 ---
 
@@ -104,6 +104,12 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 
 ---
 
+> **Enjoying Go Fellow?**
+> Support a sustainable, independent Go Fellow with a coffee.
+> **[Buy Me a Coffee →](https://www.buymeacoffee.com/editorgofellow)**
+
+---
+
 ## 03. Yesterday's Major Results
 
 - **Dec 29 · Chinese Jia League Finals R4 (Champ. Captain)** — Tuo Jiaxi 9p (B) vs. Wang Xinghao 9p (W) · **W+R**
@@ -151,7 +157,6 @@ The Alumni won the other three boards as well. Wang Shuo 8p beat Chen Yunong 8p,
 > **Up to 2,000-visit deep analysis, interactive board with variations, yours to keep as a PDF.**
 > Delivered within 48 hours of receiving your SGF. (19×19 · even or up to 9-stone handicap)
 > **[Build My Game Review →](https://thegofellow.com/custom-review.html?lang=en)**
-> *Enjoying Go Fellow? [Support us on Buy Me a Coffee →](https://www.buymeacoffee.com/editorgofellow)*
 
 ---
 

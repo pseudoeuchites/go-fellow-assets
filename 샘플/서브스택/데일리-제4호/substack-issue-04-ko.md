@@ -41,7 +41,7 @@
 
 ---
 
-> **SPONSOR** · 직접 제휴 스폰서 배너 슬롯 (미국권 바둑 업체 이미지+링크) — [제휴 문의](mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
+> **SPONSOR** · Go Fellow와 함께할 바둑 파트너를 기다립니다 — [제휴 문의 →](mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&utm_source=gofellow)
 
 ---
 
@@ -104,6 +104,12 @@
 
 ---
 
+> **Go Fellow가 도움이 되셨나요?**
+> 지속 가능한 Go Fellow를 위해 커피 한 잔으로 응원해 주세요.
+> **[Buy Me a Coffee 응원하기 →](https://www.buymeacoffee.com/editorgofellow)**
+
+---
+
 ## 03. 어제의 주요 대국 결과
 
 - **12/29 · 중국 갑조리그 총결승 4R (쟁관조 주장전)** — 흑 퉈자시 9단 vs 백 왕싱하오 9단 · **백 불계승**
@@ -151,7 +157,6 @@
 > **최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장**
 > SGF 파일 접수 후 최대 48시간 이내 발송됩니다. (19×19 호선~9점 접바둑)
 > **[내 기보 해설 만들기 →](https://thegofellow.com/custom-review.html)**
-> *Go Fellow가 도움이 되셨나요? [Buy Me a Coffee로 응원해 주세요 →](https://www.buymeacoffee.com/editorgofellow)*
 
 ---
 

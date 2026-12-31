@@ -99,7 +99,18 @@
     .jump-nav a { color: var(--ink-muted); padding: 3px 7px; border-radius: 6px; }
     .jump-nav a:hover { color: var(--accent); background: var(--surface-tint); text-decoration: none; }
     .section { padding: 32px 32px 0; }
-    .section-head { border-top: 2px solid var(--border-strong); padding-top: 14px; margin-bottom: 16px; }
+    .section-head {
+      border-top: 2px solid var(--border-strong); padding-top: 14px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    }
+    .section-head-left { min-width: 0; }
+    .back-toc {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-subtle);
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); line-height: 1.3; white-space: nowrap;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .back-toc:hover { color: var(--ink); border-color: var(--ink); background: var(--surface-tint); text-decoration: none; }
     .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-muted); }
     .section-title {
       margin: 6px 0 0; font-family: var(--font-serif); font-size: 24px;
@@ -178,6 +189,29 @@
     }
     .sponsor-slot strong { color: var(--ink); letter-spacing: 0.08em; }
     .sponsor-slot a { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Standalone Buy Me a Coffee Support Bar */
+    .bmc-support-bar {
+      margin: 26px 32px 0; padding: 16px 20px; border-radius: 10px;
+      background: #FBF8F1; border: 1px solid #D5CEBE; border-left: 3.5px solid #171614;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .bmc-support-copy { min-width: 0; flex: 1 1 260px; }
+    .bmc-support-title {
+      display: block; font-family: var(--font-serif); font-size: 15.5px;
+      font-weight: 700; color: #171614; margin-bottom: 2px; line-height: 1.4;
+    }
+    .bmc-support-sub {
+      display: block; font-size: 14.5px; color: #4A4945; line-height: 1.5; word-break: keep-all;
+    }
+    .bmc-support-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 999px;
+      background: #171614; color: #FAF7F0;
+      font-size: 13.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .bmc-support-btn:hover { background: #2E2C29; color: #FAF7F0; text-decoration: none; transform: translateY(-1px); }
 
     .region-head {
       margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
@@ -286,10 +320,36 @@
     .poll-q { margin: 0 0 12px; font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
     .poll-options { display: grid; gap: 8px; }
     .poll-option {
-      display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-radius: 7px;
-      background: var(--surface); border: 1px solid var(--border); font-size: 13.75px; font-weight: 600; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+      padding: 10px 13px; border-radius: 7px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 13.75px; font-weight: 600; color: var(--ink); line-height: 1.45;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .poll-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex-shrink: 0; }
+    .poll-option:hover { border-color: var(--ink); background: #F5EFE3; }
+    .poll-option-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .poll-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex-shrink: 0; transition: background 0.14s ease; }
+    .poll-check { font-size: 13px; font-weight: 800; color: var(--ink); flex-shrink: 0; opacity: 0; }
+    .poll-option.selected { border-color: #171614; background: #EAE2D2; }
+    .poll-option.selected .poll-dot { background: #171614; }
+    .poll-option.selected .poll-check { opacity: 1; }
+    .poll-confirm {
+      margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #171614; line-height: 1.5;
+    }
+    .poll-confirm a { color: #171614; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+    #backToTopBtn {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 0; background: #171614; color: #FAF7F0;
+      font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(23, 22, 20, 0.2);
+      opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.14s ease;
+    }
+    #backToTopBtn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #backToTopBtn:hover { background: #2E2C29; }
     .footer {
       margin-top: 28px; padding: 22px 32px 28px; border-top: 1px solid var(--border);
       background: var(--paper); text-align: center; font-size: 12px; line-height: 1.8; color: var(--ink-subtle);
@@ -381,7 +441,10 @@
       .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
       .masthead-meta { padding: 8px 18px 0; }
       .section { padding: 26px 18px 0; }
-      .sponsor-slot, .unified-cta-card, .poll-box, .sub-footer-bar { margin: 22px 18px 0; }
+      .sponsor-slot, .bmc-support-bar, .unified-cta-card, .poll-box, .sub-footer-bar { margin: 22px 18px 0; }
+      .bmc-support-bar { padding: 15px 16px; }
+      .bmc-support-sub { font-size: 13.75px; }
+      #backToTopBtn { right: 14px; bottom: 16px; }
       .sub-footer-bar { padding: 16px 18px; }
       .tp-secondary-grid { grid-template-columns: 1fr; }
       .footer { padding: 20px 18px 28px; }
@@ -427,7 +490,7 @@
         </div>
       </header>
 
-      <nav class="jump-nav" aria-label="호수 목차">
+      <nav class="jump-nav" id="toc" aria-label="호수 목차">
         <a href="#feature">결정적 대국</a>
         <a href="#briefing">세계 바둑 브리핑</a>
         <a href="#results">주요 결과</a>
@@ -439,8 +502,11 @@
       <!-- FEATURE · 01 -->
       <section class="section" id="feature">
         <div class="section-head">
-          <div class="kicker">FEATURE · 01</div>
-          <h2 class="section-title">오늘의 결정적 대국</h2>
+          <div class="section-head-left">
+            <div class="kicker">FEATURE · 01</div>
+            <h2 class="section-title">오늘의 결정적 대국</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ 목차</a>
         </div>
         <h3 class="feature-headline">2026 중국 위기 갑조리그 총결승 4라운드 · 쟁관조 주장전 — 왕싱하오 9단, 퉈자시 9단에 216수 끝 백 불계승</h3>
         <p class="prose">선두 화둥사범대 동문팀이 29일 중국 푸젠성 싼밍시 장러현 룽치산 풍경구 특설 대국장에서 열린 2026 중국 위기 갑조리그 총결승 4라운드에서 2위 취저우 란커를 4-0으로 이겼다. 정규시즌 맞대결에서는 1-3으로 졌던 상대다. 화둥사범대 동문팀은 승점 3점을 더해 누적 승점 9점으로 단독 선두를 굳혔다. 주장전에서 백을 잡은 왕싱하오 9단은 좌상귀 전투에서 나온 흑의 큰 착오를 놓치지 않고 흑 대마를 잡아 일찍 승부를 결정지었다.</p>
@@ -499,15 +565,18 @@
 
       <!-- Slot 1 of 2: Sponsor Banner -->
       <aside class="sponsor-slot" aria-label="스폰서 배너 슬롯">
-        <div><strong>SPONSOR</strong> · 직접 제휴 스폰서 배너 슬롯 (미국권 바둑 업체 이미지+링크)</div>
+        <div><strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
         <a href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
       </aside>
 
       <!-- BRIEFING · 02 -->
       <section class="section" id="briefing">
         <div class="section-head">
-          <div class="kicker">GLOBAL GO BRIEFING · 02</div>
-          <h2 class="section-title">세계 바둑 브리핑</h2>
+          <div class="section-head-left">
+            <div class="kicker">GLOBAL GO BRIEFING · 02</div>
+            <h2 class="section-title">세계 바둑 브리핑</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ 목차</a>
         </div>
 
         <h3 class="region-head">🇰🇷 한국</h3>
@@ -596,11 +665,23 @@
         </article>
       </section>
 
+      <!-- Standalone Support Bar (Buy Me a Coffee) -->
+      <aside class="bmc-support-bar" aria-label="Go Fellow 후원">
+        <div class="bmc-support-copy">
+          <strong class="bmc-support-title">Go Fellow가 도움이 되셨나요?</strong>
+          <span class="bmc-support-sub">지속 가능한 Go Fellow를 위해 커피 한 잔으로 응원해 주세요.</span>
+        </div>
+        <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener" class="bmc-support-btn">Buy Me a Coffee 응원하기 →</a>
+      </aside>
+
       <!-- RESULTS · 03 -->
       <section class="section" id="results">
         <div class="section-head">
-          <div class="kicker">RESULTS · 03</div>
-          <h2 class="section-title">어제의 주요 대국 결과</h2>
+          <div class="section-head-left">
+            <div class="kicker">RESULTS · 03</div>
+            <h2 class="section-title">어제의 주요 대국 결과</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ 목차</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -622,8 +703,11 @@
       <!-- SCHEDULE · 04 -->
       <section class="section" id="schedule">
         <div class="section-head">
-          <div class="kicker">SCHEDULE · 04</div>
-          <h2 class="section-title">오늘의 주요 대국 일정</h2>
+          <div class="section-head-left">
+            <div class="kicker">SCHEDULE · 04</div>
+            <h2 class="section-title">오늘의 주요 대국 일정</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ 목차</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -643,8 +727,11 @@
       <!-- TSUMEGO · 05 (NO answer section!) -->
       <section class="section" id="tsumego">
         <div class="section-head">
-          <div class="kicker">TSUMEGO · 05</div>
-          <h2 class="section-title">오늘의 사활</h2>
+          <div class="section-head-left">
+            <div class="kicker">TSUMEGO · 05</div>
+            <h2 class="section-title">오늘의 사활</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ 목차</a>
         </div>
         <div class="tsumego-box">
           <div class="tsumego-meta">
@@ -668,8 +755,11 @@
       <!-- KALEIDOSCOPE · 06 -->
       <section class="section" id="comic">
         <div class="section-head">
-          <div class="kicker">GO KALEIDOSCOPE · 06</div>
-          <h2 class="section-title">바둑 만화경</h2>
+          <div class="section-head-left">
+            <div class="kicker">GO KALEIDOSCOPE · 06</div>
+            <h2 class="section-title">바둑 만화경</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ 목차</a>
         </div>
         <figure class="figure">
           <img src="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-comic-4panel-ko.jpg" alt="바둑 만화경 — 둥후 요트 대국과 동네 기원 한글 4컷 만화">
@@ -683,18 +773,18 @@
         <h3 class="unified-title">내 대국을 친절하게 분석한 나만의 기보 해설집을 만나보세요</h3>
         <p class="unified-desc">30수마다 짚어 주는 KataGo 분석과 친절한 해설로 국면의 흐름을 읽어낼 수 있습니다.<br><strong>최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장</strong><br>SGF 파일 접수 후 최대 48시간 이내 발송됩니다. (19×19 호선~9점 접바둑)</p>
         <a href="https://thegofellow.com/custom-review.html" target="_blank" rel="noopener" class="unified-btn">내 기보 해설 만들기 →</a>
-        <p class="unified-sub">Go Fellow가 도움이 되셨나요? <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Buy Me a Coffee로 응원해 주세요 →</a></p>
       </aside>
 
-      <!-- Substack 1-Click Poll -->
-      <aside class="poll-box" aria-label="독자 1클릭 투표">
-        <div class="poll-kicker">SUBSTACK 1-CLICK POLL · 독자 투표</div>
+      <!-- Interactive Reader Poll -->
+      <aside class="poll-box" aria-label="독자 투표">
+        <div class="poll-kicker">독자 투표</div>
         <h3 class="poll-q">연말연시 가장 기대되는 바둑 소식은?</h3>
-        <div class="poll-options">
-          <div class="poll-option"><span class="poll-dot"></span>한국바둑리그 4라운드, 왕싱하오·리웨이칭 등 중국 기사 출전</div>
-          <div class="poll-option"><span class="poll-dot"></span>이야마 유타 천원, 용성전 통산 6회 우승 이후 새해 타이틀 행보</div>
-          <div class="poll-option"><span class="poll-dot"></span>유럽 연말 대표 대회 제52회 런던 오픈(OGS 생중계)</div>
+        <div class="poll-options" id="pollOptions">
+          <button type="button" class="poll-option" data-choice="0"><span class="poll-option-main"><span class="poll-dot" aria-hidden="true"></span><span>한국바둑리그 4라운드, 왕싱하오·리웨이칭 등 중국 기사 출전</span></span><span class="poll-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="poll-option" data-choice="1"><span class="poll-option-main"><span class="poll-dot" aria-hidden="true"></span><span>이야마 유타 천원, 용성전 통산 6회 우승 이후 새해 타이틀 행보</span></span><span class="poll-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="poll-option" data-choice="2"><span class="poll-option-main"><span class="poll-dot" aria-hidden="true"></span><span>유럽 연말 대표 대회 제52회 런던 오픈(OGS 생중계)</span></span><span class="poll-check" aria-hidden="true">✓</span></button>
         </div>
+        <p class="poll-confirm" id="pollConfirm" style="display:none;">투표가 반영되었습니다! <a href="https://gofellow.substack.com" target="_blank" rel="noopener">Substack에서도 다른 독자들과 의견을 나눠 보세요 →</a></p>
       </aside>
 
       <!-- Web Free Email Subscribe Bar -->
@@ -713,5 +803,56 @@
       </footer>
     </article>
   </div>
+  <button type="button" id="backToTopBtn" aria-label="목차로 돌아가기">↑</button>
+  <script>
+    (function () {
+      var topBtn = document.getElementById("backToTopBtn");
+      var tocEl = document.getElementById("toc");
+      if (topBtn) {
+        function toggleTopBtn() {
+          if (window.scrollY > 450) topBtn.classList.add("visible");
+          else topBtn.classList.remove("visible");
+        }
+        window.addEventListener("scroll", toggleTopBtn, { passive: true });
+        toggleTopBtn();
+        topBtn.addEventListener("click", function () {
+          if (tocEl) tocEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      var pollOpts = document.querySelectorAll("#pollOptions .poll-option");
+      var pollConfirm = document.getElementById("pollConfirm");
+      var STORAGE_KEY = "gf_poll_issue_04";
+      function applyVote(idx, fireEvent) {
+        pollOpts.forEach(function (btn, i) {
+          var isSel = i === idx;
+          btn.classList.toggle("selected", isSel);
+          btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+        });
+        if (pollConfirm) pollConfirm.style.display = "block";
+        if (fireEvent && typeof gtag === "function" && pollOpts[idx]) {
+          gtag("event", "poll_vote", {
+            issue: "04",
+            choice: idx + 1,
+            label: pollOpts[idx].innerText.replace("✓", "").trim()
+          });
+        }
+      }
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved !== null) {
+          var savedIdx = parseInt(saved, 10);
+          if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < pollOpts.length) applyVote(savedIdx, false);
+        }
+      } catch (e) {}
+      pollOpts.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          try { localStorage.setItem(STORAGE_KEY, String(idx)); } catch (e) {}
+          applyVote(idx, true);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -99,7 +99,18 @@
     .jump-nav a { color: var(--ink-muted); padding: 3px 7px; border-radius: 6px; }
     .jump-nav a:hover { color: var(--accent); background: var(--surface-tint); text-decoration: none; }
     .section { padding: 32px 32px 0; }
-    .section-head { border-top: 2px solid var(--border-strong); padding-top: 14px; margin-bottom: 16px; }
+    .section-head {
+      border-top: 2px solid var(--border-strong); padding-top: 14px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    }
+    .section-head-left { min-width: 0; }
+    .back-toc {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-subtle);
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); line-height: 1.3; white-space: nowrap;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .back-toc:hover { color: var(--ink); border-color: var(--ink); background: var(--surface-tint); text-decoration: none; }
     .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-muted); }
     .section-title {
       margin: 6px 0 0; font-family: var(--font-serif); font-size: 24px;
@@ -178,6 +189,29 @@
     }
     .sponsor-slot strong { color: var(--ink); letter-spacing: 0.08em; }
     .sponsor-slot a { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Standalone Buy Me a Coffee Support Bar */
+    .bmc-support-bar {
+      margin: 26px 32px 0; padding: 16px 20px; border-radius: 10px;
+      background: #FBF8F1; border: 1px solid #D5CEBE; border-left: 3.5px solid #171614;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .bmc-support-copy { min-width: 0; flex: 1 1 260px; }
+    .bmc-support-title {
+      display: block; font-family: var(--font-serif); font-size: 15.5px;
+      font-weight: 700; color: #171614; margin-bottom: 2px; line-height: 1.4;
+    }
+    .bmc-support-sub {
+      display: block; font-size: 14.5px; color: #4A4945; line-height: 1.5; word-break: keep-all;
+    }
+    .bmc-support-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 999px;
+      background: #171614; color: #FAF7F0;
+      font-size: 13.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .bmc-support-btn:hover { background: #2E2C29; color: #FAF7F0; text-decoration: none; transform: translateY(-1px); }
 
     .region-head {
       margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
@@ -286,10 +320,36 @@
     .poll-q { margin: 0 0 12px; font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
     .poll-options { display: grid; gap: 8px; }
     .poll-option {
-      display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-radius: 7px;
-      background: var(--surface); border: 1px solid var(--border); font-size: 13.75px; font-weight: 600; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+      padding: 10px 13px; border-radius: 7px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 13.75px; font-weight: 600; color: var(--ink); line-height: 1.45;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .poll-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex-shrink: 0; }
+    .poll-option:hover { border-color: var(--ink); background: #F5EFE3; }
+    .poll-option-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .poll-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex-shrink: 0; transition: background 0.14s ease; }
+    .poll-check { font-size: 13px; font-weight: 800; color: var(--ink); flex-shrink: 0; opacity: 0; }
+    .poll-option.selected { border-color: #171614; background: #EAE2D2; }
+    .poll-option.selected .poll-dot { background: #171614; }
+    .poll-option.selected .poll-check { opacity: 1; }
+    .poll-confirm {
+      margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #171614; line-height: 1.5;
+    }
+    .poll-confirm a { color: #171614; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+    #backToTopBtn {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 0; background: #171614; color: #FAF7F0;
+      font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(23, 22, 20, 0.2);
+      opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.14s ease;
+    }
+    #backToTopBtn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #backToTopBtn:hover { background: #2E2C29; }
     .footer {
       margin-top: 28px; padding: 22px 32px 28px; border-top: 1px solid var(--border);
       background: var(--paper); text-align: center; font-size: 12px; line-height: 1.8; color: var(--ink-subtle);
@@ -381,7 +441,10 @@
       .issue-card { border-radius: 0; border-left: 0; border-right: 0; }
       .masthead-meta { padding: 8px 18px 0; }
       .section { padding: 26px 18px 0; }
-      .sponsor-slot, .unified-cta-card, .poll-box, .sub-footer-bar { margin: 22px 18px 0; }
+      .sponsor-slot, .bmc-support-bar, .unified-cta-card, .poll-box, .sub-footer-bar { margin: 22px 18px 0; }
+      .bmc-support-bar { padding: 15px 16px; }
+      .bmc-support-sub { font-size: 13.75px; }
+      #backToTopBtn { right: 14px; bottom: 16px; }
       .sub-footer-bar { padding: 16px 18px; }
       .tp-secondary-grid { grid-template-columns: 1fr; }
       .footer { padding: 20px 18px 28px; }
@@ -427,7 +490,7 @@
         </div>
       </header>
 
-      <nav class="jump-nav" aria-label="Issue Navigation">
+      <nav class="jump-nav" id="toc" aria-label="Issue Navigation">
         <a href="#feature">Featured Game</a>
         <a href="#briefing">Global Briefing</a>
         <a href="#results">Results</a>
@@ -439,8 +502,11 @@
       <!-- FEATURE · 01 -->
       <section class="section" id="feature">
         <div class="section-head">
-          <div class="kicker">FEATURE · 01</div>
-          <h2 class="section-title">Featured Game of the Day</h2>
+          <div class="section-head-left">
+            <div class="kicker">FEATURE · 01</div>
+            <h2 class="section-title">Featured Game of the Day</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ Contents</a>
         </div>
         <h3 class="feature-headline">2026 Chinese Jia League Finals R4 · Captain's Board — Wang Xinghao 9p Beats Tuo Jiaxi 9p (W+R, 216 Moves)</h3>
         <p class="prose">East China Normal University Alumni, the championship-group leaders, beat second-place Quzhou Lanke 4–0 at home on December 29 at the Longqishan Scenic Area in Fujian, China. Quzhou had won the regular-season meeting 3–1. The sweep put the Alumni team on nine match points, alone at the top of the table. On the captain's board, which breaks 2–2 ties in Jia League scoring, Wang Xinghao 9p punished a serious Black mistake in the upper-left fight, captured Black's group and had the game in hand early.</p>
@@ -499,15 +565,18 @@
 
       <!-- Slot 1 of 2: Sponsor Banner -->
       <aside class="sponsor-slot" aria-label="Sponsor Banner">
-        <div><strong>SPONSOR</strong> · Direct Go sponsor banner slot (image + link)</div>
-        <a href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">Advertise with Go Fellow →</a>
+        <div><strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players</div>
+        <a href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">Inquire →</a>
       </aside>
 
       <!-- BRIEFING · 02 -->
       <section class="section" id="briefing">
         <div class="section-head">
-          <div class="kicker">GLOBAL GO BRIEFING · 02</div>
-          <h2 class="section-title">Global Go Briefing</h2>
+          <div class="section-head-left">
+            <div class="kicker">GLOBAL GO BRIEFING · 02</div>
+            <h2 class="section-title">Global Go Briefing</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ Contents</a>
         </div>
 
         <h3 class="region-head">🇰🇷 KOREA</h3>
@@ -596,11 +665,23 @@
         </article>
       </section>
 
+      <!-- Standalone Support Bar (Buy Me a Coffee) -->
+      <aside class="bmc-support-bar" aria-label="Support Go Fellow">
+        <div class="bmc-support-copy">
+          <strong class="bmc-support-title">Enjoying Go Fellow?</strong>
+          <span class="bmc-support-sub">Support a sustainable, independent Go Fellow with a coffee.</span>
+        </div>
+        <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener" class="bmc-support-btn">Buy Me a Coffee →</a>
+      </aside>
+
       <!-- RESULTS · 03 -->
       <section class="section" id="results">
         <div class="section-head">
-          <div class="kicker">RESULTS · 03</div>
-          <h2 class="section-title">Yesterday's Major Results</h2>
+          <div class="section-head-left">
+            <div class="kicker">RESULTS · 03</div>
+            <h2 class="section-title">Yesterday's Major Results</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ Contents</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -622,8 +703,11 @@
       <!-- SCHEDULE · 04 -->
       <section class="section" id="schedule">
         <div class="section-head">
-          <div class="kicker">SCHEDULE · 04</div>
-          <h2 class="section-title">Today's Major Schedule</h2>
+          <div class="section-head-left">
+            <div class="kicker">SCHEDULE · 04</div>
+            <h2 class="section-title">Today's Major Schedule</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ Contents</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -643,8 +727,11 @@
       <!-- TSUMEGO · 05 (NO answer section!) -->
       <section class="section" id="tsumego">
         <div class="section-head">
-          <div class="kicker">TSUMEGO · 05</div>
-          <h2 class="section-title">Today's Tsumego</h2>
+          <div class="section-head-left">
+            <div class="kicker">TSUMEGO · 05</div>
+            <h2 class="section-title">Today's Tsumego</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ Contents</a>
         </div>
         <div class="tsumego-box">
           <div class="tsumego-meta">
@@ -668,8 +755,11 @@
       <!-- KALEIDOSCOPE · 06 -->
       <section class="section" id="comic">
         <div class="section-head">
-          <div class="kicker">GO KALEIDOSCOPE · 06</div>
-          <h2 class="section-title">Go Kaleidoscope</h2>
+          <div class="section-head-left">
+            <div class="kicker">GO KALEIDOSCOPE · 06</div>
+            <h2 class="section-title">Go Kaleidoscope</h2>
+          </div>
+          <a class="back-toc" href="#toc">↑ Contents</a>
         </div>
         <figure class="figure">
           <img src="https://thegofellow.com/%EC%83%98%ED%94%8C/%EC%84%9C%EB%B8%8C%EC%8A%A4%ED%83%9D/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C4%ED%98%B8/issue-04-comic-4panel-en.jpg" alt="Go Kaleidoscope — Yacht Matches on East Lake vs. the Neighborhood Go Club">
@@ -683,18 +773,18 @@
         <h3 class="unified-title">Discover a Personal, Easy-to-Follow Review Book for Your Own Game</h3>
         <p class="unified-desc">Read the flow of your game with 30-move KataGo chapters and clear, friendly commentary.<br><strong>Up to 2,000-visit deep analysis, interactive board with variations, yours to keep as a PDF.</strong><br>Delivered within 48 hours of receiving your SGF. (19×19 · even or up to 9-stone handicap)</p>
         <a href="https://thegofellow.com/custom-review.html?lang=en" target="_blank" rel="noopener" class="unified-btn">Build My Game Review →</a>
-        <p class="unified-sub">Enjoying Go Fellow? <a href="https://www.buymeacoffee.com/editorgofellow" target="_blank" rel="noopener">Support us on Buy Me a Coffee →</a></p>
       </aside>
 
-      <!-- Substack 1-Click Poll -->
+      <!-- Interactive Reader Poll -->
       <aside class="poll-box" aria-label="Reader Poll">
-        <div class="poll-kicker">SUBSTACK 1-CLICK POLL</div>
+        <div class="poll-kicker">READER POLL</div>
         <h3 class="poll-q">Which year-end Go story are you following most closely?</h3>
-        <div class="poll-options">
-          <div class="poll-option"><span class="poll-dot"></span>Chinese guest pros Wang Xinghao and Li Weiqing in Korea Baduk League Round 4</div>
-          <div class="poll-option"><span class="poll-dot"></span>Iyama Yuta's sixth Ryusei Cup title and his 2027 title run</div>
-          <div class="poll-option"><span class="poll-dot"></span>The 52nd London Open Go Congress, live on OGS</div>
+        <div class="poll-options" id="pollOptions">
+          <button type="button" class="poll-option" data-choice="0"><span class="poll-option-main"><span class="poll-dot" aria-hidden="true"></span><span>Chinese guest pros Wang Xinghao and Li Weiqing in Korea Baduk League Round 4</span></span><span class="poll-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="poll-option" data-choice="1"><span class="poll-option-main"><span class="poll-dot" aria-hidden="true"></span><span>Iyama Yuta's sixth Ryusei Cup title and his 2027 title run</span></span><span class="poll-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="poll-option" data-choice="2"><span class="poll-option-main"><span class="poll-dot" aria-hidden="true"></span><span>The 52nd London Open Go Congress, live on OGS</span></span><span class="poll-check" aria-hidden="true">✓</span></button>
         </div>
+        <p class="poll-confirm" id="pollConfirm" style="display:none;">Vote recorded! <a href="https://gofellow.substack.com" target="_blank" rel="noopener">Join the reader discussion on Substack →</a></p>
       </aside>
 
       <!-- Web Free Email Subscribe Bar -->
@@ -713,5 +803,56 @@
       </footer>
     </article>
   </div>
+  <button type="button" id="backToTopBtn" aria-label="Back to contents">↑</button>
+  <script>
+    (function () {
+      var topBtn = document.getElementById("backToTopBtn");
+      var tocEl = document.getElementById("toc");
+      if (topBtn) {
+        function toggleTopBtn() {
+          if (window.scrollY > 450) topBtn.classList.add("visible");
+          else topBtn.classList.remove("visible");
+        }
+        window.addEventListener("scroll", toggleTopBtn, { passive: true });
+        toggleTopBtn();
+        topBtn.addEventListener("click", function () {
+          if (tocEl) tocEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      var pollOpts = document.querySelectorAll("#pollOptions .poll-option");
+      var pollConfirm = document.getElementById("pollConfirm");
+      var STORAGE_KEY = "gf_poll_issue_04";
+      function applyVote(idx, fireEvent) {
+        pollOpts.forEach(function (btn, i) {
+          var isSel = i === idx;
+          btn.classList.toggle("selected", isSel);
+          btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+        });
+        if (pollConfirm) pollConfirm.style.display = "block";
+        if (fireEvent && typeof gtag === "function" && pollOpts[idx]) {
+          gtag("event", "poll_vote", {
+            issue: "04",
+            choice: idx + 1,
+            label: pollOpts[idx].innerText.replace("✓", "").trim()
+          });
+        }
+      }
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved !== null) {
+          var savedIdx = parseInt(saved, 10);
+          if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < pollOpts.length) applyVote(savedIdx, false);
+        }
+      } catch (e) {}
+      pollOpts.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          try { localStorage.setItem(STORAGE_KEY, String(idx)); } catch (e) {}
+          applyVote(idx, true);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

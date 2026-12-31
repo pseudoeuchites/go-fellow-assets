@@ -268,7 +268,7 @@
     </aside>
 
     <aside class="sponsor" aria-label="Sponsor Banner">
-      <div id="tsmSponsorText"><strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯</div>
+      <div id="tsmSponsorText"><strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다</div>
       <a id="tsmSponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">제휴 문의 →</a>
     </aside>
   </main>
@@ -1430,9 +1430,9 @@ function updateUI() {
   document.getElementById("solvedSubCta").textContent = subCtaCopy;
   if (typeof renderArchive === "function") renderArchive();
   document.getElementById("tsmSponsorText").innerHTML = lang === "ko"
-    ? "<strong>SPONSOR</strong> · 미국권 바둑 업체 직접 제휴 배너 슬롯"
-    : "<strong>SPONSOR</strong> · Direct Go sponsor banner slot (Go Fellow Tsumego)";
-  document.getElementById("tsmSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Advertise with Go Fellow →";
+    ? "<strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다"
+    : "<strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players";
+  document.getElementById("tsmSponsorCta").textContent = lang === "ko" ? "제휴 문의 →" : "Inquire →";
 }
 
 document.getElementById("soundBtn").onclick = () => { soundOn = !soundOn; updateUI(); };

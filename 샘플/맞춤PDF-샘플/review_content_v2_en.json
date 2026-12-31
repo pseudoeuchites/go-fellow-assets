@@ -1,0 +1,517 @@
+{
+  "lang": "en",
+  "client_color": "black",
+  "title": "Your Personal Go Fellow Game Review",
+  "subtitle": "Black: dazibana (2d) vs. White: Buruin (2d) · W+Resign (274 moves)",
+  "players": {
+    "black": "dazibana",
+    "black_rank": "2d",
+    "white": "Buruin (N_00fwhg)",
+    "white_rank": "2d"
+  },
+  "meta_line": "2026-12-30 · Korean Rules · 6.5 Komi · Client Perspective (Black: dazibana)",
+  "interactive_url_base": "https://thegofellow.com/%EC%83%98%ED%94%8C/%EB%A7%9E%EC%B6%A4PDF-%EC%83%98%ED%94%8C/review-tygem-custom.html?lang=en",
+  "overview": {
+    "headline": "A 92.5% Dream Opening — and the Nine-Stone Top-Edge Kill Left Open for 70 Moves",
+    "summary": "Playing Black, you handled both double 3-3 corner joseki with poise and surged to **92.5% (+6.2 pts) by move 46**. Back-to-back misses at !!move 49 (-35.5%p)!! and !!move 63 (-42.8%p)!! handed the initiative to White, yet between moves 131 and 207 a **first-line kill at L19 capturing nine White stones** stayed wide open for over 70 moves. Fighting back all the way to -4.6 points in the endgame shows genuine 3d–4d tenacity.",
+    "phases": [
+      {
+        "label": "OPENING · FUSEKI & JOSEKI (MOVES 1–60)",
+        "verdict": "92.5% Dominant Start → Even After Move 49",
+        "body": "Clean handling of both 3-3 invasions built a **62.4% (+1.2 pts)** lead at move 30 and **92.5% (+6.2 pts)** right after move 46. Pulling back to the center at move 49 (G15) instead of top **N18** cost !!5.5 pts (-35.5%p)!! and returned the game to even."
+      },
+      {
+        "label": "MIDDLE GAME · CENTER FIGHT & TOP VITAL POINT (61–180)",
+        "verdict": "Move 63 Reversal → Missed Comebacks at 135 & 165",
+        "body": "After !!move 63 (F16, -42.8%p)!! White pulled more than 24 points ahead, yet from move 131 White's top group ran short of liberties. Playing the **L19 first-line vital point** at move 135 or 165 would have **captured nine stones for an instant +14-point turnaround**."
+      },
+      {
+        "label": "ENDGAME · FINAL CHANCE & STRONG FINISH (181–274)",
+        "verdict": "Move 207 Final Miss → Determined Endgame Chase",
+        "body": "Even at move 206, L19 still guaranteed **99.5% (+17.4 pts)**, but the !!empty triangle at 207 (Q12)!! dropped 98.8%p. Even after White's decisive cut at 208 (B13), closing the gap to **-4.6 pts** showed real endgame discipline."
+      }
+    ],
+    "takeaways": [
+      "① **10-Second Liberty & First-Line Check**: Across moves 135–207, the hidden **L19→G16 nine-stone capture** on the top edge decided the entire game.",
+      "② **Avoid the !!Empty Triangle!!**: Your two heaviest drops — move 145 (-25.2 pts) and move 207 (-27.0 pts) — both came from cramped empty-triangle shapes.",
+      "③ **Take Open Corners Over Early Second-Line Blocks**: Skipping passive blocks like move 11 (Q18) to claim **D4 or M17 in sente** keeps you comfortably above 60%."
+    ]
+  },
+  "chapters": [
+    {
+      "chapter_num": 1,
+      "start_move": 1,
+      "end_move": 30,
+      "title": "Chapter 1 · Double 3-3 Joseki and Early Sente",
+      "phase_tag": "OPENING · MOVES 1–30",
+      "summary": "White 4 and your Black 13 dove straight into modern **3-3 invasions** in both upper corners. Through move 8 the game was dead even at **50.8% (0.0 pts)**. Although move 11 gave up sente once, you punished White's slow moves at 18 and 28 by claiming **move 29 (K17)** to lead **62.4% (+1.2 pts)**.",
+      "board_markers": [
+        { "gtp": "D4", "symbol": "▲" },
+        { "gtp": "M17", "symbol": "A" }
+      ],
+      "notes": [
+        {
+          "move": 11,
+          "tag": "EARLY FORK · -12.3%p",
+          "severity": "mistake",
+          "heading": "Blocking passively at 11 handed over the open lower-left corner (▲)",
+          "body": "Blocking White 10 on the second line with **move 11 (Q18)** feels natural, yet it is a tempo slow in the opening. Your win rate dipped from **55.2% (+0.4 pts)** to !!42.8% (-0.8 pts)!! (-12.3%p). KataGo's top recommendation was tenuki to the empty lower-left star point **▲ (D4)** (Diagram 1). Early in the game, claiming an open corner in sente is worth roughly **1.2 points** more than a few second-line points."
+        },
+        {
+          "move": 18,
+          "tag": "OPPONENT SLIP · +13.9%p",
+          "severity": "key",
+          "heading": "White's local reply at 18 opened the door for your move 29 on top",
+          "body": "Answering your knight's escape (17) locally at 18 (C13) left the biggest point on the board — **top side A (M17)** — untouched. Your win rate jumped 13.9%p from 30.9% (-1.9 pts) to **44.8% (-0.5 pts)**. KataGo urged White to take A (M17) immediately (Diagram 2); when White missed it again at 28, your **move 29 (K17)** seized the upper side and the opening lead."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 11 Best (Take ▲ D4)",
+          "base_move": 10,
+          "pv": [["B", "D4"], ["W", "F3"], ["B", "C6"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Ignoring the second-line push to claim ▲ (D4) first gives Black a +1.2-point edge."
+        },
+        {
+          "label": "Diagram 2 · Move 18 Best (White Takes A)",
+          "base_move": 17,
+          "pv": [["W", "M17"], ["B", "M15"], ["W", "K16"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "White 1 (M17) and 3 (K16) on top would have kept White 1.4 points ahead."
+        }
+      ],
+      "joseki_clinic": {
+        "title": "OPENING JOSEKI CLINIC · MODERN KATAGO MATCHING (MOVES 1–30)",
+        "items": [
+          {
+            "name": "Upper-Right · 3-3 Invasion (Moves 4–8 · 11,127 Pro/Engine Games)",
+            "desc": "Through move 8 you followed a mainline sequence verified across **11,127 KataGo games** (46.4% vs. 46.6% even). Statistically, **62% of follow-ups are tenuki**; when White 10 (R18) deviates early, leaving it to claim **lower-left ▲ (D4)** is the modern standard."
+          },
+          {
+            "name": "Upper-Left · Move 17 Deviation (Moves 13–18 · 98 Games)",
+            "desc": "After standard play through 16, your **move 17 (B14)** was a fast knight's deviation. White could have punished it for 1.4 points at A (M17), but answering locally at 18 let you build the exact thickness you wanted through move 29."
+          }
+        ],
+        "mini_note": "Lower-right (moves 1, 26, 27, 28) matched the classic low 3-4 approach & diagonal reply (2,416 games) with zero error."
+      }
+    },
+    {
+      "chapter_num": 2,
+      "start_move": 31,
+      "end_move": 60,
+      "title": "Chapter 2 · From a 92.5% Lead to a Top-Side Swing",
+      "phase_tag": "EARLY MIDDLE · MOVES 31–60",
+      "summary": "Punishing White's loose knight cap at move 46 (P13), you rocketed to **92.5% (+6.2 pts)**. Just three moves later, however, !!move 49 (G15)!! missed the top vital point and gave back 5.5 points, resetting the board to **49.5% (-0.1 pts)** at move 60.",
+      "board_markers": [
+        { "gtp": "Q13", "symbol": "A" },
+        { "gtp": "N18", "symbol": "▲" }
+      ],
+      "notes": [
+        {
+          "move": 46,
+          "tag": "OPPONENT MISTAKE · +33.7%p",
+          "severity": "key",
+          "heading": "White's loose cap at 46 (P13) handed you a 92.5% winning position",
+          "body": "Capping loosely at 46 (P13) was White's first major blunder. Your win rate surged 33.7%p from 51.0% (+0.1 pts) to **84.7% (+4.4 pts)**, then hit **92.5% (+6.2 pts)** after your crisp follow-up at 47. White needed to attach directly at A (Q13) to split your shape (Diagram 1) and avoid a 4.3-point drop."
+        },
+        {
+          "move": 49,
+          "tag": "DIRECTION ERROR · -35.5%p",
+          "severity": "mistake",
+          "heading": "Move 49 (G15) gave back a 92.5% lead in a single move",
+          "body": "Reinforcing the center with !!move 49 (G15)!! was your first big shift in direction. Your win rate tumbled 35.5%p from **92.5% (+6.2 pts)** to !!57.0% (+0.7 pts)!!, costing **5.5 points**. KataGo pointed to one unmistakable vital spot: second-line **▲ (N18)** on top (Diagram 2). Cutting White's top base from the corner first would have locked in a comfortable +6-point lead."
+        },
+        {
+          "move": 52,
+          "tag": "OPPONENT SLIP · +20.6%p",
+          "severity": "key",
+          "heading": "White also walked past ▲ (N18) at 52, lifting you back to 77.1%",
+          "body": "Pushing down the right at 52 (Q11) let your win rate bounce back 20.6%p to **77.1% (+2.8 pts)**. Both players underestimated the huge dual value of **▲ (N18)** throughout this stretch."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 46 Best (White A Attach)",
+          "base_move": 45,
+          "pv": [["W", "Q13"], ["B", "P13"], ["W", "Q12"], ["B", "P12"], ["W", "Q11"], ["B", "P11"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Attaching directly at 1 (Q13) keeps White in control on the right without losing 4.3 points."
+        },
+        {
+          "label": "Diagram 2 · Move 49 Best (Top Vital ▲)",
+          "base_move": 48,
+          "pv": [["B", "N18"], ["W", "J14"], ["B", "J15"], ["W", "O18"], ["B", "N17"], ["W", "O15"]],
+          "actual_gtp": null,
+          "caption": "Thrusting at 1 (N18) and connecting at 3–5 keeps your 92% advantage firmly intact."
+        }
+      ],
+      "proverb_box": {
+        "proverb": "My opponent's vital point is my own vital point.",
+        "meaning": "At both move 49 (Black) and move 52 (White), KataGo's #1 choice was the exact same intersection: top-side N18.",
+        "action_tip": "When ahead, don't clump in the center — strike the opponent's second-line base or corner connection to seal the lead."
+      }
+    },
+    {
+      "chapter_num": 3,
+      "start_move": 61,
+      "end_move": 90,
+      "title": "Chapter 3 · Missing the Right Side Twice (63 & 67)",
+      "phase_tag": "MIDDLE GAME · MOVES 61–90",
+      "summary": "From an even fight, missing the urgent right-side vital point **▲ (R15)** twice in a row at !!move 63 (F16)!! and !!move 67 (Q2)!! tipped the balance heavily to White. After White lived cleanly on the left (68–90), your win rate fell to **0.5% (-15.2 pts)**.",
+      "board_markers": [
+        { "gtp": "R15", "symbol": "▲" }
+      ],
+      "notes": [
+        {
+          "move": 63,
+          "tag": "TURNING POINT · -42.8%p",
+          "severity": "mistake",
+          "heading": "Defending the top at 63 (F16) while the real fire was at ▲ (R15)",
+          "body": "Move 63 (F16) looked solid on top, yet it ignored the hottest point on the board. Your win rate plunged 42.8%p from **57.8% (+0.6 pts)** to !!15.0% (-3.6 pts)!! (-4.3 pts). KataGo's clear top choice was striking **▲ (R15)** immediately (Diagram 1), splitting White's right-side shape and following up at S13 in sente."
+        },
+        {
+          "move": 64,
+          "tag": "OPPONENT SLIP · +23.1%p",
+          "severity": "key",
+          "heading": "White's slack center move at 64 (O6) reopened the door",
+          "body": "Leaving the lower-left open to drift into the center at 64 (O6) lifted your win rate 23.1%p back to **38.0% (-0.9 pts)** — a golden second chance to claim ▲ (R15) and restore balance."
+        },
+        {
+          "move": 67,
+          "tag": "MISSED CHANCE · -18.2%p",
+          "severity": "mistake",
+          "heading": "Second-line connection at 67 (Q2) passed up ▲ (R15) a second time",
+          "body": "Connecting quietly on the second line at **67 (Q2)** dropped another !!18.2%p (29.4% → 11.2%, -4.2 pts)!!. KataGo still pointed straight to **▲ (R15)** (Diagram 2). Choosing whole-board urgency over a small local connection would have kept the fight wide open."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 63 Best (Strike ▲ R15)",
+          "base_move": 62,
+          "pv": [["B", "R15"], ["W", "S15"], ["B", "S13"], ["W", "S17"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Pressing with 1 (R15) and 3 (S13) in sente before heading left leaves Black 4.3 points better."
+        },
+        {
+          "label": "Diagram 2 · Move 67 Best (Still ▲ R15)",
+          "base_move": 66,
+          "pv": [["B", "R15"], ["W", "S15"], ["B", "S13"], ["W", "S17"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Skip the second-line connection (67) and take 1 (R15) and 3 (S13) first."
+        }
+      ],
+      "proverb_box": {
+        "proverb": "Play the big points first, and the small ones take care of themselves.",
+        "meaning": "Protecting a tiny second-line link at 67 handed White full sente to invade the left side (moves 68–70).",
+        "action_tip": "Before connecting on the second line, ask: 'Are these stones dying right now?' If not, look to the 3rd–4th line."
+      }
+    },
+    {
+      "chapter_num": 4,
+      "start_move": 91,
+      "end_move": 120,
+      "title": "Chapter 4 · Center Encirclement and the 10.9-Point Drop at 101",
+      "phase_tag": "MIDDLE GAME · MOVES 91–120",
+      "summary": "The left-side skirmish spilled into a fierce center brawl. White's 6.7-point slip at move 100 (H12) gave you a lifeline, but !!move 101 (E13)!! dropped 10.9 points right back and widened the deficit to **-24.4 pts** by move 120.",
+      "board_markers": [
+        { "gtp": "F11", "symbol": "▲" },
+        { "gtp": "G10", "symbol": "A" }
+      ],
+      "notes": [
+        {
+          "move": 100,
+          "tag": "OPPONENT SLIP · +6.7 PTS",
+          "severity": "key",
+          "heading": "White 100 (H12) missed the center seal at A (G10)",
+          "body": "Blocking only from above at 100 (H12) cost White **6.7 points**, letting you narrow the gap to **-10.2 pts** with real counterplay. White needed to cut underneath at **A (G10)** first (Diagram 2) to seal Black completely."
+        },
+        {
+          "move": 101,
+          "tag": "HEAVY LOSS · -10.9 PTS",
+          "severity": "mistake",
+          "heading": "Peeping at 101 (E13) clogged your own escape route at ▲ (F11)",
+          "body": "With the game suddenly alive again, !!move 101 (E13)!! acted as a hasty peep that shrank your own center group's liberties. The score swung **10.9 points** from **-10.2 pts** down to !!-21.2 pts!!. KataGo's clear best move was jumping cleanly into the open center at **▲ (F11)** (Diagram 1), expanding your eye space and eyeing G10."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 101 Best (Break Out ▲ F11)",
+          "base_move": 100,
+          "pv": [["B", "F11"], ["W", "F12"], ["B", "G10"], ["W", "E11"], ["B", "F10"], ["W", "G12"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Jumping to 1 (F11) and pushing through 3 (G10)–5 (F10) outperforms the game by 10.9 points."
+        },
+        {
+          "label": "Diagram 2 · Move 100 Best (White Seals at A)",
+          "base_move": 99,
+          "pv": [["W", "G10"], ["B", "G9"], ["W", "H13"], ["B", "F5"], ["W", "F4"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Cutting underneath at 1 (G10) and capping at 3 (H13) locks Black's center group down."
+        }
+      ],
+      "proverb_box": {
+        "proverb": "When surrounded, push your head out into the open center — never crawl inside.",
+        "meaning": "Touching tight crevices like 101 (E13) only makes the opponent stronger. Escape begins with a clean step outward (F11).",
+        "action_tip": "Whenever a group feels boxed in, find the first move that reaches open space before looking for tactical peeps."
+      }
+    },
+    {
+      "chapter_num": 5,
+      "start_move": 121,
+      "end_move": 150,
+      "title": "Chapter 5 · A Ticking Time Bomb on Top — 135 (-62.8%p) & 145 (-25.2 pts)",
+      "phase_tag": "CRITICAL TURNING POINT · MOVES 121–150",
+      "summary": "Down more than 24 points, an astonishing miracle opened up: between moves 131 and 134 White's top group ran out of liberties, flipping your win rate to **63.4% (+2.2 pts)**! Missing the top first-line vital point **▲ (L19)** at !!move 135 (L13)!! dropped 62.8%p, followed by an !!empty triangle at 145!!.",
+      "board_markers": [
+        { "gtp": "L19", "symbol": "▲" },
+        { "gtp": "C7", "symbol": "A" }
+      ],
+      "notes": [
+        {
+          "move": 135,
+          "tag": "MISSED COMEBACK · -62.8%p",
+          "severity": "mistake",
+          "heading": "Center knight's move 135 (L13) overlooked the first-line kill at ▲ (L19)",
+          "body": "Focusing on the center at !!move 135 (L13)!! dropped your win rate 62.8%p (-16.7 pts) in one stroke — from **63.4% (+2.2 pts)** to !!0.6% (-14.4 pts)!!. The biggest spot on the board wasn't the center at all, but first-line **▲ (L19)** on top (Diagram 1). Haneing at 1 (L19) to choke White's liberties and following with atari at 3 (G16) catches White's top dragon immediately."
+        },
+        {
+          "move": 145,
+          "tag": "EMPTY TRIANGLE · -25.2 PTS",
+          "severity": "mistake",
+          "heading": "Empty triangle at 145 (L14) cost 25.2 points to save one stone",
+          "body": "Right after White's slip at 144 (K14) let you pull back to **-10.0 pts**, pulling back into the !!empty triangle at 145 (L14)!! collapsed the score by 25.2 points to **-35.2 pts**. KataGo's best replies were either hitting **▲ (L19)** on top or thrusting first on the left at A (C7) (Diagram 2)."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 135 Best (Top ▲→G16 Squeeze)",
+          "base_move": 134,
+          "pv": [["B", "L19"], ["W", "K19"], ["B", "G16"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Black 1 (L19) then 3 (G16) puts White's top group in immediate atari for a +2.2-point lead."
+        },
+        {
+          "label": "Diagram 2 · Move 145 Best (Keep Hitting ▲)",
+          "base_move": 144,
+          "pv": [["B", "L19"], ["W", "K19"], ["B", "G16"], ["W", "F15"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Skip the empty triangle (145) and strike 1 (L19)–3 (G16) to avoid a 25-point collapse."
+        }
+      ],
+      "proverb_box": {
+        "proverb": "Never make an empty triangle without a forcing reason.",
+        "meaning": "Three stones bunched in an L-shape like 145 (L14) sacrifice both liberties and efficiency — easily costing 20+ points in a live fight.",
+        "action_tip": "Pausing one second to ask 'Does this make an empty triangle?' is half the leap from 2d to 3d."
+      }
+    },
+    {
+      "chapter_num": 6,
+      "start_move": 151,
+      "end_move": 180,
+      "title": "Chapter 6 · The 99% ↔ 1% Rollercoaster on the Top Edge",
+      "phase_tag": "HIGH DRAMA · ±98%p SWINGS (MOVES 151–180)",
+      "summary": "The most dramatic 30 moves of the game. While both sides traded small second-line endgame plays on the right, you missed the winning kill **▲ (L19)** and White missed the sole living move **A (F15)**, bouncing the win rate between **99.2% and 1.4%** five times!",
+      "board_markers": [
+        { "gtp": "L19", "symbol": "▲" },
+        { "gtp": "F15", "symbol": "A" }
+      ],
+      "notes": [
+        {
+          "move": 165,
+          "tag": "BIGGEST SWING · -97.8%p",
+          "severity": "mistake",
+          "heading": "Small right-side endgame 165 (S6) with a +14.5-point kill waiting at ▲",
+          "body": "After White answered on the right (164), you held a **99.2% (+14.5 pts)** knockout. Playing small second-line endgame at !!165 (S6)!! evaporated 97.8%p — **19.6 points in a single move** — down to !!1.4% (-5.1 pts)!!. First-line **▲ (L19)** was the instant winner (Diagram 1): even if White resists at 2 (F15), Black connects at 3 (G16) to crush the top."
+        },
+        {
+          "move": 166,
+          "tag": "OPPONENT MISS · +97.6%p",
+          "severity": "key",
+          "heading": "White 166 (T6) also ignored A (F15), handing back 99.0%!",
+          "body": "Fortunately, White answered locally at 166 (T6) and returned **+97.6%p (+18.0 pts)** right back to you. Had White cut immediately at **A (F15)** and lived to F19 (Diagram 2), the comeback window would have slammed shut here."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 165 Best (Knockout ▲ L19)",
+          "base_move": 164,
+          "pv": [["B", "L19"], ["W", "F15"], ["B", "G16"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Playing 1 (L19) and 3 (G16) finishes the game immediately at 99.2% (+14.5 pts)."
+        },
+        {
+          "label": "Diagram 2 · Move 166 Best (White Saves Top at A)",
+          "base_move": 165,
+          "pv": [["W", "F15"], ["B", "G16"], ["W", "F19"]],
+          "actual_gtp": null,
+          "caption": "White 1 (F15) and 3 (F19) secures the top group and extinguishes Black's comeback."
+        }
+      ],
+      "proverb_box": {
+        "proverb": "Check the border between living and dead groups before starting endgame.",
+        "meaning": "Through moves 162–180 both players suffered tunnel vision, assuming the top White group was already alive.",
+        "action_tip": "Right before shifting into endgame, zoom out once and verify: 'Does every dragon truly have two eyes?'"
+      }
+    },
+    {
+      "chapter_num": 7,
+      "start_move": 181,
+      "end_move": 210,
+      "title": "Chapter 7 · Last Nine-Stone Chance (207) and White's Decisive 208",
+      "phase_tag": "DECISIVE BLOW · MOVES 181–210",
+      "summary": "Right up to move 206, **▲ (L19)** still guaranteed **99.5% (+17.4 pts)** by capturing nine White stones. The !!empty triangle at 207 (Q12)!! (-98.8%p, -27.0 pts) was the final turning point, and White's sharp left-side cut at **208 (B13)** sealed the game.",
+      "board_markers": [
+        { "gtp": "L19", "symbol": "▲" }
+      ],
+      "notes": [
+        {
+          "move": 207,
+          "tag": "FINAL BLUNDER · -98.8%p (-27.0 PTS)",
+          "severity": "mistake",
+          "heading": "Empty triangle 207 (Q12) missed the five-move nine-stone capture",
+          "body": "Although !!move 207 (Q12)!! looked like a sharp cut on the right, it formed an empty triangle and closed the final door for **-98.8%p (-27.0 pts)**. Playing **▲ (L19)** instead (Diagram 1) triggers Black 1 (L19) → White 2 (K19) → Black 3 (G16) atari → White 4 (E15) capturing three stones → Black 5 (J18), **capturing all nine top White stones** for a decisive **+17.4-point win**."
+        },
+        {
+          "move": 208,
+          "tag": "DECISIVE COUNTER · KATAGO #1",
+          "severity": "key",
+          "heading": "White 208 (B13) — the exact KataGo #1 cut that ended all comebacks",
+          "body": "Seizing the moment, White fired **208 (B13)** — matching KataGo's #1 choice (Diagram 2). Threatening your left-side eye space in sente stripped away your time to play ▲ (L19) and locked the game at **-10.6 pts (1.0%)**."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 207 Best (Capture 9 Stones!)",
+          "base_move": 206,
+          "pv": [["B", "L19"], ["W", "K19"], ["B", "G16"], ["W", "E15"], ["B", "J18"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "1 (L19)→3 (G16) atari→White 4 (E15)→5 (J18) captures all nine top White stones (+17.4 pts)!"
+        },
+        {
+          "label": "Diagram 2 · Move 208 Best (Cut Left, Then F15)",
+          "base_move": 207,
+          "pv": [["W", "B13"], ["B", "A13"], ["W", "F15"]],
+          "actual_gtp": null,
+          "caption": "Forcing on the left with 1 (B13) before closing the top at 3 (F15) is the cleanest clincher."
+        }
+      ],
+      "proverb_box": {
+        "proverb": "The first line is the line of defeat — until life-and-death turns it into the tesuji.",
+        "meaning": "Hidden for over 70 moves, top-edge L19 was a textbook first-line hane robbing a pinned group of its last liberty.",
+        "action_tip": "Whenever an opponent's group leans on the first line, always read the 3-move 'first-line hane → inside atari' first."
+      }
+    },
+    {
+      "chapter_num": 8,
+      "start_move": 211,
+      "end_move": 240,
+      "title": "Chapter 8 · Left-Side Ko Resistance and Master's Coaching",
+      "phase_tag": "COACHING & LATE GAME · MOVES 211–240",
+      "summary": "Move 208 sparked a tense left-side ko and life-and-death battle. White's empty triangle at 214 (O12) instead of first-line A14 gave back **6.7 points**, and your steady ko fight through move 240 trimmed the margin to **-7.8 pts**.",
+      "board_markers": [
+        { "gtp": "A14", "symbol": "▲" }
+      ],
+      "notes": [
+        {
+          "move": 214,
+          "tag": "OPPONENT SLIP · +6.7 PTS GAINED",
+          "severity": "key",
+          "heading": "White 214 (O12) empty triangle — left first-line ▲ (A14) was 6.7 points bigger",
+          "body": "Connecting in an empty triangle at 214 (O12) trimmed White's 16.7-point cushion down to **10.0 pts**. Descending to first-line **▲ (A14)** on the left (Diagram 1) was far cleaner. Even after the heartbreak at move 207, refusing to tilt and grinding the left-side ko down to **-7.8 pts** highlights genuine mental toughness."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 214 Best (Left Edge ▲ A14)",
+          "base_move": 213,
+          "pv": [["W", "A14"], ["B", "G16"], ["W", "A16"], ["B", "L19"], ["W", "B18"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Descending at 1 (A14) and 3 (A16) preserves White's full 16.7-point margin."
+        }
+      ],
+      "coaching_box": {
+        "praise": "Your **opening sense** (reaching 92.5% by move 46 through clean double 3-3 joseki) and **endgame grit** (recovering from 20+ points down to -4.6 pts) already play at a solid 3d–4d level.",
+        "critique": "Repeated !!empty-triangle shapes!! at 145 (-25.2 pts) and 207 (-27.0 pts), paired with **tunnel vision** that missed top-edge L19 for 70 moves, cost you an already-won game.",
+        "vision": "With your opening and endgame base already strong, adding just two habits — a **10-second midgame liberty scan** and **zero empty triangles** — will put you on a clear 1–2 stone promotion curve within your next 10 games."
+      }
+    },
+    {
+      "chapter_num": 9,
+      "start_move": 241,
+      "end_move": 274,
+      "title": "Chapter 9 · Endgame Priority Guide and Move 274 Finish",
+      "phase_tag": "ENDGAME GUIDE · MOVES 241–274",
+      "summary": "Even in a lost position, your accurate endgame across moves 241–274 closed the gap from **-7.8 pts to -4.6 pts**. Capitalizing on White's 3-point slip at 244, you pushed to the final big points before resigning at move 274.",
+      "board_markers": [
+        { "gtp": "S15", "symbol": "▲" }
+      ],
+      "notes": [
+        {
+          "move": 244,
+          "tag": "ENDGAME LESSON · WHITE -3.0 PTS",
+          "severity": "key",
+          "heading": "Right-side reverse sente ▲ (S15) outweighed the first-line atari at 244 (N1) by 3 points",
+          "body": "Atariing on the bottom first line at 244 (N1) looked like clean cash, yet leaving **▲ (S15)** open on the right shrank White's lead from **8.9 pts to 5.8 pts** (-3.0 pts, Diagram 1). In the endgame, **reverse-sente and large second-line hane-connects** that erase your opponent's sente almost always beat flashy first-line captures. Staying sharp to finish within -4.6 points deserves real credit."
+        }
+      ],
+      "ref_diagrams": [
+        {
+          "label": "Diagram 1 · Move 244 Best (Right Reverse Sente ▲)",
+          "base_move": 243,
+          "pv": [["W", "S15"], ["B", "T11"]],
+          "actual_gtp": null,
+          "crop": "auto",
+          "caption": "Haneing at 1 (S15) on the right protects White's full 8.9-point lead smoothly."
+        }
+      ],
+      "endgame_guide": {
+        "title": "PRACTICAL ENDGAME ORDER GUIDE (4-STEP PRIORITY FRAMEWORK)",
+        "tiers": [
+          {
+            "rank": "Priority 1 · Double Sente",
+            "desc": "Points that are sente for whichever side plays first. Play these immediately regardless of raw point size (effective value = 2× points + initiative)."
+          },
+          {
+            "rank": "Priority 2 · Sente",
+            "desc": "Moves your opponent must answer. Claim these before large gote — just check first whether keeping a ko threat matters more."
+          },
+          {
+            "rank": "Priority 3 · Reverse Sente",
+            "desc": "Gote for you, but sente for your opponent (such as right-side S15 or 4–6 pt second-line hane-connects). Worth nearly double ordinary gote."
+          },
+          {
+            "rank": "Priority 4 · Large Gote",
+            "desc": "Once double sente, sente, and reverse sente are gone, play remaining gote strictly by size (2–3 pt first-line hane → 1-pt fills → dame check)."
+          }
+        ]
+      }
+    }
+  ],
+  "closing_habits": [
+    {
+      "title": "1. 10-Second First-Line & Liberty Check Before Endgame",
+      "detail": "Every huge swing in this game (moves 135, 165, 207) sat at a single top-edge first-line point (L19). Before playing small second-line endgame moves, pause 10 seconds to inspect both dragons' liberties and first-line hane lines."
+    },
+    {
+      "title": "2. Step Back Before Playing Any Empty Triangle",
+      "detail": "Both move 145 (-25.2 pts) and move 207 (-27.0 pts) came from cramped empty triangles. Whenever a clumped L-shape tempts you, pause 5 seconds and scan the rest of the board for sente or open space."
+    },
+    {
+      "title": "3. Favor Open Corners Over Early Second-Line Blocks",
+      "detail": "Your opening sense already carried you to 92.5% by move 46. Skipping passive second-line blocks like move 11 (Q18) to claim open corners (D4) or big sides (M17) in sente will make your openings even smoother."
+    }
+  ]
+}
