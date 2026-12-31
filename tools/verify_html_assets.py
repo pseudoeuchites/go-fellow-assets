@@ -52,8 +52,11 @@ def main(argv: list[str]) -> int:
         txt = hp.read_text(encoding="utf-8")
         name = str(hp.relative_to(ROOT))
 
-        # 1. Check all <img src="...">
-        for m in re.finditer(r'<img\b[^>]*\bsrc="([^"]+)"', txt, re.I):
+        # 1. Check all <img src="..."> (ignore HTML comments)
+        if "go-fellow-banner-reddit-4x1-3.png" in txt:
+            errors.append(f"[{name}] Uses skinny Reddit banner go-fellow-banner-reddit-4x1-3.png! Must use https://thegofellow.com/assets/banners/masthead_banner_4x1.jpg")
+        txt_nocomment = re.sub(r'<!--.*?-->', '', txt, flags=re.S)
+        for m in re.finditer(r'<img\b[^>]*\bsrc="([^"]+)"', txt_nocomment, re.I):
             src = m.group(1).strip()
             if not src or src.startswith("data:") or "${" in src:
                 continue

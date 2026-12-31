@@ -9,7 +9,7 @@
 다른 문서를 따로 찾지 말고, **이 지시문에 적힌 정확한 파일 경로와 문구만** 그대로 사용하세요.
 
 ==================================================
-■ 절대 금지 5가지 (반드시 지킬 것)
+■ 절대 금지 6가지 (반드시 지킬 것)
 ==================================================
 1. 파일 수정/삭제/Git 커밋/푸시 절대 금지 (모든 파일은 읽기·업로드 전용).
 2. 국문 블로그(네이버/티스토리 등) 절대 작성·접속 금지 (에디터가 직접 올림).
@@ -23,12 +23,12 @@
 ==================================================
 1. Mac Chrome 새 탭에서 아래 로컬 HTML 파일을 주소창에 입력해 여세요:
    `file:///Users/leeyoujeong/Desktop/gofellow/발행/데일리-제1호/substack-paste-issue-01-en.html`
-2. 페이지 맨 위 상단의 `[📋 원클릭 서식+이미지 복사]` 버튼을 1회 클릭하세요.
+2. 페이지 맨 위 상단의 `[📋 Copy Rich HTML for Substack (with 9 Images)]` 버튼을 1회 클릭하세요 (`Cmd+R` 새로고침 후 클릭 권장).
 3. Mac Chrome에서 `https://gofellow.substack.com/publish/post` (New post 에디터)를 여세요.
 4. 아래 2칸에 정확히 입력하세요:
    - **Title**: `Go Fellow Daily · Issue 01: Fan Tingyu vs. Gu Zihao & Global Go Briefing`
    - **Subtitle**: `Official Inaugural Issue · Jan 1, 2027 · Daily Go · Baduk · Weiqi journal`
-5. 본문 영역을 클릭하고 `Cmd+V`로 붙여넣기 하세요. (상단 수묵 마스트헤드·웹 에디션 배너·기보 이미지·4컷 만화 이미지가 모두 보이는지 확인)
+5. 본문 영역을 클릭하고 `Cmd+V`로 붙여넣기 하세요. (상단 꽉 찬 4:1 수묵 `Go Fellow` 마스트헤드·웹 에디션 배너·기보 이미지·4컷 만화 이미지·하단 `SPONSOR · 600×125 AD SLOT` 및 `Published by Euchites · South Korea`가 모두 깨짐 없이 보이는지 확인)
 6. 본문 맨 끝으로 스크롤한 뒤 `+` 버튼 → **`Poll`** 블록 1개를 삽입하고 아래 문구를 그대로 입력하세요:
    - **Question**: `What's your No. 1 Go goal for 2027?`
    - **Option 1**: `Reach a new rank milestone`

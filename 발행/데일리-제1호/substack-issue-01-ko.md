@@ -1,4 +1,4 @@
-![Go Fellow](https://thegofellow.com/go-fellow-banner-reddit-4x1-3.png)
+![Go Fellow](https://thegofellow.com/assets/banners/masthead_banner_4x1.jpg)
 
 [![Thegofellow.com 웹 에디션으로 읽어보세요](https://thegofellow.com/assets/banners/web_edition_banner_ko.jpg)](https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/issue-01-2027-01-01-ko.html?utm_source=blog&utm_medium=web_banner)
 

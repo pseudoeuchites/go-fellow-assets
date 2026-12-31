@@ -1,4 +1,4 @@
-![Go Fellow](https://thegofellow.com/go-fellow-banner-reddit-4x1-3.png)
+![Go Fellow](https://thegofellow.com/assets/banners/masthead_banner_4x1.jpg)
 
 [![Read the Web Edition on thegofellow.com](https://thegofellow.com/assets/banners/web_edition_banner_en.jpg)](https://thegofellow.com/?utm_source=substack&utm_medium=web_banner)
 

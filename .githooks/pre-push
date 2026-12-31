@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Go Fellow Automated Pre-Push Circuit Breaker (.githooks/pre-push)
+# Blocks any git push if tracked HTML references untracked/missing images,
+# wrong header logo links, missing Euchites footer, broken tsumego/review boards,
+# or ambiguous undated reel filenames.
+
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+# Find latest published issue dir (발행/데일리-제N호)
+LATEST_ISSUE="$(python3 - <<'PY'
+from pathlib import Path
+import re
+root = Path("발행")
+cands = []
+if root.exists():
+    for d in root.iterdir():
+        m = re.match(r"데일리-제(\d+)호$", d.name)
+        if d.is_dir() and m:
+            cands.append((int(m.group(1)), str(d)))
+if cands:
+    cands.sort()
+    print(f"{cands[-1][0]}|{cands[-1][1]}")
+PY
+)"
+
+if [ -z "$LATEST_ISSUE" ]; then
+  exit 0
+fi
+
+ISSUE_NUM="${LATEST_ISSUE%%|*}"
+ISSUE_DIR="${LATEST_ISSUE#*|}"
+
+LATEST_PROMO="$(python3 - <<'PY'
+from pathlib import Path
+import re
+p = Path("promo")
+cands = sorted([str(d) for d in p.iterdir() if d.is_dir() and re.match(r"\d{4}-\d{2}-\d{2}$", d.name)]) if p.exists() else []
+print(cands[-1] if cands else "")
+PY
+)"
+
+echo "[Go Fellow pre-push hook] Running automated QA gate on $ISSUE_DIR (Issue $ISSUE_NUM)..."
+if [ -n "$LATEST_PROMO" ]; then
+  python3 tools/preflight_issue_qa.py --issue-dir "$ISSUE_DIR" --promo-dir "$LATEST_PROMO" --issue-num "$ISSUE_NUM"
+else
+  python3 tools/preflight_issue_qa.py --issue-dir "$ISSUE_DIR" --issue-num "$ISSUE_NUM"
+fi

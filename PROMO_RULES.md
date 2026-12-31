@@ -83,4 +83,4 @@
 - **릴스 파일명 날짜·호수·유형 명시 강제 + 뮤즈 안전 규칙 2줄 (`reel_today.mp4` 폐기)**: 모든 홍보 미디어 파일명에 **발행 날짜·호수·유형**을 반드시 포함한다(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_issueNN_comic.mp4` 또는 `reel_YYYY-MM-DD_issueNN_quiz.mp4`). 또한 `MUSE_PROMPT.md` 및 본 규칙서에 아래 2줄 안전 규칙을 상시 명시한다:
   - **Substack에서 `Continue / Publish / Send` 클릭 절대 금지 (`Draft saved` 화면 캡처 후 무조건 정지)**
   - **파일 업로드 전 `YYYY-MM-DD` 날짜 폴더 전체 경로 확인 + 인스타 비율(`원본`/`9:16`) 미리보기 캡처 필수**
-- **사활판·복기판·에셋 자동 검증 의무 (`verify_tsumego_board.py` + `verify_review_board.py` + `verify_html_assets.py`)**: 모든 HTML `<img src>`의 로컬 실존·Git 추적, 보드 로고 `https://thegofellow.com/` 연결, 푸터 `Published by Euchites · South Korea`, 사활판·복기판 전 인터랙션 자동 검증 3종 **`PASS`** 후에만 발행·홍보 링크 배포를 허용한다.
+- **3중 재발 방지 QA 게이트 (`tools/preflight_issue_qa.py` + `.githooks/pre-push` + `--check-live`)**: 모든 HTML `<img src>` 로컬 실존·Git 추적, 공식 4:1 마스트헤드(`assets/banners/masthead_banner_4x1.jpg`) 고정, Substack 전용 `SPONSOR_AD_SLOT` 배치, 보드 로고 `https://thegofellow.com/`, 푸터 `Published by Euchites · South Korea`, 사활판·복기판 전 인터랙션, 날짜+호수 릴스 파일명, `MUSE_PROMPT.md` 인라인·안전 2줄을 **기계적 게이트로 전원 `PASS` 통과 + 푸시 후 라이브 `HTTP 200` 확인** 후에만 뮤즈 전달을 허용한다.
