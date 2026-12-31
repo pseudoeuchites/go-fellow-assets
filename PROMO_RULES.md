@@ -1,13 +1,13 @@
 # Go Fellow 홍보 자동화 규칙서 (PROMO_RULES.md)
 
-> 최종 갱신: 2026-12-28 — 릴스 스택/규칙 통일(`remotion` 제외), `links.html` 고정 바이오 허브, `$10` 맞춤 PDF 2쪽 티저, 8개 채널 유지, `r/baduk` 제재 방어 원칙 반영. **최종 확정: `0–48h delivery · $10 Launch Price` 무제한 접수, `promo/YYYY-MM-DD/` 전체 생성은 앤티그래비티·`마케팅팀장`(메타 뮤즈)은 읽기 전용, `$10` PDF 주문 실행은 에디터 우선·뮤즈는 지시 시에만 보조.**
+> 최종 갱신: 2027-01-01 — BMC 링크 엄격 분리, `해설집/` 주문·제작·발송완료 5일 보관 흐름, 웹 독자 투표 1회 클릭 잠금, ElevenLabs 성우 릴스, 배포 완료 자산(`links.html`, `custom-review.html`, `patreon_issue_NN_card.jpg`, `bmc_shop_cover.jpg`), 전 페이지 스폰서 배너 옵션 ③ 반영.
 
 ## 1. 기본 원칙
-- **브랜드 표기**: 본문·캡션·자막은 `Go Fellow`로 통일 (`돌벗`은 로고 이미지 외 텍스트 노출 금지).
+- **브랜드 표기**: 본문·캡션·자막은 `Go Fellow`로 통일 (`돌벗`은 로고 이미지 외 텍스트 노출 금지, 글로벌 SEO 태그라인: **`Daily Go · Baduk · Weiqi journal`**).
 - **폴더 원칙 (홍보는 날짜별 전용 폴더)**: 모든 홍보 산출물(영상·이미지·캐러셀 포함)은 호수 폴더 안이 아니라 저장소 최상위의 별도 홍보 폴더 **`promo/YYYY-MM-DD/`**에 날짜별로 보관한다. (`샘플/` 안에는 절대 넣지 않는다.)
   - 경로: `promo/YYYY-MM-DD/` (예: `promo/2027-01-01/`)
   - 원본 호수 폴더(`샘플/서브스택/데일리-제N호/`, 실제 발행 호수 폴더 등)는 **읽기 전용 소스**로만 사용하고 수정·이동하지 않는다.
-- **담당 (2026-12-31 확정 — 뮤즈는 읽기 전용 + 영문 Substack Draft 담당)**: **앤티그래비티**가 `promo/YYYY-MM-DD/` 폴더 **전체 생성**(`reel_today.mp4`, `reel_comic.mp4`, `carousel/`, `card_static.png`, `pdf_teaser_2p.png`, `READY_TO_POST.md`, `check_log.txt`)·`links.json` 갱신·Substack 원클릭 복붙 전용 HTML(`substack-paste-issue-NN-en.html`) 생성을 전담한다. **`마케팅팀장`(메타 뮤즈 맥 앱: IG·Threads·Gmail 직접 연동 + Mac Chrome 로그인)**은 **로컬/저장소 쓰기 권한 없음(오직 읽기 전용)** — ① 영문 Substack 새 글 에디터에 `substack-paste-issue-NN-en.html` 복붙 + 네이티브 `+ Poll` 1개 추가 후 **`Draft(초안)` 저장**(임의 `Publish` 금지, 최종 `Publish`는 에디터 확인 후 클릭) ② `promo/YYYY-MM-DD/` 완성 파일·카피를 읽어 **8개 채널 업로드 준비/실행**을 담당한다. **국문 블로그는 에디터(사용자)가 직접 올리며 뮤즈에게 국문 블로그 지시를 하지 않는다.** Reddit·OGS·X 새 계정은 초반 며칠 마지막 게시 버튼만 사용자가 누른다.
+- **담당 (2026-12-31 확정 · 2027-01-01 갱신)**: **앤티그래비티**가 `promo/YYYY-MM-DD/` 폴더 **전체 생성**(`reel_today.mp4`, `reel_comic.mp4`, `carousel/`, `card_static.png`, `pdf_teaser_2p.png`, `patreon_issue_NN_card.jpg`, `READY_TO_POST.md`, `check_log.txt`)·`links.json` 갱신·Substack 원클릭 복붙 전용 HTML(`substack-paste-issue-NN-en.html`) 생성을 전담한다. **`마케팅팀장`(메타 뮤즈 맥 앱: IG·Threads·Gmail 직접 연동 + Mac Chrome 로그인)**은 **웹/코드·Git 본체 파일 쓰기 권한 없음(읽기 전용)** — ① 영문 Substack 새 글 에디터에 `substack-paste-issue-NN-en.html` 복붙 + 네이티브 `+ Poll`(선택지 35자 이하) 1개 추가 후 **`Draft(초안)` 저장**(임의 `Publish` 금지, 최종 `Publish`는 에디터 확인 후 클릭) ② `promo/YYYY-MM-DD/` 완성 파일·카피를 읽어 **8개 채널 업로드 준비/실행**을 담당한다. **국문 블로그는 에디터(사용자)가 직접 올리며 뮤즈에게 국문 블로그 지시를 하지 않는다.** *(예외: 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 허용.)* Reddit·OGS·X 새 계정은 초반 며칠 마지막 게시 버튼만 사용자가 누른다.
 - **8개 채널 체제 유지 (2026-12-28 확정)**: 3채널로 축소하지 않고 **8개 채널 그대로 유지**한다 — Substack · Patreon · Reddit · OGS · Instagram · Threads · X · Discord (+ Gmail 발송).
 - **작업 경계**: 원고 원본(`01_facts.md`~`03_review.md`, `issue-*.html`, `substack-*.md`) 수정 금지. `git add .`·자동 푸시·외부 자동 발송 금지.
 - **노출 금지 항목**: `tools/...` 등 내부 경로, 편집 메모, 사활 원본 SGF 파일명·ID, 한국식 급수 병기, 광고성 표현(`Subscribe now!`, `Check out my newsletter!`, 과도한 이모지).
@@ -19,9 +19,11 @@
 - 기본 URL:
   - Substack: `https://gofellow.substack.com`
   - GitHub Pages: `https://thegofellow.com/`
-  - **고정 바이오 링크 허브 (`links.html`, 구축 대상)**: `https://thegofellow.com/links.html` — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `$10` 맞춤 AI 기보 분석 PDF 주문 ⑤ `Buy Me a Coffee` 후원(`https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지 하나로 통일한다.
-  - **`$10` 맞춤 AI 기보 분석 PDF 판매 창구**: `https://www.buymeacoffee.com/editorgofellow` (라이브 개설 완료, `Stripe Express` 한국 정산 연결 완료) — 표기 문구 **`0–48h delivery · $10 Launch Price`**(주간·일일 수량 제한 없이 무제한 접수, 기존 결제 주문은 `0–48h` 내 반드시 발송, 폭주 시에만 신규 주문 버튼만 `Pause` 또는 `$15+` 인상), SGF 접수 `editor@thegofellow.com`, Shop 상품 설명 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`** + 메일 발송 시 3항목 기재 안내(① Color/ID ② Rank (optional) ③ Buyer name · 보낸 메일로 PDF 회신, 다른 주소로 받으려면 수령 이메일 함께 기재)
-  - **`$10` 맞춤 PDF 주문 실행 주체 (중요 — 유저 명시 정정)**: **기본은 에디터(사용자)가 직접 실행**하고, **뮤즈는 에디터가 시킬 때만** Mac Chrome 브라우저로 `Kaggle`/`Modal` 노트북 업로드·실행·JSON 다운로드를 보조한다. 최종 PDF 확인·발송도 에디터가 한다.
+  - **고정 바이오 링크 허브 (`links.html`, 배포 완료)**: `https://thegofellow.com/links.html` (`links.json` 매일 자동 동기화) — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `나만의 기보 해설집 만들기`(`30수 단위 정밀 분석 / 친절한 해설 / 인터랙티브 바둑판 제공` → `custom-review.html`) ⑤ `Buy Me a Coffee`(`지속 가능한 Go Fellow를 위해 후원하기` → 후원 홈 전용 `https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지 하나로 통일한다.
+  - **BMC 링크 엄격 분리 (2027-01-01 확정)**:
+    - **후원 홈 전용** (`links.html` Card 05 & 일간지 웹 `.bmc-support-bar`): `https://www.buymeacoffee.com/editorgofellow` (`Stripe Express` 한국 정산 연결 완료)
+    - **맞춤 기보 해설집 Shop 직접 결제 전용** (`custom-review.html` CTA): `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5` — 일반 CTA 버튼 `$10` 미표기, `custom-review.html` 내 단일 **`$10 Launch Price`** 스펙 배지로만 가격 표기, **`12쪽`/`12-page`·범용 `AI` 표기 금지**(`KataGo` + 자연스러운 편집 문구), **`0–48h delivery`** 무제한 접수(폭주 시에만 신규 주문 버튼 `Pause` 또는 `$15+` 인상). Shop 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`** + 3항목 안내(① Color/ID ② Rank (optional) ③ Buyer name). 보조 접수 이메일 `editor@thegofellow.com`.
+  - **맞춤 기보 해설집 주문 워크플로우 (`해설집/`, 2027-01-01 확정)**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<바둑ID>.pdf`(앤티그래비티가 **Modal T4 + `go-commentary-master` + `build_review_pdf.py`**로 생성; 고객 QR 인터랙티브 보드는 별도 웹 폴더 `custom-boards/`에 호스팅) → 에디터 확인 후 지시 시 **뮤즈가 Gmail 발송(`To:` = 폴더명) + 구글 시트 `🟢 발송완료` 표기 + `해설집/발송완료/` 이동 + 이동 후 5일 경과 폴더 휴지통 삭제**. *(웹/코드·Git 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 폴더 정리만 예외 허용!)*
 - 영문 보드 링크는 반드시 `?lang=en` 포함 (승부처 직행 시 `&move=N` 추가).
 - 채널별 UTM 꼬리표:
   - Instagram (`editor.gofellow`): `utm_source=instagram&utm_medium=social`
@@ -32,7 +34,7 @@
   - Discord (`editor.gofellow`): `utm_source=discord&utm_medium=community`
 
 ## 3. 옵션 B 매일 릴스 규격 (9:16 세로형 · `v3.1` 한지 수묵, `ffmpeg`+Python, `remotion` 제외)
-- **생성 스택 (`v3.1` 확정, 2026-12-29)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`) + 기존 `KaTrain` WAV 돌소리 + `edge-tts` 영문 보이스오버** 사용(2019 인텔 아이맥 최적화).
+- **생성 스택 (`v3.1` 확정, 2026-12-29 · 2027-01-01 갱신)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`, 구축 완료) + 기존 `KaTrain` WAV 돌소리 + `edge-tts` 영문 보이스오버** 사용(2019 인텔 아이맥 최적화). 4컷 만화 릴스(`reel_comic.mp4`)는 **ElevenLabs 성우 MP3(`promo/YYYY-MM-DD/voice/panel1..4.mp3`) + 뉴스 사진 오프닝 카드 + KaTrain 돌소리**(`-16 LUFS` 정규화)를 지원하며 `edge-tts` 폴백을 갖춘다.
 - **비주얼 톤 (`v3.1` Warm Hanji Sumi-e)**: 배경 `#F2ECE0` · 카드 `#FBF8F1` · 먹선 `#171614` · 차콜 `#4A4945` · 회색 `#76746E` · 헤어라인 `#D5CEBE` · 단일 인주색 `#A83226`(함정/오답 배지 전용). 마스트헤드 `mix-blend-mode: multiply; filter: brightness(1.04) contrast(1.05);` 적용. **하단 워터마크 금지**, 하단 중앙 Hero 자막(`lower-third`).
 - **규칙**: 일간 자동 릴스(`promo/`)는 사활·다음 한 수·4컷 만화 전용(AI 승률 낭독 금지), 명국·월간지 특집 릴스만 별도 수동 기획 예외.
 - **공통 규칙**:
@@ -45,17 +47,19 @@
   - 구성: ① 문제 국면 + 카운트다운 → ② 흔한 함정수 착수(인주색 `#A83226` 배지) → ③ 클린 리셋 → ④ 정답 수순 전체 재생(먹색 `#171614` 배지 + 2초 정지) → ⑤ 한지 클로징 CTA(`Play the full interactive board free — link in bio`).
 - **템플릿 B — `reel_comic.mp4` (금·토·일, 16–18초)**
   - 대상: 금요일은 당일 `issue-NN-comic-4panel-en.jpg`, 토·일은 이번 주(월~목) 영문 4컷 만화 중 베스트 2편을 금요일에 일괄 렌더링(`reel_comic_sat.mp4`, `reel_comic_sun.mp4`).
-  - 구성: 1~4컷을 컷당 3.5초씩 순차 전환(2× 슈퍼샘플 켄 번즈, `#F2ECE0` 한지 배경·먹선 프레임) + 마지막 3.7초 `Free daily Go brief — Go Fellow (link in bio)`. 5장 캐러셀 PNG 동시 생성.
+  - 구성: **[뉴스 사진 오프닝 카드(해당 시)] → 1~4컷 순차 전환(2× 슈퍼샘플 켄 번즈, `#F2ECE0` 한지 배경·먹선 프레임)** + **ElevenLabs 성우 MP3(`promo/YYYY-MM-DD/voice/panel1..4.mp3`) + KaTrain 돌소리(`-16 LUFS` 정규화, `edge-tts` 폴백)** + 마지막 3.7초 `Free daily Go brief — Go Fellow (link in bio)`. 5장 캐러셀 PNG 동시 생성.
 
 ## 4. `promo/YYYY-MM-DD/` 필수 출력 파일 목록
-앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 로컬/저장소 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다.
+앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 웹/코드·Git 본체 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다. *(예외: 오직 `해설집/` 폴더 정리만 허용.)*
 1. `READY_TO_POST.md` — 채널별 영문 본문·캡션·해시태그·UTM 링크 통합본 (미국 매거진·커뮤니티 네이티브 톤, 직역 금지)
 2. `reel_today.mp4` — 당일 릴스 (금요일은 `reel_comic_sat.mp4`, `reel_comic_sun.mp4` 추가)
 3. `carousel/` — 금요일 4컷 만화 5장 분할 PNG (`01.png`~`04.png` 각 1컷 + `05_cta.png` 고정 안내 카드)
 4. `card_static.png` — X·Reddit·OGS·폴백용 정지 이미지 (승부처 비교 PNG 또는 사활 문제 PNG)
-5. `pdf_teaser_2p.png` — **`$10` 맞춤 AI 기보 분석 PDF 샘플 2쪽 티저** (공개 샘플 PDF 1부(12쪽)에서 발췌, 카피: `0–48h delivery · $10 Launch Price`)
-6. `check_log.txt` — 자동 1차 검수 결과 (`돌벗` 텍스트 0건, 내부 경로 0건, SGF ID 0건, `?lang=en`·UTM 정상 여부, `$10` PDF 표기 `0–48h delivery · $10 Launch Price`·BMC URL `https://www.buymeacoffee.com/editorgofellow` 정상 여부)
-7. `links.json` — 매일 자동 갱신(오늘의 무료 일간지·오늘의 복기판·오늘의 사활판·`$10` 맞춤 PDF 주문·`Buy Me a Coffee` 링크). **`links.html`은 고정 템플릿**이며 매일 `links.json`만 자동 갱신한다.
+5. `pdf_teaser_2p.png` — **맞춤 기보 해설집 샘플 2쪽 티저** (배포 완료 샘플에서 발췌, `12쪽`/`12-page`·범용 `AI` 금지, `KataGo` + 자연스러운 편집 문구 사용)
+6. `patreon_issue_NN_card.jpg` — **Patreon 시각 요약 카드** (100% 자체 에셋 기반, 언론사 보도사진 제외)
+7. `check_log.txt` — 자동 1차 검수 결과 (`돌벗` 텍스트 0건, 내부 경로 0건, SGF ID 0건, `?lang=en`·UTM 정상 여부, `12쪽`/`12-page`·범용 `AI` 0건, BMC 후원 홈 vs Shop 직접 결제 URL 분리 정상 여부, `custom-review.html` 단일 `$10 Launch Price` 배지 정상 여부)
+8. `links.json` — 매일 자동 갱신(오늘의 무료 일간지·오늘의 복기판·오늘의 사활판·`나만의 기보 해설집 만들기`→`custom-review.html`·`Buy Me a Coffee` 후원 홈). **`links.html`은 배포 완료 고정 템플릿**이며 매일 `links.json`만 자동 갱신한다.
+- *(공용 Shop 커버 자산: 영문 `bmc_shop_cover.jpg` 제작·배포 완료.)*
 
 ## 5. 채널별 톤 & 요일 투입 기준
 - **Instagram (`editor.gofellow`) + Threads (`editor.gofellow`)**: 매일 릴스 1건 (`마케팅팀장` 뮤즈가 승인 후 직접 업로드). 짧은 영문 2~3줄 + 해시태그 5개(`#baduk #weiqi #gogame #tsumego #gofellow`). 금요일은 5장 캐러셀 병행 가능.
@@ -67,9 +71,9 @@
 - **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.
 - **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천 중심, 이후 바둑 업체 스폰서 영업).
 - **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출). 게시물에는 반드시 자체 에셋 기반 시각 요약 카드(`patreon_issue_NN_card.jpg`, 언론사 보도사진 제외)를 첨부한다.
-- **루트·SEO·폼 보안 원칙 (2026-12-31 확정)**: `index.html` = 최신호 영문 일간지 1면(매 호 동기화), `links.html` = SNS 바이오 허브, `robots.txt`/`sitemap.xml`은 매 호 갱신한다. 구글 폼 링크는 공개 웹(`custom-review.html`)에 노출하지 않고 **Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**하며 BMC 결제 내역과 1:1 대조한다.
+- **루트·SEO·폼 보안 원칙 (2026-12-31 확정 · 2027-01-01 갱신)**: `index.html` = 최신호 영문 일간지 1면(매 호 동기화), `links.html` = 배포 완료 SNS 바이오 허브, `robots.txt`/`sitemap.xml`은 매 호 갱신한다. 비공개 구글 폼(`https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform`) 링크는 공개 웹(`custom-review.html`)에 절대 노출하지 않고 **Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**(`창을 닫지 말고 반드시 링크 클릭` 굵은 긴급 SGF 업로드 경고 포함)하며, Google Form에는 국·영문 **스팸/정크 메일함 확인 안내(`editor.gofellow@gmail.com` 발송)**를 포함한다. 접수 시 BMC 결제 내역과 1:1 대조한다.
 
 ## 2027-01-01 확정 영구 운영 규칙
 - **BMC 링크 엄격 분리**: 후원 홈 `https://www.buymeacoffee.com/editorgofellow`는 후원 바·바이오 허브 05번에만, Shop 직접 결제 `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5`는 맞춤 기보 해설집 결제 CTA에만 사용한다.
-- **맞춤 해설집 주문 폴더 운영**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<ID>.pdf`(앤티그래비티가 PDF 생성; 고객 QR 복기판 HTML은 별도 웹 폴더 `custom-boards/`에 호스팅) → **뮤즈가 Gmail 발송 + 구글 시트 완료 표기 + 발송된 파일을 `해설집/발송완료/`로 이동(5일 보관 후 뮤즈가 5일 경과 파일 삭제)**. *(※ 단, 웹/코드·Git 저장소 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 예외 허용!)*
-- **카피 & 배너 통일**: `12쪽`/`12-page`·범용 `AI` 표기 금지(`KataGo` + 자연 문구), 일반 CTA 버튼 `$10` 미표기(`custom-review.html` 단일 `$10 Launch Price` 스펙 배지 유지), 전 페이지 스폰서 배너 옵션 ③ 적용(`Go Fellow와 함께할 바둑 파트너를 기다립니다` / `Partner with Go Fellow to reach global Go players`), 일간지 웹 Section 02 직하단 독립 `Buy Me a Coffee` 후원 바·클릭형 GA4 투표·6개 섹션 `↑ 목차`/`↑ Contents` + 플로팅 탑 버튼 적용.
+- **맞춤 해설집 주문 폴더 운영**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<바둑ID>.pdf`(앤티그래비티가 Modal T4 + `go-commentary-master` + `build_review_pdf.py`로 PDF 생성; 고객 QR 복기판 HTML은 별도 웹 폴더 `custom-boards/`에 호스팅) → 에디터 확인 후 지시 시 **뮤즈가 Gmail 발송(`To:` = 폴더명) + 구글 시트 `🟢 발송완료` 표기 + `해설집/발송완료/` 이동(이동 후 5일 경과 폴더 휴지통 삭제)**. *(※ 단, 웹/코드·Git 저장소 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 주문·제작·발송완료 폴더 정리만 예외 허용!)*
+- **카피 & 배너 통일**: `12쪽`/`12-page`·범용 `AI` 표기 금지(`KataGo` + 자연 문구), 일반 CTA 버튼 `$10` 미표기(`custom-review.html` 단일 `$10 Launch Price` 스펙 배지 유지), 전 페이지 스폰서 배너 **옵션 ③** 적용(`SPONSOR · Go Fellow와 함께할 바둑 파트너를 기다립니다 · 제휴 문의 →` / `SPONSOR · Partner with Go Fellow to reach global Go players · Inquire →`), 일간지 웹 Section 02 직하단 독립 `Buy Me a Coffee` 후원 바(`.bmc-support-bar`)·클릭형 `<button>` GA4(`poll_vote`) **1회 클릭 후 영구 잠금**(`hasVoted` 가드 + `disabled` + `pointer-events: none` + `localStorage` 새로고침 유지)·6개 섹션 `↑ 목차`/`↑ Contents` + 우하단 플로팅 탑(`↑`) 버튼 + 모바일 상단 안내(`PC로 보시면 보다 편하게 보실 수 있습니다`) 적용.
