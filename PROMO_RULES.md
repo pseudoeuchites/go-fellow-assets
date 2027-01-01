@@ -24,7 +24,13 @@
   - Substack: `https://gofellow.substack.com`
   - GitHub Pages: `https://thegofellow.com/`
   - **고정 바이오 링크 허브 (`links.html`, 배포 완료)**: `https://thegofellow.com/links.html` (`links.json` 매일 자동 동기화) — ① 오늘의 무료 일간지 ② 오늘의 복기판 ③ 오늘의 사활판 ④ `나만의 기보 해설집 만들기`(`30수 단위 정밀 분석 / 친절한 해설 / 인터랙티브 바둑판 제공` → `custom-review.html`) ⑤ `Buy Me a Coffee`(`지속 가능한 Go Fellow를 위해 후원하기` → 후원 홈 전용 `https://www.buymeacoffee.com/editorgofellow`). 모든 채널의 `link in bio`는 이 페이지 하나로 통일한다.
-  - **프로의 다음 한 수 영문 짧은 고정 주소 (`nextmove/index.html`)**: `https://thegofellow.com/nextmove/` — 화·목 `프로의 다음 한 수` 발행 시 `nextmove/index.html`의 타깃 경로를 최신 보드로 갱신한다(`?utm_source=...` 등 쿼리 파라미터 자동 보존, `lang` 미지정 시 영문 `lang=en` 기본 연결). Reddit·Discord·X·Threads 홍보 링크는 긴 한글 인코딩 URL 대신 `https://thegofellow.com/nextmove/?utm_source=...` 짧은 주소를 사용한다.
+  - **프로의 다음 한 수 · 사활 · 복기판 영문 짧은 직행 주소 (`nextmove/`, `tsumego/`, `review/index.html`) — 대문 링크 금지 철칙 (2027-01-02 확정)**:
+    - **프로의 다음 한 수·사활·복기 승부처를 홍보 자료로 쓸 때는 절대 대문(`https://thegofellow.com/`)을 걸지 말고, 반드시 사용자가 방금 본 문제를 바로 눌러 풀 수 있는 해당 인터랙티브 바둑판으로 직행하는 링크를 건다!** (대문으로 보내면 문제를 풀려는 흐름이 끊겨 유입·전환 효과가 0이 된다.)
+    - 매 호 발행 시 3개 짧은 고정 리다이렉트를 최신 보드로 동기화한다(`?utm_source=...`·`&move=N` 쿼리 자동 보존, `lang` 미지정 시 영문 `lang=en` 기본 연결):
+      - 프로의 다음 한 수 홍보 → **`https://thegofellow.com/nextmove/?utm_source=...`** (`nextmove/index.html`)
+      - 사활 문제 홍보 → **`https://thegofellow.com/tsumego/?utm_source=...`** (`tsumego/index.html`)
+      - 복기 승부처 홍보 → **`https://thegofellow.com/review/?utm_source=...`** (`review/index.html`)
+    - *(클릭 링크를 본문에 못 넣는 Instagram Reels만 `links.html` 바이오 허브 경유 예외 — 이 경우에도 `links.json` 최상단에 당일 사활판/다음 한 수 보드가 바로 보이게 유지한다.)*
   - **BMC 링크 엄격 분리 (2027-01-01 확정)**:
     - **후원 홈 전용** (`links.html` Card 05 & 일간지 웹 `.bmc-support-bar`): `https://www.buymeacoffee.com/editorgofellow` (`Stripe Express` 한국 정산 연결 완료)
     - **맞춤 기보 해설집 Shop 직접 결제 전용** (`custom-review.html` CTA): `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5` — 일반 CTA 버튼 `$10` 미표기, `custom-review.html` 내 단일 **`$10 Launch Price`** 스펙 배지로만 가격 표기, **`12쪽`/`12-page`·범용 `AI` 표기 금지**(`KataGo` + 자연스러운 편집 문구), **`0–48h delivery`** 무제한 접수(폭주 시에만 신규 주문 버튼 `Pause` 또는 `$15+` 인상). Shop 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`** + 3항목 안내(① Color/ID ② Rank (optional) ③ Buyer name). 보조 접수 이메일 `editor@thegofellow.com`.

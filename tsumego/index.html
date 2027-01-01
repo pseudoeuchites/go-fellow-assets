@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Tsumego · Go Fellow</title>
+  <meta name="description" content="Interactive daily Go tsumego board with guided answers and variations — Go Fellow." />
+  <meta property="og:title" content="Daily Tsumego · Go Fellow" />
+  <meta property="og:description" content="Solve today's interactive life-and-death tsumego on the board." />
+  <meta property="og:type" content="website" />
+  <script>
+    (function () {
+      var target = "../발행/데일리-제1호/tsumego-issue-01.html";
+      var params = new URLSearchParams(window.location.search);
+      if (!params.has("lang")) params.set("lang", "en");
+      var qs = params.toString();
+      window.location.replace(target + (qs ? "?" + qs : "") + window.location.hash);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=../%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en" />
+  </noscript>
+</head>
+<body style="background:#F2ECE0;color:#171614;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+  <p>Loading Daily Tsumego board… <a href="../%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en" style="color:#A83226;">Open directly</a></p>
+</body>
+</html>
