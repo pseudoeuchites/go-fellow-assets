@@ -116,14 +116,14 @@ Today’s comic was inspired by yesterday’s Wuhan "East Lake Ten Games," where
    `[Official Launch] Go Fellow Issue 01 — Free Daily Go Journal, Fan Tingyu vs. Gu Zihao Board & Friday Tsumego`
 3. **Body 칸**에 그대로 입력하고 **게시 버튼 전 멈춰서 보고**하세요:
 ---
-Happy New Year, everyone! Today (January 1, 2027) we officially launched **Go Fellow**, a free daily Go · Baduk · Weiqi journal designed as a crisp 5-minute morning brief — featuring global pro news (Korea, Japan, China, EGF/AGA/OGS), one featured game with an interactive KataGo review board, a playable daily tsumego (Mon/Wed/Fri) or Pro Next Move quiz (Tue/Thu), and a 4-panel Go comic. Everything runs straight in the browser with no login required.
+Happy New Year everyone! I just launched Go Fellow, a small free daily Go site with pro game boards and a daily tsumego (Mon/Wed/Fri) or Pro Next Move puzzle (Tue/Thu), all playable directly in the browser.
 
-**Inside Inaugural Issue 01:**
-- **Featured Game:** Fan Tingyu 9p (B) vs. Gu Zihao 9p (W) from Wuhan’s East Lake Ten Games (`B+R`, 189 moves) — explore the move-150 swing directly on the interactive board: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&move=150&utm_source=ogs&utm_medium=community
-- **Friday Tsumego (Black to play):** Rather than thrusting straight between White’s two stones, start by reading moves that narrow White’s outside escape route — and mind the diagonal ladder at the end. Try it on the playable board: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en&utm_source=ogs&utm_medium=community
-- **Full Inaugural Issue 01 (free):** https://thegofellow.com/?utm_source=ogs&utm_medium=community
+In today's Issue 01:
+- Fan Tingyu 9p (B) vs. Gu Zihao 9p (W) from Wuhan's East Lake Ten Games (B+R, 189 moves). Move 150 was the big turning point on the bottom side: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/review-donghu-fan-gu.html?lang=en&move=150&utm_source=ogs&utm_medium=community
+- Friday Tsumego (Black to play): Try narrowing White's outside escape before pushing between the two stones, and watch out for the diagonal ladder at the end: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/tsumego-issue-01.html?lang=en&utm_source=ogs&utm_medium=community
+- Full Issue 01: https://thegofellow.com/?utm_source=ogs&utm_medium=community
 
-Feedback from the OGS community is always welcome — hope Issue 01 kicks off your 2027 on a fun note!
+Would love any honest feedback from folks here on the boards or problems.
 ---
 
 ==================================================

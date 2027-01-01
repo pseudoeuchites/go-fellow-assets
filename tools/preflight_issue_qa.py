@@ -124,6 +124,11 @@ def check_promo_and_muse(promo_dir: Path, issue_num: int, errors: list[str]) -> 
     expected_prefix = f"reel_{date_str}_{issue_tag}_"
     if not any(m.name.startswith(expected_prefix) for m in mp4s):
         errors.append(f"[{promo_dir}] No dated+issue-numbered reel matching '{expected_prefix}*.mp4' (found {[m.name for m in mp4s]})")
+    # From Issue 02 onward, 4-panel comics are strictly banned from promo/reels (tsumego + nextmove only)
+    if issue_num >= 2:
+        for m in mp4s:
+            if "comic" in m.name.lower():
+                errors.append(f"[{promo_dir}] Banned comic reel found: {m.name} (promo reels must be tsumego or nextmove only!)")
 
     muse_path = promo_dir / "MUSE_PROMPT.md"
     if not muse_path.exists():
@@ -137,6 +142,14 @@ def check_promo_and_muse(promo_dir: Path, issue_num: int, errors: list[str]) -> 
     for req_phrase in ("Draft saved", "Continue", "Publish", "9:16", date_str, "Add link", "Preview", "utm_medium=web_banner"):
         if req_phrase not in mtxt:
             errors.append(f"[MUSE_PROMPT.md] Missing mandatory safety phrase: '{req_phrase}'")
+    if issue_num >= 2 and ("comic-4panel" in mtxt or "_comic" in mtxt):
+        errors.append("[MUSE_PROMPT.md] References banned 4-panel comic in promo (comics are banned as promo material from Issue 02+)")
+    # Ban raw markdown `**` inside pasteable promo copy blocks (`--- ... ---`)
+    for idx, blk in enumerate(re.findall(r"\n---\n(.*?)\n---", mtxt, re.S), 1):
+        if "**" in blk:
+            errors.append(f"[MUSE_PROMPT.md] Pasteable promo copy block #{idx} contains raw markdown '**' (banned to avoid broken formatting & AI slop look!)")
+        if issue_num >= 2 and blk.count("—") > 1:
+            errors.append(f"[MUSE_PROMPT.md] Pasteable promo copy block #{idx} overuses em-dash '—' ({blk.count('—')} times — rewrite in natural human tone!)")
 
 
 def check_live_urls(issue_dir: Path, errors: list[str]) -> None:
