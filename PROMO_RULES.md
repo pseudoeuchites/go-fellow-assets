@@ -59,7 +59,7 @@
 앤티그래비티는 발행본 조립 완료 직후 아래 파일을 `promo/YYYY-MM-DD/`(그 날짜 폴더)에 일괄 생성한다(카피 `READY_TO_POST.md`·`MUSE_PROMPT.md`·검수 `check_log.txt` 포함). **`마케팅팀장`(메타 뮤즈)은 웹/코드·Git 본체 쓰기 권한 없이 이 폴더를 읽기 전용으로만 읽어** 8개 채널 업로드 준비/실행을 담당한다. *(예외: 오직 `해설집/` 폴더 정리만 허용.)*
 1. `READY_TO_POST.md` & `MUSE_PROMPT.md` — 채널별 영문 본문·캡션·해시태그·UTM 링크 통합본 (**마크다운 `**` 0건, AI 홍보체 0건, 실제 바둑 동호인이 쓴 담백한 사람 말투, 4컷 만화 언급·첨부 0건**)
 2. `reel_YYYY-MM-DD_issueNN_tsumego.mp4` 또는 `reel_YYYY-MM-DD_issueNN_nextmove.mp4` (또는 `_quiz.mp4`) — **날짜·호수·유형 명시 당일 릴스** (`reel_today.mp4` 및 `*_comic*.mp4` 사용 금지)
-3. `card_static.png` — X·Reddit·OGS·폴백용 정지 이미지 (**실제 바둑판 승부처 비교 PNG 또는 사활/다음 한 수 바둑판 PNG만 사용, 4컷 만화 금지**)
+3. `board_YYYY-MM-DD_issueNN_nextmove.png` / `card_static.png` — **Reddit(`r/baduk`) · Discord(Go Magic·BenKyo·OSR) · OGS 전용 정지 바둑판 PNG** (실제 바둑판 승부처 비교 PNG 또는 사활/다음 한 수 `A–E` 정지 바둑판 PNG — 4컷 만화 금지, 9:16 릴스 MP4는 Instagram·Threads·X 전용)
 4. `pdf_teaser_2p.png` — **맞춤 기보 해설집 샘플 2쪽 티저** (배포 완료 샘플에서 발췌, `12쪽`/`12-page`·범용 `AI` 금지, `KataGo` + 자연스러운 편집 문구 사용)
 5. `patreon_issue_NN_card.jpg` — **Patreon 시각 요약 카드** (100% 자체 에셋 기반, 언론사 보도사진 제외)
 6. `check_log.txt` — 자동 1차 검수 결과 (`돌벗` 텍스트 0건, `**` 0건, AI slop 표현 0건, 4컷 만화 홍보 첨부 0건, 내부 경로 0건, SGF ID 0건, `?lang=en`·UTM 정상 여부, `12쪽`/`12-page`·범용 `AI` 0건, BMC 후원 홈 vs Shop 직접 결제 URL 분리 정상 여부, `custom-review.html` 단일 `$10 Launch Price` 배지 정상 여부)
@@ -70,10 +70,11 @@
 - **Instagram (`editor.gofellow`) + Threads (`editor.gofellow`)**: 매일 사활 또는 프로의 다음 한 수 릴스 1건 (`마케팅팀장` 뮤즈가 승인 후 직접 업로드). 4컷 만화·캐러셀 업로드 금지. 짧고 담백한 사람 말투 1~2줄(`**` 금지) + 해시태그 5개(`#baduk #weiqi #gogame #tsumego #gofellow`).
 - **Substack (`gofellow.substack.com`)**: 평일(월~금, 토·일 휴간; 월요일은 금·토·일 주말 소식 1.2~1.5배 확장판) 풀 본문 발행 + Notes 1건(당일 핵심 대국 승부처 또는 사활 한 줄 — 4컷 만화 금지, `**` 금지). 구독 안내 문구는 국문 `평일(월~금) 아침 5분` / 영문 `Every weekday (Mon–Fri)` 통일. 테마 고정값: 배경 `#F2ECE0` · 강조 `#A83226` · 폰트 `Lora`. 최상단 고정 인트로 `"세계 바둑 소식을 5분 남짓한 시간으로 만나보세요. 대국 해설과 사활 풀이도 당신을 기다립니다."`(영문 1:1 대응) 및 공용 수묵 웹 에디션 배너(`assets/banners/web_edition_banner_en/ko.jpg`, 책 이모지 금지, 배너 아래 독립 텍스트 링크 병기 + `Add link` 수동 연결).
 - **X (`@EditorGoFellow`)**: 평일 1~2트윗 (담백한 바둑 얘기 1~2줄 + 사활/다음 한 수 릴스 또는 승부처 바둑판 PNG + UTM 링크, `**` 금지).
-- **Reddit (`u/Editor_GoFellow`, `r/baduk`)**: 화요일(빅매치 승부처 바둑판 PNG 또는 프로의 다음 한 수 릴스 + 복기판/보드 링크는 댓글 1줄), 금요일(오늘의 사활 바둑판 PNG/릴스 + 풀이 링크는 댓글 1줄). **4컷 만화·AI 일러스트 절대 업로드 금지! 광고 톤 최대한 배제(제목·본문에 뉴스레터·구독·사이트 홍보 문구·`**`·em-dash(`—`)·불릿 홍보문 금지, 순수 바둑 수읽기 공유 톤만 유지).**
+- **채널별 미디어 규격 고정 (2027-01-02 확정)**: **9:16 릴스 MP4 (`reel_YYYY-MM-DD_issueNN_*.mp4`)** = **Instagram · Threads · X 전용** / **정지 바둑판 PNG (`board_YYYY-MM-DD_issueNN_*.png` 또는 `card_static.png`, 홍보 크롬 없는 깔끔한 바둑판)** = **Reddit(`r/baduk`) · Discord(Go Magic·BenKyo·OSR) · OGS 전용** (Reddit·Discord에는 9:16 릴스 영상 업로드 금지).
+- **Reddit (`u/Editor_GoFellow`, `r/baduk`)**: 화요일(빅매치 승부처 또는 프로의 다음 한 수 정지 바둑판 PNG + 복기판/보드 링크는 댓글 1줄), 금요일(오늘의 사활 정지 바둑판 PNG + 풀이 링크는 댓글 1줄). **9:16 릴스 영상·4컷 만화·AI 일러스트 절대 업로드 금지! 광고 톤 최대한 배제(제목·본문에 뉴스레터·구독·사이트 홍보 문구·`**`·em-dash(`—`)·불릿 홍보문 금지, 순수 바둑 수읽기 공유 톤만 유지).**
   - **`r/baduk` 제재 방어 원칙 (2026-12-28 확정)**: 스팸 밴 방지를 위해 **일반 바둑 글 댓글 선행 + 홍보 링크는 본문이 아니라 댓글 1줄 절제**.
-- **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
-- **Discord (`editor.gofellow`)**: 화요일(복기판), 수요일(사활판) — 각 서버 지정 채널 규정 준수.
+- **OGS (`editorgofellow`, `forums.online-go.com`)**: 수요일 1건 (정지 바둑판 PNG + 무료 턴제 사활판 + 좌표 없는 한 줄 힌트).
+- **Discord (`editor.gofellow`)**: 화요일(복기판/프로의 다음 한 수 **정지 바둑판 PNG** + 1줄 링크), 수요일(사활판 **정지 바둑판 PNG** + 1줄 링크) — 9:16 릴스 영상 대신 정지 PNG만 사용, 각 서버 지정 채널 규정 준수.
 - **Gmail (발신: 당분간 `editor.gofellow@gmail.com` 유지 — `Send mail as` 및 `FRESH15` 해제는 2027-01-14 이후 / 공식 수신·표기: `editor@thegofellow.com`)**: 목요일 주 1회 3~5통 발송 (구독자 1,000명 전은 유튜버·AGA 클럽·Substack 상호추천·`세계바둑(baduk.life)` 등 비영어권 바둑 DB 제작자 정식 영문권 교류/상호 링크 협업 중심, 이후 바둑 업체 스폰서 영업). *(※ `baduk.life` 등 외부 DB 사이트는 무단 크롤링·스크래핑 절대 금지, 1차 확인·UI 벤치마킹·정식 협업 제안용으로만 활용.)*
 - **Patreon (`GoFellow`)**: 월 1회 월간지 PDF 업로드 (연동된 IG·X 자동 노출). 게시물에는 반드시 자체 에셋 기반 시각 요약 카드(`patreon_issue_NN_card.jpg`, 언론사 보도사진 제외)를 첨부한다.
 - **루트·SEO·폼 보안 원칙 (2026-12-31 확정 · 2027-01-01 갱신)**: `index.html` = 최신호 영문 일간지 1면(매 호 동기화), `links.html` = 배포 완료 SNS 바이오 허브, `robots.txt`/`sitemap.xml`은 매 호 갱신한다. 비공개 구글 폼(`https://docs.google.com/forms/d/e/1FAIpQLSdimhEhJxOc0mgTI6WVIh7lAOGLFOki4jZgOBSPes_VZRI01g/viewform`) 링크는 공개 웹(`custom-review.html`)에 절대 노출하지 않고 **Buy Me a Coffee 결제 완료 화면(`Confirmation message`)에서만 비공개 안내**(`창을 닫지 말고 반드시 링크 클릭` 굵은 긴급 SGF 업로드 경고 포함)하며, Google Form에는 국·영문 **스팸/정크 메일함 확인 안내(`editor.gofellow@gmail.com` 발송)**를 포함한다. 접수 시 BMC 결제 내역과 1:1 대조한다.
