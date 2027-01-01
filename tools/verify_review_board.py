@@ -110,6 +110,7 @@ const sandbox = {
     title: '',
     body: makeEl('body', 'body'),
     getElementById: getEl,
+    addEventListener: () => {},
     querySelectorAll: (sel) => {
       if (sel === '.seg button') return segBtns;
       if (sel === '.tab-mini button') return gmBtns;

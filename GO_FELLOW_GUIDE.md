@@ -427,3 +427,4 @@
   - **발행 시각**: 평일(월~금) 오전 8시(미국 동부 기준, `8:00 AM ET`). 푸터 표준: **`Published by Euchites · Seoul`**.
   - **구독 바 확정 카피**: 일간지 `세계 바둑 소식을 메일로 받아 5분 동안 읽어보세요` / `Read Global Go News in 5 Minutes — Straight in Your Inbox` (`사활·행마` 명시). 보드·링크 허브 `Go Fellow는 평일(월~금) 오전 8시(미국 동부 기준), 5분으로 간추린 세계 바둑 소식을 전해 드립니다.` / `Go Fellow delivers a 5-minute global Go brief every weekday at 8:00 AM ET.`.
   - **재사용 `Pro's Next Move` 파이프라인**: `tools/modal_nextmove.py` (2-phase 6수 화면 내 로컬 롤아웃) + `tools/nextmove_template.html` (실사 SVG + `assets/sounds/katrain_embedded_mp3.json` 내장 오디오, `pvStep > 0` 시 A~E 마커 숨김, PC 스폰서 좌측 바둑판 하단 와이드 배치) + `tools/build_nextmove_page.py` + `tools/verify_nextmove_board.py`.
+  - **3종 인터랙티브 보드 공통 KaTrain 내장 오디오 표준**: 복기판·사활판·프로의 다음 한 수 모두 `<script id="katrain-audio-b64">` 내장 MP3 + `ctx.resume().then(...)` 비동기 대기 + 전역 `pointerdown`/`keydown`/`touchstart` `unlock()` 적용 (`tools/verify_html_assets.py` 자동 검증 강제).

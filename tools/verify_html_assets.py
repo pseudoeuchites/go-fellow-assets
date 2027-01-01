@@ -96,6 +96,15 @@ def main(argv: list[str]) -> int:
             if 'aria-label="Sponsor Banner"' in txt or 'class="sponsor-slot"' in txt or 'class="sponsor"' in txt:
                 errors.append(f"[{name}] External sponsor ad found on ad-free page!")
 
+        # 5. Interactive board unified KaTrain audio regression checks
+        if re.match(r"^(review|tsumego|nextmove)-.*\.html$", hp.name):
+            if 'id="katrain-audio-b64"' not in txt:
+                errors.append(f"[{name}] Missing embedded KaTrain audio script id=\"katrain-audio-b64\"")
+            if not re.search(r"ctx\.resume\(\)[\s\S]{0,140}\.then\(", txt):
+                errors.append(f"[{name}] Missing async ctx.resume().then(...) wait before AudioBufferSource.start()")
+            if "pointerdown" not in txt:
+                errors.append(f"[{name}] Missing global pointerdown unlock listener for AudioContext")
+
     if errors:
         print(f"VERDICT: FAIL ({len(errors)} errors across {len(argv)} HTMLs, {checked_imgs} images checked)")
         for e in errors:

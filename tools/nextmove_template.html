@@ -725,7 +725,7 @@ __KATRAIN_AUDIO_B64__
     }
 
     async function preloadHttpWavBuffers() {
-      if (wavUpgradeStarted || location.protocol === "file:") return;
+      if (wavUpgradeStarted || (typeof location !== "undefined" && location.protocol === "file:")) return;
       const ctx = getAudioContext();
       if (!ctx || typeof fetch !== "function") return;
       wavUpgradeStarted = true;
@@ -1558,6 +1558,9 @@ __KATRAIN_AUDIO_B64__
       NEXT_MOVE_DATA = JSON.parse(raw);
     }
     SoundEngine = createSoundEngine(NEXT_MOVE_DATA.soundBase);
+    ["pointerdown", "keydown", "touchstart"].forEach(ev => {
+      document.addEventListener(ev, () => { if (SoundEngine) SoundEngine.unlock(); }, { capture: true, passive: true });
+    });
     document.getElementById("langKo").addEventListener("click", () => { lang = "ko"; renderAll(); });
     document.getElementById("langEn").addEventListener("click", () => { lang = "en"; renderAll(); });
     document.getElementById("soundToggle").addEventListener("click", () => { SoundEngine.unlock(); SoundEngine.toggle(); renderAll(); });

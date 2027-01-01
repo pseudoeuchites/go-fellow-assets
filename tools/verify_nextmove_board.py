@@ -183,6 +183,7 @@ const sandbox = {
     getElementById: (id) => byId[id] || (byId[id] = makeEl("div", id)),
     createElement: (t) => makeEl(t),
     createElementNS: (_, t) => makeEl(t),
+    addEventListener: () => {},
   },
 };
 vm.createContext(sandbox);

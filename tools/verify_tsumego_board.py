@@ -166,6 +166,7 @@ const sandbox = {
   document: {
     title: '',
     getElementById: getEl,
+    addEventListener: () => {},
     querySelectorAll: (sel) => {
       if (sel === '.tab-btn') return tabBtns;
       if (sel === '.lang-grp button') return langBtns;
