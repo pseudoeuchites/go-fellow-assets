@@ -358,7 +358,7 @@
 ### 8-3. 설치된 로컬 스킬 & 인터랙티브 복기 해설판 스택
 
 - 설치된 스킬(`.agents/skills/`): `go-commentary-master`(복기 해설 표준 파이프라인), `ui-ux-pro-max`(웹 UI), `ai-motion-studio`(CPU 전용, FFmpeg 계열), `sepia`(탈 AI 문체).
-- **홍보 릴스 생성 스택 (`v3.1` 확정, 2027-01-01 개정)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`, 구축 완료) + 기존 `KaTrain` WAV 돌소리 + 간결한 자막/보이스오버** 사용(2019 인텔 아이맥 최적화). **4컷 만화 홍보 릴스는 전면 폐기**, 오직 **사활·프로의 다음 한 수 퀴즈 릴스(30–40초 완결 해설 아크: 문제+카운트다운 → 인주색 함정수 → 클린 리셋 → 먹색 정답+2초 정지 → CTA)** 전용으로 운영한다. 하단 워터마크 없음.
+- **홍보 릴스 생성 스택 (`v3.1` 확정, 2027-01-01 개정)**: **`remotion` 제외** — **`/usr/local/bin/ffmpeg` + Python(`tools/build_promo_reel.py` [월·수·금 사활 3회] + `tools/build_nextmove_reel.py` [화·목 프로의 다음 한 수 5지선다 2회], 구축 완료) + 기존 `KaTrain` WAV 돌소리 + 간결한 자막/보이스오버** 사용(2019 인텔 아이맥 최적화). **주 5회 릴스 편성표 = 사활 3회(월·수·금) + 프로의 다음 한 수 2회(화·목)** (**4컷 만화 릴스 전면 폐기**). 하단 워터마크 없음.
 - 인터랙티브 복기 해설판 기준 스택(상세 기준은 [AGENTS.md](AGENTS.md) 참고):
   - 독자용 웹 복기판: **`yewang/besogo`**(기보 뷰어) + **`yzyray/LizziePlayer`**(승률 그래프) + **`deebloo/go-board`**(돌 효과음) + 검증된 해설/변화도 (GitHub Pages 호환)
   - 분석 엔진: `SGF → KataGo` 2-pass(**Modal T4 GPU 기본** `tools/modal_katago.py` / Colab·Kaggle 백업) + `KaTrain`(MIT) `ScoreLoss` 실수 자동 선별 (`KaiQin04/kgteach` MCP/검증 참고)
@@ -397,7 +397,8 @@
   - `tools/go_rules_facts.py` — 자체 Python 바둑 룰 엔진(활로·단수·따냄·패 팩트 JSON) + 정식 SGF 메인 브랜치 파서 내장
   - `tools/joseki_match.py` + `tools/go_knowledge/` — `yusaaki/JosekiExtraction` 10×10 8대칭 매칭 + 현대 신정석 DB
   - `tools/verify_commentary.py` — `moku` 방식 환각 자동 차단
-  - `tools/build_promo_reel.py` — `ffmpeg` 기반 9:16 홍보 릴스 생성 스크립트(`remotion` 제외, ElevenLabs 성우 MP3 + 뉴스 사진 오프닝 카드 + `edge-tts` 폴백 지원)
+  - `tools/build_promo_reel.py` — `ffmpeg` 기반 월·수·금 `오늘의 사활` 9:16 홍보 릴스 생성기 (`remotion` 제외)
+  - `tools/build_nextmove_reel.py` — `ffmpeg` 기반 화·목 `프로의 다음 한 수` 5지선다 비교 9:16 홍보 릴스 표준 생성기 (`nextmove-*.json` + 보이스오버 MP3/WAV + KaTrain WAV 돌소리 자동 믹싱)
   - `tools/build_review_pdf.py` — 맞춤 기보 해설집 PDF 생성 스크립트
   - `tools/nextmove_template.html`, `tools/inject_katago_review.py`
 - **웹·운영 자산 (구축·배포 완료)**:
