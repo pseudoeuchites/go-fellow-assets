@@ -153,7 +153,7 @@
     .board-toast.tier5 { background: rgba(168, 50, 38, 0.95); }
 
     .opt-hit { cursor: pointer; }
-    .opt-hit:hover .opt-ring { stroke-width: 2.8; }
+    .opt-hit:hover .opt-label { fill: #7E1E15; font-size: 27px; }
 
     /* Right Panel */
     .kicker {
@@ -1553,7 +1553,7 @@
       }
     }
 
-    // High-contrast clickable A–E markers (hidden while PV moves are playing: pvStep > 0)
+    // Pure bold letter A–E markers (ZERO circles of any kind; hidden while PV moves are playing: pvStep > 0)
     if (pvStep === 0) {
       const tierFill = { 1: "#1E6B43", 2: "#4A4945", 3: "#76746E", 4: "#6B5846", 5: "#A83226" };
       NEXT_MOVE_DATA.options.forEach(opt => {
@@ -1561,34 +1561,25 @@
         if (r < v.rowMin || r > v.rowMax || c < v.colMin || c > v.colMax) return;
         if (pvMarks[rcToKey(r, c)]) return;
         const cx = xOf(c), cy = yOf(r);
+        const hitHalf = cell * 0.44;
         const grp = elSvg("g", {
           class: "opt-hit", tabindex: "0", role: "button",
-          "aria-label": `Option ${opt.label} ${opt.gtp}`,
-          filter: "url(#badgeShadow)"
+          "aria-label": `Option ${opt.label} ${opt.gtp}`
         });
 
-        const bgFill = revealed ? tierFill[opt.tier] : "#FBF8F1";
-        const fgFill = revealed ? "#FAF7F0" : "#171614";
-        const isAct = revealed && activeOpt === opt.label;
-        const badgeR = isAct ? 19 : 17;
+        const accent = revealed ? tierFill[opt.tier] : "#A83226";
 
-        grp.appendChild(elSvg("circle", {
-          cx, cy, r: badgeR, class: "opt-ring",
-          fill: bgFill,
-          stroke: isAct ? "#FAF7F0" : (revealed ? bgFill : "#171614"),
-          "stroke-width": isAct ? 2.8 : 2.1,
-          "fill-opacity": 0.96
+        // Generous invisible rectangular click target (0 <circle> elements inside opt-hit)
+        grp.appendChild(elSvg("rect", {
+          x: cx - hitHalf, y: cy - hitHalf, width: hitHalf * 2, height: hitHalf * 2,
+          fill: "transparent", stroke: "none"
         }));
-        if (isAct) {
-          grp.appendChild(elSvg("circle", {
-            cx, cy, r: badgeR + 3, fill: "none", stroke: "#171614", "stroke-width": 1.6
-          }));
-        }
 
         const txt = elSvg("text", {
-          x: cx, y: cy + 5.8, "text-anchor": "middle",
-          "font-size": 16.5, "font-weight": 800,
-          "font-family": "Georgia, serif", fill: fgFill
+          x: cx, y: cy + 8.5, "text-anchor": "middle", class: "opt-label",
+          "font-size": 25, "font-weight": 900,
+          "font-family": "Georgia, serif", fill: accent,
+          "paint-order": "stroke", stroke: "#DCBA79", "stroke-width": 5.5, "stroke-linejoin": "round"
         });
         txt.textContent = opt.label;
         grp.appendChild(txt);

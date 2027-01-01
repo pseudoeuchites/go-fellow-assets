@@ -194,8 +194,21 @@ function countOptHits() {
   return (byId.nmBoard.children || []).filter(ch => ch && ch.attrs && ch.attrs.class === "opt-hit").length;
 }
 
-// Initial state: all 5 A-E markers must be visible
+// Verify A-E markers contain ZERO <circle> elements (pure bold letters only, never confused with stones)
+function verifyNoCirclesInMarkers() {
+  const hits = (byId.nmBoard.children || []).filter(ch => ch && ch.attrs && ch.attrs.class === "opt-hit");
+  for (const grp of hits) {
+    for (const child of (grp.children || [])) {
+      if (child.tagName === "circle") {
+        throw new Error(`Forbidden <circle> inside opt-hit marker (${grp.attrs["aria-label"]}) — use bare bold letter + transparent <rect> hit area only`);
+      }
+    }
+  }
+}
+
+// Initial state: all 5 A-E markers must be visible with zero <circle> elements
 if (countOptHits() !== 5) throw new Error(`Expected 5 opt-hit markers initially, got ${countOptHits()}`);
+verifyNoCirclesInMarkers();
 
 // Test Show Answer & Try Again
 byId.revealBtn.click();

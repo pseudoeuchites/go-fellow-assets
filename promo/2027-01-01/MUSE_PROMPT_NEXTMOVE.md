@@ -32,7 +32,7 @@ Which move would you play before seeing the answer? You can click through all fi
 Fan Tingyu vs. Gu Zihao, move 101. White just cut into the upper right and five local replies (A through E) all look tempting at first glance.
 
 Only one keeps the edge sealed without losing sente. Interactive 5-choice board (all five 6-move lines):
-https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html?lang=en&utm_source=threads&utm_medium=social
+https://thegofellow.com/nextmove/?utm_source=threads&utm_medium=social
 
 ---
 
@@ -43,7 +43,7 @@ https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C
 Fan Tingyu vs. Gu Zihao (Move 101). White cuts into the upper right. Five moves look playable, A through E, but four of them drop 3.6 to 10.6 points right away.
 
 Try all 5 lines on the board:
-https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html?lang=en&utm_source=x&utm_medium=social
+https://thegofellow.com/nextmove/?utm_source=x&utm_medium=social
 - 멈춤 지점: 작성 완료 화면 캡처 후 최종 `Post` 클릭 직전 대기.
 
 ---
@@ -59,7 +59,7 @@ Move 101 from Fan Tingyu vs Gu Zihao: which of A-E would you play as Black?
 White just pushed into the upper right (marked). At first glance A through E all look like normal local replies, so I checked all five with KataGo. Four of them drop between 3.6 and 10.6 points right away, mostly from giving up the corner or losing sente on the side. Curious which one you'd pick before checking the variations.
 - 멈춤 지점: 업로드 미리보기 캡처 후 최종 `Post` 클릭 직전 대기 (사용자가 직접 `Post` 클릭).
 - 사용자가 게시한 뒤에만 달 첫 번째 댓글 1줄:
-If anyone wants to click through the 6-move KataGo lines for all five options, I put the position on a free board here: https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html?lang=en&utm_source=reddit&utm_medium=community
+If anyone wants to click through the 6-move KataGo lines for all five options, I put the position on a free board here: https://thegofellow.com/nextmove/?utm_source=reddit&utm_medium=community
 
 ---
 
@@ -67,12 +67,12 @@ If anyone wants to click through the 6-move KataGo lines for all five options, I
 - 중요: 9:16 영상 업로드 금지! 반드시 정지 바둑판 PNG 1장(`/Users/leeyoujeong/Desktop/gofellow/promo/2027-01-01/board_2027-01-01_issue01_nextmove.png`) + 아래 서버별 UTM 링크를 각 서버 지정 퍼즐/기보 채널에 게시.
 - Go Magic:
 Interesting move-101 shape problem from Fan Tingyu vs Gu Zihao (East Lake Ten Games). Which of A-E would you play? Interactive board with all five 6-move KataGo lines:
-https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html?lang=en&utm_source=discord&utm_medium=community&utm_campaign=gomagic
+https://thegofellow.com/nextmove/?utm_source=discord&utm_medium=community&utm_campaign=gomagic
 
 - BenKyo:
 Interesting move-101 shape problem from Fan Tingyu vs Gu Zihao (East Lake Ten Games). Which of A-E would you play? Interactive board with all five 6-move KataGo lines:
-https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html?lang=en&utm_source=discord&utm_medium=community&utm_campaign=benkyo
+https://thegofellow.com/nextmove/?utm_source=discord&utm_medium=community&utm_campaign=benkyo
 
 - OSR:
 Interesting move-101 shape problem from Fan Tingyu vs Gu Zihao (East Lake Ten Games). Which of A-E would you play? Interactive board with all five 6-move KataGo lines:
-https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html?lang=en&utm_source=discord&utm_medium=community&utm_campaign=osr
+https://thegofellow.com/nextmove/?utm_source=discord&utm_medium=community&utm_campaign=osr

@@ -348,20 +348,18 @@ def render_board_svg(data: dict, active_opt: Optional[dict], pv_step: int, show_
         ring_c = "#FAF7F0" if lcol == "B" else "#A83226"
         parts.append(f'<circle cx="{x_of(lc)}" cy="{y_of(lr)}" r="{stone_r * 0.40:.1f}" fill="none" stroke="{ring_c}" stroke-width="3.4"/>')
 
-    # A–E markers strictly during Hook only (hidden during 1–6 move playback!)
+    # A–E markers strictly during Hook only (ZERO circles — pure bold letter only; hidden during 1–6 move playback!)
     if show_markers:
         for opt in data["options"]:
             r, c = gtp_to_rc(opt["gtp"])
             if not (rmin <= r <= rmax and cmin <= c <= cmax):
                 continue
             cx, cy = x_of(c), y_of(r)
-            parts.append('<g filter="url(#badgeShadow)">')
-            parts.append(f'<circle cx="{cx}" cy="{cy}" r="25.5" fill="#FBF8F1" stroke="#171614" stroke-width="3.2" fill-opacity="0.97"/>')
             parts.append(
-                f'<text x="{cx}" y="{cy + 9.2}" text-anchor="middle" font-family="Georgia, serif" '
-                f'font-size="26" font-weight="800" fill="#171614">{html.escape(opt["label"])}</text>'
+                f'<text x="{cx}" y="{cy + 13.0}" text-anchor="middle" font-family="Georgia, serif" '
+                f'font-size="40" font-weight="900" fill="#A83226" '
+                f'paint-order="stroke" stroke="#DCBA79" stroke-width="8.0" stroke-linejoin="round">{html.escape(opt["label"])}</text>'
             )
-            parts.append("</g>")
 
     parts.append("</svg>")
     return "".join(parts)
