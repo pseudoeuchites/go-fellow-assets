@@ -8,7 +8,7 @@ Prevents live GitHub Pages 404s (such as untracked local images like
   2. Board header logos (`brand-link` / `brand-mark`) MUST point to `https://thegofellow.com/`
      (NEVER `substack.com`).
   3. Every site HTML page (`index.html`, `issue-*.html`, `review-*.html`, `tsumego-*.html`,
-     `links.html`, `custom-review.html`) MUST include `Published by Euchites · South Korea`.
+     `links.html`, `custom-review.html`) MUST include `Published by Euchites · Seoul`.
   4. `links.html` and `custom-review.html` MUST contain 0 external sponsor ads.
 
 Usage:
@@ -88,8 +88,8 @@ def main(argv: list[str]) -> int:
                 errors.append(f"[{name}] Header logo links to wrong URL: {href} (must be https://thegofellow.com/)")
 
         # 3. Footer attribution check
-        if "Published by Euchites · South Korea" not in txt:
-            errors.append(f"[{name}] Missing footer line 'Published by Euchites · South Korea'")
+        if "Published by Euchites · Seoul" not in txt:
+            errors.append(f"[{name}] Missing footer line 'Published by Euchites · Seoul'")
 
         # 4. Zero external sponsor ads on links.html and custom-review.html
         if hp.name in ("links.html", "custom-review.html"):

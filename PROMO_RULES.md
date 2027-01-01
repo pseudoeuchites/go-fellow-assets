@@ -29,13 +29,18 @@
     - **맞춤 기보 해설집 Shop 직접 결제 전용** (`custom-review.html` CTA): `https://buymeacoffee.com/editorgofellow/extras/checkout/a3963931-d8aa-4279-8a9c-2f12766a75a5` — 일반 CTA 버튼 `$10` 미표기, `custom-review.html` 내 단일 **`$10 Launch Price`** 스펙 배지로만 가격 표기, **`12쪽`/`12-page`·범용 `AI` 표기 금지**(`KataGo` + 자연스러운 편집 문구), **`0–48h delivery`** 무제한 접수(폭주 시에만 신규 주문 버튼 `Pause` 또는 `$15+` 인상). Shop 접수 규격 **`19×19 SGF · even or handicap up to 9 stones`** + 3항목 안내(① Color/ID ② Rank (optional) ③ Buyer name). 보조 접수 이메일 `editor@thegofellow.com`.
   - **맞춤 기보 해설집 주문 워크플로우 (`해설집/`, 2027-01-01 확정)**: `해설집/주문/`(에디터가 결제 확인된 SGF 배치) → `해설집/제작/<수령이메일>/GoFellow_Review_<바둑ID>.pdf`(앤티그래비티가 **Modal T4 + `go-commentary-master` + `build_review_pdf.py`**로 생성; 고객 QR 인터랙티브 보드는 별도 웹 폴더 `custom-boards/`에 호스팅) → 에디터 확인 후 지시 시 **뮤즈가 Gmail 발송(`To:` = 폴더명) + 구글 시트 `🟢 발송완료` 표기 + `해설집/발송완료/` 이동 + 이동 후 5일 경과 폴더 휴지통 삭제**. *(웹/코드·Git 본체 파일은 여전히 뮤즈 쓰기 금지·읽기 전용 유지 — 오직 `해설집/` 폴더 정리만 예외 허용!)*
 - 영문 보드 링크는 반드시 `?lang=en` 포함 (승부처 직행 시 `&move=N` 추가).
-- 채널별 UTM 꼬리표:
-  - Instagram (`editor.gofellow`): `utm_source=instagram&utm_medium=social`
-  - Threads (`editor.gofellow` — Instagram과 동일 핸들): `utm_source=threads&utm_medium=social`
-  - X (`@EditorGoFellow`): `utm_source=x&utm_medium=social`
-  - Reddit (`u/Editor_GoFellow`): `utm_source=reddit&utm_medium=community`
-  - OGS (`editorgofellow`): `utm_source=ogs&utm_medium=community`
-  - Discord (`editor.gofellow`): `utm_source=discord&utm_medium=community`
+- **GA4 (`G-2G2YHFNX1R`) ↔ Search Console 연결 & 이벤트 데이터 보관 `14개월` 완료 (2027-01-01)**. `2027-01-02`부터 `READY_TO_POST.md` 및 모든 홍보 스크립트의 `thegofellow.com` 링크에는 아래 **채널별 UTM 꼬리표**를 빠짐없이 자동 부착한다(누락 시 GA4에서 `(direct)`로 섞임):
+  - **Reddit (`u/Editor_GoFellow`)**: `?utm_source=reddit&utm_medium=community`
+  - **Discord (Go Magic)**: `?utm_source=discord&utm_medium=community&utm_campaign=gomagic`
+  - **Discord (BenKyo)**: `?utm_source=discord&utm_medium=community&utm_campaign=benkyo`
+  - **Discord (OSR)**: `?utm_source=discord&utm_medium=community&utm_campaign=osr`
+  - **Threads (`editor.gofellow`)**: `?utm_source=threads&utm_medium=social`
+  - **X (`@EditorGoFellow`)**: `?utm_source=x&utm_medium=social`
+  - **Instagram (`editor.gofellow`)**: `?utm_source=instagram&utm_medium=social`
+  - **OGS (`editorgofellow`)**: `?utm_source=ogs&utm_medium=community`
+  - **Substack 웹 배너**: `?utm_source=substack&utm_medium=web_banner`
+  - **Substack Notes**: `?utm_source=substack&utm_medium=notes`
+  - *(기존 쿼리 파라미터 `?lang=en` 등이 있으면 `&utm_source=...`로 연결. UI/화면 개선 시 `github.com/anthropics/skills`의 `Frontend Design` 가이드의 의도적 타이포·고급 재질감·Anti-Slop 원칙 참고.)*
 
 ## 3. 옵션 B 매일 릴스 규격 (9:16 세로형 · `v3.1` 한지 수묵, `ffmpeg`+Python, `remotion` 제외 — 사활 & 프로의 다음 한 수 전용)
 - **생성 스택 (`v3.1` 확정, 2027-01-01 개정)**: **`remotion` 제외** — **`brew install ffmpeg` + Python(`tools/build_promo_reel.py`, 구축 완료) + 기존 `KaTrain` WAV 돌소리 + 간결한 자막/보이스오버** 사용(2019 인텔 아이맥 최적화). **4컷 만화 릴스(`reel_comic.mp4`)·만화 캐러셀·성우 만화 릴스는 전면 폐기.**
@@ -86,4 +91,5 @@
 - **릴스 파일명 날짜·호수·유형 명시 강제 + 뮤즈 안전 규칙 2줄 (`reel_today.mp4`·`*_comic*.mp4` 폐기)**: 모든 홍보 미디어 파일명에 **발행 날짜·호수·유형**을 반드시 포함한다(`promo/YYYY-MM-DD/reel_YYYY-MM-DD_issueNN_tsumego.mp4` 또는 `reel_YYYY-MM-DD_issueNN_nextmove.mp4` / `_quiz.mp4`; 제2호부터 만화 릴스 금지). 또한 `MUSE_PROMPT.md` 및 본 규칙서에 아래 2줄 안전 규칙을 상시 명시한다:
   - **Substack에서 `Continue / Publish / Send` 클릭 절대 금지 (`Draft saved` 화면 캡처 후 무조건 정지) + 웹 에디션 배너 이미지 `⋯` → `Add link`(`https://thegofellow.com/?utm_source=substack&utm_medium=web_banner`) 수동 연결 및 `Preview` 5대 핵심 링크 작동 확인 필수** *(HTML 복붙 패키지에도 배너 바로 아래 독립 텍스트 링크를 자동 병기해 이미지 링크 증발 시에도 이동 불가 사고 원천 차단)*
   - **파일 업로드 전 `YYYY-MM-DD` 날짜 폴더 전체 경로 확인 + 인스타 비율(`원본`/`9:16`) 미리보기 캡처 필수**
-- **3중 재발 방지 QA 게이트 (`tools/preflight_issue_qa.py` + `.githooks/pre-push` + `--check-live`)**: 모든 HTML `<img src>` 로컬 실존·Git 추적, 공식 4:1 마스트헤드(`assets/banners/masthead_banner_4x1.jpg`) 고정, Substack 전용 `SPONSOR_AD_SLOT` 배치, 보드 로고 `https://thegofellow.com/`, 푸터 `Published by Euchites · South Korea`, 사활판·복기판 전 인터랙션, 날짜+호수 릴스 파일명, `MUSE_PROMPT.md` 인라인·안전 2줄을 **기계적 게이트로 전원 `PASS` 통과 + 푸시 후 라이브 `HTTP 200` 확인** 후에만 뮤즈 전달을 허용한다.
+- **3중 재발 방지 QA 게이트 (`tools/preflight_issue_qa.py` + `.githooks/pre-push` + `--check-live`)**: 모든 HTML `<img src>` 로컬 실존·Git 추적, 공식 4:1 마스트헤드(`assets/banners/masthead_banner_4x1.jpg`) 고정, Substack 전용 `SPONSOR_AD_SLOT` 배치, 보드 로고 `https://thegofellow.com/`, 푸터 `Published by Euchites · Seoul`, 사활판·복기판 전 인터랙션, 날짜+호수 릴스 파일명, `MUSE_PROMPT.md` 인라인·안전 2줄을 **기계적 게이트로 전원 `PASS` 통과 + 푸시 후 라이브 `HTTP 200` 확인** 후에만 뮤즈 전달을 허용한다.
+- **발행 시각·구독 바 카피 & `Pro's Next Move` 표준 (2027-01-01 최종 확정)**: 발행 시각은 **평일(월~금) 오전 8시(미국 동부 기준, 8:00 AM ET)**, 푸터는 **`Published by Euchites · Seoul`**, 구독 바는 일간지(`5분 동안`, `사활·행마`) / 보드·링크 허브(`8:00 AM ET`) 확정 문구로 통일한다. `Pro's Next Move` 5지선다 보드는 `tools/modal_nextmove.py` + `tools/nextmove_template.html` (`katrain_embedded_mp3.json` 내장 오디오, 수순 진행 시 A~E 마커 숨김, PC 스폰서 좌측 바둑판 하단 와이드 배치) + `tools/build_nextmove_page.py` + `tools/verify_nextmove_board.py` 파이프라인으로 제작·검증한다.

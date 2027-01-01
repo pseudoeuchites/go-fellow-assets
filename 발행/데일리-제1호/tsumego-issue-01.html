@@ -224,7 +224,7 @@
         <div class="meta-badges" id="metaBadges"></div>
         <div class="status-box" id="statusBox" aria-live="polite"></div>
         <aside class="solved-sub-bar" id="solvedSubBar" aria-label="Subscribe to Go Fellow">
-          <div class="sub-bar-text" id="solvedSubText">평일(월~금) 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+          <div class="sub-bar-text" id="solvedSubText">Go Fellow는 평일(월~금) 오전 8시(미국 동부 기준), 5분으로 간추린 세계 바둑 소식을 전해 드립니다.</div>
           <a class="sub-bar-cta" id="solvedSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=solved" target="_blank" rel="noopener">무료 구독 신청 →</a>
         </aside>
 
@@ -279,14 +279,14 @@
     </section>
 
     <aside class="sub-bar" aria-label="Subscribe to Go Fellow">
-      <div class="sub-bar-text" id="tsmSubText">평일(월~금) 아침 5분, 세계 바둑 소식을 메일로 받아보세요</div>
+      <div class="sub-bar-text" id="tsmSubText">Go Fellow는 평일(월~금) 오전 8시(미국 동부 기준), 5분으로 간추린 세계 바둑 소식을 전해 드립니다.</div>
       <a class="sub-bar-cta" id="tsmSubCta" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=footer" target="_blank" rel="noopener">무료 구독 신청 →</a>
     </aside>
   </main>
 
   <footer>
     <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · Interactive Tsumego Board · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a><br>
-    Published by Euchites · South Korea
+    Published by Euchites · Seoul
   </footer>
 
 <script>
@@ -1822,8 +1822,8 @@ function updateUI() {
     ? "문제 유형: 하변·좌하귀 사활 · 수읽기 (정답 9수 · 다른 응수 2종 · 함정수 4종 검증 완료)"
     : "Problem: Lower-Left Reading & Ladder Trap (9-move main line, 2 alt defenses & 4 trap refutations verified)";
   const subTextCopy = lang === "ko"
-    ? "평일(월~금) 아침 5분, 세계 바둑 소식을 메일로 받아보세요"
-    : "5 minutes every weekday (Mon–Fri) — global Go in your inbox";
+    ? "Go Fellow는 평일(월~금) 오전 8시(미국 동부 기준), 5분으로 간추린 세계 바둑 소식을 전해 드립니다."
+    : "Go Fellow delivers a 5-minute global Go brief every weekday at 8:00 AM ET.";
   const subCtaCopy = lang === "ko" ? "무료 구독 신청 →" : "Subscribe Free →";
   document.getElementById("tsmSubText").textContent = subTextCopy;
   document.getElementById("tsmSubCta").textContent = subCtaCopy;

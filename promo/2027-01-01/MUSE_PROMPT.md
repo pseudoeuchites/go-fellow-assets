@@ -29,7 +29,7 @@
    - **Title**: `Go Fellow Daily · Issue 01: Fan Tingyu vs. Gu Zihao & Global Go Briefing`
    - **Subtitle**: `Official Inaugural Issue · Jan 1, 2027 · Daily Go · Baduk · Weiqi journal`
 5. 본문 영역을 클릭하고 `Cmd+V`로 붙여넣기 하세요. (교체 시에는 반드시 기존 본문을 `Cmd+A` → `Delete`로 완전히 비운 뒤 붙여넣기! 이어 붙이기 금지)
-   - 상단 꽉 찬 4:1 수묵 `Go Fellow` 마스트헤드·웹 에디션 배너 + 바로 아래 텍스트 링크(`Open the Full Web Edition on thegofellow.com`)·기보 이미지·4컷 만화 이미지·하단 `SPONSOR · 600×125 AD SLOT` 및 `Published by Euchites · South Korea`가 모두 깨짐 없이 보이는지 확인하세요.
+   - 상단 꽉 찬 4:1 수묵 `Go Fellow` 마스트헤드·웹 에디션 배너 + 바로 아래 텍스트 링크(`Open the Full Web Edition on thegofellow.com`)·기보 이미지·4컷 만화 이미지·하단 `SPONSOR · 600×125 AD SLOT` 및 `Published by Euchites · Seoul`가 모두 깨짐 없이 보이는지 확인하세요.
 6. **[필수 — 웹 에디션 배너 이미지에 링크 직접 연결]** Substack 에디터는 복붙 시 이미지 링크를 자동으로 지웁니다.
    - 두 번째 이미지(`Read the Web Edition on thegofellow.com` 배너)를 클릭 → 이미지 우측 상단 `⋯` 메뉴 → **`Add link`** 클릭 → 아래 URL을 정확히 붙여넣고 Enter/저장하세요:
      `https://thegofellow.com/?utm_source=substack&utm_medium=web_banner`

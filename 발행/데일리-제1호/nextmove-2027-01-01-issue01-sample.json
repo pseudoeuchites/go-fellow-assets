@@ -1,0 +1,152 @@
+{
+  "id": "nextmove-2027-01-01-issue01-sample",
+  "date": "2027-01-01",
+  "issueNumber": 1,
+  "soundBase": "../../assets/sounds/",
+  "issueUrl": {
+    "ko": "./issue-01-2027-01-01-ko.html",
+    "en": "./issue-01-2027-01-01-en.html"
+  },
+  "view": { "colMin": 9, "colMax": 18, "rowMin": 0, "rowMax": 10 },
+  "turn": "B",
+  "moveNumber": 101,
+  "lastMove": "Q15",
+  "sgfFile": "2026-12-31_donghu_fantingyu_guzihao.sgf",
+  "katagoVisitsPerCandidate": 1000,
+  "localPlies": 6,
+  "meta": {
+    "ko": "2026 우한 둥후 십국 패자조 결승 · 판팅위 9단(흑) vs 구쯔하오 9단(백)",
+    "en": "2026 Wuhan East Lake Ten Games Losers' Final · Fan Tingyu 9p (B) vs. Gu Zihao 9p (W)"
+  },
+  "kicker": {
+    "ko": "PRO'S NEXT MOVE · SAMPLE 01",
+    "en": "PRO'S NEXT MOVE · SAMPLE 01"
+  },
+  "title": {
+    "ko": "우상귀 백 Q15 침투, 흑 101수의 정확한 응수는?",
+    "en": "White cuts in at Q15: find Black's Move 101"
+  },
+  "context": {
+    "ko": "직전 백 구쯔하오 9단이 Q15로 파고들며 우상귀 흑 모양을 흔들었습니다. 흑 판팅위 9단의 실전 최선은 A–E 중 어디일까요?",
+    "en": "Gu Zihao 9p just pushed into Q15 to test Black's upper-right shape. Which of A–E was Fan Tingyu 9p's top move?"
+  },
+  "hint": {
+    "ko": "힌트: 귀를 먼저 물러서 지키거나 바깥만 막으면 백에게 안팎 급소를 내줍니다. 백 R16 한 점을 직접 단수로 압박하는 자리를 보세요.",
+    "en": "Hint: Stepping back passively lets White break into the corner or cut outside. Look for the move that puts White's R16 stone in direct atari."
+  },
+  "source": {
+    "ko": "기보: 2026-12-31 우한 둥후 십국 패자조 결승 · 분석: KataGo v1.19.0 (Modal T4 · 후보별 1,000 visits + 국부 6수 진행 검증)",
+    "en": "Game: 2026-12-31 Wuhan East Lake Ten Games · Engine: KataGo v1.19.0 (Modal T4 · 1,000 visits/choice + 6-move local rollout)"
+  },
+  "black": [
+    "E18", "F18", "H18", "C17", "D17", "G17", "H17", "N17", "O17", "R17",
+    "F16", "M16", "Q16", "F15", "G15", "F14", "P14", "G13", "E12", "G12",
+    "D11", "P10", "R10", "F9", "B8", "D8", "F8", "B7", "C7", "F7",
+    "B6", "D6", "B5", "C5", "C4", "D4", "H4", "K4", "L4", "C3",
+    "F3", "G3", "H3", "K3", "D2"
+  ],
+  "white": [
+    "B18", "C18", "B17", "E17", "F17", "J17", "C16", "D16", "E16", "G16",
+    "H16", "N16", "R16", "H15", "Q15", "E14", "G14", "N14", "F13", "B11",
+    "E11", "C10", "D10", "L10", "G9", "J9", "C8", "C6", "E6", "D5",
+    "E5", "M5", "E4", "G4", "M4", "D3", "E3", "J3", "N3", "O3",
+    "Q3", "C2", "E2", "H2", "J2", "L2", "M2"
+  ],
+  "options": [
+    {
+      "label": "A",
+      "gtp": "O16",
+      "tier": 5,
+      "isGameMove": false,
+      "scoreLoss": -10.59,
+      "winrateDrop": -24.38,
+      "visits": 1007,
+      "pv": ["O16", "Q17", "P16", "S17", "R18", "S15"],
+      "after6": { "blackWinrate": 0.41, "blackScoreLead": -13.18 },
+      "note": {
+        "ko": "바깥 N16을 단수 치며 막아 보려다 우상귀가 텅 빕니다. 백 2(Q17)와 4(S17) 연속 단수로 귀를 뚫고 6(S15)까지 우변으로 뻗어 나갑니다.",
+        "en": "Atariing N16 outside leaves the corner wide open. White hits two consecutive ataris at 2 (Q17) and 4 (S17), then breaks down the right side with 6 (S15)."
+      },
+      "after6Verdict": {
+        "ko": "6수(S15)까지 진행되면 백이 우상귀와 우변을 한꺼번에 차지하며 흑의 귀 집이 사라집니다. 흑은 바깥만 뭉친 채 실리에서 크게 뒤처져 형세가 백 +13.2집(흑 승률 0.4%)까지 벌어집니다.",
+        "en": "After Move 6 (S15), White has carved out both the upper-right corner and the right side while Black's corner territory vanishes. Black is left heavy outside, falling behind to W+13.2 pts (0.4% Black WR)."
+      }
+    },
+    {
+      "label": "B",
+      "gtp": "Q17",
+      "tier": 3,
+      "isGameMove": false,
+      "scoreLoss": -5.94,
+      "winrateDrop": -23.15,
+      "visits": 1007,
+      "pv": ["Q17", "P15", "P12", "Q11", "R13", "M15"],
+      "after6": { "blackWinrate": 2.79, "blackScoreLead": -7.29 },
+      "note": {
+        "ko": "귀를 먼저 굳히지만 백 2(P15)로 바깥을 눌러 버립니다. 이어 4(Q11)와 6(M15)으로 백이 중앙과 좌측까지 포위망을 넓힙니다.",
+        "en": "Defending the corner first hands White the outside press at 2 (P15). White then expands to 4 (Q11) and 6 (M15), squeezing Black's center group."
+      },
+      "after6Verdict": {
+        "ko": "6수(M15)가 놓이면 백 돌이 P15–M15로 두텁게 연결되고 우변 Q11까지 선점합니다. 흑은 우상귀 작은 집만 남긴 채 중앙 흑 P14 일대가 쫓기는 형태가 되어 백 +7.3집(흑 승률 2.8%)으로 밀립니다.",
+        "en": "By Move 6 (M15), White links solidly across P15–M15 and grabs Q11 on the right side. Black keeps only modest corner territory while the P14 stones fall under attack, trailing W+7.3 pts (2.8% Black WR)."
+      }
+    },
+    {
+      "label": "C",
+      "gtp": "S16",
+      "tier": 2,
+      "isGameMove": false,
+      "scoreLoss": -3.6,
+      "winrateDrop": -17.72,
+      "visits": 1007,
+      "pv": ["S16", "R15", "P16", "S15", "S17", "Q11"],
+      "after6": { "blackWinrate": 7.22, "blackScoreLead": -5.85 },
+      "note": {
+        "ko": "2선에서 R16을 단수 치지만 백 2(R15)로 급소를 맞고 4(S15)로 귀와 변을 동시에 압박당합니다. 흑이 5(S17)로 받아야 해 6(Q11) 선수를 빼앗깁니다.",
+        "en": "Atariing R16 from the second line lets White take the vital R15 point (2) and press at S15 (4). Black must defend at S17 (5), surrendering sente to White's Q11 (6)."
+      },
+      "after6Verdict": {
+        "ko": "6수(Q11)까지 마치고 나면 흑은 1·3·5로 귀만 수비하는 동안 백이 R15·S15로 우변 세력을 세우고 선착 Q11까지 차지했습니다. 주도권을 잃으며 백 +5.9집(흑 승률 7.2%)으로 격차가 벌어집니다.",
+        "en": "After Move 6 (Q11), Black spent moves 1, 3, and 5 purely defending the corner while White built thickness at R15–S15 and seized the right side at Q11. Losing the initiative drops Black to W+5.9 pts (7.2% Black WR)."
+      }
+    },
+    {
+      "label": "D",
+      "gtp": "R15",
+      "tier": 1,
+      "isGameMove": true,
+      "scoreLoss": 0.0,
+      "winrateDrop": 0.0,
+      "visits": 1007,
+      "pv": ["R15", "M15", "L11", "S16", "S15", "Q11"],
+      "after6": { "blackWinrate": 31.11, "blackScoreLead": -1.3 },
+      "note": {
+        "ko": "판팅위 9단의 실전 최선입니다. 1(R15)로 백 R16을 정면 단수 쳐 4(S16)로 받게 만들고, 5(S15)로 백의 귀 침투와 우변 진출을 동시에 막아냅니다.",
+        "en": "Fan Tingyu 9p's game move and KataGo's top choice. Move 1 (R15) puts White R16 in direct atari, forcing 4 (S16) so Black can seal the edge with 5 (S15)."
+      },
+      "after6Verdict": {
+        "ko": "6수(Q11)까지 진행되면 흑은 3(L11)으로 중앙 균형을 먼저 잡은 뒤 5(S15)로 우상귀와 우변 경계를 탄탄히 막아냈습니다. 백의 파고듦을 최소화하며 백 +1.3집(흑 승률 31.1%)의 팽팽한 승부로 이어집니다.",
+        "en": "After Move 6 (Q11), Black stabilizes the center with 3 (L11) and still seals the upper-right edge cleanly with 5 (S15). Limiting White's gains keeps the game closely contested at W+1.3 pts (31.1% Black WR)."
+      }
+    },
+    {
+      "label": "E",
+      "gtp": "Q14",
+      "tier": 4,
+      "isGameMove": false,
+      "scoreLoss": -6.26,
+      "winrateDrop": -20.87,
+      "visits": 1007,
+      "pv": ["Q14", "R15", "S17", "P16", "Q17", "Q11"],
+      "after6": { "blackWinrate": 3.73, "blackScoreLead": -8.85 },
+      "note": {
+        "ko": "아래로 물러나면 백 2(R15)로 급소를 내주고 4(P16) 단수까지 맞습니다. 흑이 3(S17)·5(Q17)로 귀를 잇는 사이 백 6(Q11)으로 우변을 선점합니다.",
+        "en": "Pulling back at Q14 gives White the vital R15 point (2) and an atari at P16 (4). While Black connects the corner with S17 (3) and Q17 (5), White takes Q11 (6)."
+      },
+      "after6Verdict": {
+        "ko": "6수(Q11)가 끝나면 흑은 1·3·5로 소극적인 수비만 반복해 모양이 움츠러들었고, 백은 R15·P16으로 바깥을 두텁게 뚫은 뒤 우변 Q11까지 가져갔습니다. 형세가 백 +8.9집(흑 승률 3.7%)까지 기웁니다.",
+        "en": "By Move 6 (Q11), Black has played passively on moves 1, 3, and 5 to save the corner while White broke outside via R15–P16 and claimed Q11. Black falls decisively behind at W+8.9 pts (3.7% Black WR)."
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 **Go Fellow · Issue 01 (Inaugural Issue) · Friday, January 1, 2027**
 *Daily Go · Baduk · Weiqi journal*
 
-> Welcome to the first issue of **Go Fellow**, arriving on New Year's Day 2027. Every morning, we'll bring you the pulse of the global Go scene, one featured game worth studying, a daily tsumego to sharpen your reading, and a four-panel strip to send you to the board with a smile.
+> Welcome to the first issue of **Go Fellow**, arriving on New Year's Day 2027. Monday through Friday, we bring you the pulse of the global Go scene, one featured game worth studying, a tsumego or pro next-move puzzle, and a four-panel strip to send you to the board with a smile.
 
 ---
 

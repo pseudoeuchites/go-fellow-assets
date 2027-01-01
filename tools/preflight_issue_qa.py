@@ -3,7 +3,7 @@
 
 Runs EVERY automated verification gate in one non-bypassable command:
   1. `verify_html_assets.py`: All <img src> exist on disk AND are Git-tracked, header logos point
-     to https://thegofellow.com/, footer includes `Published by Euchites · South Korea`,
+     to https://thegofellow.com/, footer includes `Published by Euchites · Seoul`,
      and `links.html` / `custom-review.html` have 0 external sponsor ads.
   2. `verify_tsumego_board.py`: Interactive Node VM click tests on Reveal, all Alt/Trap tabs &
      sub-pills (KO/EN + step playback), off-tree wrong moves (C1/D1/etc.) legal local reply,

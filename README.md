@@ -37,4 +37,4 @@ Official web assets, interactive KataGo game review boards, playable tsumego boa
 
 ---
 
-*Published by Euchites · South Korea*
+*Published by Euchites · Seoul*
