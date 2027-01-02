@@ -502,15 +502,15 @@
   },
   "subtitle": {
     "en": "Upper-Left Corner Life & Death Study · Black to Play (After White C17)",
-    "ko": "좌상귀 순수 귀 사활 강의 · 흑 차례 (직전 수: 백 C17)"
+    "ko": "좌상귀 실전 귀 사활 강의 · 흑 차례 (직전 수: 백 C17)"
   },
   "verdictOneLine": {
-    "en": "Yes: Black kills C17 cleanly by blocking the left side first with B15 or B16, denying White's B16 living tesuji (90-92% Black ownership). Without White's C13 stone outside, even D17 kills (85% Black ownership); with C13 in place, D17 and E18 both fail completely to 2. W B16 -> 3. B B15 -> 4. W B18 -> 6. W C18 (unconditional White life).",
-    "ko": "잡을 수 있습니다. 좌변을 먼저 막는 B15(또는 B16)가 백의 B16 삶 급소를 없애며 C17을 깔끔히 잡습니다(흑 소유 90~92%). 바깥 백 C13이 없으면 D17로도 백이 죽지만(흑 소유 85%), C13이 있기 때문에 D17과 E18은 백 B16 -> B15 -> B18 -> C18에 패도 없이 무조건 살아 실패합니다."
+    "en": "Black must block on the left first with B15 or B16: both deny White's B16 living tesuji and keep C17 under severe lethal pressure (killing B16/D17 lines or forcing a tough A17-C19 corner ko fight after D18). Without White's C13 outside, even D17 kills; with C13 in place, D17 and E18 fail completely to 2. W B16 -> 3. B B15 -> 4. W B18 -> 6. W C18 (unconditional White life).",
+    "ko": "흑은 반드시 좌변 B15 또는 B16으로 먼저 막아야 합니다. 두 수 모두 백의 B16 삶 급소를 빼앗아 귀를 잡거나(B16/D17 응수), D18 저항 시 A17-C19 급소로 치열한 귀 패/사활 싸움으로 몰아넣습니다. 바깥 백 C13이 없으면 D17로도 백이 죽지만, C13이 있기 때문에 D17과 E18은 백 B16 -> B15 -> B18 -> C18에 패도 없이 무조건 살아 실패합니다."
   },
   "teacherIntro": {
-    "en": "This is a classic corner trap shaped by one outside stone. Without White's C13, Black could kill even with D17. With C13 already waiting on the left, White's survival point becomes B16: if Black blocks on top (D17 or E18), White forces B15 and lives cleanly with B18-C18. Click any red letter (A-D) to compare all four pure corner L&D lines, including the slip under B16 that turns a clean kill into a ko fight.",
-    "ko": "바깥 돌 한 점(백 C13)이 귀 사활을 완전히 바꾸는 대표적인 함정 국면입니다. C13이 없으면 흑 D17로도 백이 죽지만, C13이 기다리고 있어 백의 삶 급소가 B16으로 살아납니다. 흑이 D17이나 E18로 위를 막으면 백이 즉시 B16 -> B15 -> B18 -> C18으로 무조건 살아 버립니다. 빨간 글자(A-D)를 눌러 4개 수순과 B16에서 실수했을 때 패(Ko)가 나는 변화도까지 비교해 보세요."
+    "en": "One outside stone (White C13) completely transforms this corner. Without C13, Black could kill even with D17. With C13 waiting on the left, White's survival vital point becomes B16: if Black blocks on top (D17 or E18), White forces B15 and lives unconditionally with B18-C18. Click any red letter (A-D) to inspect all four open 19x19 KataGo sequences.",
+    "ko": "바깥 백돌 한 점(C13)이 귀 사활을 완전히 바꾸는 대표적인 실전 국면입니다. C13이 없으면 흑 D17로도 백이 죽지만, C13이 기다리고 있어 백의 삶 급소가 B16으로 살아납니다. 흑이 D17이나 E18로 위를 막으면 백이 즉시 B16 -> B15 -> B18 -> C18으로 무조건 살아 버립니다. 빨간 글자(A-D)를 눌러 실제 열린 19x19 판 기준 4개 수순을 비교해 보세요."
   },
   "view": {
     "colMin": 0,
@@ -530,8 +530,8 @@
     "C17"
   ],
   "engineMeta": {
-    "en": "KataGo v1.19.0 (b18c384nbt) · Pure corner L&D + settled middlegame check · Japanese rules, 6.5 komi · 2,000–2,500 visits + ownership",
-    "ko": "KataGo v1.19.0 (b18c384nbt) · 순수 귀 사활 봉쇄판 + 중반 정착판 교차 검증 · 일본 규칙 6.5집 · 2,000–2,500 visits + ownership"
+    "en": "KataGo v1.19.0 (b18c384nbt) · Open upper-left 19x19 middlegame verification · Japanese rules, 6.5 komi · 2,000-2,500 visits",
+    "ko": "KataGo v1.19.0 (b18c384nbt) · 좌상귀 개방 19x19 중반판 검증 · 일본 규칙 6.5집 · 2,000-2,500 visits"
   },
   "options": [
     {
@@ -539,20 +539,24 @@
       "gtp": "B15",
       "rank": 1,
       "badge": {
-        "en": "Best · Kills C17",
-        "ko": "최선 · 백사 (1위)"
+        "en": "Best · Kills / Ko",
+        "ko": "최선 · 백사/패 (1위)"
       },
       "localDiff": {
-        "en": "0.0 pts (Kills)",
-        "ko": "0.0집 (백사)"
+        "en": "0.0 pts (Best)",
+        "ko": "0.0집 (최선)"
       },
       "after10Lead": {
-        "en": "Corner Dead (90% B)",
-        "ko": "귀 백사 (흑 소유 90%)"
+        "en": "Corner Sealed",
+        "ko": "귀 제압 (최선)"
+      },
+      "mainSubLabel": {
+        "en": "Main Line: 2. W B16 (Dead)",
+        "ko": "정해 본선: 2. 백 B16 (백사)"
       },
       "summary": {
-        "en": "Both B15 and B16 kill White's C17 cleanly with no ko: in an open middlegame they are virtually tied within 0.1 points! The practical difference is left-side aji vs. direct pressure: B15 sits solidly beside C15 to erase White's B14 hane/cut aji completely (making it 1–2 points cleaner when the outside is settled, 90% Black ownership), while still killing every White resistance (B16, D17, D18) using the 2-2 (B18) or 2-1 (A17) vital points.",
-        "ko": "C(B15)와 B(B16) 둘 다 백 C17을 패도 없이 잡는 정답이며, 열린 중반에서는 사실상 동급(0.1집 차이)입니다. 미세한 차이는 '좌변 B14 뒷맛'에 있습니다. B15는 C15 바로 옆을 단단히 지켜 백의 B14 젖힘·끊김 맛을 완전히 없애기 때문에 바깥이 정리된 판에서 1~2집 더 깨끗하며(흑 소유 90%), 백이 B16·D17·D18 어느 쪽으로 버텨도 B18(2-2)·A17(2-1) 급소로 깔끔히 잡습니다."
+        "en": "Both B15 and B16 are top moves (virtually tied within 0.1 points on an open 19x19 middlegame board). B15 sits solidly beside C15 to erase White's B14 hane/cut aji completely. If White tries 2. W B16, Black kills cleanly with 3. B B18 (2-2 vital point) and 9. B E18; White's toughest corner resistance is 2. W D18, where Black's textbook 5. B A17 -> 7. B C19 leads to a sharp corner ko fight.",
+        "ko": "C(B15)와 B(B16) 둘 다 정답이며, 열린 19x19 중반판에서는 사실상 동급(0.1집 차이)입니다. B15는 C15 바로 옆을 단단히 지켜 백의 B14 젖힘·끊김 맛을 완전히 없앱니다. 백이 2. B16으로 밀면 3. B18(2-2 급소)과 9. E18 봉쇄로 깔끔히 잡히고, 백의 최강 귀 저항인 2. D18에는 5. A17 -> 7. C19 급소로 백이 패(Ko)로 버틸 수밖에 없는 치열한 싸움으로 몰아넣습니다."
       },
       "pv": [
         "B15",
@@ -567,84 +571,38 @@
       ],
       "stepNotes": {
         "en": [
-          "1. Black B15: The key solid move. Defending the left side first prevents White from living via B16 and eliminates B14 squeeze aji.",
-          "2. White B16: White tries to push out along the second line to build eye space.",
-          "3. Black B18: The killing vital point! Stepping straight into the 2-2 point destroys White's corner eye space.",
-          "4. White C18: White blocks on the top side, trying to separate B18 or make a second eye.",
-          "5. Black A16: Sharp first-line hane from underneath to strip away White's side eye.",
-          "6. White A17: White ataris A16, trying to create an eye on the left edge.",
-          "7. Black A15: Black connects calmly, keeping the edge sealed and leaving White's A17 short of space.",
-          "8. White B17: White connects inside, but has at most one eye on the left.",
-          "9. Black E18: Black closes the top cleanly. White's entire corner group is dead with no ko."
+          "1. Black B15: Solid left-side defense that removes White's B16 forcing tesuji and B14 squeeze aji.",
+          "2. White B16: White tries to push out along the second line to build corner eye space.",
+          "3. Black B18: The 2-2 vital point! Immediately destroys White's corner shape.",
+          "4. White C18: White blocks on top trying to separate B18 or form a second eye.",
+          "5. Black A16: First-line hane from underneath to strip away White's left-edge eye.",
+          "6. White A17: White ataris A16 trying to save an eye on the left side.",
+          "7. Black A15: Black connects solidly, sealing the left edge cleanly.",
+          "8. White B17: White connects inside, left with at most one eye.",
+          "9. Black E18: Black seals the upper edge completely (no breakout at E17). White's corner group is dead."
         ],
         "ko": [
-          "1. 흑 B15: 가장 단단한 정답입니다. 좌변을 먼저 지켜 백의 B16 삶 급소와 B14 젖힘 맛을 원천 차단합니다.",
+          "1. 흑 B15: 좌변을 단단히 지켜 백의 B16 삶 급소와 B14 젖힘 맛을 원천 차단합니다.",
           "2. 백 B16: 백이 2선으로 젖혀 나가며 귀 눈자리를 넓히려 시도합니다.",
-          "3. 흑 B18: 귀를 잡는 2-2 급소 치중! 백의 귀 안 집 모양을 단번에 깨뜨립니다.",
+          "3. 흑 B18: 2-2 급소 치중으로 백의 귀 모양을 단번에 깨뜨립니다.",
           "4. 백 C18: 백이 위쪽을 막아 B18을 차단하며 두 눈을 노립니다.",
           "5. 흑 A16: 1선 젖힘으로 좌변 쪽 눈자리를 깎아 냅니다.",
-          "6. 백 A17: 백이 A16을 단수 치며 좌변 한 눈을 만들려 버팁니다.",
+          "6. 백 A17: 백이 A16을 단수 치며 좌변 한 눈을 지키려 버팁니다.",
           "7. 흑 A15: 흑이 침착하게 이어 좌변을 완벽히 봉쇄합니다.",
           "8. 백 B17: 백이 안쪽을 이어 보지만 좌변 한 눈뿐입니다.",
-          "9. 흑 E18: 상변 출구까지 깔끔히 막으면 백 대마는 패도 없이 완사(죽음)입니다."
+          "9. 흑 E18: 상변 출구까지 완벽히 막아(E17 돌파 불가) 백 대마는 그대로 잡힙니다."
         ]
       },
       "subLines": [
         {
-          "id": "b15-d17",
+          "id": "b15-d18-ko",
           "label": {
-            "en": "Resistance: 2. W D17 (Dead)",
-            "ko": "백 저항: 2. 백 D17 (백사)"
+            "en": "Best Resistance: 2. W D18 (Corner Ko)",
+            "ko": "백 최강 저항: 2. 백 D18 (귀 패/수상전)"
           },
           "verdict": {
-            "en": "If White pushes out at D17 instead, Black blocks on top at E18 and D18, then kills the corner with the 2-1 vital point A17 (Black ownership 91%).",
-            "ko": "백이 상변 D17로 치받아 살아 보려 해도 흑이 E18·D18로 위를 막은 뒤 A17 급소로 귀를 깔끔히 잡습니다(흑 소유율 91%)."
-          },
-          "pv": [
-            "B15",
-            "D17",
-            "E18",
-            "B18",
-            "D18",
-            "B16",
-            "A15",
-            "C16",
-            "A17"
-          ],
-          "stepNotes": {
-            "en": [
-              "1. Black B15: Solid left-side defense.",
-              "2. White D17: White tries to expand toward the upper side first.",
-              "3. Black E18: Black blocks the upper edge to keep White sealed in.",
-              "4. White B18: White jumps to the 2-2 point looking for corner eyes.",
-              "5. Black D18: Black wedges/blocks on the second line, shrinking White's top eye space.",
-              "6. White B16: White pokes on the left hoping to create a second eye.",
-              "7. Black A15: Calm first-line block; White cannot connect out on the left.",
-              "8. White C16: White connects the cut, trying to secure one eye inside.",
-              "9. Black A17: Classic 2-1 vital point! White's corner has only one eye and dies cleanly."
-            ],
-            "ko": [
-              "1. 흑 B15: 좌변 선제 수비.",
-              "2. 백 D17: 백이 상변 쪽으로 먼저 머리를 내밉니다.",
-              "3. 흑 E18: 흑이 상변 출구를 미리 막습니다.",
-              "4. 백 B18: 백이 2-2 자리로 귀 공간을 넓힙니다.",
-              "5. 흑 D18: 흑이 2선으로 파고들어 상변 눈자리를 축소합니다.",
-              "6. 백 B16: 백이 좌변을 찔러 눈을 만들려 합니다.",
-              "7. 흑 A15: 1선에서 침착하게 받아 좌변 연결을 차단합니다.",
-              "8. 백 C16: 백이 끊김을 이어 안쪽 눈을 지켜 보려 합니다.",
-              "9. 흑 A17: 2-1 급소 한 방으로 백의 두 번째 눈을 없애며 깔끔히 잡습니다."
-            ]
-          }
-        },
-        {
-          "id": "b15-d18",
-          "label": {
-            "en": "Resistance: 2. W D18 (Dead)",
-            "ko": "백 저항: 2. 백 D18 (백사)"
-          },
-          "verdict": {
-            "en": "Even the clever slide at D18 fails: Black answers E18, then hits the textbook A17 -> C19 killing combination (Black ownership 92%).",
-            "ko": "백이 D18로 교묘히 미끄러져도 흑 E18 뒤 교과서적인 A17 → C19 급소 콤비네이션에 백이 잡힙니다(흑 소유율 92%)."
+            "en": "White's toughest corner resistance on an open 19x19 board is 2. W D18 (not 2. W B16). Black blocks the top cleanly with 3. B E18, then hits the textbook 5. B A17 -> 7. B C19 combination; White resists with 8. W D19 to force a classic first-line corner ko fight.",
+            "ko": "열린 19x19 판에서 백의 최강 귀 저항은 2. 백 D18입니다. 흑이 3. E18로 상변 출구를 봉쇄한 뒤 교과서적인 5. A17 -> 7. C19 치중으로 몰아붙이고, 백은 8. D19로 버텨 1선 귀 패(Ko) 싸움으로 승부를 봅니다."
           },
           "pv": [
             "B15",
@@ -654,150 +612,99 @@
             "A17",
             "A18",
             "C19",
-            "B17",
-            "B16"
+            "D19"
           ],
           "stepNotes": {
             "en": [
               "1. Black B15: Solid left-side defense.",
               "2. White D18: White slides along the second line to maximize corner width.",
-              "3. Black E18: Black blocks on the second line so White cannot escape along the top.",
-              "4. White B18: White makes the classic corner living shape attempt.",
-              "5. Black A17: Textbook 2-1 placement! This immediately threatens to collapse White's corner.",
-              "6. White A18: White blocks on the first line to resist.",
-              "7. Black C19: The follow-up 1-3 placement falsifies White's top eye.",
-              "8. White B17: White ataris A17, trying to capture and form an eye.",
-              "9. Black B16: Black connects solidly outside; even if White captures A17, the remaining space is a dead shape."
+              "3. Black E18: Black blocks cleanly on the second line so White cannot escape along the top.",
+              "4. White B18: White occupies the 2-2 point to build corner eye space.",
+              "5. Black A17: Textbook 2-1 placement threatening to collapse the corner.",
+              "6. White A18: White blocks on the first line to keep the corner edge.",
+              "7. Black C19: The classic 1-3 follow-up placement, attacking White's top eye.",
+              "8. White D19: White resists on the first line, launching a sharp classic corner ko fight around B19/C18 (no unconditional life for White)."
             ],
             "ko": [
               "1. 흑 B15: 좌변 선제 수비.",
-              "2. 백 D18: 백이 2선으로 넓게 미끄러져 귀 폭을 키웁니다.",
-              "3. 흑 E18: 흑이 상변 2선을 막아 귀 안에 가둡니다.",
-              "4. 백 B18: 백이 2-2로 귀 삶 모양을 갖춥니다.",
+              "2. 백 D18: 백이 2선으로 넓게 미끄러져 귀 폭을 키우는 최강 저항입니다.",
+              "3. 흑 E18: 흑이 상변 2선을 깔끔히 막아 백의 탈출을 봉쇄합니다.",
+              "4. 백 B18: 백이 2-2 자리로 귀 삶 모양을 갖춥니다.",
               "5. 흑 A17: 교과서적인 2-1 급소 치중!",
-              "6. 백 A18: 백이 1선으로 막아 버팁니다.",
-              "7. 흑 C19: 1-3 자리 후속 치중으로 상변 눈을 옥집으로 만듭니다.",
-              "8. 백 B17: 백이 A17을 단수 쳐 따내려 합니다.",
-              "9. 흑 B16: 흑이 바깥을 단단히 막으면 백이 A17을 따내도 두 집이 나지 않는 죽은 모양입니다."
+              "6. 백 A18: 백이 1선으로 막아 귀를 지킵니다.",
+              "7. 흑 C19: 1-3 자리 후속 치중으로 상변 눈을 찌릅니다.",
+              "8. 백 D19: 백이 1선으로 맞서 B19/C18 일대의 정통 귀 패(Ko) 싸움으로 버팁니다(백 무조건 삶은 불가)."
             ]
           }
         }
-      ],
-      "mainSubLabel": {
-        "en": "Main Line: 2. W B16 (Dead)",
-        "ko": "정해 본선: 2. 백 B16 (백사)"
-      }
+      ]
     },
     {
       "label": "B",
       "gtp": "B16",
       "rank": 2,
       "badge": {
-        "en": "2nd · Also Kills C17",
-        "ko": "2위 · 역시 백사"
+        "en": "2nd · Tied (0.1 pt)",
+        "ko": "2위 · 사실상 동급"
       },
       "localDiff": {
-        "en": "-0.1 to -2.0 pts (Kills)",
-        "ko": "근소 차 2위 (백사)"
+        "en": "-0.1 pts vs B15",
+        "ko": "B15와 0.1집 차 (동급)"
       },
       "after10Lead": {
-        "en": "Corner Dead (92% B)",
-        "ko": "귀 백사 (흑 소유 92%)"
+        "en": "Corner Sealed",
+        "ko": "귀 제압 (동급)"
+      },
+      "mainSubLabel": {
+        "en": "Main Line: 2. W D17 -> 11. B D18",
+        "ko": "정해 본선: 2. 백 D17 -> 11. 흑 D18"
       },
       "summary": {
-        "en": "B16 also kills White's C17 cleanly (92% Black ownership) and is essentially tied with B15 in an open middlegame (within 0.1 points: both are correct!). Why choose B16 vs. B15? B16 steps directly onto White's living vital point on move 1, leaving White fewer corner tricks, whereas leaving the second-line B14 point open creates slight left-side hane/push aji (1–2 points looser than B15 once the outside is sealed). In real games, either move works by style.",
-        "ko": "B(B16) 역시 백 C17을 패도 없이 잡는 정답입니다(흑 소유 92%, 열린 중반에서는 B15와 0.1집 차 사실상 동급!). B15와의 차이는 성격에 있습니다. B16은 백의 삶 급소 자리에 첫 수로 직접 들어가 백이 귀 안에서 버틸 수단을 줄이는 대신, C15 아래 2선 B14가 비어 있어 좌변 젖힘·건드림 맛(바깥 봉쇄 시 1~2집 차)이 조금 남습니다. 실전에서는 좌변 뒷맛을 완전히 지우려면 B15, 귀를 첫 수에 바짝 조이려면 B16을 취향껏 선택하시면 됩니다."
+        "en": "B16 is virtually tied with B15 in an open 19x19 middlegame (within 0.1 points: both are right!). B16 steps directly onto White's living vital point on move 1, leaving White fewer corner tricks, whereas leaving B14 open creates slight left-side hane aji. If White pushes out at 2. W D17 and slides to 4. W F18, Black seals the upper edge cleanly with 3. B E16 and 5. B G18, then collapses the corner with 7. B B17 -> 9. B A18 -> 11. B D18.",
+        "ko": "B(B16) 역시 열린 19x19 중반판에서 B15와 0.1집 차 사실상 동급 정답입니다. 백의 삶 급소(B16)를 첫 수에 바로 빼앗는 대신 C15 밑 2선 B14 뒷맛이 조금 남는 성격 차이만 있습니다. 백이 2. D17로 치받고 4. F18로 기어들어도 흑이 3. E16과 5. G18로 상변 탈출구를 완전히 봉쇄한 뒤 7. B17 -> 9. A18 -> 11. D18 급소 연타로 귀를 제압합니다."
       },
       "pv": [
         "B16",
         "D17",
         "E16",
-        "B17",
+        "F18",
+        "G18",
         "E18",
-        "E17",
-        "D18",
-        "F16",
-        "F15"
+        "B17",
+        "B18",
+        "A18",
+        "C19",
+        "D18"
       ],
       "stepNotes": {
         "en": [
-          "1. Black B16: Directly occupies White's vital left-side living point, keeping C17 sealed in.",
-          "2. White D17: With B16 taken, White tries pushing up between D16 and F17.",
-          "3. Black E16: Black calmly connects the outside wall so White cannot cut.",
-          "4. White B17: White drops to the second line trying to form a corner base.",
-          "5. Black E18: Black blocks the upper edge cleanly.",
-          "6. White E17: White pushes into the gap looking for counterplay.",
-          "7. Black D18: Black descends solidly on the second line, choking off White's top eye space.",
-          "8. White F16: White tries to wedge outside against Black's wall.",
-          "9. Black F15: Direct atari on F16! Black's outside stays rock-solid and White's corner group is completely dead."
+          "1. Black B16: Directly takes White's vital left-side living point on move 1.",
+          "2. White D17: With B16 taken, White pushes up between D16 and F17.",
+          "3. Black E16: Black connects the outside wall solidly so White cannot break into the center.",
+          "4. White F18: White slides under F17 along the top edge.",
+          "5. Black G18: Key upper-edge block! Keeps F17 safe and seals White's escape route on top completely.",
+          "6. White E18: White links D17 and F18 on the second line to build corner space.",
+          "7. Black B17: Sharp second-line hane, stripping away White's left-side eye space.",
+          "8. White B18: White blocks inside to fight for two eyes.",
+          "9. Black A18: First-line hane reducing the corner to a narrow strip.",
+          "10. White C19: White drops to the first line trying to secure an eye.",
+          "11. Black D18: Crucial cut/placement! With the outside fully sealed by E16-F17-G18, White has no clean two eyes in the corner."
         ],
         "ko": [
           "1. 흑 B16: 백의 좌변 삶 급소인 B16을 첫 수에 직접 빼앗습니다.",
-          "2. 백 D17: B16을 뺏긴 백이 D16과 F17 사이로 치받아 타개를 노립니다.",
-          "3. 흑 E16: 흑이 바깥 벽을 침착하게 연결해 끊김을 방어합니다.",
-          "4. 백 B17: 백이 2선으로 내려서 귀 근거를 마련하려 합니다.",
-          "5. 흑 E18: 흑이 상변 2선을 깔끔히 막습니다.",
-          "6. 백 E17: 백이 틈을 밀어 반발해 봅니다.",
-          "7. 흑 D18: 흑이 2선으로 내려서 백의 상변 눈자리를 완전히 틀어막습니다.",
-          "8. 백 F16: 백이 바깥 끼움으로 마지막 버팀을 시도합니다.",
-          "9. 흑 F15: F16을 정면 단수 쳐 바깥을 완벽히 정리하면 귀 안 백돌은 그대로 죽습니다."
+          "2. 백 D17: B16을 뺏긴 백이 D16과 F17 사이로 치받습니다.",
+          "3. 흑 E16: 바깥 벽을 탄탄히 연결해 백의 중앙 돌파를 원천 차단합니다.",
+          "4. 백 F18: 백이 F17 밑으로 기어들어 상변 공간을 넓히려 합니다.",
+          "5. 흑 G18: 핵심 상변 봉쇄! F17을 지키면서 백의 상변 탈출로를 완전히 닫습니다.",
+          "6. 백 E18: 백이 2선으로 연결하며 귀 안 눈자리를 만듭니다.",
+          "7. 흑 B17: 2선 급소 젖힘으로 백의 좌변 공간을 단번에 좁힙니다.",
+          "8. 백 B18: 백이 안쪽으로 막아 두 집을 노립니다.",
+          "9. 흑 A18: 1선 젖힘으로 귀 폭을 극한까지 압박합니다.",
+          "10. 백 C19: 백이 1선으로 내려서 눈을 만들어 보려 합니다.",
+          "11. 흑 D18: 결정적 급소! E16-F17-G18로 바깥이 완전히 막힌 상태에서 백은 귀 안에서 깔끔한 두 집을 낼 수 없습니다."
         ]
       },
-      "subLines": [
-        {
-          "id": "b16-ko-slip",
-          "label": {
-            "en": "Mistake to Ko: 3. B C18 (Ko Fight)",
-            "ko": "실수 시 패(Ko): 3. 흑 C18 (패 분쟁)"
-          },
-          "verdict": {
-            "en": "Even after the right first move (1. B B16), one imprecise follow-up gives White a ko fight! Against 2. W B17, blocking carelessly at 3. B C18 (instead of D17) lets White counter at 4. W B18 and 6. W D17, dropping Black's corner ownership from 92% down to 33% (a messy ko/seki fight, losing ~8 points).",
-            "ko": "첫 수를 B16으로 맞게 두고도 수순을 한 번 삐끗하면 깔끔한 백사가 패(Ko) 분쟁으로 바뀝니다. 2. 백 B17에 흑이 D17 대신 3. 흑 C18로 잘못 막으면 4. 백 B18과 6. 백 D17 반격을 허용해 흑 귀 소유율이 92%에서 33%로 급락하며 약 8집 손해의 패/복잡한 싸움으로 끌려갑니다."
-          },
-          "pv": [
-            "B16",
-            "B17",
-            "C18",
-            "B18",
-            "A18",
-            "D17",
-            "D18",
-            "E16",
-            "C16",
-            "E17"
-          ],
-          "stepNotes": {
-            "en": [
-              "1. Black B16: Correct first move, taking away White's left-side life point.",
-              "2. White B17: White tries to create corner space directly on the second line.",
-              "3. Black C18 (Mistake): Trying to block on the top edge too quickly instead of pressing at D17 leaves an open cut behind.",
-              "4. White B18: White immediately steps into the 2-2 vital point to fight for eyes and ko.",
-              "5. Black A18: Black hane-blocks on the first line to deny an unconditional eye on the corner edge.",
-              "6. White D17: White counter-pushes into the gap between D16 and C18, sparking a severe corner ko/fight.",
-              "7. Black D18: Black tries to keep C18 connected on the second line.",
-              "8. White E16: White presses outside, splitting Black's shape while threatening both the corner and D16.",
-              "9. Black C16: Black connects underneath to protect the left stones.",
-              "10. White E17: White wedges through on top! Instead of a clean corner kill, Black is dragged into a complicated ko/fight (corner ownership drops from 92% to 33%)."
-            ],
-            "ko": [
-              "1. 흑 B16: 백의 좌변 급소를 빼앗는 올바른 첫 수입니다.",
-              "2. 백 B17: 백이 2선으로 내려서 귀 근거를 마련하려 합니다.",
-              "3. 흑 C18 (실수): D17로 먼저 압박하지 않고 성급하게 2선 C18을 막으면 뒤쪽 약점이 남습니다.",
-              "4. 백 B18: 백이 즉시 2-2 급소로 들어가 눈자리와 패 맛을 만듭니다.",
-              "5. 흑 A18: 흑이 1선 젖힘으로 무조건 삶을 막아 보려 합니다.",
-              "6. 백 D17: 백이 D16과 C18 사이 급소를 찔러 들어오며 패 분쟁에 불을 붙입니다.",
-              "7. 흑 D18: 흑이 C18을 살리려 2선으로 막습니다.",
-              "8. 백 E16: 백이 바깥을 눌러 흑 모양을 가르며 귀와 바깥을 동시에 노립니다.",
-              "9. 흑 C16: 흑이 안쪽을 이어 좌변 돌을 보강합니다.",
-              "10. 백 E17: 백이 상변을 꿰뚫고 나옵니다. 깔끔한 백사가 흑 귀 소유율 33%의 복잡한 패 싸움(약 8집 손실)으로 변질됩니다."
-            ]
-          }
-        }
-      ],
-      "mainSubLabel": {
-        "en": "Main Line: 2. W D17 (Dead)",
-        "ko": "정해 본선: 2. 백 D17 (백사)"
-      }
+      "subLines": []
     },
     {
       "label": "A",
@@ -808,16 +715,16 @@
         "ko": "실패 · 백 무조건 삶"
       },
       "localDiff": {
-        "en": "-14 to -16 pts (Lives)",
-        "ko": "-14~16집 (백 삶)"
+        "en": "White Lives Cleanly",
+        "ko": "백 무조건 삶 (실패)"
       },
       "after10Lead": {
         "en": "White Alive (98% W)",
         "ko": "귀 백 삶 (백 소유 98%)"
       },
       "summary": {
-        "en": "Blocking on top at D17 is the #1 human trap: it fails completely in pure corner life-and-death! White immediately strikes the vital B16 point (2,463 of 2,500 KataGo visits), forces Black to defend C15 with B15, and lives unconditionally with B18 -> C18 (zero ko, 98% White corner ownership).",
-        "ko": "상변 D17을 막는 수가 가장 흔한 착각입니다! 순수 귀 사활에서 완전히 실패합니다. 백이 즉시 좌변 급소 B16을 찔러(KataGo 2,500회 중 2,463회 선택) 흑 B15를 강요한 뒤 B18 → C18으로 패도 없이 무조건 살아 버립니다(백 귀 소유율 98%)."
+        "en": "Blocking on top at D17 is the classic human trap. Without White's C13 outside, D17 would still kill, but with C13 waiting on the left it fails completely: White immediately strikes the vital B16 point (2,463 of 2,500 KataGo visits), forces Black to defend C15 with B15, and lives unconditionally with B18 -> C18 (zero ko).",
+        "ko": "상변 D17을 막는 수가 가장 흔한 착각입니다. 바깥 백 C13이 없다면 D17로도 백이 죽지만, C13이 있기 때문에 완전히 실패합니다. 백이 즉시 좌변 급소 B16을 찔러(KataGo 2,500회 중 2,463회) 흑 B15를 강요한 뒤 B18 -> C18으로 패도 없이 무조건 살아 버립니다."
       },
       "pv": [
         "D17",
@@ -829,20 +736,20 @@
       ],
       "stepNotes": {
         "en": [
-          "1. Black D17: Looks natural to link D16 and F17, but it leaves the vital B16 point wide open.",
-          "2. White B16: The crushing tesuji! Threatening to cut off C15 and connect straight to C13.",
-          "3. Black B15: Black must block underneath or lose the left side completely.",
-          "4. White B18: Now White gets the 2-2 vital point in sente with plenty of corner space!",
-          "5. Black D18: Black blocks on the second line to try to limit White's eyes.",
-          "6. White C18: White connects cleanly into a textbook unconditional two-eye life (A17/B17 and the top edge). Black loses 14–16 points compared to B15/B16."
+          "1. Black D17: Looks natural to link D16 and F17, but leaves the vital B16 point wide open.",
+          "2. White B16: The crushing tesuji! With C13 waiting below, this threatens to cut off C15 completely.",
+          "3. Black B15: Black must block underneath or lose the left side.",
+          "4. White B18: White takes the 2-2 vital point with plenty of corner eye space.",
+          "5. Black D18: Black blocks on the second line to try to shrink the eyes, but it is too late.",
+          "6. White C18: White connects into a textbook unconditional two-eye life (zero ko)."
         ],
         "ko": [
-          "1. 흑 D17: D16과 F17을 연결해 자연스러워 보이지만, 치명적인 B16 급소를 비워 둡니다.",
-          "2. 백 B16: 결정적 맥점! 흑 C15를 끊고 백 C13과 연결하겠다고 위협합니다.",
+          "1. 흑 D17: D16과 F17을 연결해 자연스러워 보이지만 치명적인 B16 급소를 비워 둡니다.",
+          "2. 백 B16: 결정적 맥점! 아래 C13이 기다리고 있어 C15를 끊고 연결하겠다고 위협합니다.",
           "3. 흑 B15: 흑은 좌변을 뚫리지 않기 위해 아래로 막을 수밖에 없습니다.",
-          "4. 백 B18: 백이 귀의 2-2 급소를 차지하며 완벽한 삶의 공간을 확보합니다!",
+          "4. 백 B18: 백이 귀의 2-2 급소를 차지하며 완벽한 삶의 공간을 확보합니다.",
           "5. 흑 D18: 흑이 2선으로 막아 눈자리를 좁혀 보려 하지만 이미 늦었습니다.",
-          "6. 백 C18: 백이 단단히 이어 패도 없이 완벽한 두 집 삶(좌변 A17/B17 + 상변)을 완성합니다. B15·B16 대비 14~16집 손해입니다."
+          "6. 백 C18: 백이 단단히 이어 패도 없이 완벽한 두 집 삶을 완성합니다."
         ]
       },
       "subLines": []
@@ -856,16 +763,16 @@
         "ko": "최악 · 백 무조건 삶"
       },
       "localDiff": {
-        "en": "-18 to -20 pts (Lives)",
-        "ko": "-18~20집 (백 삶)"
+        "en": "White Lives Bigger",
+        "ko": "백 더 크게 삶 (최악)"
       },
       "after10Lead": {
         "en": "White Alive (100% W)",
         "ko": "귀 백 삶 (백 소유 100%)"
       },
       "summary": {
-        "en": "Jumping to E18 suffers the exact same B16 -> B15 -> B18 -> C18 refutation (2,432 of 2,500 KataGo visits, 100% White corner life), and is even worse than D17 because Black's E18 stone gives White extra corner territory.",
-        "ko": "E18로 미리 막는 수도 똑같이 백 B16 → B15 → B18 → C18 수순에 100% 무조건 삶을 허용합니다(KataGo 2,500회 중 2,432회). D17보다도 백 귀 집을 더 크게 키워 주어 4수 중 최악입니다."
+        "en": "Jumping to E18 suffers the exact same B16 -> B15 -> B18 -> C18 refutation (2,432 of 2,500 KataGo visits, 100% unconditional White life), and is even worse than D17 because Black's E18 stone gives White extra corner territory.",
+        "ko": "E18로 미리 막는 수도 똑같이 백 B16 -> B15 -> B18 -> C18 수순에 100% 무조건 삶을 허용합니다(KataGo 2,500회 중 2,432회). D17보다도 백 귀 집을 더 크게 키워 주어 4수 중 최악입니다."
       },
       "pv": [
         "E18",
@@ -882,7 +789,7 @@
           "3. Black B15: Forced to block to keep C15 from being cut off.",
           "4. White B18: White secures the 2-2 corner point effortlessly.",
           "5. Black D17: Even pulling back to D17 now cannot stop White from making two eyes.",
-          "6. White C18: Unconditional life with even bigger corner territory than the D17 line (100% White corner ownership)."
+          "6. White C18: Unconditional life with even bigger corner territory than the D17 line."
         ],
         "ko": [
           "1. 흑 E18: 상변을 너무 느슨하게 막으면서 좌변 B16 급소를 그대로 방치합니다.",
@@ -890,14 +797,14 @@
           "3. 흑 B15: C15가 끊기지 않기 위해 어쩔 수 없이 막습니다.",
           "4. 백 B18: 백이 2-2 급소를 차지합니다.",
           "5. 흑 D17: 뒤늦게 D17로 막아도 백의 두 집을 막을 수 없습니다.",
-          "6. 백 C18: D17 실패도보다 백 귀 집이 더 커진 완벽한 무조건 삶(백 귀 소유율 100%)입니다."
+          "6. 백 C18: D17 실패도보다 백 귀 집이 더 커진 완벽한 무조건 삶입니다."
         ]
       },
       "subLines": []
     }
   ]
 }
-  </script>
+</script>
 
   <script id="katrain-audio-b64" type="application/json">
 {"stones": ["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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=", "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAALbABJSUlJSUlJSUlJSUlJSUlJbW1tbW1tbW1tbW1tbW1tbW2SkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb2/////////////////////8AAAAATGF2YzYzLjI0AAAAAAAAAAAAAAAAJANCAAAAAAAAC2yaSbHPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQZAAAAvo02GUFAAA2bUfQoBwAU5ldgbmHgBC+OyLDACAAzTAIAAgAUPIgIzAAAOMaInu7vXu9/olfy7oiEGJTi4NAaA0BoKJIdgLgAAAALDCwbg3BuH4okli4uLnvUInLu6IiIlboQKCgohwHAQBAEPUCYPvUCAPvy4f///+Tlwf/////////////+ef88/PPPPPMMMMM5h557//5hjf////8888888//555557oOCIA8HYlk3ABHt2+31zjbiTJTbbkkoCcpFZrb1QQysmIz/rCSY1IlS9jIHWRRviAgCk5jLZE+2E/TB3kFN2A+cIqhcjgYIrMn2JTLqR8u22OrafMVxfyZccNDKcr5W6taNv/Nf9dXNxuwImV+vYo1t13GefWO+U6pz4Nt6xv/7/7p5d/mPulIp1R0OfXxG3bds1z///4b/ec7+v/vfr66gxYT2jF4X/////////////pr/+v+/2//X3vT/2bdmaC/siyGEr/MpU3BAhQr///+qHCf/iYqICcSSAAAAAgdAzgUuziYAvnhYVQWJpWyPXVs//uSZA2C9A5E1e89gAQ0rZhg4AgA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TUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=", "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAHAAANDgA/Pz8/Pz8/Pz8/Pz8/P19fX19fX19fX19fX19ff39/f39/f39/f39/f3+fn5+fn5+fn5+fn5+fn5+/v7+/v7+/v7+/v7+/v9/f39/f39/f39/f39/f//////////////////8AAAAATGF2YzYzLjI0AAAAAAAAAAAAAAAAJAP/AAAAAAAADQ4ijnzsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQZAAAAxs71eUFgAA3DYewoAgAE0kJZ9mMAADLwaLDAFAB9AAAAAAAPBOY5DHIAATp23vMzNKUpN7/i9ff8o511iym3vf5mlObMxLVlQCYVqzgwMHObWc2dr7LHNMDBZTW17+L19/ylO2nbf8p11ixztu/+L158QBgoCETwffqd///wf5R3//////////Of/////U5CEJ//nOc7/0IRtG//853+pCE6nOQhAgghCEOBgYGBgZznAAAjKcDFurErNDsZkZkACCAABNgpYz8g2meDzN6z5NJTF9ZLiuQfApYrqX31utIqP9you9yluQAFHqWQTO7hhwKJncNTNbVPql2/MFtPjzcdTbqZ42tWb2aICEqJqwMNbI+1LLZiznYp+Y69FeXv7GqbKvLbP2f/8tf//8ZgiA6stmq1rH8sv//////////ltBhauoZV7/5ceEAZBT//nxn/////////////b9tfVv1Xn//////faiEU337Kys/2ldWceA1ziJ////w+LDk////QSB1Au1AAAAFQgtP48DGzS/aiVsdd5tm//uSZAqC9B0/VFdlgAQwTYhw4BQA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ygKAADgEiKFCqsKJyE5oRvyYZOSqtnP+RRb98JYajsnJGmEc2Wc1RKK/awCiWPdo8RKPFTqgaBXEv/+0j6zvDs8zPf3q8QuwaDUSu/8IfiRChRCFiEIw+YVEIXD8w4hfE/5qLmiFiEL+4+XjG4qs0iRIpSRS9IpkIpRJhU8RCp5CKWlgsAINTQiklRSCSAGm6ZGX///+RkZGZH//////+RkZGRkRkZGR///IzIyMj9ojIyIyP///5GRkZebGSqyaS6ak3NIVlSxEVLHSiNAuosqiQkRU4Hw8NB+hyWkP/5kZH///////mX/9ojIjJphI7KhkayWGRqyhQwUEDCOjuRqyggYIFVVNTEFNRTP/+5JkhgjiViPEseEw8ECNp/AAKfYKGaSe4IU3yKu0EwQAj9kuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV", "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAALbABJSUlJSUlJSUlJSUlJSUlJbW1tbW1tbW1tbW1tbW1tbW2SkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb2/////////////////////8AAAAATGF2YzYzLjI0AAAAAAAAAAAAAAAAJAKkAAAAAAAAC2z+euwRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQZAAAA0s71e0FgAA1bWegoBQAUtFdb/mHgADOQiKDACAAskYAAAAAAArkpjczGMbwXvOUpSbrHKTe95y95mZmZylKdN73osWc2SxLPzgCYHye/lKUovf+ZbX+cA3Ec/ssMDxzqLFixYscqvMCYYLKbdevWOddevX3y74Pg+fEYPvwfD+X//+X9/+D///////////8hCEY+hCEJ5znOd2++c7/nf//////U75PU7+QhCEkIQhG+c5znPPEA4AAcDgh1GImXd2ciMRMBAAAIuj8AHAiphbImZeqRVF7YafZz1zIHtSdqIQGF0n0/EVflTARiV83NdlPptR6ghSvGtyhQHFHIy+EjCkc7Vgx4WIZMDqj0YGNt1bUbTxm1TWT8UzlBfae1///pv//v0NeJ1wfbxb//f/99/ed4phm3C1CjsV9W//////pf1xv6/8WLm26bxfD7NKQ///////////T+37+q07N7f8//0X68i+b/buryDL+bIcK6H+vRKFuEiP///zsKf///8x2HRvuUAAABMJHoAVLYEflpS9nFfhx//uSZAoC9BdA1ddhgAQ17ahg4BQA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I1VMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=", "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA//uQZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAALbABJSUlJSUlJSUlJSUlJSUlJbW1tbW1tbW1tbW1tbW1tbW2SkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb2/////////////////////8AAAAATGF2YzYzLjI0AAAAAAAAAAAAAAAAJAM1AAAAAAAAC2wi5nhNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQZAAAAuIzVu0EwAA1DSewoAgAVNFdb/mHgADCwiLDACAA0RAAAAIAAJsgKY8YxuQFiIjPe97u97Z4iP7vtd3rRGWQAAQQw8mnp4OAwGFpsYQJ6YAAAQy0yEeyZNPTCZO2iIyyCEDQfeD4P+IAQggGNETn4Pv///1Ag7WD5+X//////////zkIT/+QhznP/kIRshCf1Oc7///znIRv///kOc5z/85znIQgQAABDHAAAQAAAi4SayZxGZFUzNIgAoOjYfgrAbYkt2pKmvGBS0zUWddNAGCVIMrrTpBslzGsnVUaT96TggYtwtYV/OE+2pAGkGg5uESGs/UZTHA7IOdgS1W3UD4/p9YrtXHKhyFliO+e70/d118/8yFyrG5Tbg2zqFi1v//+4p1iis1324sKNeFeudf////0TuETAYnzdLaDi1fX////////0i++L4rGhzwWCC1Cj8qj/////////////7p/sv/Trv/vT/3//7yyP/SqlIPL/fdBiKDBnD////jgkb///95gigA4xAAAAAC+dEAVZEX8HCVTfmo9//uSZAoC9DkyU29h4AAzzZhw4AgAEDTJSay9K8C0teGAAI/Z8te2w8row7k5KcQ68KJVuUSmO5ijtzUnVa3VaJmWcehOYXycCZH3GbYLYpi7K08YMFFlQjZ4TVMlGQ14nxAQ5udz0TqFwTiVsZqQ5kzDvqbLNH/zfXgtMABCgphtE5oDVcGsRA0DWDR4FTC+hH/yEy1bTn////////////7TddTo1Xpk+yZEKrL+1v/////TRWZlU7ORFnaIQhkBQ5QYpDuIAykOgggEViIAAdxyyEwzKptdsgdlfjEI5PNkMKGiVVRTvIOIGoENUi5LirEwv15aewVekThbD/dwz0JiPBviQJdu0wLEoKAUhgaLLCRigrYJ4yKTAZVglpCXC6jUQ+GQ+SJNSLoVYf/YrQSQ0DJfSiERiLXrsSFQOLggJThYLujf2/+J3vFv+Uv9lmZLMSXOda9FEwFay+X//5//z6Z9MQgkE6sZSAHEIesjhsgwQAAgwZiFDTuaAAAAAUYPS6TfW36dF4NQyxGJS5lb8xhbyft5liN+epomUXi3F//7kmQUAvQhMdDrD0twKy2IYAAm9lBIx0GnsTpAsLahgAEb4DZUNLkxwoCOJQXM/XGo+DTHwR6EqGHPKiRAlC8uzuZr4YNLgTIV8TVhGuiQTRJkSNYPCtqaaYouvaOTCFnP5JpWXEyhYLXwiVDJBVyrnxRpNxGLEULQ1Nv/R6FVf/qU8plrtkMvF8X9Zy9ef//+f9/++w+TX77eePBWy6C3T0C56VpsVNylRMKyoIAAKQBCCbJihqOMIlSPUpPubpdWrNlOwuKje63WiNKC7Q/P9DCDGXM7uXF+vVbWqKLoIW4NGGVXISPlTRaqiEMUhytXGBk4do3u4Rjg9icoHsI5P2zMQFHQpGOss5P5FakGjRk94lJiwnrzD7jZ2PWbhVkNjmDFExfX0YkLLk6///Xd6Imrf1ZUTTrUvo1n7/R////TvVTpV1uMjjUCQMGdynM4RhG3UnERSOoLW8sAAAABxisI8tiOPQ8TcLqrTlRkJW3RzttldN73O9zF/H69Rr1EpRRMsY/mCzTdEMEJ8QYzkPaI7Khp8Fq+Yav1SrJWpiX/+5JkJALz4DHQae9LcCnteGAAJvYPeL03bL0twLa2IYAAl9mqHInkVjqLNHXN4QH0m6kqCzTKFyUYIF8v+CptbRkZ5ZQldcxEK0zrGoG0M6q9NNnyymXI/R//q8PrztbwMYO/5bn//9fX/928u7Z/mNu/fJVPVk9n6XamCzeYQshcFpYSADCKQmGTMkbIkfFhYxA8H5Ns5L/1WxrO1RW3JBjMyZZDEyxvjCcj9vBZDuLfY53cE/jKCYWmNKM5xNzUW5VMNTeH+QJl3FRJ2KJfC56BCjZN420PIQJMKzVVQoiWUBDFvUnxMdFwkoR/gKd3VMta9vT2f1+2KX3/Xvzp9AfwyP0Ld5EPN5m4Q5S/Xl3//6L1fVUImt1ZDHFWmQ9zOIHEHEhQUQMD5aoFuQwgAAFIMMGsPBXMhYkrU5b4O0wkthCdw6Kpm1usqGv19LMKy4MmIvizRESZ5tPYoDMOg7ufroLCKLtYJRsShcSoUMRMQso7kDzVMocfQZ253AcWKpVJhE1flH7W3nTcKjQ1W9xs0TelSGGSTmaHkqqKGt9T//uSZDsC8+Y0zOHsTgAsrYhgACb2DZy1Maw9gcCxtiGAAJvZ3d3tUYMUr/7rS3e8srJth2O8qYGcveXn/////9/etuN9xnyq9ntN1eEolTgxRCOgUcclgVmm0ICkRlA54mKpQ1s1BtHjL07bEhKVYH0aTExPXafLo5I/uWTr/mE9hk5Uyhi3W3YFxKOagZtSTIQTpzdTFNFCx7NYM/8rXnv+vXYXbjwLnbFLMrMRXh3BQGSR1x5QVtU8Gmr5l//0ZLI9u3L+pf6XWXD+MZEoTSvW6k9f///L9v39fNd4ifrZnZPITY69QTqN2HQEFiVu3QAbQAAiQJED64xaEw0JFtETQDClChQ57SFWSKgiekiajtxQ5KZCh0hMyKkgAmxEZlYpFIpJY9FNCSwRIqRZL0sREyJFGPxZqW/yRSwoenXERF//I/Pan9n6vI/sa6n/+l5Sf4u0IO5CEadkhQw7eUWopCNc8mf6/l5Vf/6z8pdU1m2K1wyU0Y0wIhW2KHxxiCHpVgIJ0MjWf2VgoIEHRyNWtLylQ2dtzZJCRJR8XF4lRv/7kmRYivLwL0fJ4UiwNO2oMAAo6AyhquABmLcItbScwACb2ZVxs07/7NGigMuLZ6NOAwMy83Kmmdn+5///oqoqL+6orP6Ldk/1W7OqKiOz//YxVQ7OxlT7GKJDBMjjhYOh4IhYcFxwsUrJ///+RkRr5EdphEZgaaIyL/////YSZ83///s7blGu1xuUacVcLRo04SWQTREqlUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU="], "capture": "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"}
