@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오늘의 사활 · 축(래더) 피하기 (흑선) · Go Fellow Interactive Go, Baduk &amp; Weiqi Tsumego</title>
+  <title>Daily Tsumego · Escape the Ladder (Black to Play) · Go Fellow</title>
   <meta name="description" content="Playable Go, Baduk &amp; Weiqi life-and-death tsumego puzzle (Black to play) from Go Fellow Issue 01.">
   <style>
     :root {
@@ -196,8 +196,8 @@
       <div class="top-actions">
         <button class="btn sound" id="soundBtn" type="button" aria-label="Sound toggle">🔊 소리 ON</button>
         <div class="lang-grp">
-          <button type="button" data-lang="ko" class="on">KO</button>
-          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="en" class="on">EN</button>
+          <button type="button" data-lang="ko">KO</button>
         </div>
         <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com/subscribe?utm_source=tsumego&amp;utm_medium=header" target="_blank" rel="noopener">무료 구독 →</a>
       </div>
@@ -1118,7 +1118,7 @@ const MIN_R = 1, MAX_R = 9;  // 1..9 (9 rows, bottom edge is 1)
 const N_COLS = MAX_C - MIN_C + 1;
 const N_ROWS = MAX_R - MIN_R + 1;
 
-let lang = "ko";
+let lang = "en";
 let historyMoves = [];     // [{c:'B'|'W', gtp:'Q15', ring:'ok'|'fail'|null}]
 let statusState = "play";  // 'play' | 'ok' | 'fail' | 'busy'
 let statusMsg = null;
@@ -2136,12 +2136,12 @@ async function loadArchiveManifest() {
   }
 }
 
-// Boot: parse URL query params (?lang=en)
+// Boot: default English ("en"); switch to Korean only when ?lang=ko
 const params = new URLSearchParams(window.location.search);
-if (params.get("lang") === "en") {
-  lang = "en";
+if (params.get("lang") === "ko") {
+  lang = "ko";
   document.querySelectorAll(".lang-grp button").forEach(x => {
-    x.classList.toggle("on", x.dataset.lang === "en");
+    x.classList.toggle("on", x.dataset.lang === "ko");
   });
 }
 

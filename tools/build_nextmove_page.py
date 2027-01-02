@@ -91,7 +91,7 @@ def main() -> int:
         return 1
 
     tpl = TEMPLATE.read_text(encoding="utf-8")
-    page_title = f"{data['title']['ko']} · Go Fellow"
+    page_title = f"{data['title']['en']} · Go Fellow"
     safe_json = json.dumps(data, ensure_ascii=False, indent=2).replace("</script>", "<\\/script>")
     audio_path = ROOT / "assets" / "sounds" / "katrain_embedded_mp3.json"
     audio_json = audio_path.read_text(encoding="utf-8").strip() if audio_path.exists() else "{}"

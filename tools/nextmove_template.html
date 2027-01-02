@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -448,8 +448,8 @@
       <div class="top-actions">
         <button class="btn-sound" id="soundToggle" type="button">🔊 소리 ON</button>
         <div class="lang-grp" role="group" aria-label="Language">
-          <button id="langKo" class="on" type="button">KO</button>
-          <button id="langEn" type="button">EN</button>
+          <button id="langEn" class="on" type="button">EN</button>
+          <button id="langKo" type="button">KO</button>
         </div>
         <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com" target="_blank" rel="noopener">무료 구독 →</a>
       </div>
@@ -958,7 +958,7 @@ __KATRAIN_AUDIO_B64__
 
   // State
   const params = new URLSearchParams(window.location.search);
-  let lang = params.get("lang") === "en" ? "en" : "ko";
+  let lang = params.get("lang") === "ko" ? "ko" : "en";
   let hintOpen = false;
   let revealed = false;
   let userPick = null;      // null if revealed directly via Show Answer

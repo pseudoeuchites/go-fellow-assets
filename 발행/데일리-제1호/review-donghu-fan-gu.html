@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>판팅위 vs 구쯔하오 (189수) · Go Fellow Interactive Go, Baduk &amp; Weiqi Game Review</title>
+  <title>Fan Tingyu vs. Gu Zihao (189) · Go Fellow Interactive Review</title>
   <meta name="description" content="Interactive Go, Baduk &amp; Weiqi game review board for Fan Tingyu 9p vs. Gu Zihao 9p (189 moves) with KataGo analysis.">
   <style>
     :root {
@@ -1371,8 +1371,8 @@
       <div class="top-right">
         <button class="icon-pill" id="soundBtn" type="button" title="돌 효과음">🔊 소리</button>
         <div class="lang-grp" role="group" aria-label="Language">
-          <button type="button" data-lang="ko" class="on">KO</button>
-          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="en" class="on">EN</button>
+          <button type="button" data-lang="ko">KO</button>
         </div>
         <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com" target="_blank" rel="noopener">무료 구독 →</a>
       </div>
@@ -1548,7 +1548,7 @@ const TP_DIAGRAM_MOVES = new Set([60, 114, 150]);
 const N = 19, COLS = "ABCDEFGHJKLMNOPQRST";
 const TOTAL_MOVES = REVIEW_DATA.moves.length;
 
-let lang = "ko";
+let lang = "en";
 let curMove = 0;
 let rangeMin = 0;
 let rangeMax = TOTAL_MOVES;
@@ -3189,12 +3189,12 @@ document.getElementById("boardSvg").addEventListener("mouseleave", () => {
   }
 });
 
-// Boot: parse URL query params (?lang=en&move=N&from=A&to=B&mode=compact)
+// Boot: default English ("en"); switch to Korean only when ?lang=ko
 const params = new URLSearchParams(window.location.search);
-if (params.get("lang") === "en") {
-  lang = "en";
+if (params.get("lang") === "ko") {
+  lang = "ko";
   document.querySelectorAll(".lang-grp button").forEach(x => {
-    x.classList.toggle("on", x.dataset.lang === "en");
+    x.classList.toggle("on", x.dataset.lang === "ko");
   });
 }
 const rawFromParam = params.get("from");

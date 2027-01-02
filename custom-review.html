@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Go Fellow · Personal Go, Baduk &amp; Weiqi Game Review Book (PDF)</title>
+  <title>Your Personal Go Review Book · Go Fellow</title>
   <meta name="description" content="Flip through a complete personal Go, Baduk &amp; Weiqi review book sample (up to 2,000-visit KataGo analysis, interactive board with variations, PDF to keep) and build yours for $10.">
   <link rel="canonical" href="https://thegofellow.com/custom-review.html">
   <link rel="alternate" hreflang="ko" href="https://thegofellow.com/custom-review.html">
@@ -850,8 +850,8 @@
       </div>
       <div class="top-right">
         <div class="lang-grp" role="group" aria-label="Language">
-          <button type="button" data-lang="ko" class="on">KO</button>
-          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="en" class="on">EN</button>
+          <button type="button" data-lang="ko">KO</button>
         </div>
         <a class="top-sub-btn" id="topSubBtn" href="https://gofellow.substack.com" target="_blank" rel="noopener">무료 구독 →</a>
       </div>
@@ -989,7 +989,7 @@
       // Magazine spread indices: [1], [2,3], [4,5], [6,7], [8,9], [10,11], [12]
       const SPREADS = [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12]];
 
-      let lang = "ko";
+      let lang = "en";
       let viewMode = "single"; // "single" | "double"
       let curPage = 1;         // 1..12
       let lbPage = 1;
@@ -1347,12 +1347,12 @@
 
       window.addEventListener("resize", () => renderBook());
 
-      // Boot: parse ?lang=en&page=N&view=double
+      // Boot: default English ("en"); switch to Korean only when ?lang=ko
       const params = new URLSearchParams(window.location.search);
-      if (params.get("lang") === "en") {
-        lang = "en";
+      if (params.get("lang") === "ko") {
+        lang = "ko";
         document.querySelectorAll(".lang-grp button").forEach(x => {
-          x.classList.toggle("on", x.dataset.lang === "en");
+          x.classList.toggle("on", x.dataset.lang === "ko");
         });
       }
       const rawPage = params.get("page");
