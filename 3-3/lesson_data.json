@@ -40,8 +40,8 @@
       "localDiff": { "en": "0.0 pts (Kills)", "ko": "0.0집 (백사)" },
       "after10Lead": { "en": "Corner Dead (90% B)", "ko": "귀 백사 (흑 소유 90%)" },
       "summary": {
-        "en": "B15 is the cleanest killing move (Black corner ownership 90%). By solidly reinforcing the left edge first, Black removes White's B16 forcing tesuji and avoids the B14 squeeze aji. Whether White pushes at B16, D17, or D18, Black kills inside the corner with sharp 2-2 (B18) or 2-1 (A17) vital points.",
-        "ko": "B15가 가장 깔끔한 정답(백사 · 흑 귀 소유율 90%)입니다. 좌변을 먼저 탄탄히 지켜 백의 B16 선수 활용과 B14 젖힘 맛을 동시에 없앱니다. 백이 B16·D17·D18 어느 쪽으로 귀 삶을 시도해도 흑은 B18(2-2 급소)과 A17(2-1 급소)로 깔끔히 잡습니다."
+        "en": "Both B15 and B16 kill White's C17 cleanly with no ko — in an open middlegame they are virtually tied within 0.1 points! The practical difference is left-side aji vs. direct pressure: B15 sits solidly beside C15 to erase White's B14 hane/cut aji completely (making it 1–2 points cleaner when the outside is settled, 90% Black ownership), while still killing every White resistance (B16, D17, D18) using the 2-2 (B18) or 2-1 (A17) vital points.",
+        "ko": "C(B15)와 B(B16) 둘 다 백 C17을 패도 없이 잡는 정답이며, 열린 중반에서는 사실상 동급(0.1집 차이)입니다. 미세한 차이는 '좌변 B14 뒷맛'에 있습니다. B15는 C15 바로 옆을 단단히 지켜 백의 B14 젖힘·끊김 맛을 완전히 없애기 때문에 바깥이 정리된 판에서 1~2집 더 깨끗하며(흑 소유 90%), 백이 B16·D17·D18 어느 쪽으로 버텨도 B18(2-2)·A17(2-1) 급소로 깔끔히 잡습니다."
       },
       "pv": ["B15", "B16", "B18", "C18", "A16", "A17", "A15", "B17", "E18"],
       "stepNotes": {
@@ -145,8 +145,8 @@
       "localDiff": { "en": "-0.1 to -2.0 pts (Kills)", "ko": "근소 차 2위 (백사)" },
       "after10Lead": { "en": "Corner Dead (92% B)", "ko": "귀 백사 (흑 소유 92%)" },
       "summary": {
-        "en": "Blocking directly at B16 also kills White's C17 cleanly (Black corner ownership 92% — and in an open middlegame B16 and B15 are virtually tied within 0.1 pts!). It steals White's exact living spot on move 1; the only slight drawback vs. B15 is leaving a bit of B14 push/cut aji on the left edge.",
-        "ko": "B16으로 직접 막는 수도 C17을 깔끔히 잡는 정답급 수입니다(흑 귀 소유율 92%, 중반 열린 판에서는 B15와 0.1집 차 초박빙!). 백의 삶 급소인 B16을 첫 수에 빼앗아 버립니다. 다만 B15보다 좌변 B14 젖힘 맛이 조금 남는 차이만 있습니다."
+        "en": "B16 also kills White's C17 cleanly (92% Black ownership) and is essentially tied with B15 in an open middlegame (within 0.1 points — both are correct!). Why choose B16 vs. B15? B16 steps directly onto White's living vital point on move 1, leaving White fewer corner tricks, whereas leaving the second-line B14 point open creates slight left-side hane/push aji (1–2 points looser than B15 once the outside is sealed). In real games, either move works by style.",
+        "ko": "B(B16) 역시 백 C17을 패도 없이 잡는 정답입니다(흑 소유 92%, 열린 중반에서는 B15와 0.1집 차 사실상 동급!). B15와의 차이는 성격에 있습니다. B16은 백의 삶 급소 자리에 첫 수로 직접 들어가 백이 귀 안에서 버틸 수단을 줄이는 대신, C15 아래 2선 B14가 비어 있어 좌변 젖힘·건드림 맛(바깥 봉쇄 시 1~2집 차)이 조금 남습니다. 실전에서는 좌변 뒷맛을 완전히 지우려면 B15, 귀를 첫 수에 바짝 조이려면 B16을 취향껏 선택하시면 됩니다."
       },
       "pv": ["B16", "D17", "E16", "B17", "E18", "E17", "D18", "F16", "F15"],
       "stepNotes": {
