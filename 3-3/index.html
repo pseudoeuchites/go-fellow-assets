@@ -430,7 +430,7 @@
         <div class="cand-grid" id="candGrid"></div>
 
         <div class="subtabs" id="subTabs">
-          <div class="section-label" id="subTabsLabel" style="margin-bottom:2px;">White's Corner Resistance Lines (After 1. B D17)</div>
+          <div class="section-label" id="subTabsLabel" style="margin-bottom:2px;">Related Variations</div>
           <div class="subtabs-row" id="subTabsRow"></div>
         </div>
 
@@ -505,12 +505,12 @@
     "ko": "좌상귀 실전 귀 사활 강의 · 흑 차례 (직전 수: 백 C17)"
   },
   "verdictOneLine": {
-    "en": "Black must block on the left first with B15 or B16: both deny White's B16 living tesuji and kill C17 cleanly inside the corner (no ko needed: even 2. W D18 dies after 5. B A17 -> 7. B C19 -> 9. B B19). Without White's C13 outside, even D17 kills; with C13 in place, D17 and E18 both fail completely to 2. W B16 -> 3. B B15 -> 4. W B18 -> 6. W C18 (unconditional White life).",
-    "ko": "흑은 반드시 좌변 B15 또는 B16으로 먼저 막아야 합니다. 두 수 모두 백의 B16 삶 급소를 빼앗아 귀 안에서 패도 없이 깔끔하게 백을 잡습니다(백 최강 저항 2. D18도 5. A17 -> 7. C19 -> 9. B19로 백사). 바깥 백 C13이 없으면 D17로도 백이 죽지만, C13이 있기 때문에 D17과 E18은 백 B16 -> B15 -> B18 -> C18에 패도 없이 무조건 살아 실패합니다."
+    "en": "B15 and B16 are tied for best (within 0.1 pts): both seal the left side first and kill C17 cleanly inside the corner with no ko. Blocking on top at D17 is only 0.4 pts behind because White's B16 -> B18 -> C18 corner attempt is refuted by 7. B A17 -> 9. B C19 -> 11. B A18 (White dies inside the corner!), so White's real reply to D17 is fighting outside with E13 or B15. E18 is worst (-1.8 pts), allowing White to counterattack C15 immediately with C14.",
+    "ko": "B15와 B16이 사실상 동급 최선(0.1집 차)으로, 좌변을 먼저 막아 패도 없이 귀 안 백을 잡습니다. 상변 D17도 백이 B16 -> B18 -> C18으로 귀 삶을 시도하면 7. 흑 A17 -> 9. 흑 C19 -> 11. 흑 A18로 귀 안 백사가 확정되어 0.4집 차 차선에 그칩니다(실전 백 최선은 E13·B15 바깥 싸움). E18은 좌변이 너무 비어 백 C14 바깥 반격을 허용하므로 4수 중 최악(-1.8집)입니다."
   },
   "teacherIntro": {
-    "en": "One outside stone (White C13) completely transforms this corner. Without C13, Black could kill even with D17. With C13 waiting on the left, White's survival vital point becomes B16: if Black blocks on top (D17 or E18), White forces B15 and lives unconditionally with B18-C18. Click any red letter (A-D) to inspect all four open 19x19 KataGo sequences.",
-    "ko": "바깥 백돌 한 점(C13)이 귀 사활을 완전히 바꾸는 대표적인 실전 국면입니다. C13이 없으면 흑 D17로도 백이 죽지만, C13이 기다리고 있어 백의 삶 급소가 B16으로 살아납니다. 흑이 D17이나 E18로 위를 막으면 백이 즉시 B16 -> B15 -> B18 -> C18으로 무조건 살아 버립니다. 빨간 글자(A-D)를 눌러 실제 열린 19x19 판 기준 4개 수순을 비교해 보세요."
+    "en": "One outside stone (White C13) turns a simple corner invasion into a sharp reading test. B15 and B16 shut down White's outside aji and kill C17 cleanly. If Black plays D17 first, White cannot live inside the corner either (7. B A17 -> 9. B C19 -> 11. B A18 refutes B16-B18-C18 completely!), so White uses C13 to counterattack outside instead. Click any red letter (A-D) to step through all four open 19x19 KataGo lines to the end.",
+    "ko": "바깥 백돌 한 점(C13)이 귀 사활과 좌변 공방을 엮어 놓는 실전 수읽기 국면입니다. B15와 B16은 바깥 맛을 지우고 귀를 깔끔하게 잡습니다. 상변 D17로 막아도 백이 B16-B18-C18으로 귀에서 살려 들면 7. 흑 A17 -> 9. 흑 C19 -> 11. 흑 A18로 오히려 귀 안 백사가 되며, 대신 백에게 E13·B15 등 바깥 활용 맛을 남겨 줍니다. 빨간 글자(A-D)를 눌러 4개 수순의 끝까지 직접 확인해 보세요."
   },
   "view": {
     "colMin": 0,
@@ -714,20 +714,24 @@
       "gtp": "D17",
       "rank": 3,
       "badge": {
-        "en": "Fails · White Lives",
-        "ko": "실패 · 백 무조건 삶"
+        "en": "3rd · Leaves Aji (-0.4 pts)",
+        "ko": "3위 · 바깥 맛 남김 (-0.4집)"
       },
       "localDiff": {
-        "en": "White Lives Cleanly",
-        "ko": "백 무조건 삶 (실패)"
+        "en": "-0.4 pts vs B15",
+        "ko": "B15 대비 -0.4집"
       },
       "after10Lead": {
-        "en": "White Alive (98% W)",
-        "ko": "귀 백 삶 (백 소유 98%)"
+        "en": "Corner Dies · Outside Fight",
+        "ko": "귀 안 백사 · 바깥 싸움"
+      },
+      "mainSubLabel": {
+        "en": "Corner Refutation: 7. B A17 -> 11. B A18 (Dead)",
+        "ko": "귀 삶 응징: 7. 흑 A17 -> 11. 흑 A18 (백사)"
       },
       "summary": {
-        "en": "Blocking on top at D17 is the classic human trap. Without White's C13 outside, D17 would still kill, but with C13 waiting on the left it fails completely: White immediately strikes the vital B16 point (2,463 of 2,500 KataGo visits), forces Black to defend C15 with B15, and lives unconditionally with B18 -> C18 (zero ko).",
-        "ko": "상변 D17을 막는 수가 가장 흔한 착각입니다. 바깥 백 C13이 없다면 D17로도 백이 죽지만, C13이 있기 때문에 완전히 실패합니다. 백이 즉시 좌변 급소 B16을 찔러(KataGo 2,500회 중 2,463회) 흑 B15를 강요한 뒤 B18 -> C18으로 패도 없이 무조건 살아 버립니다."
+        "en": "Blocking on top at D17 is only 0.4 pts behind B15/B16 on an open 19x19 board. Crucially, White's greedy corner attempt (2. W B16 -> 4. W B18 -> 6. W C18) does NOT live inside the corner: 7. B A17 -> 8. W A16 -> 9. B C19 -> 10. W B19 -> 11. B A18 leaves White with only one eye! (8. W A18 or 8. W C19 both die immediately to 9. B A16.) The real drawback of D17 is shown in the sub-line: leaving the left side open lets White jump out with 2. W E13 to attack C15 with C13.",
+        "ko": "상변 D17은 열린 19x19 판에서 B15·B16보다 약 0.4집 뒤지는 차선입니다. 흔한 오해와 달리 백이 2. B16 -> 4. B18 -> 6. C18으로 귀에서 살려 들면 7. 흑 A17 -> 8. 백 A16 -> 9. 흑 C19 -> 10. 백 B19 -> 11. 흑 A18로 귀 안 두 집이 나지 않아 백사입니다(8. A18이나 8. C19도 9. 흑 A16에 즉사). D17의 진짜 단점은 보조 변화도처럼 좌변을 비워 두어 백에게 2. E13 바깥 반격 맛을 남긴다는 점입니다."
       },
       "pv": [
         "D17",
@@ -735,75 +739,197 @@
         "B15",
         "B18",
         "D18",
-        "C18"
+        "C18",
+        "A17",
+        "A16",
+        "C19",
+        "B19",
+        "A18"
       ],
       "stepNotes": {
         "en": [
-          "1. Black D17: Looks natural to link D16 and F17, but leaves the vital B16 point wide open.",
-          "2. White B16: The crushing tesuji! With C13 waiting below, this threatens to cut off C15 completely.",
-          "3. Black B15: Black must block underneath or lose the left side.",
-          "4. White B18: White takes the 2-2 vital point with plenty of corner eye space.",
-          "5. Black D18: Black blocks on the second line to try to shrink the eyes, but it is too late.",
-          "6. White C18: White connects into a textbook unconditional two-eye life (zero ko)."
+          "1. Black D17: Links D16 and F17 cleanly on top, leaving the left side open.",
+          "2. White B16: White tests the left-side tesuji trying to live directly inside the corner.",
+          "3. Black B15: Black blocks underneath to keep C15 connected and strong.",
+          "4. White B18: White occupies the 2-2 point aiming for two corner eyes.",
+          "5. Black D18: Black pushes in on the second line to shrink White's upper eye space.",
+          "6. White C18: Looks like two eyes at first glance, but this fails to Black's sharp corner refutation!",
+          "7. Black A17: The killing vital point! If White blocks at 8. W A18 or 8. W C19, 9. B A16 kills immediately.",
+          "8. White A16: White's only local resistance on the first line (trying to threaten B15 and hold eye space).",
+          "9. Black C19: Key first-line wedge removing White's upper eye space cleanly.",
+          "10. White B19: White tries to form a second eye on the top edge (10. W A18 also dies to 11. B B19).",
+          "11. Black A18: Decisive throw-in! If 12. W B17 captures, 13. B A18 kills the straight three; if 12. W A19, only one eye remains. White cannot live inside the corner and must abandon it to fight outside at B13."
         ],
         "ko": [
-          "1. 흑 D17: D16과 F17을 연결해 자연스러워 보이지만 치명적인 B16 급소를 비워 둡니다.",
-          "2. 백 B16: 결정적 맥점! 아래 C13이 기다리고 있어 C15를 끊고 연결하겠다고 위협합니다.",
-          "3. 흑 B15: 흑은 좌변을 뚫리지 않기 위해 아래로 막을 수밖에 없습니다.",
-          "4. 백 B18: 백이 귀의 2-2 급소를 차지하며 완벽한 삶의 공간을 확보합니다.",
-          "5. 흑 D18: 흑이 2선으로 막아 눈자리를 좁혀 보려 하지만 이미 늦었습니다.",
-          "6. 백 C18: 백이 단단히 이어 패도 없이 완벽한 두 집 삶을 완성합니다."
+          "1. 흑 D17: D16과 F17을 먼저 연결해 상변을 지킵니다.",
+          "2. 백 B16: 백이 좌변 급소를 찔러 귀 안에서 직접 살기를 시도합니다.",
+          "3. 흑 B15: 흑이 아래로 막아 C15를 단단히 지킵니다.",
+          "4. 백 B18: 백이 2-2 급소를 차지하며 귀 두 집을 노립니다.",
+          "5. 흑 D18: 흑이 상변 2선으로 좁혀 백의 눈자리를 압박합니다.",
+          "6. 백 C18: 얼핏 두 집 삶처럼 보이지만 흑의 날카로운 응징에 걸리는 함정입니다.",
+          "7. 흑 A17: 귀를 무너뜨리는 결정적 치중! 백이 8. A18이나 8. C19로 받으면 9. 흑 A16 한 방에 백사입니다.",
+          "8. 백 A16: 백이 유일하게 버텨 보는 1선 젖힘입니다.",
+          "9. 흑 C19: 상변 눈자리를 없애는 결정적 마무리 치중!",
+          "10. 백 B19: 백이 상변에서 두 집을 내려 막아 봅니다(10. 백 A18은 11. 흑 B19로 한 집뿐 백사).",
+          "11. 흑 A18: 백사 확정 치중! 백이 12. B17로 두 점을 따내도 13. 흑 A18 직삼궁 급소에 죽고, 12. A19로 막아도 한 집뿐입니다. 결국 백은 귀 안 삶을 포기하고 바깥 B13으로 나와 싸울 수밖에 없습니다."
         ]
       },
-      "subLines": []
+      "subLines": [
+        {
+          "id": "d17-e13",
+          "label": {
+            "en": "White's Real Best: 2. W E13 (Outside Fight)",
+            "ko": "실전 백 최선: 2. 백 E13 (바깥 반격)"
+          },
+          "verdict": {
+            "en": "Because B16 -> B18 -> C18 loses ~4 pts to 7. B A17 -> 11. B A18, KataGo's real best reply for White after 1. B D17 is 2. W E13: using C13 to attack C15 from outside and leaving C17 as active aji (Black leads by +8.9 pts vs +9.5 pts after B15/B16).",
+            "ko": "백이 귀에서 2. B16 -> 6. C18으로 살려 들면 7. 흑 A17 -> 11. 흑 A18에 걸려 약 4집 손해를 보므로, 열린 19x19 판 KataGo 최선은 2. 백 E13입니다. C13과 협력해 흑 C15를 바깥에서 압박하며 C17을 맛으로 남깁니다(흑 리드 +8.9집, B15·B16 대비 -0.4집)."
+          },
+          "pv": [
+            "D17",
+            "E13",
+            "B14",
+            "B13",
+            "D14",
+            "D13",
+            "G13",
+            "E15",
+            "E14",
+            "F14"
+          ],
+          "stepNotes": {
+            "en": [
+              "1. Black D17: Secures the top side but leaves the left side around C15 open.",
+              "2. White E13: KataGo's #1 open-board reply! White refuses the losing corner fight and attacks Black's C15 outside using C13.",
+              "3. Black B14: Black slides down on the second line to stabilize C15 and take left-side base.",
+              "4. White B13: White blocks firmly underneath, keeping C13 connected.",
+              "5. Black D14: Black peeks/pushes out to keep the center shape together.",
+              "6. White D13: White answers solidly to build a thick outside wall.",
+              "7. Black G13: Black jumps out toward the center so White cannot seal Black in.",
+              "8. White E15: White cuts/leans against C15-D16 to maintain outside pressure.",
+              "9. Black E14: Black counters solidly in the center.",
+              "10. White F14: White extends into an active outside battle while keeping C17 aji alive, reducing Black's edge by ~0.4 pts compared to B15/B16."
+            ],
+            "ko": [
+              "1. 흑 D17: 상변을 먼저 막아 좌변 C15 주변이 열려 있습니다.",
+              "2. 백 E13: 열린 19x19 판 KataGo 1순위! 손해 보는 귀 싸움 대신 C13을 살려 바깥으로 나옵니다.",
+              "3. 흑 B14: 흑이 2선으로 내려서 C15의 근거를 챙깁니다.",
+              "4. 백 B13: 백이 단단히 막아 좌변 C13을 연결합니다.",
+              "5. 흑 D14: 흑이 중앙 쪽으로 한 칸 나와 끊김을 방지합니다.",
+              "6. 백 D13: 백이 침착하게 이어 두터운 외세를 쌓습니다.",
+              "7. 흑 G13: 흑이 중앙으로 행마해 포위를 피합니다.",
+              "8. 백 E15: 백이 흑의 약점을 찔러 주도권을 쥡니다.",
+              "9. 흑 E14: 흑이 단단히 맞섭니다.",
+              "10. 백 F14: 백이 C17의 맛을 남긴 채 바깥 전투로 이끌어 B15·B16보다 약 0.4집 이득을 봅니다."
+            ]
+          }
+        }
+      ]
     },
     {
       "label": "D",
       "gtp": "E18",
       "rank": 4,
       "badge": {
-        "en": "Worst · White Lives",
-        "ko": "최악 · 백 무조건 삶"
+        "en": "Worst · Split Outside (-1.8 pts)",
+        "ko": "최악 · 바깥 반격 허용 (-1.8집)"
       },
       "localDiff": {
-        "en": "White Lives Bigger",
-        "ko": "백 더 크게 삶 (최악)"
+        "en": "-1.8 pts vs B15",
+        "ko": "B15 대비 -1.8집"
       },
       "after10Lead": {
-        "en": "White Alive (100% W)",
-        "ko": "귀 백 삶 (백 소유 100%)"
+        "en": "Outside Split (-1.8 pts)",
+        "ko": "바깥 돌파 허용 (-1.8집)"
+      },
+      "mainSubLabel": {
+        "en": "Main Line: 2. W C14 (Outside Counterattack)",
+        "ko": "실전 본선: 2. 백 C14 (바깥 반격)"
       },
       "summary": {
-        "en": "Jumping to E18 suffers the exact same B16 -> B15 -> B18 -> C18 refutation (2,432 of 2,500 KataGo visits, 100% unconditional White life), and is even worse than D17 because Black's E18 stone gives White extra corner territory.",
-        "ko": "E18로 미리 막는 수도 똑같이 백 B16 -> B15 -> B18 -> C18 수순에 100% 무조건 삶을 허용합니다(KataGo 2,500회 중 2,432회). D17보다도 백 귀 집을 더 크게 키워 주어 4수 중 최악입니다."
+        "en": "Jumping loosely to E18 is the worst of the 4 candidates (-1.8 pts on an open 19x19 board). Leaving both the left side and D17 loose invites White's sharp 2. W C14 counterattack right beside C15, splitting Black's shape cleanly into the center. (If White instead tries to live in the corner with 2. W B16 -> 6. W C18, Black still refutes it with 7. B A17 -> 8. W A16 -> 9. B A18!)",
+        "ko": "E18로 느슨하게 막는 수가 4수 중 최악입니다(열린 19x19 판 -1.8집). 좌변과 D17이 모두 헐거워져 백이 즉시 2. C14로 흑 C15 바로 밑을 치받고 4. E14로 바깥을 뚫어 흑 모양을 가릅니다. (참고로 백이 2. B16 -> 6. C18으로 귀 삶을 시도해도 7. 흑 A17 -> 8. 백 A16 -> 9. 흑 A18로 귀 안 삶이 안 되어 백이 손해입니다.)"
       },
       "pv": [
         "E18",
-        "B16",
+        "C14",
         "B15",
-        "B18",
-        "D17",
-        "C18"
+        "E14",
+        "F15",
+        "F14",
+        "A14",
+        "G15"
       ],
       "stepNotes": {
         "en": [
-          "1. Black E18: Too loose on top and leaves White's B16 survival tesuji untouched.",
-          "2. White B16: Immediate refutation on the left side.",
-          "3. Black B15: Forced to block to keep C15 from being cut off.",
-          "4. White B18: White secures the 2-2 corner point effortlessly.",
-          "5. Black D17: Even pulling back to D17 now cannot stop White from making two eyes.",
-          "6. White C18: Unconditional life with even bigger corner territory than the D17 line."
+          "1. Black E18: Too loose on top, leaving C15 exposed to White's C13 stone below.",
+          "2. White C14: Sharp counterattack! Immediately attaches under C15 to split Black's outside stones.",
+          "3. Black B15: Black pulls back on the second line to protect the corner connection.",
+          "4. White E14: White leaps into the center while threatening to cut D16 from C15.",
+          "5. Black F15: Black tries to contain White from above.",
+          "6. White F14: White pushes straight through Black's thin shape.",
+          "7. Black A14: Black defends the left edge at the cost of center initiative.",
+          "8. White G15: White breaks out cleanly into the center with strong outside thickness (-1.8 to -2.6 pts for Black)."
         ],
         "ko": [
-          "1. 흑 E18: 상변을 너무 느슨하게 막으면서 좌변 B16 급소를 그대로 방치합니다.",
-          "2. 백 B16: 똑같은 좌변 즉각 응징!",
-          "3. 흑 B15: C15가 끊기지 않기 위해 어쩔 수 없이 막습니다.",
-          "4. 백 B18: 백이 2-2 급소를 차지합니다.",
-          "5. 흑 D17: 뒤늦게 D17로 막아도 백의 두 집을 막을 수 없습니다.",
-          "6. 백 C18: D17 실패도보다 백 귀 집이 더 커진 완벽한 무조건 삶입니다."
+          "1. 흑 E18: 상변을 너무 느슨하게 막아 아래 백 C13의 반격에 무방비로 노출됩니다.",
+          "2. 백 C14: 날카로운 바깥 반격! C15 바로 밑을 치받아 흑 모양을 흔듭니다.",
+          "3. 흑 B15: 흑이 2선으로 물러나 귀 쪽 연결을 지킵니다.",
+          "4. 백 E14: 백이 중앙으로 뛰어나가며 C15와 D16 사이를 위협합니다.",
+          "5. 흑 F15: 흑이 위에서 씌워 보려 합니다.",
+          "6. 백 F14: 백이 얇은 흑 모양을 정면으로 뚫고 나옵니다.",
+          "7. 흑 A14: 흑이 좌변을 지키는 사이 중앙 주도권을 완전히 내줍니다.",
+          "8. 백 G15: 백이 중앙으로 시원하게 뻗어 나가며 흑이 약 1.8~2.6집 손해를 봅니다."
         ]
       },
-      "subLines": []
+      "subLines": [
+        {
+          "id": "e18-b16-a17",
+          "label": {
+            "en": "Corner Attempt: 2. W B16 -> 9. B A18 (Refuted)",
+            "ko": "귀 삶 시도: 2. 백 B16 -> 9. 흑 A18 (응징)"
+          },
+          "verdict": {
+            "en": "Even after 1. B E18, if White greedily tries to live inside with 2. W B16 -> 4. W B18 -> 6. W C18, Black hits 7. B A17 -> 8. W A16 -> 9. B A18! White still cannot live cleanly in the corner and loses ~4 points compared to 2. W C14.",
+            "ko": "1. 흑 E18 뒤에도 백이 욕심내어 2. B16 -> 4. B18 -> 6. C18으로 귀 삶을 시도하면 7. 흑 A17 -> 8. 백 A16 -> 9. 흑 A18에 걸립니다. 백은 귀 안 삶이 안 되어 2. 백 C14보다 약 4집 손해를 봅니다."
+          },
+          "pv": [
+            "E18",
+            "B16",
+            "B15",
+            "B18",
+            "D17",
+            "C18",
+            "A17",
+            "A16",
+            "A18"
+          ],
+          "stepNotes": {
+            "en": [
+              "1. Black E18: Loose upper block.",
+              "2. White B16: White tries to live directly inside the corner.",
+              "3. Black B15: Black blocks underneath.",
+              "4. White B18: White takes the 2-2 point.",
+              "5. Black D17: Black pulls back to connect D16 and F17.",
+              "6. White C18: White tries to finish two eyes inside the corner.",
+              "7. Black A17: The exact same killing vital point!",
+              "8. White A16: White's only resistance on the first line.",
+              "9. Black A18: Sharp hane inside! White cannot make clean two eyes in the corner and loses ~4 points compared to counterattacking outside at 2. W C14."
+            ],
+            "ko": [
+              "1. 흑 E18: 느슨한 상변 막음.",
+              "2. 백 B16: 백이 귀 안 삶을 시도합니다.",
+              "3. 흑 B15: 흑이 아래로 막습니다.",
+              "4. 백 B18: 백이 2-2 급소를 둡니다.",
+              "5. 흑 D17: 흑이 뒤늦게 D17로 연결합니다.",
+              "6. 백 C18: 백이 귀 두 집을 완성하려 합니다.",
+              "7. 흑 A17: 똑같은 귀 급소 치중!",
+              "8. 백 A16: 백의 유일한 1선 버팀.",
+              "9. 흑 A18: 즉각적인 1선 젖힘으로 백의 귀 삶을 저지합니다! 백은 2. C14 바깥 반격보다 약 4집 손해를 봅니다."
+            ]
+          }
+        }
+      ]
     }
   ]
 }
