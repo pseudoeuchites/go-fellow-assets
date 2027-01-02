@@ -137,6 +137,29 @@
     #lessonBoard { display: block; width: 100%; height: auto; user-select: none; touch-action: manipulation; }
     .opt-hit { cursor: pointer; }
     .opt-hit:hover .opt-label { fill: #7E1E15; font-size: 27px; }
+    .po-hit { cursor: pointer; }
+    .po-hit .po-ghost { opacity: 0; pointer-events: none; transition: opacity 0.1s ease; }
+    .po-hit:hover .po-ghost { opacity: 0.45; }
+    .board-toast {
+      position: absolute; top: 12px; left: 50%; transform: translate(-50%, -6px);
+      pointer-events: none; z-index: 20; opacity: 0;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(168, 50, 38, 0.94); color: #FBF8F1;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(23, 22, 20, 0.28);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .board-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .btn.playout-btn { background: #1F6E6C; border-color: #1F6E6C; color: #FAF7F0; }
+    .btn.playout-btn:hover:not(:disabled) { background: #185755; border-color: #185755; }
+    .playout-bar {
+      display: none; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 9px 11px;
+      border-radius: 10px; background: #E9F4F3; border: 1.5px solid #8CC0BD;
+    }
+    .playout-bar.on { display: flex; }
+    .playout-status { font-size: 12.5px; font-weight: 800; color: #144A48; }
+    .playout-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 
     .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
     .btn {
@@ -372,16 +395,26 @@
           <span id="lineMeta"></span>
         </div>
         <div class="board-frame">
+          <div class="board-toast" id="poToast"></div>
           <svg id="lessonBoard" viewBox="0 0 600 600" role="img" aria-label="C17 3-3 invasion interactive Go board"></svg>
         </div>
-        <div class="controls">
+        <div class="controls" id="mainControls">
           <button class="btn" id="firstBtn" type="button">|◀</button>
           <button class="btn" id="prevBtn" type="button">◀</button>
           <button class="btn primary" id="playBtn" type="button">▶ Play</button>
           <button class="btn" id="nextBtn" type="button">▶</button>
           <button class="btn" id="lastBtn" type="button">▶|</button>
           <button class="btn" id="resetBtn" type="button">Reset</button>
+          <button class="btn playout-btn" id="playOutBtn" type="button">Play Out</button>
           <span class="step-badge" id="stepBadge">Move 0 / 10</span>
+        </div>
+        <div class="playout-bar" id="playOutBar">
+          <span class="playout-status" id="playOutStatus">Play Out Mode · Black to move</span>
+          <div class="playout-actions">
+            <button class="btn" id="poUndoBtn" type="button">Undo</button>
+            <button class="btn" id="poPassBtn" type="button">Pass</button>
+            <button class="btn primary" id="poExitBtn" type="button">Exit Play Out</button>
+          </div>
         </div>
         <div class="kbd-hint" id="kbdHint">← / → step · Space play · R reset</div>
 
@@ -829,6 +862,15 @@
       reset: "Reset",
       stepBadge: (s, t) => `Move ${s} / ${t}`,
       kbd: "← / → step · Space play · R reset",
+      kbdPlayOut: "Click intersection to play · Z/Backspace undo · Esc exit Play Out",
+      playOutBtn: "Play Out",
+      poStatus: (c) => `Play Out Mode · ${c === "B" ? "Black" : "White"} to move`,
+      poUndo: "Undo",
+      poPass: "Pass",
+      poExit: "Exit Play Out",
+      poSuicide: "Illegal move: suicide is not allowed",
+      poKo: "Illegal move: cannot recapture ko immediately",
+      poPassNote: (c) => `${c === "B" ? "Black" : "White"} passed.`,
       candLabel: "Compare Candidate Replies (Click on Board or Below)",
       subLabel: "White's Corner Resistance Lines (After 1. B B15)",
       mainTab: "Main Line: 2. W B16 (Dead)",
@@ -869,6 +911,15 @@
       reset: "처음으로",
       stepBadge: (s, t) => `${s} / ${t}수`,
       kbd: "← / → 한 수 이동 · Space 재생 · R 처음으로",
+      kbdPlayOut: "빈 교차점 클릭 착수 · Z/Backspace 무르기 · Esc 해설로 복귀",
+      playOutBtn: "직접 두어보기",
+      poStatus: (c) => `직접 두어보기 · ${c === "B" ? "흑" : "백"} 차례`,
+      poUndo: "한 수 무르기",
+      poPass: "한 수 쉼",
+      poExit: "해설로 복귀",
+      poSuicide: "불법수: 자충수는 둘 수 없습니다",
+      poKo: "불법수: 패(ko)는 바로 되따낼 수 없습니다",
+      poPassNote: (c) => `${c === "B" ? "흑" : "백"}이 한 수 쉬었습니다.`,
       candLabel: "후보 수 비교 (바둑판 위 빨간 글자 또는 아래 버튼 클릭)",
       subLabel: "백의 귀 저항 변화도 (1. 흑 B15 이후)",
       mainTab: "정해 본선: 2. 백 B16 (백사)",
@@ -1089,6 +1140,155 @@
   let pvStep = 0;
   let playTimer = null;
 
+  // Play Out (Free Exploration) State
+  let playOutActive = false;
+  let poBaseMoves = [];
+  let poHistory = [];
+  let poGrid = null;
+  let poTurn = "B";
+  let poPrevHash = null;
+  let poLastMoveKey = null;
+  let poToastTimer = null;
+  let poSavedStep = 0;
+
+  function gridHash(g) {
+    let s = "";
+    for (let r = 0; r < 19; r++) for (let c = 0; c < 19; c++) s += g[r][c] || ".";
+    return s;
+  }
+  function cloneGrid(g) { return g.map(row => row.slice()); }
+  function showPoToast(msg) {
+    const el = document.getElementById("poToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(poToastTimer);
+    poToastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+  function tryApplyLegalMove(grid, color, gtp, prevHash) {
+    const { r, c } = gtpToRC(gtp);
+    if (r < 0 || r > 18 || c < 0 || c > 18 || grid[r][c]) return { ok: false, reason: "occupied" };
+    const next = cloneGrid(grid);
+    next[r][c] = color;
+    const opp = otherColor(color);
+    const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+    const getGrp = (g, sr, sc) => {
+      const col = g[sr][sc], q = [[sr, sc]];
+      const grp = new Set([rcToKey(sr, sc)]), libs = new Set();
+      while (q.length) {
+        const [rr, cc] = q.pop();
+        for (const [dr, dc] of dirs) {
+          const nr = rr + dr, nc = cc + dc;
+          if (nr < 0 || nr > 18 || nc < 0 || nc > 18) continue;
+          const v = g[nr][nc];
+          if (v === null) libs.add(rcToKey(nr, nc));
+          else if (v === col) { const k = rcToKey(nr, nc); if (!grp.has(k)) { grp.add(k); q.push([nr, nc]); } }
+        }
+      }
+      return { grp, libs };
+    };
+    let captured = 0;
+    for (const [dr, dc] of dirs) {
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr > 18 || nc < 0 || nc > 18) continue;
+      if (next[nr][nc] === opp) {
+        const { grp, libs } = getGrp(next, nr, nc);
+        if (libs.size === 0) {
+          grp.forEach(k => { const [kr, kc] = k.split(",").map(Number); next[kr][kc] = null; captured++; });
+        }
+      }
+    }
+    const self = getGrp(next, r, c);
+    if (self.libs.size === 0) return { ok: false, reason: "suicide" };
+    const nextHash = gridHash(next);
+    if (prevHash && nextHash === prevHash) return { ok: false, reason: "ko" };
+    return { ok: true, grid: next, captured, hash: nextHash };
+  }
+  function enterPlayOut() {
+    SoundEngine.unlock();
+    stopPlay();
+    poSavedStep = pvStep;
+    const g = buildGrid(LESSON_DATA.black, LESSON_DATA.white);
+    const line = getActiveLine();
+    poBaseMoves = [];
+    let col = LESSON_DATA.turn;
+    for (let i = 0; i < Math.min(pvStep, line.pv.length); i++) {
+      const gtp = line.pv[i];
+      applyMove(g, col, gtp);
+      poBaseMoves.push({ c: col, gtp, num: i + 1 });
+      col = otherColor(col);
+    }
+    poGrid = g;
+    poTurn = col;
+    poHistory = [];
+    poPrevHash = null;
+    poLastMoveKey = null;
+    playOutActive = true;
+    renderAll();
+  }
+  function exitPlayOut() {
+    playOutActive = false;
+    poHistory = [];
+    poBaseMoves = [];
+    poGrid = null;
+    poPrevHash = null;
+    pvStep = poSavedStep;
+    const el = document.getElementById("poToast");
+    if (el) el.classList.remove("show");
+    renderAll();
+  }
+  function playOutMove(gtp) {
+    if (!playOutActive || !poGrid) return;
+    SoundEngine.unlock();
+    const res = tryApplyLegalMove(poGrid, poTurn, gtp, poPrevHash);
+    if (!res.ok) {
+      if (res.reason === "suicide") showPoToast(UI[lang].poSuicide);
+      else if (res.reason === "ko") showPoToast(UI[lang].poKo);
+      return;
+    }
+    const prevHashBefore = gridHash(poGrid);
+    const moveNum = poBaseMoves.length + poHistory.filter(h => !h.isPass).length + 1;
+    poHistory.push({
+      c: poTurn, gtp, isPass: false,
+      gridBefore: cloneGrid(poGrid),
+      prevHashBefore: poPrevHash,
+      lastKeyBefore: poLastMoveKey,
+      num: moveNum
+    });
+    poPrevHash = prevHashBefore;
+    poGrid = res.grid;
+    const { r, c } = gtpToRC(gtp);
+    poLastMoveKey = rcToKey(r, c);
+    poTurn = otherColor(poTurn);
+    SoundEngine.play(res.captured > 0);
+    renderAll();
+  }
+  function playOutPass() {
+    if (!playOutActive || !poGrid) return;
+    SoundEngine.unlock();
+    poHistory.push({
+      c: poTurn, gtp: null, isPass: true,
+      gridBefore: cloneGrid(poGrid),
+      prevHashBefore: poPrevHash,
+      lastKeyBefore: poLastMoveKey,
+      num: null
+    });
+    showPoToast(UI[lang].poPassNote(poTurn));
+    poPrevHash = null;
+    poLastMoveKey = null;
+    poTurn = otherColor(poTurn);
+    renderAll();
+  }
+  function playOutUndo() {
+    if (!playOutActive || !poHistory.length) return;
+    const last = poHistory.pop();
+    poGrid = last.gridBefore;
+    poPrevHash = last.prevHashBefore;
+    poLastMoveKey = last.lastKeyBefore;
+    poTurn = last.c;
+    renderAll();
+  }
+
   const FALLBACK_ARCHIVE = [{
     id: LESSON_DATA.id,
     num: 1,
@@ -1267,10 +1467,21 @@
     for (let c = v.colMin; c <= v.colMax; c++) { const t = elSvg("text", { x: xOf(c), y: H - 12, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#382918" }); t.textContent = GTP_COLS[c]; svg.appendChild(t); }
     for (let r = v.rowMin; r <= v.rowMax; r++) { const t = elSvg("text", { x: 18, y: yOf(r) + 4.5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#382918" }); t.textContent = String(19 - r); svg.appendChild(t); }
 
-    const grid = buildGrid(LESSON_DATA.black, LESSON_DATA.white);
+    const grid = playOutActive && poGrid ? poGrid : buildGrid(LESSON_DATA.black, LESSON_DATA.white);
     const pvMarks = {}; let lastPvKey = null;
     const line = getActiveLine();
-    if (pvStep > 0) {
+    if (playOutActive) {
+      poBaseMoves.forEach(m => {
+        const { r, c } = gtpToRC(m.gtp); const k = rcToKey(r, c);
+        pvMarks[k] = { num: m.num, color: m.c }; lastPvKey = k;
+      });
+      poHistory.forEach(m => {
+        if (m.isPass || !m.gtp) return;
+        const { r, c } = gtpToRC(m.gtp); const k = rcToKey(r, c);
+        pvMarks[k] = { num: m.num, color: m.c }; lastPvKey = k;
+      });
+      if (poLastMoveKey) lastPvKey = poLastMoveKey;
+    } else if (pvStep > 0) {
       let col = LESSON_DATA.turn;
       for (let i = 0; i < Math.min(pvStep, line.pv.length); i++) {
         const gtp = line.pv[i]; applyMove(grid, col, gtp);
@@ -1279,7 +1490,7 @@
       }
     }
     let lastMoveKey = null;
-    if (LESSON_DATA.lastMove && pvStep === 0) {
+    if (!playOutActive && LESSON_DATA.lastMove && pvStep === 0) {
       const lm = gtpToRC(LESSON_DATA.lastMove);
       if (lm.r >= v.rowMin && lm.r <= v.rowMax && lm.c >= v.colMin && lm.c <= v.colMax) lastMoveKey = rcToKey(lm.r, lm.c);
     }
@@ -1310,7 +1521,21 @@
       const lm = gtpToRC(LESSON_DATA.lastMove);
       svg.appendChild(elSvg("circle", { cx: xOf(lm.c), cy: yOf(lm.r), r: stoneR * 0.38, fill: "none", stroke: "#A83226", "stroke-width": 2.4 }));
     }
-    if (pvStep === 0) {
+    if (playOutActive) {
+      for (let r = v.rowMin; r <= v.rowMax; r++) {
+        for (let c = v.colMin; c <= v.colMax; c++) {
+          if (grid[r][c] !== null) continue;
+          const gtp = GTP_COLS[c] + String(19 - r);
+          const cx = xOf(c), cy = yOf(r), hh = cell * 0.48;
+          const grp = elSvg("g", { class: "po-hit", role: "button", "aria-label": `Play ${poTurn} at ${gtp}` });
+          grp.dataset.gtp = gtp;
+          grp.appendChild(elSvg("rect", { x: cx - hh, y: cy - hh, width: hh * 2, height: hh * 2, fill: "transparent", stroke: "none" }));
+          grp.appendChild(elSvg("circle", { cx, cy, r: stoneR, class: "po-ghost", fill: poTurn === "B" ? "#171614" : "#FAF7F0", stroke: poTurn === "B" ? "#070709" : "#9A907D", "stroke-width": "0.8" }));
+          grp.addEventListener("click", () => playOutMove(gtp));
+          svg.appendChild(grp);
+        }
+      }
+    } else if (pvStep === 0) {
       LESSON_DATA.options.forEach(opt => {
         const { r, c } = gtpToRC(opt.gtp);
         if (r < v.rowMin || r > v.rowMax || c < v.colMin || c > v.colMax) return;
@@ -1387,10 +1612,21 @@
     document.getElementById("introText").textContent = tField(LESSON_DATA.teacherIntro, lang);
     document.getElementById("footerEngine").textContent = tField(LESSON_DATA.engineMeta, lang);
 
-    const nextCol = pvStep % 2 === 0 ? LESSON_DATA.turn : otherColor(LESSON_DATA.turn);
+    const nextCol = playOutActive ? poTurn : (pvStep % 2 === 0 ? LESSON_DATA.turn : otherColor(LESSON_DATA.turn));
     document.getElementById("turnDot").className = "dot " + (nextCol === "B" ? "b" : "w");
     document.getElementById("turnText").textContent = nextCol === "B" ? t.turnB : t.turnW;
-    document.getElementById("lineMeta").textContent = pvStep === 0 ? t.initMeta(opt.label, opt.gtp) : t.viewMeta(opt.label, opt.gtp, pvStep);
+    document.getElementById("lineMeta").textContent = playOutActive
+      ? t.poStatus(poTurn)
+      : (pvStep === 0 ? t.initMeta(opt.label, opt.gtp) : t.viewMeta(opt.label, opt.gtp, pvStep));
+
+    document.getElementById("mainControls").style.display = playOutActive ? "none" : "flex";
+    document.getElementById("playOutBar").classList.toggle("on", playOutActive);
+    document.getElementById("playOutBtn").textContent = t.playOutBtn;
+    document.getElementById("playOutStatus").textContent = t.poStatus(poTurn);
+    document.getElementById("poUndoBtn").textContent = t.poUndo;
+    document.getElementById("poUndoBtn").disabled = !poHistory.length;
+    document.getElementById("poPassBtn").textContent = t.poPass;
+    document.getElementById("poExitBtn").textContent = t.poExit;
 
     document.getElementById("firstBtn").disabled = pvStep <= 0;
     document.getElementById("prevBtn").disabled = pvStep <= 0;
@@ -1399,7 +1635,7 @@
     document.getElementById("playBtn").textContent = playTimer ? t.pause : t.play;
     document.getElementById("resetBtn").textContent = t.reset;
     document.getElementById("stepBadge").textContent = t.stepBadge(pvStep, line.pv.length);
-    document.getElementById("kbdHint").textContent = t.kbd;
+    document.getElementById("kbdHint").textContent = playOutActive ? t.kbdPlayOut : t.kbd;
 
     document.getElementById("candLabel").textContent = t.candLabel;
     const cg = document.getElementById("candGrid"); cg.innerHTML = "";
@@ -1482,10 +1718,19 @@
     document.getElementById("nextBtn").addEventListener("click", () => jumpToStep(pvStep + 1));
     document.getElementById("lastBtn").addEventListener("click", () => jumpToStep(getActiveLine().pv.length));
     document.getElementById("resetBtn").addEventListener("click", () => { stopPlay(); pvStep = 0; renderAll(); });
+    document.getElementById("playOutBtn").addEventListener("click", enterPlayOut);
+    document.getElementById("poUndoBtn").addEventListener("click", playOutUndo);
+    document.getElementById("poPassBtn").addEventListener("click", playOutPass);
+    document.getElementById("poExitBtn").addEventListener("click", exitPlayOut);
     document.getElementById("archPrev").addEventListener("click", () => { document.getElementById("archiveTrack").scrollBy({ left: -340, behavior: "smooth" }); });
     document.getElementById("archNext").addEventListener("click", () => { document.getElementById("archiveTrack").scrollBy({ left: 340, behavior: "smooth" }); });
     document.addEventListener("keydown", (e) => {
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (playOutActive) {
+        if (e.key === "Escape") { e.preventDefault(); exitPlayOut(); }
+        else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { e.preventDefault(); playOutUndo(); }
+        return;
+      }
       if (e.key === "ArrowLeft") { e.preventDefault(); jumpToStep(pvStep - 1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); jumpToStep(pvStep + 1); }
       else if (e.key === " ") { e.preventDefault(); togglePlay(); }
