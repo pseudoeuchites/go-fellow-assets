@@ -385,6 +385,28 @@
       .sponsor.has-banner { padding: 0; min-height: 0; aspect-ratio: 600 / 125; }
     }
 
+    /* Horizontal Arrow Archive Slider */
+    .archive-card { margin: 4px 0 14px; }
+    .archive-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .archive-head-left { display: flex; align-items: center; gap: 8px; }
+    .archive-title { font-family: var(--serif); font-size: 17px; font-weight: 800; color: var(--ink); margin: 0; }
+    .archive-count { font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; }
+    .archive-arrows { display: inline-flex; gap: 6px; }
+    .slider-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--soft); color: var(--ink); font-size: 18px; line-height: 1; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .slider-btn:hover { border-color: var(--ink); background: var(--track); }
+    .archive-track { display: flex; gap: 12px; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+    .archive-item { flex: 0 0 min(320px, 86%); scroll-snap-align: start; display: flex; flex-direction: column; gap: 5px; padding: 13px 15px; border-radius: 10px; border: 1px solid var(--border); background: #FAF7F0; color: var(--ink); transition: border-color 0.14s, background 0.14s; }
+    a.archive-item:hover { border-color: var(--ink); background: var(--soft); text-decoration: none; }
+    .archive-item.is-current { border: 1.5px solid var(--ink); background: var(--soft); }
+    .archive-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .archive-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .archive-pill { font-size: 11px; font-weight: 800; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; }
+    .archive-current-badge { font-size: 10.5px; font-weight: 800; color: #FAF7F0; background: var(--ink); border-radius: 999px; padding: 1px 8px; }
+    .archive-date { font-size: 11.5px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .archive-item-title { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.38; word-break: keep-all; }
+    .archive-item-meta { font-size: 12px; color: var(--charcoal); font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .archive-item-go { font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+
     /* Bottom Dark Ink Subscribe Bar (No BMC on board) */
     .sub-bar {
       margin: 4px 0 18px; padding: 15px 20px; border-radius: 12px;
@@ -509,6 +531,20 @@
         <div class="source-line" id="sourceLine"></div>
       </aside>
     </div>
+
+    <section class="card archive-card" id="nmArchiveSection" aria-label="More Pro's Next Move">
+      <div class="archive-head">
+        <div class="archive-head-left">
+          <h2 class="archive-title" id="nmArchiveTitle">지난 오늘의 한 수</h2>
+          <span class="archive-count" id="nmArchiveCount">1문제</span>
+        </div>
+        <div class="archive-arrows">
+          <button class="slider-btn" id="nmArchPrev" type="button" aria-label="Previous">‹</button>
+          <button class="slider-btn" id="nmArchNext" type="button" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="archive-track" id="nmArchiveTrack"></div>
+    </section>
 
     <aside class="sub-bar" aria-label="Free Email Subscribe">
       <div class="sub-bar-text" id="nmSubText">Go Fellow는 평일(월~금) 오전 8시(미국 동부 기준), 5분으로 간추린 세계 바둑 소식을 전해 드립니다.</div>
@@ -1825,6 +1861,65 @@
     }
 
     renderBoard();
+    renderNmArchive();
+  }
+
+  const FALLBACK_NM_ARCHIVE = [{
+    id: "issue-01-nextmove",
+    issueNum: 1,
+    labelKo: "제1호 · 프로의 다음 한 수",
+    labelEn: "Issue 01 · Pro's Next Move",
+    date: "2027-01-01",
+    titleKo: "우상귀 백 Q15 침투, 흑 101수의 정확한 응수는?",
+    titleEn: "White cuts in at Q15: find Black's Move 101",
+    metaKo: "판팅위 vs 구쯔하오 · 5지 선다 · 6수 변화도",
+    metaEn: "Fan Tingyu vs. Gu Zihao · 5 choices · 6-move lines",
+    url: "https://thegofellow.com/%EB%B0%9C%ED%96%89/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%A0%9C1%ED%98%B8/nextmove-2027-01-01-issue01-sample.html",
+    relUrl: "발행/데일리-제1호/nextmove-2027-01-01-issue01-sample.html"
+  }];
+  let nmArchiveItems = FALLBACK_NM_ARCHIVE.slice();
+
+  function renderNmArchive() {
+    const titleEl = document.getElementById("nmArchiveTitle");
+    const countEl = document.getElementById("nmArchiveCount");
+    const trackEl = document.getElementById("nmArchiveTrack");
+    if (!trackEl) return;
+    const curId = NEXT_MOVE_DATA && NEXT_MOVE_DATA.issueNumber ? `issue-${String(NEXT_MOVE_DATA.issueNumber).padStart(2, "0")}-nextmove` : "issue-01-nextmove";
+    if (titleEl) titleEl.textContent = lang === "ko" ? "지난 오늘의 한 수" : "More Pro's Next Move";
+    if (countEl) countEl.textContent = lang === "ko" ? `${nmArchiveItems.length}문제` : `${nmArchiveItems.length} ${nmArchiveItems.length === 1 ? "Quiz" : "Quizzes"}`;
+    trackEl.innerHTML = nmArchiveItems.map(item => {
+      const isCur = item.id === curId;
+      const lbl = lang === "ko" ? item.labelKo : item.labelEn;
+      const title = lang === "ko" ? item.titleKo : item.titleEn;
+      const meta = lang === "ko" ? item.metaKo : item.metaEn;
+      const base = (typeof location !== "undefined" && location.protocol === "file:") ? "../../" + item.relUrl : item.url;
+      const href = base + (base.includes("?") ? "&" : "?") + "lang=" + lang;
+      const inner = `
+        <div class="archive-item-top">
+          <span class="archive-badges">
+            <span class="archive-pill">${lbl}</span>
+            ${isCur ? `<span class="archive-current-badge">${lang === "ko" ? "현재" : "Current"}</span>` : ""}
+          </span>
+          <span class="archive-date">${item.date}</span>
+        </div>
+        <div class="archive-item-title">${title}</div>
+        <div class="archive-item-meta"><span>${meta}</span>${isCur ? "" : `<span class="archive-item-go">${lang === "ko" ? "풀기 →" : "Solve →"}</span>`}</div>
+      `;
+      return isCur ? `<div class="archive-item is-current">${inner}</div>` : `<a class="archive-item" href="${href}">${inner}</a>`;
+    }).join("");
+  }
+
+  async function loadNmArchive() {
+    if (typeof location === "undefined" || (location.protocol !== "http:" && location.protocol !== "https:")) return;
+    if (typeof fetch !== "function") return;
+    try {
+      const res = await fetch("../../nextmove-archive.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.items) && data.items.length) {
+        nmArchiveItems = data.items; renderNmArchive();
+      }
+    } catch (e) {}
   }
 
   async function boot() {
@@ -1859,7 +1954,14 @@
       SoundEngine.play(false);
       renderAll();
     });
+    document.getElementById("nmArchPrev").addEventListener("click", () => {
+      const tr = document.getElementById("nmArchiveTrack"); if (tr && tr.scrollBy) tr.scrollBy({ left: -340, behavior: "smooth" });
+    });
+    document.getElementById("nmArchNext").addEventListener("click", () => {
+      const tr = document.getElementById("nmArchiveTrack"); if (tr && tr.scrollBy) tr.scrollBy({ left: 340, behavior: "smooth" });
+    });
     renderAll();
+    loadNmArchive();
   }
 
   boot();

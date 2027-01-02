@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Can Black Kill the C17 3-3 Invasion? · Go Fellow</title>
+  <title>Can Black Kill the C17 3-3 Invasion? · What If? · Go Fellow</title>
   <meta name="description" content="Interactive KataGo-verified Go study comparing Black's D17, B16, B15, and E18 replies after White's C17 3-3 invasion in the upper-left corner.">
-  <meta property="og:title" content="Can Black Kill the C17 3-3 Invasion? · Go Fellow">
+  <meta property="og:title" content="Can Black Kill the C17 3-3 Invasion? · What If? · Go Fellow">
   <meta property="og:description" content="Compare 4 candidate replies with 10-move KataGo local lines, capture rules, and step-by-step teacher notes — free interactive board.">
   <meta property="og:type" content="article">
   <style>
@@ -25,8 +25,8 @@
       --ok: #1E6B43;
       --ok-tint: #EAF4EE;
       --ok-border: #B5D9C4;
-      --serif: Georgia, 'Times New Roman', serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Helvetica Neue', sans-serif;
+      --serif: Georgia, 'Nanum Myeongjo', 'Noto Serif KR', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -40,52 +40,70 @@
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 
-    /* Minimal Header */
+    /* Unified Clean Header */
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
     }
     .top-in {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 11px 0;
+      gap: 10px; padding: 11px 0; flex-wrap: wrap;
     }
+    .brand { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .brand-link {
       color: var(--ink); font-family: var(--serif); font-size: 18px;
-      font-weight: 700; letter-spacing: -0.01em;
+      font-weight: 800; letter-spacing: -0.01em;
     }
-    .brand-link:hover { text-decoration: none; opacity: 0.78; }
+    .brand-link:hover { text-decoration: none; opacity: 0.8; }
+    .pill {
+      font-size: 11px; font-weight: 800; color: var(--charcoal);
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .btn-sound {
       border: 1px solid var(--border); background: var(--soft); color: var(--ink);
-      border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-sound:hover { border-color: var(--ink); }
+    .lang-grp {
+      display: inline-flex; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; background: var(--soft);
+    }
+    .lang-grp button {
+      border: 0; background: transparent; padding: 5px 11px;
+      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .lang-grp button.on { background: var(--ink); color: #FBF8F1; }
 
-    /* Lesson Header Block */
+    /* Pure Lesson Hero */
     .hero { padding: 20px 0 8px; }
     .eyebrow {
-      font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.11em;
       color: var(--muted); text-transform: uppercase; margin-bottom: 5px;
     }
     h1 {
       margin: 0 0 10px; font-family: var(--serif);
-      font-size: clamp(23px, 2.8vw, 31px); line-height: 1.24; color: var(--ink);
+      font-size: clamp(22px, 2.7vw, 30px); line-height: 1.28; color: var(--ink);
+      word-break: keep-all;
     }
     .verdict-banner {
       padding: 12px 15px; border-radius: 10px;
       background: var(--ok-tint); border: 1px solid var(--ok-border);
       border-left: 4px solid var(--ok);
-      font-size: 14px; color: #16442B; margin-bottom: 10px;
+      font-size: 14px; color: #16442B; margin-bottom: 10px; word-break: keep-all;
     }
     .verdict-banner strong { color: var(--ok); }
     .intro {
-      margin: 0; font-size: 14px; color: var(--charcoal); max-width: 920px;
+      margin: 0; font-size: 14px; color: var(--charcoal); max-width: 920px; word-break: keep-all;
     }
 
-    /* Main 2-column layout (1-col <= 860px) */
+    /* Main 2-column grid */
     .grid {
       display: grid;
       grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.94fr);
-      gap: 20px; padding: 14px 0 24px; align-items: start;
+      gap: 20px; padding: 14px 0 18px; align-items: start;
     }
     @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr; gap: 16px; }
@@ -103,10 +121,7 @@
       font-size: 12.5px; color: var(--charcoal); flex-wrap: wrap;
     }
     .turn-indicator { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; color: var(--ink); }
-    .dot {
-      display: inline-block; width: 12px; height: 12px; border-radius: 50%;
-      border: 1px solid #57534E;
-    }
+    .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #57534E; }
     .dot.b { background: radial-gradient(circle at 35% 30%, #4E4E52, #151517 65%, #070708); border-color: #090807; }
     .dot.w { background: radial-gradient(circle at 35% 30%, #FFFDF8, #EFE9DA 68%, #C8BFA9); border-color: #8A7F6B; }
 
@@ -119,23 +134,15 @@
         inset 0 1px 0 rgba(255, 240, 205, 0.42);
       background: #D29C4F;
     }
-    #lessonBoard {
-      display: block; width: 100%; height: auto;
-      user-select: none; touch-action: manipulation;
-    }
+    #lessonBoard { display: block; width: 100%; height: auto; user-select: none; touch-action: manipulation; }
     .opt-hit { cursor: pointer; }
     .opt-hit:hover .opt-label { fill: #7E1E15; font-size: 27px; }
 
-    /* Playback controls */
-    .controls {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      margin-top: 12px;
-    }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
     .btn {
       border: 1px solid var(--border); background: var(--soft); color: var(--ink);
       border-radius: 8px; padding: 7px 11px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; min-height: 36px; transition: background 0.12s, border-color 0.12s;
-      white-space: nowrap;
+      cursor: pointer; min-height: 36px; transition: background 0.12s, border-color 0.12s; white-space: nowrap;
     }
     .btn:hover:not(:disabled) { border-color: var(--ink); background: var(--track); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -144,44 +151,49 @@
     .step-badge {
       margin-left: auto; font-size: 12px; font-weight: 800; color: var(--charcoal);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--soft); border: 1px solid var(--border); border-radius: 999px;
-      padding: 4px 10px;
+      background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
     }
-    .kbd-hint {
-      margin-top: 8px; text-align: center; font-size: 11.5px; color: var(--muted);
+    .kbd-hint { margin-top: 8px; text-align: center; font-size: 11.5px; color: var(--muted); }
+
+    /* Standard Wide Sponsor Banner (Left Panel below controls — 1200x250 / 600x125) */
+    .sponsor {
+      width: 100%; max-width: 600px; min-height: 86px;
+      margin: 16px auto 0; padding: 14px 16px;
+      border: 1px dashed #C8C1B4; border-radius: 10px; background: var(--bg);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; gap: 6px; font-size: 12.5px; line-height: 1.45;
+      color: var(--muted); word-break: keep-all;
     }
+    .sponsor strong { color: var(--ink); letter-spacing: 0.08em; }
+    .sponsor a { font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+    .sponsor.has-banner { padding: 0; border: none; min-height: 0; background: transparent; aspect-ratio: 600 / 125; overflow: hidden; }
+    .sponsor.has-banner img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 
     /* Right panel */
     .section-label {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.11em;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--muted); margin: 0 0 8px;
     }
-    .cand-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-      margin-bottom: 12px;
-    }
+    .cand-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .cand-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 10px 11px; border-radius: 10px;
       border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
       cursor: pointer; text-align: left; transition: all 0.14s ease;
     }
     .cand-btn:hover { border-color: var(--ink); background: var(--soft); }
     .cand-btn.active { border-color: var(--ink); background: var(--panel); box-shadow: 0 0 0 2px var(--ink) inset; }
     .cand-btn.best.active { border-color: var(--ok); background: var(--ok-tint); box-shadow: 0 0 0 2px var(--ok) inset; }
-    .cand-left { display: flex; align-items: center; gap: 8px; }
-    .cand-letter {
-      font-family: var(--serif); font-size: 19px; font-weight: 900; color: var(--seal); line-height: 1;
-    }
+    .cand-left { display: flex; align-items: center; gap: 7px; }
+    .cand-letter { font-family: var(--serif); font-size: 19px; font-weight: 900; color: var(--seal); line-height: 1; }
     .cand-btn.best .cand-letter { color: var(--ok); }
     .cand-gtp { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 800; color: var(--ink); }
     .cand-eval {
-      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
       background: var(--soft); color: var(--charcoal); white-space: nowrap;
     }
     .cand-btn.best .cand-eval { background: var(--ok); color: #FAF7F0; }
 
-    /* Sub-line tabs (only visible for Option A D17) */
     .subtabs {
       display: none; flex-direction: column; gap: 6px;
       margin-bottom: 12px; padding: 10px; border-radius: 10px;
@@ -196,61 +208,117 @@
     .subtab-btn:hover { border-color: var(--ink); color: var(--ink); }
     .subtab-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F0; }
 
-    /* Teacher summary & current move note */
     .summary-box {
       padding: 12px 13px; border-radius: 10px;
       background: var(--soft); border: 1px solid var(--border);
-      font-size: 13.5px; color: var(--ink); margin-bottom: 11px;
+      font-size: 13.5px; color: var(--ink); margin-bottom: 11px; word-break: keep-all;
     }
-    .summary-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap; margin-bottom: 5px;
-    }
+    .summary-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
     .summary-title { font-weight: 800; font-size: 13px; color: var(--ink); }
-    .summary-lead {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px; font-weight: 800; color: var(--ok);
-    }
+    .summary-lead { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 800; color: var(--ok); }
     .note-box {
       padding: 12px 13px; border-radius: 10px;
       background: var(--panel); border: 1.5px solid var(--border);
       border-left: 4px solid var(--seal);
-      font-size: 13.5px; color: var(--ink); margin-bottom: 12px;
-      min-height: 76px;
+      font-size: 13.5px; color: var(--ink); margin-bottom: 12px; min-height: 76px; word-break: keep-all;
     }
     .note-box.best { border-left-color: var(--ok); }
-    .note-kicker {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
-    }
+    .note-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 
-    /* Clickable move sequence list */
-    .moves-list {
-      display: flex; flex-direction: column; gap: 5px;
-      max-height: 290px; overflow-y: auto; padding-right: 2px;
-    }
+    .moves-list { display: flex; flex-direction: column; gap: 5px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
     .move-item {
-      display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: start;
-      width: 100%; text-align: left;
-      padding: 7px 10px; border-radius: 8px;
+      display: grid; grid-template-columns: 30px 1fr; gap: 7px; align-items: start;
+      width: 100%; text-align: left; padding: 7px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--bg);
-      cursor: pointer; font-size: 12.5px; color: var(--charcoal);
-      transition: background 0.12s, border-color 0.12s;
+      cursor: pointer; font-size: 12.5px; color: var(--charcoal); transition: background 0.12s, border-color 0.12s;
     }
     .move-item:hover { border-color: var(--ink); background: var(--soft); color: var(--ink); }
-    .move-item.active {
-      border-color: var(--ink); background: var(--ink); color: #FAF7F0;
+    .move-item.active { border-color: var(--ink); background: var(--ink); color: #FAF7F0; }
+    .move-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 12px; }
+    .move-text { line-height: 1.4; word-break: keep-all; }
+
+    /* Standard Custom Review Book Card (Right Panel Bottom) */
+    .pdf-cta-card {
+      margin-top: 14px; padding: 14px 15px; border-radius: 10px;
+      background: var(--seal-tint); border: 1px solid var(--seal-border);
+      border-left: 4px solid var(--seal);
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .move-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800; font-size: 12px;
+    .pdf-cta-title { font-family: var(--serif); font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.35; word-break: keep-all; }
+    .pdf-cta-sub { font-size: 12.5px; color: var(--charcoal); line-height: 1.45; word-break: keep-all; }
+    .pdf-cta-btn {
+      display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+      padding: 8px 16px; border-radius: 999px; background: var(--seal); color: #FAF7F0;
+      font-size: 12.5px; font-weight: 800; white-space: nowrap; transition: background 0.14s ease;
     }
-    .move-text { line-height: 1.4; }
+    .pdf-cta-btn:hover { background: #8D281E; color: #FAF7F0; text-decoration: none; }
+
+    /* Horizontal Arrow Archive Slider */
+    .archive-card { margin-bottom: 14px; }
+    .archive-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+    }
+    .archive-head-left { display: flex; align-items: center; gap: 8px; }
+    .archive-title { font-family: var(--serif); font-size: 17px; font-weight: 800; color: var(--ink); margin: 0; }
+    .archive-count {
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px;
+    }
+    .archive-arrows { display: inline-flex; gap: 6px; }
+    .slider-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--soft); color: var(--ink);
+      font-size: 18px; line-height: 1; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .slider-btn:hover { border-color: var(--ink); background: var(--track); }
+    .archive-track {
+      display: flex; gap: 12px; overflow-x: auto; scroll-behavior: smooth;
+      scroll-snap-type: x mandatory; padding-bottom: 4px;
+    }
+    .archive-item {
+      flex: 0 0 min(320px, 86%); scroll-snap-align: start;
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 13px 15px; border-radius: 10px;
+      border: 1px solid var(--border); background: #FAF7F0; color: var(--ink);
+      transition: border-color 0.14s, background 0.14s;
+    }
+    a.archive-item:hover { border-color: var(--ink); background: var(--soft); text-decoration: none; }
+    .archive-item.is-current { border: 1.5px solid var(--ink); background: var(--soft); }
+    .archive-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .archive-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .archive-pill {
+      font-size: 11px; font-weight: 800; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px;
+    }
+    .archive-current-badge {
+      font-size: 10.5px; font-weight: 800; color: #FAF7F0;
+      background: var(--ink); border-radius: 999px; padding: 1px 8px;
+    }
+    .archive-date { font-size: 11.5px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .archive-item-title { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.38; word-break: keep-all; }
+    .archive-item-meta { font-size: 12px; color: var(--charcoal); font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .archive-item-go { font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+
+    /* Standard Bottom Free Subscribe Bar */
+    .sub-bar {
+      margin: 4px 0 18px; padding: 15px 20px; border-radius: 12px;
+      background: #171614; color: #FAF7F0;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .sub-bar-text { font-size: 13.5px; font-weight: 700; color: #FAF7F0; line-height: 1.45; word-break: keep-all; flex: 1 1 240px; }
+    .sub-bar-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; padding: 0 18px; border-radius: 999px;
+      background: #FBF8F1; color: #171614; font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .sub-bar-cta:hover { background: #EAE2D2; color: #171614; text-decoration: none; }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 14px 0 24px; text-align: center;
-      font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border); padding: 16px 0 26px;
+      text-align: center; font-size: 12px; color: var(--muted); line-height: 1.65;
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -265,57 +333,71 @@
 <body>
   <header>
     <div class="wrap top-in">
-      <a class="brand-link" href="https://thegofellow.com/">Go Fellow</a>
-      <button class="btn-sound" id="soundToggle" type="button">🔊 Sound ON</button>
+      <div class="brand">
+        <a class="brand-link" href="https://thegofellow.com/">Go Fellow</a>
+        <span class="pill" id="cornerBadge">WHAT IF? #1</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-sound" id="soundToggle" type="button">🔊 Sound ON</button>
+        <div class="lang-grp" role="group" aria-label="Language">
+          <button id="langEn" class="on" type="button">EN</button>
+          <button id="langKo" type="button">KO</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow" id="subtitleText">Upper-Left Corner Study · Black to Play (After White C17)</div>
-      <h1 id="titleText">Can Black Kill the C17 3-3 Invasion?</h1>
-      <div class="verdict-banner"><strong>Verdict:</strong> <span id="verdictText"></span></div>
+      <div class="eyebrow" id="subtitleText"></div>
+      <h1 id="titleText"></h1>
+      <div class="verdict-banner"><strong id="verdictLabel">Verdict:</strong> <span id="verdictText"></span></div>
       <p class="intro" id="introText"></p>
     </section>
 
     <div class="grid">
-      <!-- Left: Cropped 10x10 Kaya Wood Board + Controls -->
+      <!-- Left: Cropped 10x10 Kaya Wood Board + Controls + Wide Sponsor Slot -->
       <section class="card">
         <div class="board-meta">
           <span class="turn-indicator">
             <span class="dot b" id="turnDot"></span>
             <span id="turnText">Black to play</span>
           </span>
-          <span id="lineMeta">Initial Position · Choose A–D</span>
+          <span id="lineMeta"></span>
         </div>
         <div class="board-frame">
           <svg id="lessonBoard" viewBox="0 0 600 600" role="img" aria-label="C17 3-3 invasion interactive Go board"></svg>
         </div>
         <div class="controls">
-          <button class="btn" id="firstBtn" type="button" title="First move">|◀</button>
-          <button class="btn" id="prevBtn" type="button" title="Previous move">◀</button>
+          <button class="btn" id="firstBtn" type="button">|◀</button>
+          <button class="btn" id="prevBtn" type="button">◀</button>
           <button class="btn primary" id="playBtn" type="button">▶ Play</button>
-          <button class="btn" id="nextBtn" type="button" title="Next move">▶</button>
-          <button class="btn" id="lastBtn" type="button" title="Last move">▶|</button>
+          <button class="btn" id="nextBtn" type="button">▶</button>
+          <button class="btn" id="lastBtn" type="button">▶|</button>
           <button class="btn" id="resetBtn" type="button">Reset</button>
           <span class="step-badge" id="stepBadge">Move 0 / 10</span>
         </div>
-        <div class="kbd-hint">← / → step · Space play · R reset</div>
+        <div class="kbd-hint" id="kbdHint">← / → step · Space play · R reset</div>
+
+        <aside class="sponsor" aria-label="Sponsor Banner">
+          <div id="sponsorText"><strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players</div>
+          <a id="sponsorCta" href="mailto:editor@thegofellow.com?subject=Go%20Fellow%20Sponsor%20Inquiry&amp;utm_source=gofellow">Inquire →</a>
+        </aside>
       </section>
 
-      <!-- Right: Candidates, D17 Sub-lines, Summary, Current Move Note, Full Sequence -->
+      <!-- Right: Candidates, D17 Sub-lines, Summary, Current Move Note, Sequence, Custom Review Card -->
       <aside class="card">
-        <div class="section-label">Compare Candidate Replies (Click on Board or Below)</div>
+        <div class="section-label" id="candLabel">Compare Candidate Replies (Click on Board or Below)</div>
         <div class="cand-grid" id="candGrid"></div>
 
         <div class="subtabs" id="subTabs">
-          <div class="section-label" style="margin-bottom:2px;">White's Corner Resistance Lines (After 1. B D17)</div>
+          <div class="section-label" id="subTabsLabel" style="margin-bottom:2px;">White's Corner Resistance Lines (After 1. B D17)</div>
           <div class="subtabs-row" id="subTabsRow"></div>
         </div>
 
         <div class="summary-box">
           <div class="summary-head">
-            <span class="summary-title" id="summaryTitle">Select a candidate to start</span>
+            <span class="summary-title" id="summaryTitle"></span>
             <span class="summary-lead" id="summaryLead"></span>
           </div>
           <div id="summaryBody"></div>
@@ -326,23 +408,71 @@
           <div id="noteText"></div>
         </div>
 
-        <div class="section-label">Sequence (Click Any Move to Jump)</div>
+        <div class="section-label" id="seqLabel">Sequence (Click Any Move to Jump)</div>
         <div class="moves-list" id="movesList"></div>
+
+        <div class="pdf-cta-card" id="pdfCtaCard">
+          <div>
+            <div class="pdf-cta-title" id="pdfCtaTitle">Want a friendly, thorough review of your own game?</div>
+            <div class="pdf-cta-sub" id="pdfCtaSub">Up to 2,000 visits KataGo deep analysis, interactive variation board, and downloadable PDF</div>
+          </div>
+          <a class="pdf-cta-btn" id="pdfCtaBtn" href="../custom-review.html?lang=en" target="_blank" rel="noopener">Create My Game Review →</a>
+        </div>
       </aside>
     </div>
 
+    <!-- Horizontal Arrow Archive Slider -->
+    <section class="card archive-card" id="archiveSection" aria-label="More What If Studies">
+      <div class="archive-head">
+        <div class="archive-head-left">
+          <h2 class="archive-title" id="archiveTitle">More "What If?" Studies</h2>
+          <span class="archive-count" id="archiveCount">1</span>
+        </div>
+        <div class="archive-arrows">
+          <button class="slider-btn" id="archPrev" type="button" aria-label="Previous">‹</button>
+          <button class="slider-btn" id="archNext" type="button" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="archive-track" id="archiveTrack"></div>
+    </section>
+
+    <aside class="sub-bar" aria-label="Free Email Subscribe">
+      <div class="sub-bar-text" id="subText">Go Fellow delivers a 5-minute global Go brief every weekday at 8:00 AM ET.</div>
+      <a class="sub-bar-cta" id="subCta" href="https://gofellow.substack.com/subscribe?utm_source=whatif&amp;utm_medium=footer" target="_blank" rel="noopener">Subscribe Free →</a>
+    </aside>
+
     <footer>
-      Go Fellow · Analysis verified with KataGo v1.19.0 (Japanese rules, 6.5 komi, 1,600–2,000 visits)
+      <div id="footerEngine"></div>
+      <strong>Go Fellow</strong> · Independent Go · Baduk · Weiqi Journal · <a href="mailto:editor@thegofellow.com">editor@thegofellow.com</a><br>
+      Published by Euchites · Seoul
     </footer>
   </main>
 
   <script id="lesson-data" type="application/json">
 {
   "id": "corner-33-c17",
-  "title": "Can Black Kill the C17 3-3 Invasion?",
-  "subtitle": "Upper-Left Corner Study · Black to Play (After White C17)",
-  "verdictOneLine": "Black's D17 is the clear best local response: it denies White clean corner life without needing a ko (trying to live directly with B17 or C18 costs White 4.5–5.4 pts after Black B15), forcing White to sacrifice C17 via B15 for outside aji instead.",
-  "teacherIntro": "With Black's C15 already in place, this 3-3 invasion behaves differently from an empty-side knight's enclosure. White's C17 has far less room on the left edge, so Black does not need to concede an easy corner life or immediately gamble on a ko. Compare all four candidate replies below — click any letter on the board or step through each 10-move KataGo line.",
+  "slug": "3-3",
+  "date": "2027-01-02",
+  "cornerName": {
+    "en": "What If?",
+    "ko": "어떻게 될까?"
+  },
+  "title": {
+    "en": "Can Black Kill the C17 3-3 Invasion?",
+    "ko": "좌상귀 백 C17 3-3 침입, 흑이 잡을 수 있을까?"
+  },
+  "subtitle": {
+    "en": "Upper-Left Corner Study · Black to Play (After White C17)",
+    "ko": "좌상귀 실전 국면 강의 · 흑 차례 (직전 수: 백 C17)"
+  },
+  "verdictOneLine": {
+    "en": "Black's D17 is the clear best local response: it denies White clean corner life without needing a ko (trying to live directly with B17 or C18 costs White 4.5–5.4 pts after Black B15), forcing White to sacrifice C17 via B15 for outside aji instead.",
+    "ko": "흑 D17이 4개 후보 중 압도적 최선입니다. 이미 좌변 C15가 있어 귀에서 패(ko)를 내줄 필요조차 없으며(백 B17 -4.5집, C18 -5.4집), 백의 최선은 C17을 사석(맛)으로 두고 B15로 외세를 취하는 타협입니다."
+  },
+  "teacherIntro": {
+    "en": "With Black's C15 already in place, this 3-3 invasion behaves differently from an empty-side knight's enclosure. White's C17 has far less room on the left edge, so Black does not need to concede an easy corner life or immediately gamble on a ko. Compare all four candidate replies below — click any letter on the board or step through each 10-move KataGo line.",
+    "ko": "보통 D16·F17 날일자 모양만 있을 때 3-3(C17) 침입은 귀 삶이나 패로 이어지기 쉬워 '패가 최선 아닌가?' 하고 떠올리기 쉽습니다. 하지만 이 국면은 좌변 C15 흑돌이 이미 기다리고 있어 백의 공간이 훨씬 좁습니다. 바둑판 위 빨간 글자(A–D)나 오른쪽 후보 버튼을 눌러 10수 KataGo 변화도를 비교해 보세요."
+  },
   "view": {
     "colMin": 0,
     "colMax": 9,
@@ -360,16 +490,31 @@
     "C13",
     "C17"
   ],
-  "engineMeta": "KataGo v1.19.0 (b18c384nbt) · Japanese rules, 6.5 komi · 1,600–2,000 visits/candidate + 1,000-visit 10-move local rollouts",
+  "engineMeta": {
+    "en": "KataGo v1.19.0 (b18c384nbt) · Japanese rules, 6.5 komi · 1,600–2,000 visits/candidate + 1,000-visit 10-move local rollouts",
+    "ko": "KataGo v1.19.0 (b18c384nbt) · 일본 규칙 덤 6.5집 · 후보별 1,600–2,000 visits + 국부 10수 1,000 visits 검증"
+  },
   "options": [
     {
       "label": "A",
       "gtp": "D17",
       "rank": 1,
-      "badge": "Best Local Move",
-      "localDiff": "0.0 pts (Best Local)",
-      "after10Lead": "B+18.3",
-      "summary": "Blocking at D17 links Black's D16 and F17 into one solid wall and takes away White's space on top. Because Black's C15 stone is already waiting on the left, White cannot live comfortably inside the corner — KataGo's best local reply for White is to sacrifice C17 with B15 to squeeze the left side and build outside aji.",
+      "badge": {
+        "en": "Best Local Move",
+        "ko": "국부 최선 (1위)"
+      },
+      "localDiff": {
+        "en": "0.0 pts (Best Local)",
+        "ko": "0.0집 (최선)"
+      },
+      "after10Lead": {
+        "en": "B+18.3",
+        "ko": "흑 +18.3집"
+      },
+      "summary": {
+        "en": "Blocking at D17 links Black's D16 and F17 into one solid wall and takes away White's space on top. Because Black's C15 stone is already waiting on the left, White cannot live comfortably inside the corner — KataGo's best local reply for White is to sacrifice C17 with B15 to squeeze the left side and build outside aji.",
+        "ko": "D17로 위를 막아 D16과 F17을 한 몸으로 묶고 상변 공간을 빼앗는 것이 정석급 급소입니다. 이미 좌변 C15가 기다리고 있어 백은 귀에서 편히 살 수 없으며, KataGo가 고른 백의 최선은 귀 삶이나 패가 아니라 B15 사석 작전으로 좌변을 쥐어짜 외세 두터움을 얻는 타협입니다."
+      },
       "pv": [
         "D17",
         "B15",
@@ -382,23 +527,43 @@
         "C16",
         "H14"
       ],
-      "stepNotes": [
-        "1. Black D17 — The key block. It keeps D16 and F17 connected and immediately restricts White's eye space on the top side.",
-        "2. White B15 — Rather than dying or losing 4.5+ points trying to live in the corner (see the B17/C18 resistance lines below), White probes the left side to use C17 as sacrifice aji.",
-        "3. Black B14 — Black answers calmly underneath, refusing to let White connect smoothly along the second line.",
-        "4. White C14 — White cuts through between Black's C15 and B14 to turn the probe into outside forcing moves.",
-        "5. Black B13 — Black extends down the second line, securing the left edge while keeping White's B15 stone short of liberties.",
-        "6. White E13 — White jumps out toward the center, leaning on C13 and building thickness facing the rest of the board.",
-        "7. Black B16 — Direct atari on White's B15 stone, threatening to capture it cleanly and seal the entire corner.",
-        "8. White D15 — Counter-atari on Black's C15 stone, forcing Black to finish the corner capture in gote.",
-        "9. Black C16 — Black connects solidly, saving C15 and trapping C17 inside a huge, clean corner territory.",
-        "10. White H14 — White takes the initiative outside with a light center shape. Black owns the corner cleanly (local result favors Black strongly), while White gets outside compensation instead of a failed corner life."
-      ],
+      "stepNotes": {
+        "en": [
+          "1. Black D17 — The key block. It keeps D16 and F17 connected and immediately restricts White's eye space on the top side.",
+          "2. White B15 — Rather than dying or losing 4.5+ points trying to live in the corner (see the B17/C18 resistance lines below), White probes the left side to use C17 as sacrifice aji.",
+          "3. Black B14 — Black answers calmly underneath, refusing to let White connect smoothly along the second line.",
+          "4. White C14 — White cuts through between Black's C15 and B14 to turn the probe into outside forcing moves.",
+          "5. Black B13 — Black extends down the second line, securing the left edge while keeping White's B15 stone short of liberties.",
+          "6. White E13 — White jumps out toward the center, leaning on C13 and building thickness facing the rest of the board.",
+          "7. Black B16 — Direct atari on White's B15 stone, threatening to capture it cleanly and seal the entire corner.",
+          "8. White D15 — Counter-atari on Black's C15 stone, forcing Black to finish the corner capture in gote.",
+          "9. Black C16 — Black connects solidly, saving C15 and trapping C17 inside a huge, clean corner territory.",
+          "10. White H14 — White takes the initiative outside with a light center shape. Black owns the corner cleanly, while White gets outside compensation instead of a failed corner life."
+        ],
+        "ko": [
+          "1. 흑 D17 — 핵심 막음입니다. D16과 F17을 단단히 연결하면서 백의 상변 눈자리를 즉시 좁힙니다.",
+          "2. 백 B15 — 귀 안에서 바로 살려다 4.5집 이상 손해 보는 대신(아래 B17/C18 저항 변화도 참고), 좌변을 건드려 C17을 사석 맛으로 활용합니다.",
+          "3. 흑 B14 — 흑은 아래쪽을 침착하게 막아 백이 2선으로 편히 넘어가지 못하게 합니다.",
+          "4. 백 C14 — 백이 흑 C15와 B14 사이를 끊어 외세 선수 활용을 노립니다.",
+          "5. 흑 B13 — 흑이 2선으로 뻗어 좌변 실리를 지키면서 백 B15의 활로를 좁혀 둡니다.",
+          "6. 백 E13 — 백이 기존 C13과 호흡을 맞추며 중앙으로 머리를 내밀어 두터움을 쌓습니다.",
+          "7. 흑 B16 — 백 B15 한 점을 정면 단수 쳐 귀 전체를 깨끗이 봉쇄하겠다고 위협합니다.",
+          "8. 백 D15 — 흑 C15를 맞단수 쳐 흑이 귀를 후수로 정리하게 만듭니다.",
+          "9. 흑 C16 — 흑이 단단히 이어 C15를 살리는 동시에 백 C17을 귀 안에 완전히 가둡니다.",
+          "10. 백 H14 — 백은 중앙 주도권을 잡으며 타협합니다. 흑은 커다란 귀 집을 온전히 지키고, 백은 무리한 귀 삶 대신 외세 보상을 얻는 진행입니다."
+        ]
+      },
       "subLines": [
         {
           "id": "d17-b17",
-          "label": "What if White tries to live? (2. W B17 · -4.5 pts for White)",
-          "verdict": "White loses 4.5 points locally trying to live directly at B17. Black calmly plays B15 to seal the left side, leaving White without clean eyes in the corner and forcing a desperate scramble on top.",
+          "label": {
+            "en": "2. W B17 (-4.5 pts)",
+            "ko": "백 저항: 2. 백 B17 (-4.5집)"
+          },
+          "verdict": {
+            "en": "White loses 4.5 points locally trying to live directly at B17. Black calmly plays B15 to seal the left side, leaving White without clean eyes in the corner and forcing a desperate scramble on top.",
+            "ko": "백이 귀에서 바로 살겠다고 B17로 버티면 국부 4.5집을 손해 봅니다. 흑이 침착하게 B15로 좌변 문만 닫아도 백이 귀에서 두 집을 내지 못하고 상변(G17)으로 무리하게 탈출해야 합니다."
+          },
           "pv": [
             "D17",
             "B17",
@@ -412,24 +577,45 @@
             "E17",
             "G15"
           ],
-          "stepNotes": [
-            "1. Black D17 — Standard top-side block.",
-            "2. White B17 — White tries to make immediate life inside the corner.",
-            "3. Black B15 — The calm refutation. Blocking on the left takes away White's second-line base; White still cannot make two clean eyes inside.",
-            "4. White G17 — Realizing the corner alone is too cramped, White tries to create counterplay against Black's F17 stone.",
-            "5. Black G16 — Black keeps the outside wall connected and pressures G17.",
-            "6. White F18 — White slides under F17 looking to link up with the corner.",
-            "7. Black D18 — Black blocks cleanly on the second line, severing White's top link.",
-            "8. White F16 — White wedges in atari against Black's shape.",
-            "9. Black F15 — Black counter-ataris, keeping full control of the outside.",
-            "10. White E17 — White captures one stone to stay alive on the top edge.",
-            "11. Black G15 — Black seals the center in thickness; White lost 4.5 points compared to the B15 sacrifice line."
-          ]
+          "stepNotes": {
+            "en": [
+              "1. Black D17 — Standard top-side block.",
+              "2. White B17 — White tries to make immediate life inside the corner.",
+              "3. Black B15 — The calm refutation. Blocking on the left takes away White's second-line base; White still cannot make two clean eyes inside.",
+              "4. White G17 — Realizing the corner alone is too cramped, White tries to create counterplay against Black's F17 stone.",
+              "5. Black G16 — Black keeps the outside wall connected and pressures G17.",
+              "6. White F18 — White slides under F17 looking to link up with the corner.",
+              "7. Black D18 — Black blocks cleanly on the second line, severing White's top link.",
+              "8. White F16 — White wedges in atari against Black's shape.",
+              "9. Black F15 — Black counter-ataris, keeping full control of the outside.",
+              "10. White E17 — White captures one stone to stay alive on the top edge.",
+              "11. Black G15 — Black seals the center in thickness; White lost 4.5 points compared to the B15 sacrifice line."
+            ],
+            "ko": [
+              "1. 흑 D17 — 상변 쪽 정석 막음입니다.",
+              "2. 백 B17 — 백이 귀 안에서 직접 두 집을 내고 살려고 버팁니다.",
+              "3. 흑 B15 — 침착한 응징입니다. 귀를 건드리지 않고 좌변 문만 닫아도 백의 귀 공간이 턱없이 부족합니다.",
+              "4. 백 G17 — 귀만으로는 깔끔히 살 수 없음을 알고 상변 흑 F17을 건드려 타개를 노립니다.",
+              "5. 흑 G16 — 흑이 바깥 벽을 탄탄히 연결하며 G17을 압박합니다.",
+              "6. 백 F18 — 백이 F17 밑으로 기어들어 귀와 연결을 꾀합니다.",
+              "7. 흑 D18 — 흑이 2선에서 깔끔히 막아 백의 상변 연결을 끊습니다.",
+              "8. 백 F16 — 백이 끼워 단수로 반발합니다.",
+              "9. 흑 F15 — 흑이 맞단수로 바깥 주도권을 놓치지 않습니다.",
+              "10. 백 E17 — 백이 한 점을 따내 상변에서 가까스로 숨통을 틉니다.",
+              "11. 흑 G15 — 흑이 중앙을 두텁게 봉쇄하며 백은 B15 사석 변화 대비 4.5집 손해를 봅니다."
+            ]
+          }
         },
         {
           "id": "d17-c18",
-          "label": "What if White crawls at C18? (2. W C18 · -5.4 pts for White)",
-          "verdict": "Crawling at C18 is even worse for White (-5.4 pts). Black again answers simply at B15, shutting the left door and forcing White to scramble out on top under heavy pressure.",
+          "label": {
+            "en": "2. W C18 (-5.4 pts)",
+            "ko": "백 저항: 2. 백 C18 (-5.4집)"
+          },
+          "verdict": {
+            "en": "Crawling at C18 is even worse for White (-5.4 pts). Black again answers simply at B15, shutting the left door and forcing White to scramble out on top under heavy pressure.",
+            "ko": "2선 C18로 기는 저항은 백에게 더 나쁩니다(-5.4집). 흑은 똑같이 B15로 좌변을 닫고, 백은 상변으로 쫓겨 나가며 큰 손실을 입습니다."
+          },
           "pv": [
             "D17",
             "C18",
@@ -443,19 +629,34 @@
             "E13",
             "G14"
           ],
-          "stepNotes": [
-            "1. Black D17 — Standard top-side block.",
-            "2. White C18 — White crawls on the second line hoping to build corner space or force a ko.",
-            "3. Black B15 — Same calm refutation! Black seals the left edge cleanly without touching the corner.",
-            "4. White G17 — White has to attack Black's F17 from outside because the corner has no clean life.",
-            "5. Black G18 — Black answers solidly on the second line, protecting the corner edge.",
-            "6. White F16 — White tries to cut into the center.",
-            "7. Black G16 — Atari on White's G17 stone, keeping the initiative.",
-            "8. White G13 — White pulls back to reinforce the outside group.",
-            "9. Black F15 — Atari on White's F16 stone, tightening the net.",
-            "10. White E13 — White looks for shape toward C13.",
-            "11. Black G14 — Black splits White cleanly; White drops 5.4 points locally."
-          ]
+          "stepNotes": {
+            "en": [
+              "1. Black D17 — Standard top-side block.",
+              "2. White C18 — White crawls on the second line hoping to build corner space or force a ko.",
+              "3. Black B15 — Same calm refutation! Black seals the left edge cleanly without touching the corner.",
+              "4. White G17 — White has to attack Black's F17 from outside because the corner has no clean life.",
+              "5. Black G18 — Black answers solidly on the second line, protecting the corner edge.",
+              "6. White F16 — White tries to cut into the center.",
+              "7. Black G16 — Atari on White's G17 stone, keeping the initiative.",
+              "8. White G13 — White pulls back to reinforce the outside group.",
+              "9. Black F15 — Atari on White's F16 stone, tightening the net.",
+              "10. White E13 — White looks for shape toward C13.",
+              "11. Black G14 — Black splits White cleanly; White drops 5.4 points locally."
+            ],
+            "ko": [
+              "1. 흑 D17 — 상변 쪽 정석 막음입니다.",
+              "2. 백 C18 — 백이 2선으로 기어 귀 공간이나 패를 만들어 보려 합니다.",
+              "3. 흑 B15 — 똑같은 침착한 응징! 귀를 건드리지 않고 좌변을 닫아 버립니다.",
+              "4. 백 G17 — 귀에서 깔끔한 삶이 나오지 않아 바깥 F17 쪽으로 승부를 걸 수밖에 없습니다.",
+              "5. 흑 G18 — 흑이 2선을 단단히 받아 상변 귀 쪽을 방어합니다.",
+              "6. 백 F16 — 백이 중앙으로 끊고 나옵니다.",
+              "7. 흑 G16 — 백 G17을 단수 치며 계속 주도권을 쥡니다.",
+              "8. 백 G13 — 백이 물러나 외곽을 수습합니다.",
+              "9. 흑 F15 — 백 F16을 다시 단수 쳐 포위망을 좁힙니다.",
+              "10. 백 E13 — 백이 C13과 연결을 꾀합니다.",
+              "11. 흑 G14 — 흑이 깔끔하게 갈라 백이 국부 5.4집 손실을 입습니다."
+            ]
+          }
         }
       ]
     },
@@ -463,10 +664,22 @@
       "label": "B",
       "gtp": "B16",
       "rank": 4,
-      "badge": "4th · -1.6 pts vs D17",
-      "localDiff": "-1.6 pts vs D17",
-      "after10Lead": "B+12.5",
-      "summary": "Blocking tightly at B16 is the worst of the four local choices. Because Black leaves the top side open, White immediately hits the vital E18 wedge, splits Black's shape, and connects effortlessly across the entire corner with B17 and D17 — living cleanly with zero ko.",
+      "badge": {
+        "en": "4th · -1.6 pts vs D17",
+        "ko": "4위 · D17 대비 -1.6집"
+      },
+      "localDiff": {
+        "en": "-1.6 pts vs D17",
+        "ko": "D17 대비 -1.6집"
+      },
+      "after10Lead": {
+        "en": "B+12.5",
+        "ko": "흑 +12.5집"
+      },
+      "summary": {
+        "en": "Blocking tightly at B16 is the worst of the four local choices. Because Black leaves the top side open, White immediately hits the vital E18 wedge, splits Black's shape, and connects effortlessly across the entire corner with B17 and D17 — living cleanly with zero ko.",
+        "ko": "좌변을 바짝 막는 B16이 4개 후보 중 가장 아쉽습니다. 상변을 비워 둔 탓에 백 E18 급소에 즉시 당하며, 흑이 위를 막는 사이 백이 B17과 D17로 패도 없이 귀 전체를 완벽히 연결해 살아 버립니다."
+      },
       "pv": [
         "B16",
         "E18",
@@ -479,28 +692,54 @@
         "B15",
         "D17"
       ],
-      "stepNotes": [
-        "1. Black B16 — Black blocks on the left edge, hoping to keep C15 connected and seal the side.",
-        "2. White E18 — The punishing counter. With D17 left empty, White immediately attacks the gap between D16 and F17.",
-        "3. Black F18 — Black blocks to keep the upper edge from being undermined.",
-        "4. White E17 — White pushes through right between Black's two stones.",
-        "5. Black F16 — Black must defend outside to prevent a clean cut.",
-        "6. White B17 — Now White drops into the corner! Because Black had to answer on top, B17 gives White plenty of room.",
-        "7. Black E16 — Black connects the outside wall, unable to stop White from living.",
-        "8. White B14 — White even gets a sharp forcing hane on the left edge against C15.",
-        "9. Black B15 — Black has to block to protect the side stones.",
-        "10. White D17 — White connects C17, B17, and E17 into one completely alive corner group. Black loses all corner territory while the outside wall faces White's waiting C13 stone."
-      ],
+      "stepNotes": {
+        "en": [
+          "1. Black B16 — Black blocks on the left edge, hoping to keep C15 connected and seal the side.",
+          "2. White E18 — The punishing counter. With D17 left empty, White immediately attacks the gap between D16 and F17.",
+          "3. Black F18 — Black blocks to keep the upper edge from being undermined.",
+          "4. White E17 — White pushes through right between Black's two stones.",
+          "5. Black F16 — Black must defend outside to prevent a clean cut.",
+          "6. White B17 — Now White drops into the corner! Because Black had to answer on top, B17 gives White plenty of room.",
+          "7. Black E16 — Black connects the outside wall, unable to stop White from living.",
+          "8. White B14 — White even gets a sharp forcing hane on the left edge against C15.",
+          "9. Black B15 — Black has to block to protect the side stones.",
+          "10. White D17 — White connects C17, B17, and E17 into one completely alive corner group. Black loses all corner territory while the outside wall faces White's waiting C13 stone."
+        ],
+        "ko": [
+          "1. 흑 B16 — 좌변을 바짝 막아 C15와 연결하고 변을 굳히려 합니다.",
+          "2. 백 E18 — 즉각적인 응징입니다. D17이 비어 있어 D16과 F17 사이의 약점을 곧바로 찌릅니다.",
+          "3. 흑 F18 — 흑이 상변 바닥이 뚫리지 않도록 막습니다.",
+          "4. 백 E17 — 백이 흑 두 점 사이를 뚫고 나옵니다.",
+          "5. 흑 F16 — 흑이 끊기지 않기 위해 바깥을 보강해야 합니다.",
+          "6. 백 B17 — 흑이 상변을 받은 사이 백이 귀로 내려서며 넉넉한 눈자리를 확보합니다.",
+          "7. 흑 E16 — 흑이 바깥 벽을 잇지만 백의 귀 삶을 막을 방법이 없습니다.",
+          "8. 백 B14 — 백이 좌변 젖힘까지 선수로 득점합니다.",
+          "9. 흑 B15 — 흑은 좌변 돌을 지키려 막아야 합니다.",
+          "10. 백 D17 — 백이 C17·B17·E17을 한 번에 연결해 패도 없이 완전히 삽니다. 흑의 외세 벽은 이미 놓인 백 C13을 마주 보게 되어 효율이 떨어집니다."
+        ]
+      },
       "subLines": []
     },
     {
       "label": "C",
       "gtp": "B15",
       "rank": 2,
-      "badge": "2nd · -1.2 pts vs D17",
-      "localDiff": "-1.2 pts vs D17",
-      "after10Lead": "B+11.9",
-      "summary": "Defending solidly at B15 avoids the B14 squeeze on the left edge, so it is slightly better than B16. Still, it gives White the exact same E18 probe on top — letting White break Black's upper shape and live comfortably in the corner with B18 and F19.",
+      "badge": {
+        "en": "2nd · -1.2 pts vs D17",
+        "ko": "2위 · D17 대비 -1.2집"
+      },
+      "localDiff": {
+        "en": "-1.2 pts vs D17",
+        "ko": "D17 대비 -1.2집"
+      },
+      "after10Lead": {
+        "en": "B+11.9",
+        "ko": "흑 +11.9집"
+      },
+      "summary": {
+        "en": "Defending solidly at B15 avoids the B14 squeeze on the left edge, so it is slightly better than B16. Still, it gives White the exact same E18 probe on top — letting White break Black's upper shape and live comfortably in the corner with B18 and F19.",
+        "ko": "좌변을 두텁게 지키는 B15는 백 B14 젖힘을 막아 B16보다 낫습니다. 하지만 상변 D17을 비워 둔 대가로 똑같이 백 E18 급소를 맞아, 상변이 갈라지는 사이 백이 B18과 F19로 귀에서 아주 편하게 살아 버립니다."
+      },
       "pv": [
         "B15",
         "E18",
@@ -513,28 +752,54 @@
         "F14",
         "F19"
       ],
-      "stepNotes": [
-        "1. Black B15 — A solid move on the left side, preventing White's B15/B14 probes.",
-        "2. White E18 — Once again, leaving D17 open invites White's immediate top-side probe.",
-        "3. Black F18 — Black blocks on the second line.",
-        "4. White E17 — White pushes into the gap between Black's stones.",
-        "5. Black E16 — Black pulls back to protect D16 from being cut off.",
-        "6. White F16 — White cuts right under F17, putting pressure on Black's top stones.",
-        "7. Black H17 — Black must spend a move stabilizing the F17–F18 group on top.",
-        "8. White B18 — While Black defends the top, White calmly settles in the corner with clean two-eye territory.",
-        "9. Black F14 — Black encloses the center to contain White's F16 stone.",
-        "10. White F19 — White grabs a big endgame hane on the top edge and lives effortlessly. Compared to D17, Black gave away the entire corner for modest outside influence."
-      ],
+      "stepNotes": {
+        "en": [
+          "1. Black B15 — A solid move on the left side, preventing White's B15/B14 probes.",
+          "2. White E18 — Once again, leaving D17 open invites White's immediate top-side probe.",
+          "3. Black F18 — Black blocks on the second line.",
+          "4. White E17 — White pushes into the gap between Black's stones.",
+          "5. Black E16 — Black pulls back to protect D16 from being cut off.",
+          "6. White F16 — White cuts right under F17, putting pressure on Black's top stones.",
+          "7. Black H17 — Black must spend a move stabilizing the F17–F18 group on top.",
+          "8. White B18 — While Black defends the top, White calmly settles in the corner with clean two-eye territory.",
+          "9. Black F14 — Black encloses the center to contain White's F16 stone.",
+          "10. White F19 — White grabs a big endgame hane on the top edge and lives effortlessly. Compared to D17, Black gave away the entire corner for modest outside influence."
+        ],
+        "ko": [
+          "1. 흑 B15 — 좌변을 단단히 지키며 백의 B15·B14 젖힘 맛을 미리 없앱니다.",
+          "2. 백 E18 — 역시 D17이 비어 있어 백이 즉시 상변 급소를 파고듭니다.",
+          "3. 흑 F18 — 흑이 2선에서 막습니다.",
+          "4. 백 E17 — 백이 흑 두 점 사이로 밀고 들어옵니다.",
+          "5. 흑 E16 — 흑이 D16을 끊기지 않게 지켜 냅니다.",
+          "6. 백 F16 — 백이 F17 밑을 끊으며 상변 흑돌을 압박합니다.",
+          "7. 흑 H17 — 흑은 상변 F17–F18을 수습하느라 한 수를 더 써야 합니다.",
+          "8. 백 B18 — 그 틈에 백이 B18로 귀에서 두 집을 내고 편안히 안착합니다.",
+          "9. 흑 F14 — 흑이 중앙을 막아 백 F16을 견제합니다.",
+          "10. 백 F19 — 백이 1선 큰 끝내기 젖힘까지 챙기며 깔끔히 삽니다. D17과 비교하면 귀 집을 통째로 내준 결과입니다."
+        ]
+      },
       "subLines": []
     },
     {
       "label": "D",
       "gtp": "E18",
       "rank": 3,
-      "badge": "3rd · -1.4 pts vs D17",
-      "localDiff": "-1.4 pts vs D17",
-      "after10Lead": "B+13.7",
-      "summary": "Jumping ahead to E18 prevents White's E18 probe, yet it leaves the critical D17 vital point wide open. White immediately steps into D17, pushes out through F15 and G18, and keeps the corner stones alive while disrupting Black's upper side.",
+      "badge": {
+        "en": "3rd · -1.4 pts vs D17",
+        "ko": "3위 · D17 대비 -1.4집"
+      },
+      "localDiff": {
+        "en": "-1.4 pts vs D17",
+        "ko": "D17 대비 -1.4집"
+      },
+      "after10Lead": {
+        "en": "B+13.7",
+        "ko": "흑 +13.7집"
+      },
+      "summary": {
+        "en": "Jumping ahead to E18 prevents White's E18 probe, yet it leaves the critical D17 vital point wide open. White immediately steps into D17, pushes out through F15 and G18, and keeps the corner stones alive while disrupting Black's upper side.",
+        "ko": "백의 E18을 미리 막겠다고 먼저 뛰어드는 수지만, 정작 가장 아픈 D17 급소를 통째로 내줍니다. 백이 즉시 D17로 밀어 D16과 F17을 갈라놓고 F15·G18로 상변과 중앙을 흔들면서 귀까지 살아 버립니다."
+      },
       "pv": [
         "E18",
         "D17",
@@ -547,18 +812,32 @@
         "F16",
         "E13"
       ],
-      "stepNotes": [
-        "1. Black E18 — Black tries to seal the top edge first and prevent White from sliding under F17.",
-        "2. White D17 — The immediate punishment. White takes the exact vital point Black wanted, threatening to split D16 from F17.",
-        "3. Black E16 — Black must reinforce the center joint so the two groups do not fall apart.",
-        "4. White F15 — White pivots lightly to the outside, leaning on both F17 and D16.",
-        "5. Black H16 — Black secures the upper-side stone from being surrounded.",
-        "6. White G18 — White slides neatly under Black's top edge, reducing Black's upper-side potential.",
-        "7. Black E14 — Black pushes down to keep White's center stones separated from C13.",
-        "8. White F14 — White answers actively, staying ahead in the center fight.",
-        "9. Black F16 — Black connects solidly between E16 and H16.",
-        "10. White E13 — White links naturally toward C13 on the left while C17–D17 stays alive in the corner. Black gave up both corner territory and top-side stability."
-      ],
+      "stepNotes": {
+        "en": [
+          "1. Black E18 — Black tries to seal the top edge first and prevent White from sliding under F17.",
+          "2. White D17 — The immediate punishment. White takes the exact vital point Black wanted, threatening to split D16 from F17.",
+          "3. Black E16 — Black must reinforce the center joint so the two groups do not fall apart.",
+          "4. White F15 — White pivots lightly to the outside, leaning on both F17 and D16.",
+          "5. Black H16 — Black secures the upper-side stone from being surrounded.",
+          "6. White G18 — White slides neatly under Black's top edge, reducing Black's upper-side potential.",
+          "7. Black E14 — Black pushes down to keep White's center stones separated from C13.",
+          "8. White F14 — White answers actively, staying ahead in the center fight.",
+          "9. Black F16 — Black connects solidly between E16 and H16.",
+          "10. White E13 — White links naturally toward C13 on the left while C17–D17 stays alive in the corner. Black gave up both corner territory and top-side stability."
+        ],
+        "ko": [
+          "1. 흑 E18 — 백이 F17 밑으로 기어들지 못하게 상변을 먼저 막으려 합니다.",
+          "2. 백 D17 — 즉각적인 반격입니다. 흑이 두고 싶었던 핵심 급소를 백이 먼저 차지해 D16과 F17 사이를 노립니다.",
+          "3. 흑 E16 — 흑이 양쪽이 갈라지지 않도록 중앙 이음을 보강해야 합니다.",
+          "4. 백 F15 — 백이 가볍게 바깥으로 돌아서며 F17과 D16을 양쪽으로 견제합니다.",
+          "5. 흑 H16 — 흑이 상변 돌이 갇히지 않게 지킵니다.",
+          "6. 백 G18 — 백이 상변 2선으로 미끄러져 흑의 상변 집을 크게 깎습니다.",
+          "7. 흑 E14 — 흑이 아래로 밀어 백의 중앙 돌이 C13과 바로 연결되지 못하게 합니다.",
+          "8. 백 F14 — 백이 적극적으로 응수하며 중앙 싸움에서 앞서 갑니다.",
+          "9. 흑 F16 — 흑이 E16과 H16을 단단히 연결합니다.",
+          "10. 백 E13 — 백이 좌변 C13과 자연스럽게 호응하며 귀(C17–D17)도 안전히 살립니다. 흑이 귀 실리와 상변 안정을 모두 잃은 그림입니다."
+        ]
+      },
       "subLines": []
     }
   ]
@@ -571,14 +850,87 @@
 
   <script>
   const GTP_COLS = "ABCDEFGHJKLMNOPQRST";
+  const UI = {
+    en: {
+      badge: "WHAT IF? #1",
+      soundOn: "🔊 Sound ON",
+      soundOff: "🔇 Sound OFF",
+      verdictLabel: "Verdict:",
+      turnB: "Black to play",
+      turnW: "White to play",
+      initMeta: (lbl, gtp) => `Initial Position · Option ${lbl} (${gtp})`,
+      viewMeta: (lbl, gtp, step) => `Viewing: Option ${lbl} (${gtp}) · Move ${step}`,
+      play: "▶ Play",
+      pause: "⏸ Pause",
+      reset: "Reset",
+      stepBadge: (s, t) => `Move ${s} / ${t}`,
+      kbd: "← / → step · Space play · R reset",
+      candLabel: "Compare Candidate Replies (Click on Board or Below)",
+      subLabel: "White's Corner Resistance Lines (After 1. B D17)",
+      mainTab: "Main Line: 2. W B15 (Sacrifice Aji)",
+      seqLabel: "Sequence (Click Any Move to Jump)",
+      readyKicker: "Ready to Study",
+      readyText: (n) => `Click any red letter (A–D) on the board, press Play, or click a move below to walk through KataGo's ${n}-move sequence.`,
+      moveKicker: (s, n) => `Move ${s} of ${n}`,
+      bestShort: "Best Local",
+      leadFmt: (lead, n) => lead ? `After ${n} moves: ${lead}` : "",
+      optTitle: (lbl, gtp, badge) => `Option ${lbl} · ${gtp} — ${badge}`,
+      pdfTitle: "Want a friendly, thorough review of your own game?",
+      pdfSub: "Up to 2,000 visits KataGo deep analysis, interactive variation board, and downloadable PDF",
+      pdfBtn: "Create My Game Review →",
+      pdfHref: "../custom-review.html?lang=en",
+      sponsorHtml: "<strong>SPONSOR</strong> · Partner with Go Fellow to reach global Go players",
+      sponsorCta: "Inquire →",
+      archTitle: "More \"What If?\" Studies",
+      archCount: (n) => `${n} ${n === 1 ? "Study" : "Studies"}`,
+      archCurrent: "Current",
+      archGo: "Open →",
+      subText: "Go Fellow delivers a 5-minute global Go brief every weekday at 8:00 AM ET.",
+      subCta: "Subscribe Free →"
+    },
+    ko: {
+      badge: "어떻게 될까? #1",
+      soundOn: "🔊 소리 ON",
+      soundOff: "🔇 소리 OFF",
+      verdictLabel: "결론:",
+      turnB: "흑 차례",
+      turnW: "백 차례",
+      initMeta: (lbl, gtp) => `초기 국면 · 후보 ${lbl} (${gtp})`,
+      viewMeta: (lbl, gtp, step) => `보는 중: 후보 ${lbl} (${gtp}) · ${step}수`,
+      play: "▶ 재생",
+      pause: "⏸ 정지",
+      reset: "처음으로",
+      stepBadge: (s, t) => `${s} / ${t}수`,
+      kbd: "← / → 한 수 이동 · Space 재생 · R 처음으로",
+      candLabel: "후보 수 비교 (바둑판 위 빨간 글자 또는 아래 버튼 클릭)",
+      subLabel: "백의 귀 저항 변화도 (1. 흑 D17 이후)",
+      mainTab: "기본: 2. 백 B15 (사석 타협)",
+      seqLabel: "수순 (원하는 수를 클릭하면 바로 이동)",
+      readyKicker: "강의 시작",
+      readyText: (n) => `바둑판 위 빨간 글자(A–D)를 누르거나 재생 버튼, 또는 아래 수순을 클릭해 KataGo ${n}수 변화도를 확인해 보세요.`,
+      moveKicker: (s, n) => `${s}수 / 총 ${n}수`,
+      bestShort: "국부 최선",
+      leadFmt: (lead, n) => lead ? `${n}수 진행 후: ${lead}` : "",
+      optTitle: (lbl, gtp, badge) => `후보 ${lbl} · ${gtp} — ${badge}`,
+      pdfTitle: "보다 자세하고 친절한 나만의 기보 해설집을 만나세요",
+      pdfSub: "최대 2,000 visits 심층 분석, 참고도 내장 인터랙티브 보드, PDF 파일로 소장",
+      pdfBtn: "내 기보 해설 만들기 →",
+      pdfHref: "../custom-review.html",
+      sponsorHtml: "<strong>SPONSOR</strong> · Go Fellow와 함께할 바둑 파트너를 기다립니다",
+      sponsorCta: "제휴 문의 →",
+      archTitle: "지난 〈어떻게 될까?〉 더 보기",
+      archCount: (n) => `${n}편`,
+      archCurrent: "현재",
+      archGo: "보기 →",
+      subText: "Go Fellow는 평일(월~금) 오전 8시(미국 동부 기준), 5분으로 간추린 세계 바둑 소식을 전해 드립니다.",
+      subCta: "무료 구독 신청 →"
+    }
+  };
 
-  function gtpToRC(gtp) {
-    const col = GTP_COLS.indexOf(gtp[0].toUpperCase());
-    const row = 19 - parseInt(gtp.slice(1), 10);
-    return { r: row, c: col };
-  }
+  function gtpToRC(gtp) { return { r: 19 - parseInt(gtp.slice(1), 10), c: GTP_COLS.indexOf(gtp[0].toUpperCase()) }; }
   function rcToKey(r, c) { return `${r},${c}`; }
   function otherColor(c) { return c === "B" ? "W" : "B"; }
+  function tField(v, l) { return (v && typeof v === "object") ? (v[l] || v.en || "") : (v || ""); }
 
   function buildGrid(blackList, whiteList) {
     const g = Array.from({ length: 19 }, () => Array(19).fill(null));
@@ -595,10 +947,8 @@
     let captured = 0;
     const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
     const getGrp = (sr, sc) => {
-      const col = grid[sr][sc];
-      const q = [[sr, sc]];
-      const grp = new Set([rcToKey(sr, sc)]);
-      const libs = new Set();
+      const col = grid[sr][sc]; const q = [[sr, sc]];
+      const grp = new Set([rcToKey(sr, sc)]); const libs = new Set();
       while (q.length) {
         const [rr, cc] = q.pop();
         for (const [dr, dc] of dirs) {
@@ -606,10 +956,7 @@
           if (nr < 0 || nr > 18 || nc < 0 || nc > 18) continue;
           const v = grid[nr][nc];
           if (v === null) libs.add(rcToKey(nr, nc));
-          else if (v === col) {
-            const k = rcToKey(nr, nc);
-            if (!grp.has(k)) { grp.add(k); q.push([nr, nc]); }
-          }
+          else if (v === col) { const k = rcToKey(nr, nc); if (!grp.has(k)) { grp.add(k); q.push([nr, nc]); } }
         }
       }
       return { grp, libs };
@@ -620,241 +967,139 @@
       if (grid[nr][nc] === opp) {
         const { grp, libs } = getGrp(nr, nc);
         if (libs.size === 0) {
-          grp.forEach(k => {
-            const [kr, kc] = k.split(",").map(Number);
-            grid[kr][kc] = null;
-            captured++;
-          });
+          grp.forEach(k => { const [kr, kc] = k.split(",").map(Number); grid[kr][kc] = null; captured++; });
         }
       }
     }
     return { captured };
   }
 
-  // KaTrain (MIT) Studio Audio Engine — identical to Go Fellow boards
+  // KaTrain (MIT) Studio Audio Engine
   function createSoundEngine(soundBase) {
     const SOUND_BASE = soundBase || "../assets/sounds/";
     const STONE_SOUND_FILES = ["stone1.wav", "stone2.wav", "stone3.wav", "stone4.wav", "stone5.wav"];
     const CAPTURE_SOUND_FILES = ["capturing.wav"];
-    const STONE_GAIN = 0.72;
-    const CAPTURE_GAIN = 0.85;
+    const STONE_GAIN = 0.72, CAPTURE_GAIN = 0.85;
+    let enabled = true, audioCtx = null, decodePromise = null, wavUpgradeStarted = false;
+    const stoneBuffers = [], captureBuffers = [], stoneAudioPool = [], captureAudioPool = [];
+    let activeVoice = null, lastStoneIdx = -1, activeHtmlAudio = null;
 
-    let enabled = true;
-    let audioCtx = null;
-    let decodePromise = null;
-    let wavUpgradeStarted = false;
-    const stoneBuffers = [];
-    const captureBuffers = [];
-    let activeVoice = null;
-    let lastStoneIdx = -1;
-
-    const stoneAudioPool = [];
-    const captureAudioPool = [];
-    let activeHtmlAudio = null;
-
-    function b64ToArrayBuffer(b64) {
-      const bin = atob(b64);
-      const len = bin.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    function b64ToAB(b64) {
+      const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return bytes.buffer;
     }
-
-    function getAudioContext() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
+    function getCtx() {
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
       return audioCtx;
     }
-
-    function initHtmlAudioPools() {
+    function initPools() {
       if (stoneAudioPool.length || captureAudioPool.length || typeof Audio === "undefined") return;
       const b64El = document.getElementById("katrain-audio-b64");
       let emb = null;
-      try {
-        const raw = b64El ? b64El.textContent.trim() : "";
-        if (raw && raw.startsWith("{")) emb = JSON.parse(raw);
-      } catch (e) {}
+      try { const raw = b64El ? b64El.textContent.trim() : ""; if (raw && raw.startsWith("{")) emb = JSON.parse(raw); } catch (e) {}
       if (emb && Array.isArray(emb.stones) && emb.stones.length) {
-        emb.stones.forEach(s => {
-          const a = new Audio("data:audio/mpeg;base64," + s);
-          a.volume = STONE_GAIN;
-          a.preload = "auto";
-          stoneAudioPool.push(a);
-        });
-        if (emb.capture) {
-          const c = new Audio("data:audio/mpeg;base64," + emb.capture);
-          c.volume = CAPTURE_GAIN;
-          c.preload = "auto";
-          captureAudioPool.push(c);
-        }
+        emb.stones.forEach(s => { const a = new Audio("data:audio/mpeg;base64," + s); a.volume = STONE_GAIN; a.preload = "auto"; stoneAudioPool.push(a); });
+        if (emb.capture) { const c = new Audio("data:audio/mpeg;base64," + emb.capture); c.volume = CAPTURE_GAIN; c.preload = "auto"; captureAudioPool.push(c); }
         return;
       }
-      STONE_SOUND_FILES.forEach(file => {
-        const a = new Audio(SOUND_BASE + file);
-        a.volume = STONE_GAIN;
-        a.preload = "auto";
-        try { a.load(); } catch (e) {}
-        stoneAudioPool.push(a);
-      });
-      CAPTURE_SOUND_FILES.forEach(file => {
-        const a = new Audio(SOUND_BASE + file);
-        a.volume = CAPTURE_GAIN;
-        a.preload = "auto";
-        try { a.load(); } catch (e) {}
-        captureAudioPool.push(a);
-      });
+      STONE_SOUND_FILES.forEach(f => { const a = new Audio(SOUND_BASE + f); a.volume = STONE_GAIN; a.preload = "auto"; try { a.load(); } catch (e) {} stoneAudioPool.push(a); });
+      CAPTURE_SOUND_FILES.forEach(f => { const a = new Audio(SOUND_BASE + f); a.volume = CAPTURE_GAIN; a.preload = "auto"; try { a.load(); } catch (e) {} captureAudioPool.push(a); });
     }
-
-    function decodeEmbeddedAudio() {
+    function decodeEmbedded() {
       if (decodePromise) return decodePromise;
-      const ctx = getAudioContext();
-      if (!ctx || typeof atob !== "function") return Promise.resolve();
+      const ctx = getCtx(); if (!ctx || typeof atob !== "function") return Promise.resolve();
       const b64El = document.getElementById("katrain-audio-b64");
       const raw = b64El ? b64El.textContent.trim() : "";
       if (!raw || !raw.startsWith("{")) return Promise.resolve();
       decodePromise = (async () => {
         try {
           const emb = JSON.parse(raw);
-          const dec = (b64) => ctx.decodeAudioData(b64ToArrayBuffer(b64));
+          const dec = (b64) => ctx.decodeAudioData(b64ToAB(b64));
           const stones = await Promise.all((emb.stones || []).map(dec));
           const cap = emb.capture ? await dec(emb.capture) : null;
-          if (stones.length && stoneBuffers.length === 0) stoneBuffers.push(...stones);
-          if (cap && captureBuffers.length === 0) captureBuffers.push(cap);
+          if (stones.length && !stoneBuffers.length) stoneBuffers.push(...stones);
+          if (cap && !captureBuffers.length) captureBuffers.push(cap);
         } catch (e) {}
       })();
       return decodePromise;
     }
-
-    async function preloadHttpWavBuffers() {
+    async function preloadWav() {
       if (wavUpgradeStarted || (typeof location !== "undefined" && location.protocol === "file:")) return;
-      const ctx = getAudioContext();
-      if (!ctx || typeof fetch !== "function") return;
+      const ctx = getCtx(); if (!ctx || typeof fetch !== "function") return;
       wavUpgradeStarted = true;
       try {
-        const decodeFile = async (file) => {
-          const res = await fetch(SOUND_BASE + file, { mode: "cors" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return await ctx.decodeAudioData(await res.arrayBuffer());
-        };
-        const [stones, captures] = await Promise.all([
-          Promise.all(STONE_SOUND_FILES.map(decodeFile)),
-          Promise.all(CAPTURE_SOUND_FILES.map(decodeFile))
-        ]);
-        stoneBuffers.length = 0;
-        captureBuffers.length = 0;
-        stoneBuffers.push(...stones);
-        captureBuffers.push(...captures);
+        const decF = async (f) => { const r = await fetch(SOUND_BASE + f, { mode: "cors" }); if (!r.ok) throw new Error(); return await ctx.decodeAudioData(await r.arrayBuffer()); };
+        const [st, cp] = await Promise.all([Promise.all(STONE_SOUND_FILES.map(decF)), Promise.all(CAPTURE_SOUND_FILES.map(decF))]);
+        stoneBuffers.length = 0; captureBuffers.length = 0; stoneBuffers.push(...st); captureBuffers.push(...cp);
       } catch (e) {}
     }
-
-    function pickSoundIndex(len, isCapture) {
+    function pickIdx(len, isCap) {
       if (len <= 1) return 0;
-      if (isCapture) return Math.floor(Math.random() * len);
+      if (isCap) return Math.floor(Math.random() * len);
       let idx = Math.floor(Math.random() * len);
       if (idx === lastStoneIdx) idx = (idx + 1 + Math.floor(Math.random() * (len - 1))) % len;
-      lastStoneIdx = idx;
-      return idx;
+      lastStoneIdx = idx; return idx;
     }
-
-    function startWebAudioVoice(ctx, isCapture, targetGain) {
-      const buffers = isCapture ? captureBuffers : stoneBuffers;
-      if (!ctx || buffers.length === 0) return false;
+    function startVoice(ctx, isCap, gainVal) {
+      const bufs = isCap ? captureBuffers : stoneBuffers;
+      if (!ctx || !bufs.length) return false;
       try {
         const now = ctx.currentTime;
         if (activeVoice) {
           try {
             activeVoice.gain.gain.cancelScheduledValues(now);
-            const cur = Math.max(0.0001, activeVoice.gain.gain.value);
-            activeVoice.gain.gain.setValueAtTime(cur, now);
+            activeVoice.gain.gain.setValueAtTime(Math.max(0.0001, activeVoice.gain.gain.value), now);
             activeVoice.gain.gain.linearRampToValueAtTime(0.0001, now + 0.012);
             activeVoice.src.stop(now + 0.015);
           } catch (e) {}
           activeVoice = null;
         }
-        const idx = pickSoundIndex(buffers.length, isCapture);
-        const src = ctx.createBufferSource();
-        src.buffer = buffers[idx];
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(targetGain, now);
-        src.connect(gain);
-        gain.connect(ctx.destination);
-        const voice = { src, gain };
-        activeVoice = voice;
+        const src = ctx.createBufferSource(); src.buffer = bufs[pickIdx(bufs.length, isCap)];
+        const gain = ctx.createGain(); gain.gain.setValueAtTime(gainVal, now);
+        src.connect(gain); gain.connect(ctx.destination);
+        const voice = { src, gain }; activeVoice = voice;
         src.onended = () => { if (activeVoice === voice) activeVoice = null; };
-        src.start(now);
-        return true;
+        src.start(now); return true;
       } catch (e) { return false; }
     }
-
     function unlock() {
-      initHtmlAudioPools();
-      const ctx = getAudioContext();
+      initPools(); const ctx = getCtx();
       if (ctx) {
         try {
-          if (ctx.state === "suspended") {
-            const r = ctx.resume();
-            if (r && typeof r.catch === "function") r.catch(() => {});
-          }
-          const silent = ctx.createBuffer(1, 1, 22050);
-          const sSrc = ctx.createBufferSource();
-          sSrc.buffer = silent;
-          sSrc.connect(ctx.destination);
-          sSrc.start(0);
+          if (ctx.state === "suspended") { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); }
+          const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0);
         } catch (e) {}
       }
-      decodeEmbeddedAudio();
-      preloadHttpWavBuffers();
+      decodeEmbedded(); preloadWav();
     }
-
-    function play(capturedCount) {
+    function play(capCount) {
       if (!enabled) return;
-      const isCapture = typeof capturedCount === "number" ? capturedCount > 0 : !!capturedCount;
-      const targetGain = isCapture ? CAPTURE_GAIN : STONE_GAIN;
-
-      const ctx = getAudioContext();
+      const isCap = typeof capCount === "number" ? capCount > 0 : !!capCount;
+      const gainVal = isCap ? CAPTURE_GAIN : STONE_GAIN;
+      const ctx = getCtx();
       if (ctx) {
-        const trigger = () => startWebAudioVoice(ctx, isCapture, targetGain);
+        const trig = () => startVoice(ctx, isCap, gainVal);
         if (ctx.state === "suspended") {
           const r = ctx.resume();
           if (r && typeof r.then === "function") {
-            r.then(() => {
-              if (!trigger() && decodePromise) decodePromise.then(trigger);
-            }).catch(() => {});
+            r.then(() => { if (!trig() && decodePromise) decodePromise.then(trig); }).catch(() => {});
             return;
           }
         }
-        if (trigger()) return;
-        if (decodePromise) {
-          decodePromise.then(() => { trigger(); });
-          return;
-        }
+        if (trig()) return;
+        if (decodePromise) { decodePromise.then(trig); return; }
       }
-
       try {
-        initHtmlAudioPools();
-        const pool = isCapture ? captureAudioPool : stoneAudioPool;
+        initPools(); const pool = isCap ? captureAudioPool : stoneAudioPool;
         if (!pool.length) return;
-        if (activeHtmlAudio) {
-          activeHtmlAudio.pause();
-          activeHtmlAudio.currentTime = 0;
-        }
-        const idx = pickSoundIndex(pool.length, isCapture);
-        const audio = pool[idx];
-        audio.muted = false;
-        audio.volume = targetGain;
-        audio.currentTime = 0;
-        activeHtmlAudio = audio;
-        const p = audio.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
+        if (activeHtmlAudio) { activeHtmlAudio.pause(); activeHtmlAudio.currentTime = 0; }
+        const a = pool[pickIdx(pool.length, isCap)];
+        a.muted = false; a.volume = gainVal; a.currentTime = 0; activeHtmlAudio = a;
+        const p = a.play(); if (p && p.catch) p.catch(() => {});
       } catch (e) {}
     }
-
-    initHtmlAudioPools();
-    decodeEmbeddedAudio();
-    preloadHttpWavBuffers();
-
+    initPools(); decodeEmbedded(); preloadWav();
     return { unlock, play, isEnabled: () => enabled, toggle: () => { enabled = !enabled; return enabled; } };
   }
 
@@ -867,52 +1112,60 @@
   // State
   const LESSON_DATA = JSON.parse(document.getElementById("lesson-data").textContent.trim());
   const SoundEngine = createSoundEngine("../assets/sounds/");
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get("lang") === "ko" ? "ko" : "en";
   let activeOptLabel = "A";
-  let activeSubId = "main"; // "main" | subLine.id
+  let activeSubId = "main";
   let pvStep = 0;
   let playTimer = null;
 
-  function getActiveOption() {
-    return LESSON_DATA.options.find(o => o.label === activeOptLabel) || LESSON_DATA.options[0];
-  }
+  const FALLBACK_ARCHIVE = [{
+    id: LESSON_DATA.id,
+    num: 1,
+    labelKo: "어떻게 될까? #1",
+    labelEn: "What If? #1",
+    date: LESSON_DATA.date || "2027-01-02",
+    titleKo: tField(LESSON_DATA.title, "ko"),
+    titleEn: tField(LESSON_DATA.title, "en"),
+    metaKo: "좌상귀 3-3 · 4개 후보 10수 검증 + 저항 변화도 2선",
+    metaEn: "Upper-left 3-3 · 4 replies (10 moves) + resistance lines",
+    url: "https://thegofellow.com/3-3/",
+    relUrl: "3-3/index.html"
+  }];
+  let archiveItems = FALLBACK_ARCHIVE.slice();
+
+  function getActiveOption() { return LESSON_DATA.options.find(o => o.label === activeOptLabel) || LESSON_DATA.options[0]; }
   function getActiveLine() {
     const opt = getActiveOption();
     if (activeOptLabel === "A" && activeSubId !== "main" && Array.isArray(opt.subLines)) {
       const sub = opt.subLines.find(s => s.id === activeSubId);
       if (sub) {
         return {
-          title: sub.label,
-          summary: sub.verdict,
+          title: tField(sub.label, lang),
+          summary: tField(sub.verdict, lang),
           lead: "",
           pv: sub.pv,
-          stepNotes: sub.stepNotes,
+          stepNotes: (sub.stepNotes && sub.stepNotes[lang]) || sub.stepNotes.en || [],
           isBest: true
         };
       }
     }
     return {
-      title: `Option ${opt.label} · ${opt.gtp} — ${opt.badge}`,
-      summary: opt.summary,
-      lead: opt.after10Lead ? `After ${opt.pv.length} moves: ${opt.after10Lead}` : "",
+      title: UI[lang].optTitle(opt.label, opt.gtp, tField(opt.badge, lang)),
+      summary: tField(opt.summary, lang),
+      lead: UI[lang].leadFmt(tField(opt.after10Lead, lang), opt.pv.length),
       pv: opt.pv,
-      stepNotes: opt.stepNotes,
+      stepNotes: (opt.stepNotes && opt.stepNotes[lang]) || opt.stepNotes.en || [],
       isBest: opt.rank === 1
     };
   }
 
-  function stopPlay() {
-    if (playTimer) {
-      clearInterval(playTimer);
-      playTimer = null;
-    }
-  }
-
+  function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; } }
   function playMoveSoundAtStep(step) {
     if (step <= 0) return;
     const line = getActiveLine();
     const g = buildGrid(LESSON_DATA.black, LESSON_DATA.white);
-    let col = LESSON_DATA.turn;
-    let cap = 0;
+    let col = LESSON_DATA.turn, cap = 0;
     for (let i = 0; i < Math.min(step, line.pv.length); i++) {
       const res = applyMove(g, col, line.pv[i]);
       if (i === step - 1) cap = res.captured;
@@ -920,88 +1173,44 @@
     }
     SoundEngine.play(cap > 0);
   }
-
   function selectOption(label, autoPlay) {
-    SoundEngine.unlock();
-    stopPlay();
-    activeOptLabel = label;
-    activeSubId = "main";
+    SoundEngine.unlock(); stopPlay(); activeOptLabel = label; activeSubId = "main";
     if (autoPlay) {
-      pvStep = 1;
-      playMoveSoundAtStep(1);
-      renderAll();
+      pvStep = 1; playMoveSoundAtStep(1); renderAll();
       const line = getActiveLine();
       playTimer = setInterval(() => {
-        if (pvStep >= line.pv.length) {
-          stopPlay();
-          renderAll();
-          return;
-        }
-        pvStep++;
-        playMoveSoundAtStep(pvStep);
-        renderAll();
+        if (pvStep >= line.pv.length) { stopPlay(); renderAll(); return; }
+        pvStep++; playMoveSoundAtStep(pvStep); renderAll();
       }, 720);
-    } else {
-      pvStep = 0;
-      renderAll();
-    }
+    } else { pvStep = 0; renderAll(); }
   }
-
   function selectSubLine(subId) {
-    SoundEngine.unlock();
-    stopPlay();
-    activeSubId = subId;
-    pvStep = 1;
-    playMoveSoundAtStep(1);
-    renderAll();
+    SoundEngine.unlock(); stopPlay(); activeSubId = subId;
+    pvStep = 1; playMoveSoundAtStep(1); renderAll();
     const line = getActiveLine();
     playTimer = setInterval(() => {
-      if (pvStep >= line.pv.length) {
-        stopPlay();
-        renderAll();
-        return;
-      }
-      pvStep++;
-      playMoveSoundAtStep(pvStep);
-      renderAll();
+      if (pvStep >= line.pv.length) { stopPlay(); renderAll(); return; }
+      pvStep++; playMoveSoundAtStep(pvStep); renderAll();
     }, 720);
   }
-
   function jumpToStep(target) {
-    SoundEngine.unlock();
-    stopPlay();
+    SoundEngine.unlock(); stopPlay();
     const line = getActiveLine();
     const next = Math.max(0, Math.min(line.pv.length, target));
-    const movedForward = next > pvStep;
-    pvStep = next;
-    if (movedForward) playMoveSoundAtStep(pvStep);
+    const fwd = next > pvStep; pvStep = next;
+    if (fwd) playMoveSoundAtStep(pvStep);
     renderAll();
   }
-
   function togglePlay() {
     SoundEngine.unlock();
-    if (playTimer) {
-      stopPlay();
-      renderAll();
-      return;
-    }
+    if (playTimer) { stopPlay(); renderAll(); return; }
     const line = getActiveLine();
     if (pvStep >= line.pv.length) pvStep = 0;
-    if (pvStep === 0) {
-      pvStep = 1;
-      playMoveSoundAtStep(1);
-      renderAll();
-    }
+    if (pvStep === 0) { pvStep = 1; playMoveSoundAtStep(1); renderAll(); }
     playTimer = setInterval(() => {
-      const curLine = getActiveLine();
-      if (pvStep >= curLine.pv.length) {
-        stopPlay();
-        renderAll();
-        return;
-      }
-      pvStep++;
-      playMoveSoundAtStep(pvStep);
-      renderAll();
+      const cur = getActiveLine();
+      if (pvStep >= cur.pv.length) { stopPlay(); renderAll(); return; }
+      pvStep++; playMoveSoundAtStep(pvStep); renderAll();
     }, 720);
     renderAll();
   }
@@ -1010,110 +1219,64 @@
     const svg = document.getElementById("lessonBoard");
     svg.innerHTML = "";
     const v = LESSON_DATA.view;
-    const colsCount = v.colMax - v.colMin + 1;
-    const rowsCount = v.rowMax - v.rowMin + 1;
-    const padL = 46, padR = 34, padT = 36, padB = 44;
-    const cell = 56;
-    const W = padL + (colsCount - 1) * cell + padR;
-    const H = padT + (rowsCount - 1) * cell + padB;
+    const colsN = v.colMax - v.colMin + 1, rowsN = v.rowMax - v.rowMin + 1;
+    const padL = 46, padR = 34, padT = 36, padB = 44, cell = 56;
+    const W = padL + (colsN - 1) * cell + padR;
+    const H = padT + (rowsN - 1) * cell + padB;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
     const defs = elSvg("defs");
-
-    // 1. Warm honey-amber Japanese Kaya wood
     const wood = elSvg("linearGradient", { id: "kayaGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
-    wood.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#D7A358" }));
-    wood.appendChild(elSvg("stop", { offset: "38%", "stop-color": "#D29C4F" }));
-    wood.appendChild(elSvg("stop", { offset: "70%", "stop-color": "#D5A054" }));
-    wood.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#CA9447" }));
+    [["0%","#D7A358"],["38%","#D29C4F"],["70%","#D5A054"],["100%","#CA9447"]].forEach(([o,c]) => wood.appendChild(elSvg("stop",{offset:o,"stop-color":c})));
     defs.appendChild(wood);
-
-    const grainFilter = elSvg("filter", { id: "kayaGrain", x: "0%", y: "0%", width: "100%", height: "100%" });
-    grainFilter.appendChild(elSvg("feTurbulence", {
-      type: "fractalNoise", baseFrequency: "0.22 0.0045", numOctaves: "4", seed: "11", result: "noise"
-    }));
-    grainFilter.appendChild(elSvg("feColorMatrix", {
-      type: "matrix",
-      values: "0.38 0 0 0 0.24  0.24 0 0 0 0.13  0.09 0 0 0 0.04  0 0 0 0.12 0",
-      in: "noise", result: "grain"
-    }));
-    defs.appendChild(grainFilter);
-
-    const woodSheen = elSvg("radialGradient", { id: "woodSheen", cx: "24%", cy: "20%", r: "88%" });
-    woodSheen.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#FFF5DA", "stop-opacity": "0.14" }));
-    woodSheen.appendChild(elSvg("stop", { offset: "58%", "stop-color": "#D29C4F", "stop-opacity": "0" }));
-    woodSheen.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#4A3012", "stop-opacity": "0.15" }));
-    defs.appendChild(woodSheen);
-
-    // 2. Nachiguro Slate Black Stone
-    const bStone = elSvg("radialGradient", { id: "bStone", cx: "31%", cy: "25%", r: "72%" });
-    bStone.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#5A5D66" }));
-    bStone.appendChild(elSvg("stop", { offset: "30%", "stop-color": "#2E3036" }));
-    bStone.appendChild(elSvg("stop", { offset: "68%", "stop-color": "#15161A" }));
-    bStone.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#070709" }));
-    defs.appendChild(bStone);
-
-    const bSpec = elSvg("radialGradient", { id: "bSpec", cx: "50%", cy: "50%", r: "50%" });
-    bSpec.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#FFFFFF", "stop-opacity": "0.22" }));
-    bSpec.appendChild(elSvg("stop", { offset: "52%", "stop-color": "#FFFFFF", "stop-opacity": "0.08" }));
-    bSpec.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#FFFFFF", "stop-opacity": "0" }));
-    defs.appendChild(bSpec);
-
-    const bBounce = elSvg("radialGradient", { id: "bBounce", cx: "76%", cy: "80%", r: "50%" });
-    bBounce.appendChild(elSvg("stop", { offset: "0%", "stop-color": "rgb(195,145,75)", "stop-opacity": "0.14" }));
-    bBounce.appendChild(elSvg("stop", { offset: "100%", "stop-color": "rgb(195,145,75)", "stop-opacity": "0" }));
-    defs.appendChild(bBounce);
-
-    // 3. Hamaguri Clamshell Ivory White Stone
-    const wStone = elSvg("radialGradient", { id: "wStone", cx: "31%", cy: "25%", r: "74%" });
-    wStone.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#FFFFFF" }));
-    wStone.appendChild(elSvg("stop", { offset: "42%", "stop-color": "#F6F3EB" }));
-    wStone.appendChild(elSvg("stop", { offset: "80%", "stop-color": "#E1DACB" }));
-    wStone.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#C2B9A6" }));
-    defs.appendChild(wStone);
-
-    const wSpec = elSvg("radialGradient", { id: "wSpec", cx: "50%", cy: "50%", r: "50%" });
-    wSpec.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#FFFFFF", "stop-opacity": "0.52" }));
-    wSpec.appendChild(elSvg("stop", { offset: "55%", "stop-color": "#FFFFFF", "stop-opacity": "0.16" }));
-    wSpec.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#FFFFFF", "stop-opacity": "0" }));
-    defs.appendChild(wSpec);
-
-    const wBounce = elSvg("radialGradient", { id: "wBounce", cx: "74%", cy: "78%", r: "54%" });
-    wBounce.appendChild(elSvg("stop", { offset: "0%", "stop-color": "rgb(218,162,78)", "stop-opacity": "0.22" }));
-    wBounce.appendChild(elSvg("stop", { offset: "65%", "stop-color": "rgb(218,162,78)", "stop-opacity": "0.05" }));
-    wBounce.appendChild(elSvg("stop", { offset: "100%", "stop-color": "rgb(218,162,78)", "stop-opacity": "0" }));
-    defs.appendChild(wBounce);
-
-    const clamPat = elSvg("pattern", { id: "clamShell", width: "46", height: "14", patternUnits: "userSpaceOnUse", patternTransform: "rotate(-10)" });
-    clamPat.appendChild(elSvg("path", { d: "M0 3.2 Q11.5 1.4 23 3.4 T46 3.2", fill: "none", stroke: "#9C907A", "stroke-width": "0.7", "stroke-opacity": "0.075" }));
-    clamPat.appendChild(elSvg("path", { d: "M0 7.5 Q11.5 9.1 23 7.2 T46 7.5", fill: "none", stroke: "#FFFFFF", "stroke-width": "0.6", "stroke-opacity": "0.08" }));
-    clamPat.appendChild(elSvg("path", { d: "M0 11.4 Q11.5 9.8 23 11.6 T46 11.4", fill: "none", stroke: "#9C907A", "stroke-width": "0.55", "stroke-opacity": "0.055" }));
-    defs.appendChild(clamPat);
-
+    const gf = elSvg("filter", { id: "kayaGrain", x: "0%", y: "0%", width: "100%", height: "100%" });
+    gf.appendChild(elSvg("feTurbulence", { type: "fractalNoise", baseFrequency: "0.22 0.0045", numOctaves: "4", seed: "11", result: "n" }));
+    gf.appendChild(elSvg("feColorMatrix", { type: "matrix", values: "0.38 0 0 0 0.24  0.24 0 0 0 0.13  0.09 0 0 0 0.04  0 0 0 0.12 0", in: "n" }));
+    defs.appendChild(gf);
+    const ws = elSvg("radialGradient", { id: "woodSheen", cx: "24%", cy: "20%", r: "88%" });
+    ws.appendChild(elSvg("stop", { offset: "0%", "stop-color": "#FFF5DA", "stop-opacity": "0.14" }));
+    ws.appendChild(elSvg("stop", { offset: "58%", "stop-color": "#D29C4F", "stop-opacity": "0" }));
+    ws.appendChild(elSvg("stop", { offset: "100%", "stop-color": "#4A3012", "stop-opacity": "0.15" }));
+    defs.appendChild(ws);
+    const bSt = elSvg("radialGradient", { id: "bStone", cx: "31%", cy: "25%", r: "72%" });
+    [["0%","#5A5D66"],["30%","#2E3036"],["68%","#15161A"],["100%","#070709"]].forEach(([o,c]) => bSt.appendChild(elSvg("stop",{offset:o,"stop-color":c})));
+    defs.appendChild(bSt);
+    const bSp = elSvg("radialGradient", { id: "bSpec", cx: "50%", cy: "50%", r: "50%" });
+    [["0%","#FFFFFF","0.22"],["52%","#FFFFFF","0.08"],["100%","#FFFFFF","0"]].forEach(([o,c,op]) => bSp.appendChild(elSvg("stop",{offset:o,"stop-color":c,"stop-opacity":op})));
+    defs.appendChild(bSp);
+    const bBo = elSvg("radialGradient", { id: "bBounce", cx: "76%", cy: "80%", r: "50%" });
+    bBo.appendChild(elSvg("stop", { offset: "0%", "stop-color": "rgb(195,145,75)", "stop-opacity": "0.14" }));
+    bBo.appendChild(elSvg("stop", { offset: "100%", "stop-color": "rgb(195,145,75)", "stop-opacity": "0" }));
+    defs.appendChild(bBo);
+    const wSt = elSvg("radialGradient", { id: "wStone", cx: "31%", cy: "25%", r: "74%" });
+    [["0%","#FFFFFF"],["42%","#F6F3EB"],["80%","#E1DACB"],["100%","#C2B9A6"]].forEach(([o,c]) => wSt.appendChild(elSvg("stop",{offset:o,"stop-color":c})));
+    defs.appendChild(wSt);
+    const wSp = elSvg("radialGradient", { id: "wSpec", cx: "50%", cy: "50%", r: "50%" });
+    [["0%","#FFFFFF","0.52"],["55%","#FFFFFF","0.16"],["100%","#FFFFFF","0"]].forEach(([o,c,op]) => wSp.appendChild(elSvg("stop",{offset:o,"stop-color":c,"stop-opacity":op})));
+    defs.appendChild(wSp);
+    const wBo = elSvg("radialGradient", { id: "wBounce", cx: "74%", cy: "78%", r: "54%" });
+    [["0%","rgb(218,162,78)","0.22"],["65%","rgb(218,162,78)","0.05"],["100%","rgb(218,162,78)","0"]].forEach(([o,c,op]) => wBo.appendChild(elSvg("stop",{offset:o,"stop-color":c,"stop-opacity":op})));
+    defs.appendChild(wBo);
+    const clam = elSvg("pattern", { id: "clamShell", width: "46", height: "14", patternUnits: "userSpaceOnUse", patternTransform: "rotate(-10)" });
+    clam.appendChild(elSvg("path", { d: "M0 3.2 Q11.5 1.4 23 3.4 T46 3.2", fill: "none", stroke: "#9C907A", "stroke-width": "0.7", "stroke-opacity": "0.075" }));
+    clam.appendChild(elSvg("path", { d: "M0 7.5 Q11.5 9.1 23 7.2 T46 7.5", fill: "none", stroke: "#FFFFFF", "stroke-width": "0.6", "stroke-opacity": "0.08" }));
+    defs.appendChild(clam);
     const stoneR = cell * 0.465;
-    const shadow = elSvg("filter", { id: "stShadow", x: "-45%", y: "-45%", width: "210%", height: "210%" });
-    shadow.appendChild(elSvg("feDropShadow", {
-      dx: "0.6", dy: "1.4", stdDeviation: "1.25", "flood-color": "#140C04", "flood-opacity": "0.46"
-    }));
-    shadow.appendChild(elSvg("feDropShadow", {
-      dx: (stoneR * 0.14).toFixed(2), dy: (stoneR * 0.18).toFixed(2),
-      stdDeviation: (stoneR * 0.13).toFixed(2), "flood-color": "#221508", "flood-opacity": "0.27"
-    }));
-    defs.appendChild(shadow);
-
+    const sh = elSvg("filter", { id: "stShadow", x: "-45%", y: "-45%", width: "210%", height: "210%" });
+    sh.appendChild(elSvg("feDropShadow", { dx: "0.6", dy: "1.4", stdDeviation: "1.25", "flood-color": "#140C04", "flood-opacity": "0.46" }));
+    sh.appendChild(elSvg("feDropShadow", { dx: (stoneR * 0.14).toFixed(2), dy: (stoneR * 0.18).toFixed(2), stdDeviation: (stoneR * 0.13).toFixed(2), "flood-color": "#221508", "flood-opacity": "0.27" }));
+    defs.appendChild(sh);
     svg.appendChild(defs);
 
-    // Wood base + grain + beveled rim
     svg.appendChild(elSvg("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#kayaGrad)" }));
     svg.appendChild(elSvg("rect", { x: 0, y: 0, width: W, height: H, filter: "url(#kayaGrain)" }));
     for (let i = 0, gx = 5; gx < W; i++, gx += 7 + ((i * 5) % 6)) {
       const sway = ((i % 3) - 1) * 1.8;
-      const op = i % 4 === 0 ? 0.105 : (i % 2 === 0 ? 0.08 : 0.068);
-      const sw = i % 5 === 0 ? 1.1 : 0.72;
       svg.appendChild(elSvg("path", {
         d: `M ${gx} 0 C ${gx + sway} ${H * 0.33}, ${gx - sway * 0.7} ${H * 0.66}, ${gx + sway * 0.3} ${H}`,
         fill: "none", stroke: i % 3 === 0 ? "#6B4416" : "#805320",
-        "stroke-width": sw, "stroke-opacity": op
+        "stroke-width": i % 5 === 0 ? 1.1 : 0.72,
+        "stroke-opacity": i % 4 === 0 ? 0.105 : (i % 2 === 0 ? 0.08 : 0.068)
       }));
     }
     svg.appendChild(elSvg("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#woodSheen)" }));
@@ -1122,265 +1285,216 @@
 
     const xOf = c => padL + (c - v.colMin) * cell;
     const yOf = r => padT + (r - v.rowMin) * cell;
-
-    // Grid lines
     for (let r = v.rowMin; r <= v.rowMax; r++) {
-      const isEdge = (r === 0 || r === 18);
-      const x1 = v.colMin === 0 ? xOf(0) : xOf(v.colMin) - 18;
-      const x2 = v.colMax === 18 ? xOf(18) : xOf(v.colMax) + 18;
-      svg.appendChild(elSvg("line", { x1, y1: yOf(r), x2, y2: yOf(r), stroke: "#261C12", "stroke-width": isEdge ? 2.2 : 1.15 }));
+      svg.appendChild(elSvg("line", { x1: v.colMin === 0 ? xOf(0) : xOf(v.colMin) - 18, y1: yOf(r), x2: v.colMax === 18 ? xOf(18) : xOf(v.colMax) + 18, y2: yOf(r), stroke: "#261C12", "stroke-width": (r === 0 || r === 18) ? 2.2 : 1.15 }));
     }
     for (let c = v.colMin; c <= v.colMax; c++) {
-      const isEdge = (c === 0 || c === 18);
-      const y1 = v.rowMin === 0 ? yOf(0) : yOf(v.rowMin) - 18;
-      const y2 = v.rowMax === 18 ? yOf(18) : yOf(v.rowMax) + 18;
-      svg.appendChild(elSvg("line", { x1: xOf(c), y1, x2: xOf(c), y2, stroke: "#261C12", "stroke-width": isEdge ? 2.2 : 1.15 }));
+      svg.appendChild(elSvg("line", { x1: xOf(c), y1: v.rowMin === 0 ? yOf(0) : yOf(v.rowMin) - 18, x2: xOf(c), y2: v.rowMax === 18 ? yOf(18) : yOf(v.rowMax) + 18, stroke: "#261C12", "stroke-width": (c === 0 || c === 18) ? 2.2 : 1.15 }));
     }
+    for (const sr of [3, 9, 15]) for (const sc of [3, 9, 15]) {
+      if (sr >= v.rowMin && sr <= v.rowMax && sc >= v.colMin && sc <= v.colMax) svg.appendChild(elSvg("circle", { cx: xOf(sc), cy: yOf(sr), r: 4.2, fill: "#1D150C" }));
+    }
+    for (let c = v.colMin; c <= v.colMax; c++) { const t = elSvg("text", { x: xOf(c), y: H - 12, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#382918" }); t.textContent = GTP_COLS[c]; svg.appendChild(t); }
+    for (let r = v.rowMin; r <= v.rowMax; r++) { const t = elSvg("text", { x: 18, y: yOf(r) + 4.5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#382918" }); t.textContent = String(19 - r); svg.appendChild(t); }
 
-    // Star points (D16, D10, K16, K10 inside 0..9 x 0..9)
-    for (const sr of [3, 9, 15]) {
-      for (const sc of [3, 9, 15]) {
-        if (sr >= v.rowMin && sr <= v.rowMax && sc >= v.colMin && sc <= v.colMax) {
-          svg.appendChild(elSvg("circle", { cx: xOf(sc), cy: yOf(sr), r: 4.2, fill: "#1D150C" }));
-        }
-      }
-    }
-
-    // Coordinates (A–K, 10–19)
-    for (let c = v.colMin; c <= v.colMax; c++) {
-      const t = elSvg("text", { x: xOf(c), y: H - 12, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#382918" });
-      t.textContent = GTP_COLS[c];
-      svg.appendChild(t);
-    }
-    for (let r = v.rowMin; r <= v.rowMax; r++) {
-      const t = elSvg("text", { x: 18, y: yOf(r) + 4.5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#382918" });
-      t.textContent = String(19 - r);
-      svg.appendChild(t);
-    }
-
-    // Compute board position
     const grid = buildGrid(LESSON_DATA.black, LESSON_DATA.white);
-    const pvMarks = {};
-    let lastPvKey = null;
+    const pvMarks = {}; let lastPvKey = null;
     const line = getActiveLine();
     if (pvStep > 0) {
       let col = LESSON_DATA.turn;
       for (let i = 0; i < Math.min(pvStep, line.pv.length); i++) {
-        const gtp = line.pv[i];
-        applyMove(grid, col, gtp);
-        const { r, c } = gtpToRC(gtp);
-        const k = rcToKey(r, c);
-        pvMarks[k] = { num: i + 1, color: col };
-        lastPvKey = k;
-        col = otherColor(col);
+        const gtp = line.pv[i]; applyMove(grid, col, gtp);
+        const { r, c } = gtpToRC(gtp); const k = rcToKey(r, c);
+        pvMarks[k] = { num: i + 1, color: col }; lastPvKey = k; col = otherColor(col);
       }
     }
-
     let lastMoveKey = null;
     if (LESSON_DATA.lastMove && pvStep === 0) {
       const lm = gtpToRC(LESSON_DATA.lastMove);
-      if (lm.r >= v.rowMin && lm.r <= v.rowMax && lm.c >= v.colMin && lm.c <= v.colMax) {
-        lastMoveKey = rcToKey(lm.r, lm.c);
+      if (lm.r >= v.rowMin && lm.r <= v.rowMax && lm.c >= v.colMin && lm.c <= v.colMax) lastMoveKey = rcToKey(lm.r, lm.c);
+    }
+    for (let r = v.rowMin; r <= v.rowMax; r++) for (let c = v.colMin; c <= v.colMax; c++) {
+      const col = grid[r][c]; if (!col) continue;
+      const cx = xOf(c), cy = yOf(r), k = rcToKey(r, c), isPv = !!pvMarks[k];
+      const specOp = (isPv || k === lastMoveKey) ? "0.80" : "1.0";
+      const sg = elSvg("g", { filter: "url(#stShadow)" });
+      if (col === "B") {
+        sg.appendChild(elSvg("circle", { cx, cy, r: stoneR, fill: "url(#bStone)", stroke: "#070709", "stroke-width": "0.5" }));
+        sg.appendChild(elSvg("circle", { cx, cy, r: stoneR - 0.3, fill: "url(#bBounce)" }));
+        sg.appendChild(elSvg("ellipse", { cx: cx - stoneR * 0.38, cy: cy - stoneR * 0.50, rx: stoneR * 0.44, ry: stoneR * 0.30, transform: `rotate(-28 ${cx - stoneR * 0.38} ${cy - stoneR * 0.50})`, fill: "url(#bSpec)", "fill-opacity": specOp }));
+      } else {
+        sg.appendChild(elSvg("circle", { cx, cy, r: stoneR, fill: "url(#wStone)", stroke: "#9A907D", "stroke-width": "0.5" }));
+        sg.appendChild(elSvg("circle", { cx, cy, r: stoneR - 0.4, fill: "url(#clamShell)", "fill-opacity": "0.78" }));
+        sg.appendChild(elSvg("circle", { cx, cy, r: stoneR - 0.3, fill: "url(#wBounce)" }));
+        sg.appendChild(elSvg("ellipse", { cx: cx - stoneR * 0.38, cy: cy - stoneR * 0.48, rx: stoneR * 0.42, ry: stoneR * 0.28, transform: `rotate(-28 ${cx - stoneR * 0.38} ${cy - stoneR * 0.48})`, fill: "url(#wSpec)", "fill-opacity": specOp }));
+      }
+      svg.appendChild(sg);
+      if (isPv) {
+        const mk = pvMarks[k];
+        if (k === lastPvKey) svg.appendChild(elSvg("circle", { cx, cy, r: stoneR - 1.5, fill: "none", stroke: "#A83226", "stroke-width": 2.4 }));
+        const numT = elSvg("text", { x: cx, y: cy + 6.0, "text-anchor": "middle", "font-size": mk.num >= 10 ? 15 : 17, "font-weight": 800, fill: mk.color === "B" ? "#FAF7F0" : "#171614" });
+        numT.textContent = String(mk.num); svg.appendChild(numT);
       }
     }
-
-    // Render stones
-    for (let r = v.rowMin; r <= v.rowMax; r++) {
-      for (let c = v.colMin; c <= v.colMax; c++) {
-        const col = grid[r][c];
-        if (!col) continue;
-        const cx = xOf(c), cy = yOf(r);
-        const k = rcToKey(r, c);
-        const isPv = !!pvMarks[k];
-        const specScale = (isPv || k === lastMoveKey) ? 0.80 : 1.0;
-
-        const stGrp = elSvg("g", { filter: "url(#stShadow)" });
-        if (col === "B") {
-          stGrp.appendChild(elSvg("circle", { cx, cy, r: stoneR, fill: "url(#bStone)", stroke: "#070709", "stroke-width": "0.5" }));
-          stGrp.appendChild(elSvg("circle", { cx, cy, r: stoneR - 0.3, fill: "url(#bBounce)" }));
-          stGrp.appendChild(elSvg("ellipse", {
-            cx: cx - stoneR * 0.38, cy: cy - stoneR * 0.50,
-            rx: stoneR * 0.44, ry: stoneR * 0.30,
-            transform: `rotate(-28 ${cx - stoneR * 0.38} ${cy - stoneR * 0.50})`,
-            fill: "url(#bSpec)", "fill-opacity": specScale.toFixed(2)
-          }));
-        } else {
-          stGrp.appendChild(elSvg("circle", { cx, cy, r: stoneR, fill: "url(#wStone)", stroke: "#9A907D", "stroke-width": "0.5" }));
-          stGrp.appendChild(elSvg("circle", { cx, cy, r: stoneR - 0.4, fill: "url(#clamShell)", "fill-opacity": "0.78" }));
-          stGrp.appendChild(elSvg("circle", { cx, cy, r: stoneR - 0.3, fill: "url(#wBounce)" }));
-          stGrp.appendChild(elSvg("ellipse", {
-            cx: cx - stoneR * 0.38, cy: cy - stoneR * 0.48,
-            rx: stoneR * 0.42, ry: stoneR * 0.28,
-            transform: `rotate(-28 ${cx - stoneR * 0.38} ${cy - stoneR * 0.48})`,
-            fill: "url(#wSpec)", "fill-opacity": specScale.toFixed(2)
-          }));
-        }
-        svg.appendChild(stGrp);
-
-        if (isPv) {
-          const mk = pvMarks[k];
-          if (k === lastPvKey) {
-            svg.appendChild(elSvg("circle", { cx, cy, r: stoneR - 1.5, fill: "none", stroke: "#A83226", "stroke-width": 2.4 }));
-          }
-          const numT = elSvg("text", {
-            x: cx, y: cy + 6.0, "text-anchor": "middle",
-            "font-size": mk.num >= 10 ? 15 : 17, "font-weight": 800,
-            fill: mk.color === "B" ? "#FAF7F0" : "#171614"
-          });
-          numT.textContent = String(mk.num);
-          svg.appendChild(numT);
-        }
-      }
-    }
-
-    // Last move ring on C17 when pvStep === 0
     if (lastMoveKey && pvStep === 0) {
       const lm = gtpToRC(LESSON_DATA.lastMove);
-      svg.appendChild(elSvg("circle", {
-        cx: xOf(lm.c), cy: yOf(lm.r), r: stoneR * 0.38,
-        fill: "none", stroke: "#A83226", "stroke-width": 2.4
-      }));
+      svg.appendChild(elSvg("circle", { cx: xOf(lm.c), cy: yOf(lm.r), r: stoneR * 0.38, fill: "none", stroke: "#A83226", "stroke-width": 2.4 }));
     }
-
-    // Candidate A–D markers: ZERO <circle> elements — pure vermilion bold letters + transparent <rect> hit area
     if (pvStep === 0) {
       LESSON_DATA.options.forEach(opt => {
         const { r, c } = gtpToRC(opt.gtp);
         if (r < v.rowMin || r > v.rowMax || c < v.colMin || c > v.colMax) return;
-        const cx = xOf(c), cy = yOf(r);
-        const hitHalf = cell * 0.44;
-        const grp = elSvg("g", {
-          class: "opt-hit", tabindex: "0", role: "button",
-          "aria-label": `Option ${opt.label} ${opt.gtp}`
-        });
-        grp.appendChild(elSvg("rect", {
-          x: cx - hitHalf, y: cy - hitHalf, width: hitHalf * 2, height: hitHalf * 2,
-          fill: "transparent", stroke: "none"
-        }));
+        const cx = xOf(c), cy = yOf(r), hh = cell * 0.44;
+        const grp = elSvg("g", { class: "opt-hit", tabindex: "0", role: "button", "aria-label": `Option ${opt.label} ${opt.gtp}` });
+        grp.appendChild(elSvg("rect", { x: cx - hh, y: cy - hh, width: hh * 2, height: hh * 2, fill: "transparent", stroke: "none" }));
         const txt = elSvg("text", {
           x: cx, y: cy + 8.5, "text-anchor": "middle", class: "opt-label",
-          "font-size": 25, "font-weight": 900,
-          "font-family": "Georgia, serif", fill: "#A83226",
+          "font-size": 25, "font-weight": 900, "font-family": "Georgia, serif", fill: "#A83226",
           "paint-order": "stroke", stroke: "#DCBA79", "stroke-width": 5.5, "stroke-linejoin": "round"
         });
-        txt.textContent = opt.label;
-        grp.appendChild(txt);
-
+        txt.textContent = opt.label; grp.appendChild(txt);
         grp.addEventListener("click", () => selectOption(opt.label, true));
-        grp.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectOption(opt.label, true); }
-        });
+        grp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectOption(opt.label, true); } });
         svg.appendChild(grp);
       });
     }
   }
 
+  function renderArchive() {
+    const t = UI[lang];
+    document.getElementById("archiveTitle").textContent = t.archTitle;
+    document.getElementById("archiveCount").textContent = t.archCount(archiveItems.length);
+    const track = document.getElementById("archiveTrack");
+    track.innerHTML = archiveItems.map(item => {
+      const isCur = item.id === LESSON_DATA.id;
+      const lbl = lang === "ko" ? item.labelKo : item.labelEn;
+      const title = lang === "ko" ? item.titleKo : item.titleEn;
+      const meta = lang === "ko" ? item.metaKo : item.metaEn;
+      const base = window.location.protocol === "file:" ? "../" + item.relUrl : item.url;
+      const href = base + (base.includes("?") ? "&" : "?") + "lang=" + lang;
+      const inner = `
+        <div class="archive-item-top">
+          <span class="archive-badges">
+            <span class="archive-pill">${lbl}</span>
+            ${isCur ? `<span class="archive-current-badge">${t.archCurrent}</span>` : ""}
+          </span>
+          <span class="archive-date">${item.date}</span>
+        </div>
+        <div class="archive-item-title">${title}</div>
+        <div class="archive-item-meta"><span>${meta}</span>${isCur ? "" : `<span class="archive-item-go">${t.archGo}</span>`}</div>
+      `;
+      return isCur ? `<div class="archive-item is-current">${inner}</div>` : `<a class="archive-item" href="${href}">${inner}</a>`;
+    }).join("");
+  }
+
+  async function loadArchive() {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    try {
+      const res = await fetch("../whatif-archive.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.items) && data.items.length) {
+        archiveItems = data.items; renderArchive();
+      }
+    } catch (e) {}
+  }
+
   function renderAll() {
+    const t = UI[lang];
     const opt = getActiveOption();
     const line = getActiveLine();
 
-    document.getElementById("titleText").textContent = LESSON_DATA.title;
-    document.getElementById("subtitleText").textContent = LESSON_DATA.subtitle;
-    document.getElementById("verdictText").textContent = LESSON_DATA.verdictOneLine;
-    document.getElementById("introText").textContent = LESSON_DATA.teacherIntro;
-    document.getElementById("soundToggle").textContent = SoundEngine.isEnabled() ? "🔊 Sound ON" : "🔇 Sound OFF";
+    document.documentElement.lang = lang;
+    document.getElementById("langEn").classList.toggle("on", lang === "en");
+    document.getElementById("langKo").classList.toggle("on", lang === "ko");
+    document.getElementById("cornerBadge").textContent = t.badge;
+    document.getElementById("soundToggle").textContent = SoundEngine.isEnabled() ? t.soundOn : t.soundOff;
 
-    // Turn indicator
-    const nextColor = pvStep % 2 === 0 ? LESSON_DATA.turn : otherColor(LESSON_DATA.turn);
-    document.getElementById("turnDot").className = "dot " + (nextColor === "B" ? "b" : "w");
-    document.getElementById("turnText").textContent = nextColor === "B" ? "Black to play" : "White to play";
-    document.getElementById("lineMeta").textContent = pvStep === 0
-      ? `Initial Position · Option ${opt.label} (${opt.gtp})`
-      : `Viewing: Option ${opt.label} (${opt.gtp}) · Move ${pvStep}`;
+    document.getElementById("subtitleText").textContent = tField(LESSON_DATA.subtitle, lang);
+    document.getElementById("titleText").textContent = tField(LESSON_DATA.title, lang);
+    document.getElementById("verdictLabel").textContent = t.verdictLabel;
+    document.getElementById("verdictText").textContent = tField(LESSON_DATA.verdictOneLine, lang);
+    document.getElementById("introText").textContent = tField(LESSON_DATA.teacherIntro, lang);
+    document.getElementById("footerEngine").textContent = tField(LESSON_DATA.engineMeta, lang);
 
-    // Controls state
+    const nextCol = pvStep % 2 === 0 ? LESSON_DATA.turn : otherColor(LESSON_DATA.turn);
+    document.getElementById("turnDot").className = "dot " + (nextCol === "B" ? "b" : "w");
+    document.getElementById("turnText").textContent = nextCol === "B" ? t.turnB : t.turnW;
+    document.getElementById("lineMeta").textContent = pvStep === 0 ? t.initMeta(opt.label, opt.gtp) : t.viewMeta(opt.label, opt.gtp, pvStep);
+
     document.getElementById("firstBtn").disabled = pvStep <= 0;
     document.getElementById("prevBtn").disabled = pvStep <= 0;
     document.getElementById("nextBtn").disabled = pvStep >= line.pv.length;
     document.getElementById("lastBtn").disabled = pvStep >= line.pv.length;
-    document.getElementById("playBtn").textContent = playTimer ? "⏸ Pause" : "▶ Play";
-    document.getElementById("stepBadge").textContent = `Move ${pvStep} / ${line.pv.length}`;
+    document.getElementById("playBtn").textContent = playTimer ? t.pause : t.play;
+    document.getElementById("resetBtn").textContent = t.reset;
+    document.getElementById("stepBadge").textContent = t.stepBadge(pvStep, line.pv.length);
+    document.getElementById("kbdHint").textContent = t.kbd;
 
-    // 4 candidate buttons
-    const candGrid = document.getElementById("candGrid");
-    candGrid.innerHTML = "";
+    document.getElementById("candLabel").textContent = t.candLabel;
+    const cg = document.getElementById("candGrid"); cg.innerHTML = "";
     LESSON_DATA.options.forEach(o => {
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.dataset.label = o.label;
+      btn.type = "button"; btn.dataset.label = o.label;
       btn.className = "cand-btn" + (o.rank === 1 ? " best" : "") + (o.label === activeOptLabel ? " active" : "");
-      const evalShort = o.rank === 1 ? "Best Local" : o.localDiff.replace(" vs D17", "");
-      btn.innerHTML = `
-        <span class="cand-left">
-          <span class="cand-letter">${o.label}</span>
-          <span class="cand-gtp">${o.gtp}</span>
-        </span>
-        <span class="cand-eval">${evalShort}</span>
-      `;
+      const evalShort = o.rank === 1 ? t.bestShort : tField(o.localDiff, lang).replace(" vs D17", "").replace("D17 대비 ", "");
+      btn.innerHTML = `<span class="cand-left"><span class="cand-letter">${o.label}</span><span class="cand-gtp">${o.gtp}</span></span><span class="cand-eval">${evalShort}</span>`;
       btn.addEventListener("click", () => selectOption(o.label, true));
-      candGrid.appendChild(btn);
+      cg.appendChild(btn);
     });
 
-    // Sub-line tabs (only when Option A / D17 is selected)
     const subTabs = document.getElementById("subTabs");
     const subRow = document.getElementById("subTabsRow");
+    document.getElementById("subTabsLabel").textContent = t.subLabel;
     if (activeOptLabel === "A" && Array.isArray(opt.subLines) && opt.subLines.length) {
-      subTabs.classList.add("on");
-      subRow.innerHTML = "";
-      const tabs = [
-        { id: "main", label: "Main Line: 2. W B15 (Sacrifice Aji)" },
-        ...opt.subLines.map(s => ({
-          id: s.id,
-          label: s.id === "d17-b17" ? "2. W B17 (-4.5 pts)" : (s.id === "d17-c18" ? "2. W C18 (-5.4 pts)" : s.label)
-        }))
-      ];
-      tabs.forEach(tb => {
+      subTabs.classList.add("on"); subRow.innerHTML = "";
+      [{ id: "main", label: t.mainTab }, ...opt.subLines.map(s => ({ id: s.id, label: tField(s.label, lang) }))].forEach(tb => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.dataset.subid = tb.id;
+        b.type = "button"; b.dataset.subid = tb.id;
         b.className = "subtab-btn" + (activeSubId === tb.id ? " active" : "");
         b.textContent = tb.label;
         b.addEventListener("click", () => selectSubLine(tb.id));
         subRow.appendChild(b);
       });
-    } else {
-      subTabs.classList.remove("on");
-      subRow.innerHTML = "";
-    }
+    } else { subTabs.classList.remove("on"); subRow.innerHTML = ""; }
 
-    // Teacher summary card
     document.getElementById("summaryTitle").textContent = line.title;
     document.getElementById("summaryLead").textContent = line.lead;
     document.getElementById("summaryBody").textContent = line.summary;
 
-    // Current move note box
-    const noteBox = document.getElementById("noteBox");
-    noteBox.classList.toggle("best", !!line.isBest);
+    const nb = document.getElementById("noteBox"); nb.classList.toggle("best", !!line.isBest);
     if (pvStep === 0) {
-      document.getElementById("noteKicker").textContent = "Ready to Study";
-      document.getElementById("noteText").textContent = `Click any red letter (A–D) on the board, press Play, or click a move in the list below to walk through KataGo's ${line.pv.length}-move sequence.`;
+      document.getElementById("noteKicker").textContent = t.readyKicker;
+      document.getElementById("noteText").textContent = t.readyText(line.pv.length);
     } else {
-      document.getElementById("noteKicker").textContent = `Move ${pvStep} of ${line.pv.length}`;
+      document.getElementById("noteKicker").textContent = t.moveKicker(pvStep, line.pv.length);
       document.getElementById("noteText").textContent = line.stepNotes[pvStep - 1] || "";
     }
 
-    // Clickable full move list
-    const listEl = document.getElementById("movesList");
-    listEl.innerHTML = "";
+    document.getElementById("seqLabel").textContent = t.seqLabel;
+    const ml = document.getElementById("movesList"); ml.innerHTML = "";
     line.pv.forEach((gtp, idx) => {
       const mNum = idx + 1;
       const mCol = idx % 2 === 0 ? LESSON_DATA.turn : otherColor(LESSON_DATA.turn);
+      const rawNote = line.stepNotes[idx] || "";
+      const stripped = rawNote.replace(/^\d+\.\s*(?:Black|White|흑|백)\s+[A-HJ-T]\d+\s*—\s*/, "");
       const item = document.createElement("button");
-      item.type = "button";
-      item.className = "move-item" + (pvStep === mNum ? " active" : "");
-      item.innerHTML = `
-        <span class="move-num">${mNum}.</span>
-        <span class="move-text"><strong>${mCol} ${gtp}</strong> — ${(line.stepNotes[idx] || "").replace(/^\d+\.\s*(?:Black|White)\s+[A-HJ-T]\d+\s*—\s*/, "")}</span>
-      `;
+      item.type = "button"; item.className = "move-item" + (pvStep === mNum ? " active" : "");
+      item.innerHTML = `<span class="move-num">${mNum}.</span><span class="move-text"><strong>${mCol} ${gtp}</strong> — ${stripped}</span>`;
       item.addEventListener("click", () => jumpToStep(mNum));
-      listEl.appendChild(item);
+      ml.appendChild(item);
     });
 
+    document.getElementById("pdfCtaTitle").textContent = t.pdfTitle;
+    document.getElementById("pdfCtaSub").textContent = t.pdfSub;
+    document.getElementById("pdfCtaBtn").textContent = t.pdfBtn;
+    document.getElementById("pdfCtaBtn").href = t.pdfHref;
+    document.getElementById("sponsorText").innerHTML = t.sponsorHtml;
+    document.getElementById("sponsorCta").textContent = t.sponsorCta;
+    document.getElementById("subText").textContent = t.subText;
+    document.getElementById("subCta").textContent = t.subCta;
+
+    renderArchive();
     renderBoard();
   }
 
@@ -1388,21 +1502,17 @@
     ["pointerdown", "keydown", "touchstart"].forEach(ev => {
       document.addEventListener(ev, () => SoundEngine.unlock(), { capture: true, passive: true });
     });
-    document.getElementById("soundToggle").addEventListener("click", () => {
-      SoundEngine.unlock();
-      SoundEngine.toggle();
-      renderAll();
-    });
+    document.getElementById("langEn").addEventListener("click", () => { lang = "en"; renderAll(); });
+    document.getElementById("langKo").addEventListener("click", () => { lang = "ko"; renderAll(); });
+    document.getElementById("soundToggle").addEventListener("click", () => { SoundEngine.unlock(); SoundEngine.toggle(); renderAll(); });
     document.getElementById("firstBtn").addEventListener("click", () => jumpToStep(0));
     document.getElementById("prevBtn").addEventListener("click", () => jumpToStep(pvStep - 1));
     document.getElementById("playBtn").addEventListener("click", togglePlay);
     document.getElementById("nextBtn").addEventListener("click", () => jumpToStep(pvStep + 1));
     document.getElementById("lastBtn").addEventListener("click", () => jumpToStep(getActiveLine().pv.length));
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      stopPlay();
-      pvStep = 0;
-      renderAll();
-    });
+    document.getElementById("resetBtn").addEventListener("click", () => { stopPlay(); pvStep = 0; renderAll(); });
+    document.getElementById("archPrev").addEventListener("click", () => { document.getElementById("archiveTrack").scrollBy({ left: -340, behavior: "smooth" }); });
+    document.getElementById("archNext").addEventListener("click", () => { document.getElementById("archiveTrack").scrollBy({ left: 340, behavior: "smooth" }); });
     document.addEventListener("keydown", (e) => {
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
       if (e.key === "ArrowLeft") { e.preventDefault(); jumpToStep(pvStep - 1); }
@@ -1411,6 +1521,7 @@
       else if (e.key === "r" || e.key === "R") { e.preventDefault(); stopPlay(); pvStep = 0; renderAll(); }
     });
     renderAll();
+    loadArchive();
   }
 
   boot();
