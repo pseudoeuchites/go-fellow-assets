@@ -1,0 +1,146 @@
+{
+  "id": "corner-33-c17",
+  "title": "Can Black Kill the C17 3-3 Invasion?",
+  "subtitle": "Upper-Left Corner Study · Black to Play (After White C17)",
+  "verdictOneLine": "Black's D17 is the clear best local response: it denies White clean corner life without needing a ko (trying to live directly with B17 or C18 costs White 4.5–5.4 pts after Black B15), forcing White to sacrifice C17 via B15 for outside aji instead.",
+  "teacherIntro": "With Black's C15 already in place, this 3-3 invasion behaves differently from an empty-side knight's enclosure. White's C17 has far less room on the left edge, so Black does not need to concede an easy corner life or immediately gamble on a ko. Compare all four candidate replies below — click any letter on the board or step through each 10-move KataGo line.",
+  "view": { "colMin": 0, "colMax": 9, "rowMin": 0, "rowMax": 9 },
+  "turn": "B",
+  "lastMove": "C17",
+  "black": ["D16", "F17", "C15"],
+  "white": ["C13", "C17"],
+  "engineMeta": "KataGo v1.19.0 (b18c384nbt) · Japanese rules, 6.5 komi · 1,600–2,000 visits/candidate + 1,000-visit 10-move local rollouts",
+  "options": [
+    {
+      "label": "A",
+      "gtp": "D17",
+      "rank": 1,
+      "badge": "Best Local Move",
+      "localDiff": "0.0 pts (Best Local)",
+      "after10Lead": "B+18.3",
+      "summary": "Blocking at D17 links Black's D16 and F17 into one solid wall and takes away White's space on top. Because Black's C15 stone is already waiting on the left, White cannot live comfortably inside the corner — KataGo's best local reply for White is to sacrifice C17 with B15 to squeeze the left side and build outside aji.",
+      "pv": ["D17", "B15", "B14", "C14", "B13", "E13", "B16", "D15", "C16", "H14"],
+      "stepNotes": [
+        "1. Black D17 — The key block. It keeps D16 and F17 connected and immediately restricts White's eye space on the top side.",
+        "2. White B15 — Rather than dying or losing 4.5+ points trying to live in the corner (see the B17/C18 resistance lines below), White probes the left side to use C17 as sacrifice aji.",
+        "3. Black B14 — Black answers calmly underneath, refusing to let White connect smoothly along the second line.",
+        "4. White C14 — White cuts through between Black's C15 and B14 to turn the probe into outside forcing moves.",
+        "5. Black B13 — Black extends down the second line, securing the left edge while keeping White's B15 stone short of liberties.",
+        "6. White E13 — White jumps out toward the center, leaning on C13 and building thickness facing the rest of the board.",
+        "7. Black B16 — Direct atari on White's B15 stone, threatening to capture it cleanly and seal the entire corner.",
+        "8. White D15 — Counter-atari on Black's C15 stone, forcing Black to finish the corner capture in gote.",
+        "9. Black C16 — Black connects solidly, saving C15 and trapping C17 inside a huge, clean corner territory.",
+        "10. White H14 — White takes the initiative outside with a light center shape. Black owns the corner cleanly (local result favors Black strongly), while White gets outside compensation instead of a failed corner life."
+      ],
+      "subLines": [
+        {
+          "id": "d17-b17",
+          "label": "What if White tries to live? (2. W B17 · -4.5 pts for White)",
+          "verdict": "White loses 4.5 points locally trying to live directly at B17. Black calmly plays B15 to seal the left side, leaving White without clean eyes in the corner and forcing a desperate scramble on top.",
+          "pv": ["D17", "B17", "B15", "G17", "G16", "F18", "D18", "F16", "F15", "E17", "G15"],
+          "stepNotes": [
+            "1. Black D17 — Standard top-side block.",
+            "2. White B17 — White tries to make immediate life inside the corner.",
+            "3. Black B15 — The calm refutation. Blocking on the left takes away White's second-line base; White still cannot make two clean eyes inside.",
+            "4. White G17 — Realizing the corner alone is too cramped, White tries to create counterplay against Black's F17 stone.",
+            "5. Black G16 — Black keeps the outside wall connected and pressures G17.",
+            "6. White F18 — White slides under F17 looking to link up with the corner.",
+            "7. Black D18 — Black blocks cleanly on the second line, severing White's top link.",
+            "8. White F16 — White wedges in atari against Black's shape.",
+            "9. Black F15 — Black counter-ataris, keeping full control of the outside.",
+            "10. White E17 — White captures one stone to stay alive on the top edge.",
+            "11. Black G15 — Black seals the center in thickness; White lost 4.5 points compared to the B15 sacrifice line."
+          ]
+        },
+        {
+          "id": "d17-c18",
+          "label": "What if White crawls at C18? (2. W C18 · -5.4 pts for White)",
+          "verdict": "Crawling at C18 is even worse for White (-5.4 pts). Black again answers simply at B15, shutting the left door and forcing White to scramble out on top under heavy pressure.",
+          "pv": ["D17", "C18", "B15", "G17", "G18", "F16", "G16", "G13", "F15", "E13", "G14"],
+          "stepNotes": [
+            "1. Black D17 — Standard top-side block.",
+            "2. White C18 — White crawls on the second line hoping to build corner space or force a ko.",
+            "3. Black B15 — Same calm refutation! Black seals the left edge cleanly without touching the corner.",
+            "4. White G17 — White has to attack Black's F17 from outside because the corner has no clean life.",
+            "5. Black G18 — Black answers solidly on the second line, protecting the corner edge.",
+            "6. White F16 — White tries to cut into the center.",
+            "7. Black G16 — Atari on White's G17 stone, keeping the initiative.",
+            "8. White G13 — White pulls back to reinforce the outside group.",
+            "9. Black F15 — Atari on White's F16 stone, tightening the net.",
+            "10. White E13 — White looks for shape toward C13.",
+            "11. Black G14 — Black splits White cleanly; White drops 5.4 points locally."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "gtp": "B16",
+      "rank": 4,
+      "badge": "4th · -1.6 pts vs D17",
+      "localDiff": "-1.6 pts vs D17",
+      "after10Lead": "B+12.5",
+      "summary": "Blocking tightly at B16 is the worst of the four local choices. Because Black leaves the top side open, White immediately hits the vital E18 wedge, splits Black's shape, and connects effortlessly across the entire corner with B17 and D17 — living cleanly with zero ko.",
+      "pv": ["B16", "E18", "F18", "E17", "F16", "B17", "E16", "B14", "B15", "D17"],
+      "stepNotes": [
+        "1. Black B16 — Black blocks on the left edge, hoping to keep C15 connected and seal the side.",
+        "2. White E18 — The punishing counter. With D17 left empty, White immediately attacks the gap between D16 and F17.",
+        "3. Black F18 — Black blocks to keep the upper edge from being undermined.",
+        "4. White E17 — White pushes through right between Black's two stones.",
+        "5. Black F16 — Black must defend outside to prevent a clean cut.",
+        "6. White B17 — Now White drops into the corner! Because Black had to answer on top, B17 gives White plenty of room.",
+        "7. Black E16 — Black connects the outside wall, unable to stop White from living.",
+        "8. White B14 — White even gets a sharp forcing hane on the left edge against C15.",
+        "9. Black B15 — Black has to block to protect the side stones.",
+        "10. White D17 — White connects C17, B17, and E17 into one completely alive corner group. Black loses all corner territory while the outside wall faces White's waiting C13 stone."
+      ],
+      "subLines": []
+    },
+    {
+      "label": "C",
+      "gtp": "B15",
+      "rank": 2,
+      "badge": "2nd · -1.2 pts vs D17",
+      "localDiff": "-1.2 pts vs D17",
+      "after10Lead": "B+11.9",
+      "summary": "Defending solidly at B15 avoids the B14 squeeze on the left edge, so it is slightly better than B16. Still, it gives White the exact same E18 probe on top — letting White break Black's upper shape and live comfortably in the corner with B18 and F19.",
+      "pv": ["B15", "E18", "F18", "E17", "E16", "F16", "H17", "B18", "F14", "F19"],
+      "stepNotes": [
+        "1. Black B15 — A solid move on the left side, preventing White's B15/B14 probes.",
+        "2. White E18 — Once again, leaving D17 open invites White's immediate top-side probe.",
+        "3. Black F18 — Black blocks on the second line.",
+        "4. White E17 — White pushes into the gap between Black's stones.",
+        "5. Black E16 — Black pulls back to protect D16 from being cut off.",
+        "6. White F16 — White cuts right under F17, putting pressure on Black's top stones.",
+        "7. Black H17 — Black must spend a move stabilizing the F17–F18 group on top.",
+        "8. White B18 — While Black defends the top, White calmly settles in the corner with clean two-eye territory.",
+        "9. Black F14 — Black encloses the center to contain White's F16 stone.",
+        "10. White F19 — White grabs a big endgame hane on the top edge and lives effortlessly. Compared to D17, Black gave away the entire corner for modest outside influence."
+      ],
+      "subLines": []
+    },
+    {
+      "label": "D",
+      "gtp": "E18",
+      "rank": 3,
+      "badge": "3rd · -1.4 pts vs D17",
+      "localDiff": "-1.4 pts vs D17",
+      "after10Lead": "B+13.7",
+      "summary": "Jumping ahead to E18 prevents White's E18 probe, yet it leaves the critical D17 vital point wide open. White immediately steps into D17, pushes out through F15 and G18, and keeps the corner stones alive while disrupting Black's upper side.",
+      "pv": ["E18", "D17", "E16", "F15", "H16", "G18", "E14", "F14", "F16", "E13"],
+      "stepNotes": [
+        "1. Black E18 — Black tries to seal the top edge first and prevent White from sliding under F17.",
+        "2. White D17 — The immediate punishment. White takes the exact vital point Black wanted, threatening to split D16 from F17.",
+        "3. Black E16 — Black must reinforce the center joint so the two groups do not fall apart.",
+        "4. White F15 — White pivots lightly to the outside, leaning on both F17 and D16.",
+        "5. Black H16 — Black secures the upper-side stone from being surrounded.",
+        "6. White G18 — White slides neatly under Black's top edge, reducing Black's upper-side potential.",
+        "7. Black E14 — Black pushes down to keep White's center stones separated from C13.",
+        "8. White F14 — White answers actively, staying ahead in the center fight.",
+        "9. Black F16 — Black connects solidly between E16 and H16.",
+        "10. White E13 — White links naturally toward C13 on the left while C17–D17 stays alive in the corner. Black gave up both corner territory and top-side stability."
+      ],
+      "subLines": []
+    }
+  ]
+}
